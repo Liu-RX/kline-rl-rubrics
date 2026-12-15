@@ -1,0 +1,155 @@
+{
+  "version": "rules_v10_20261030",
+  "checks": [
+    {
+      "title": "日期标签裁切",
+      "conditions": [
+        {
+          "f": "window.clip_date",
+          "op": ">=",
+          "t": 1.7120443804510614
+        }
+      ]
+    },
+    {
+      "title": "文字压住蜡烛",
+      "conditions": [
+        {
+          "f": "window.tc_max",
+          "op": ">=",
+          "t": 0.21240346134121738
+        }
+      ]
+    },
+    {
+      "title": "静态文字交叠次数",
+      "conditions": [
+        {
+          "f": "nh.tt_n",
+          "op": ">=",
+          "t": 1.0
+        }
+      ]
+    },
+    {
+      "title": "绘图结构识别不足",
+      "conditions": [
+        {
+          "f": "portal.unsupported",
+          "op": ">=",
+          "t": 3.0
+        }
+      ]
+    },
+    {
+      "title": "空心实体候选",
+      "conditions": [
+        {
+          "f": "portal.hollow",
+          "op": ">=",
+          "t": 59.0
+        }
+      ]
+    },
+    {
+      "title": "小视口文字裁切",
+      "conditions": [
+        {
+          "f": "portal.clip_max",
+          "op": ">=",
+          "t": 4.0
+        }
+      ]
+    },
+    {
+      "title": "常规视口文字裁切",
+      "conditions": [
+        {
+          "f": "window.clip_max",
+          "op": ">=",
+          "t": 4.0
+        }
+      ]
+    },
+    {
+      "title": "文字压住数据柱",
+      "conditions": [
+        {
+          "f": "window.tb_max",
+          "op": ">=",
+          "t": 0.253583442784797
+        }
+      ]
+    },
+    {
+      "title": "页面运行错误",
+      "conditions": [
+        {
+          "f": "portal.page_errors",
+          "op": ">=",
+          "t": 1.0
+        }
+      ]
+    },
+    {
+      "title": "浮窗越界",
+      "conditions": [
+        {
+          "f": "portal.tip_out_max",
+          "op": ">=",
+          "t": 440.0
+        }
+      ]
+    },
+    {
+      "title": "静态文字交叠面积",
+      "conditions": [
+        {
+          "f": "nh.tt_max",
+          "op": ">=",
+          "t": 0.3
+        }
+      ]
+    },
+    {
+      "title": "悬停文字交叠",
+      "conditions": [
+        {
+          "f": "hv.tt_max",
+          "op": ">=",
+          "t": 0.5
+        },
+        {
+          "f": "hv.tt_n",
+          "op": ">=",
+          "t": 2
+        }
+      ]
+    },
+    {
+      "title": "两种视口均无悬停反馈",
+      "conditions": [
+        {
+          "f": "portal.tip_seen",
+          "op": "<=",
+          "t": 0
+        },
+        {
+          "f": "window.tip_seen",
+          "op": "<=",
+          "t": 0
+        },
+        {
+          "f": "portal.hover_change",
+          "op": "<=",
+          "t": 0
+        },
+        {
+          "f": "window.hover_change",
+          "op": "<=",
+          "t": 0
+        }
+      ]
+    }
+  ]
+}
