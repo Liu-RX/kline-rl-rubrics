@@ -229,7 +229,7 @@ def document_adjustment_mismatches(workspace, declared, references):
         return []
     day = r"(20\d{2}-\d{2}-\d{2})"
     number = r"(\d+(?:\.\d+)?)"
-    transition = r"\s*(?:变为|变成|调整为|上调至|下调至|→|->)\s*"
+    transition = r"\s*(?:变为|变成|调整为|上调至|下调至|跳变至|跳升至|→|->)\s*"
     patterns = (
         re.compile(r"复权因子.{0,14}?" + day + r"\s*由\s*" + number + transition + number),
         re.compile(r"除权除息日[*\s：:]*" + day + r"\s*[（(]复权因子\s*(?:由\s*)?" + number + transition + number),
@@ -242,6 +242,14 @@ def document_adjustment_mismatches(workspace, declared, references):
         if path.stat().st_size > 500_000:
             continue
         for line_number, line in enumerate(path.read_text("utf-8-sig", errors="replace").splitlines(), 1):
+            line = line.replace("**", "").replace("`", "")
+            pair = re.search(r"区间内复权因子在\s*" + day + r"\s*[与和、]\s*" + day + r"\s*两次(?:除息日)?跳变", line)
+            if pair and len(references)==1 and len(events)==2:
+                actual = sorted(ev["date"] for _,ev in events)
+                claimed = sorted(pair.groups())
+                if claimed != actual:
+                    results.append({"symbol":events[0][0], "claimed_date":claimed, "reference_date":actual,
+                                    "evidence":f"{name} 第 {line_number} 行标注因子跳变日 {claimed}，冻结序列为 {actual}"})
             for date, old, new in (match for pattern in patterns for match in pattern.findall(line)):
                 matches = [(symbol, ev) for symbol, ev in events
                            if math.isclose(float(old), ev["old"], rel_tol=1e-6)

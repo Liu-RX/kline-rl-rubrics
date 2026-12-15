@@ -259,7 +259,8 @@ def verified_findings(data, workspace, query_id, query, shared_gap=None):
     actual=recomputed.get("actual",[])
     if len(references)==1 and len(actual)==2 and recomputed.get("n"):
         for h in charts:
-            for line in h.get("initial",{}).get("header","").splitlines():
+            # A second clause may count pre-window MA history, not the displayed range.
+            for line in re.split(r"[\n；;。]", h.get("initial",{}).get("header","")):
                 if all(day in line for day in actual) and not re.search(r"缺失|缺少|补足|预热",line):
                     counts=re.findall(r"(\d+)\s*个\s*(?:实际)?交易日",line)
                     if len(counts)==1 and int(counts[0])!=recomputed["n"]:

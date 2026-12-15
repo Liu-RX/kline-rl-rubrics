@@ -10,7 +10,7 @@ const percent = item => (100 * item.score).toFixed(2);
 function sidebar() {
   const term = find("#search").value.toLowerCase();
   const visible = queries.filter(q => (group === "all" || q.runs.some(r =>
-    group === "loss" ? r.score < 1 : r.rows[q.rules.objective.length][0] < 1)) &&
+    group === "loss" ? r.score < 1 : group === "changed" ? r.audit.updates.length : r.rows[q.rules.objective.length][0] < 1)) &&
     [q.title,q.id,q.query,q.ticker].join(" ").toLowerCase().includes(term));
   find("#query-list").innerHTML = visible.map(q =>
     `<button class="query-button" data-id="${q.id}" aria-current="${q === query}">
@@ -71,7 +71,37 @@ function visualComparison() {
     <tbody>${ranges}</tbody></table></details></section>`;
 }
 
+function objectiveAudit() {
+  const audit = run.audit;
+  const stats = window.QC;
+  const rules = query.rules.objective;
+  const changes = audit.updates.map(({index,category,previous,reason}) =>
+    `<tr><td>R${index+1}<br>${category}</td><td style="white-space:normal">${escapeText(rules[index])}</td>
+    <td>${escapeText(reason)}${previous ? `<details><summary style="cursor:pointer">上次通过依据</summary>${escapeText(previous[1])}</details>` : ""}</td></tr>`).join("");
+  const scores = query.runs.map(r => `<button class="query-button" style="background:${r===run ? "#d1efea" : "#f1f5fa"};color:#153653;width:auto"
+    data-run="${r.run_id}" aria-pressed="${r===run}">${label(r)}　${(100*r.before).toFixed(2)} → ${percent(r)}　新增扣分 ${r.audit.updates.length}</button>`).join("");
+  const related = audit.flags.map(([i,text])=>`<li>R${escapeText(i)}　${escapeText(text)}</li>`).join("");
+  const checks = query.checks.map(c=>`<tr><td>${escapeText(c.code)}</td>
+    <td style="white-space:normal">${escapeText(c.item || "主图正常绘制")}</td>
+    <td>${escapeText(c.method)}</td><td>${c.targets.map(i=>"R"+i).join("、")}</td></tr>`).join("");
+  return `<section class="panel" id="comparison"><h2>客观复核 · ${label(run)}</h2>
+    <p>全调试集 ${stats.products} 份　客观零分项 ${stats.before} → ${stats.after}　${stats.affected} 份出现新增扣分</p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:14px 0">${scores}</div>
+    ${changes ? `<div class="table-scroll"><table style="min-width:690px"><thead><tr><th>变化</th><th style="width:34%">验收条件</th><th>新增扣分依据</th></tr></thead><tbody>${changes}</tbody></table></div>` : "<p>本次复核未新增扣分。</p>"}
+    ${related ? `<details open><summary>同一根因的下游影响，沿用原分</summary><ul>${related}</ul></details>` : ""}
+    <p>本份重评 ${audit.reviewed.length} 个客观项　${audit.reference ? "有冻结行情复算记录" : "缺少可对齐的冻结行情，行情真值未核实"}　
+      <a class="source-link" href="${audit.proof}">浏览器与复算证据</a></p>
+    <p>边界测试截图　${["initial","zoom","pan"].filter(k=>run.shots[k]).map((k,i)=>
+      `<a class="source-link" target="_blank" rel="noopener" href="${run.shots[k]}">${["默认","滚轮缩放","拖到边界"][i]}</a>`).join("　")}</p>
+    <details><summary style="cursor:pointer">本题规则变化与质检方法</summary>
+    <ul>${Object.entries(query.changes).map(([i,note])=>`<li>R${i}　${escapeText(rules[i-1])}</li>`).join("")}</ul>
+    <p>候选条目按适用条件匹配，具体重评范围和证据见逐项回执。</p>
+    <div class="table-scroll"><table><thead><tr><th>编号</th><th>质检规则</th><th>核对方法</th><th>候选条目</th></tr></thead>
+    <tbody>${checks}</tbody></table></div></details></section>`;
+}
+
 function compareRules() {
+  if (window.QC) return objectiveAudit();
   if (window.THREE) return visualComparison();
   if (!query.mapping) return "";
   const additions = query.rules.objective.filter((_,i) => !query.mapping[i].length)
@@ -113,7 +143,7 @@ function screening() {
     <details style="margin:1rem 0"><summary style="cursor:pointer">查看 13 条脚本规则的命中分布</summary>
       <div class="table-scroll"><table><thead><tr><th>规则</th><th>命中产物数</th><th>触发条件</th></tr></thead>
       <tbody>${library}</tbody></table></div><p>只统计脚本明确命中的规则。复核线索单独列出，同一份产物可命中多条。</p></details>
-    <a class="source-link" href="${qc.report}">脚本原始报告</a> · <a class="source-link" href="../library.json">13 条规则及阈值</a></section>`;
+    <a class="source-link" href="${qc.report}">脚本原始报告</a> · <a class="source-link" href="../../combined/library.json">13 条规则及阈值</a></section>`;
 }
 
 function render() {
@@ -133,7 +163,8 @@ function render() {
       ${query.runs.map(r => `<button class="track-row" data-run="${r.run_id}" aria-pressed="${run === r}">
         <span class="run-id">${label(r)}</span><span class="track"><i class="plotted-point" style="--lo:${percent(r)}%"></i></span>
         <strong>${percent(r)}%</strong></button>`).join("")}</div>
-      ${window.THREE ? `<p>${label(run)}　合并版 ${run.previousScore.toFixed(4)}　三档版 ${run.score.toFixed(4)}　<a class="source-link" href="../dashboard/index.html">合并版看板</a></p>` :
+      ${window.QC ? '<a class="source-link" href="../../combined/three_level/index.html">上一版三档看板</a>' :
+        window.THREE ? `<p>${label(run)}　合并版 ${run.previousScore.toFixed(4)}　三档版 ${run.score.toFixed(4)}　<a class="source-link" href="../dashboard/index.html">合并版看板</a></p>` :
         run.screen ? `<p>${label(run)}　原子版 ${run.before.toFixed(4)}　合并版 ${run.score.toFixed(4)}　<a class="source-link" href="../../atomic/dashboard/index.html">原子版看板</a> · <a class="source-link" href="../../harness_follow_up/dashboard/index.html">旧版看板</a></p>` : ""}</section>
     <section class="panel" id="results"><div class="section-head"><h2>${label(run)} · 原始产物</h2>
       <select id="pages">${run.pages.map((file,i) => `<option value="${i}">${escapeText(file)}</option>`).join("")}</select></div>
@@ -148,9 +179,10 @@ function render() {
       <label><input type="checkbox" id="loss"> 仅看扣分</label></div>
       <div class="table-scroll"><table style="white-space:normal;table-layout:fixed;width:100%"><thead><tr>
       <th style="width:112px">条目</th><th>Rubric</th><th style="width:70px">分数</th><th>判分依据</th></tr></thead><tbody id="verdicts"></tbody></table></div></section>
-    <section class="panel" id="evaluation"><h2>评测管线</h2><p>${window.THREE ? `${run.model} 只接收视觉规则和原浏览器截图，独立判定 0、0.5、1 三档。客观项复用原分，全部等权平均。` :
+    <section class="panel" id="evaluation"><h2>评测管线</h2><p>${window.QC ? "重新运行客观取证及质检代码，Agent 按新规则和实测矛盾重评相关条目。沿用三档视觉判分及其余原有判定，全部等权平均。" :
+      window.THREE ? `${run.model} 只接收视觉规则和原浏览器截图，独立判定 0、0.5、1 三档。客观项复用原分，全部等权平均。` :
       `按题拆分规则，排除来源查验。每份产物由 ${run.model} 选择浏览器动作，查看渲染截图、交互状态和交付文件。客观项取 0 或 1，主观项步长 0.1，全部等权平均。`}</p>
-      ${run.screen && !window.THREE ? "<p>合并字段全部满足得 1 分。沿用未改动项的 Agent 回执，重新评判字段组、补充项与视觉项。</p>" : ""}
+      ${run.screen && !window.THREE && !window.QC ? "<p>合并字段全部满足得 1 分。沿用未改动项的 Agent 回执，重新评判字段组、补充项与视觉项。</p>" : ""}
       <a class="source-link" href="${run.receipt}">逐项回执</a> · <a class="source-link" href="../${run.screen ? "published" : "rules"}/${query.id}.json">本题 Rubrics</a></section>`;
   find("#pages").onchange = event => {
     find("#product-frame").src = find("#open").href = run.links[event.target.value];

@@ -540,6 +540,35 @@ def recompute(rows, query_id, query, hover_days=()):
             mu=statistics.mean(r for _,r in rs); sigma=statistics.stdev(r for _,r in rs)
             result["sample_return_stats"]={"n":len(rs),"mean":mu,"stdev_ddof1":sigma,"annual250":sigma*250**0.5,
                                            "outliers_2sd":[d for d,r in rs if abs(r-mu)>2*sigma]}
+    if query_id=="kline_extra_K08" and result["first_previous"]:
+        prior = rows[result["first_previous"]]
+        directions = []
+        for day in days:
+            current = rows[day]
+            prev = current.get("prev")
+            if prev is None and prior.get("f") and prior["f"] == current.get("f"):
+                prev = prior["c"]
+            if not prev or "v" not in prior or "v" not in current:
+                break
+            directions.append((current["c"]>prev,current["v"]>prior["v"]))
+            prior = current
+        if len(directions)==len(days):
+            indices = [i for i,flags in enumerate(directions[:-1]) if all(flags)]
+            result["quadrants"] = {
+                "counts":{label:directions.count(flags) for label,flags in
+                          [("价涨量增",(True,True)),("价涨量不增",(True,False)),
+                           ("价不涨量增",(False,True)),("价不涨量不增",(False,False))]},
+                "observable":[days[i] for i in indices],
+                "next_up":[days[i+1] for i in indices if directions[i+1][0]]}
+    if query_id=="kline_extra_K09" and raw[-1][1]>0:
+        price = Decimal(str(raw[-1][1]))
+        assets = 100*price + 20000
+        target = assets*Decimal("0.40")
+        theoretical = (target-100*price)/price
+        lots = min(max(int(theoretical/100),-1),int(20000/(100*price)))
+        result["rebalance"] = dict(assets=float(assets),target=float(target),trade_shares=lots*100,
+            theoretical_shares=float(theoretical),before_pct=float(10000*price/assets),
+            after_pct=float(10000*(1+lots)*price/assets))
     if query_id=="kline_extra_K03" and all("a" in rows[d] and "v" in rows[d] for d in days):
         v=sum(rows[d]["v"] for d in days)
         if v:
