@@ -42,7 +42,7 @@ def generate(query):
     rules = ask(GENERATE, query["query"])["rules"]
     rules = ask(GENERATE + """
 逐项复审草稿并输出完整修订列表。拆分起止日期、复权方式和基准日、每种交互结果。
-限定词只作用于原题所属要求，区分框选和全区间。去掉题目未要求的附加限制，检查遗漏。
+限定词只作用于原题所属要求，区分框选和全区间。覆盖分析意图，检查排名首日及跨窗边界，禁止擅自放宽前后天数要求。
 即使题面要求标注来源或取数时间也跳过这些项。""", {"query": query["query"], "draft": rules})["rules"]
     rules = [rule for rule in rules if not re.search("来源|检索|溯源|引用|数据源|出处|取数时间|抓取时间|数据提供商", rule)]
     if not rules or len(set(rules)) != len(rules):
