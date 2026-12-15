@@ -1,4 +1,21 @@
-# 金融体验类任务 RL Rubric 生成工作流
+# K 线原子规则与 Agent 评测
+
+从本目录运行以下命令。需要 uv、Edge、调试集交付目录和本机模型配置。默认路径对应当前工作区，评测、视觉复核和导出可传入 `--dataset` 指向包含 tasks 的目录，模型调用可传入 `--config`。
+
+```powershell
+uv run --with playwright python atomic.py
+uv run --with playwright python judge_atomic.py
+uv run --with playwright python review_visual.py
+uv run --with playwright python export_atomic.py
+```
+
+题目与交付清单在 [debug_set.json](debug_set.json)。默认复用已复核的规则。新题按同一结构添加，生成器只读取题面。指定 `--regenerate` 会重新生成并覆盖规则，生成后需检查原子性、漏项和限定条件。每道题的全部产物共用一份规则。
+
+浏览器 agent 在离线页面操作，按需查看截图和附件。客观项为 0 或 1，证据不足时记 0 并说明。视觉复核独立查看默认页、主图细节及居中的窄屏主图，按 0.1 步长给分。总分取所有条目的算术平均值。修改评判提示后使用 `--force`，可用 `--only` 正则限定重测产物。重新运行视觉复核与导出。最终看板位于 `evaluation/atomic/dashboard/index.html`。
+
+调试时独立 Codex agent 应对照原题、截图、操作后状态和附件，检查高分漏判及失败误扣。将发现反馈给生成和判分环节，复跑受影响的产物。
+
+## 历史版加权评测
 
 生成入口为 [generate_kline_rubrics_llm.py](generate_kline_rubrics_llm.py)。固定参考资料在 [质检知识库](kline_rubric_knowledge.json)，LLM 指令在 [分阶段提示词](kline_rubric_prompts.json)。当前调试聚焦股票 K 线，见 [四题试跑 rubrics](kline_rl_llm_pilot.json) 和 [分阶段运行记录](kline_rl_llm_pilot_trace.json)。运行输入只有原始 UTF-8 query，文件名只用于标识任务。管线在 rollout 前执行，使用冻结版判据评估同一题的全部副本。
 

@@ -56,7 +56,7 @@ def generate(query):
 def process(query):
     key = query["id"]
     path = OUT / "rules" / (key + ".json")
-    if path.exists():
+    if path.exists() and not args.regenerate:
         return
     for attempt in range(3):
         try:
@@ -74,6 +74,7 @@ def queries():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--regenerate", action="store_true", help="replace frozen rules with fresh model output")
     parser.add_argument("--config", type=Path, default=ROOT.parent / "1214_model_api_config")
     args = parser.parse_args()
     client = Services.load(args.config)

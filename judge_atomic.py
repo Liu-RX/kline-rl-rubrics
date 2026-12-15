@@ -1,5 +1,6 @@
 """Tool-using screenshot judge. Each worker owns a separate offline browser."""
 import argparse
+import hashlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import re
@@ -124,9 +125,14 @@ def judge(job):
     folder = OUT / "release" / key
     receipt = folder / "result.json"
     rules = read(OUT / "rules" / (query["id"]+".json"))
-    if not args.force and receipt.exists() and read(receipt)["rules"] == rules:
-        return
     directory = (args.dataset / "tasks" / key / "workspace").resolve()
+    inputs = {"query":query["query"], "pages":run["pages"], "model":atomic.MODEL,
+              "files":{name:hashlib.sha256((directory/name).read_bytes()).hexdigest()
+                       for name in run["files"]}}
+    if not args.force and receipt.exists():
+        previous = read(receipt)
+        if previous["rules"] == rules and previous.get("inputs") == inputs:
+            return
     folder.mkdir(exist_ok=True, parents=True)
     for attempt in range(3):
         try:
@@ -157,7 +163,7 @@ def judge(job):
             for label, png in images:
                 (folder / (label+".png")).write_bytes(png)
             save(folder / "tools.json", observations)
-            save(receipt, dict(rows=rows, rules=rules, score=score,
+            save(receipt, dict(rows=rows, rules=rules, score=score, inputs=inputs,
                                model=atomic.MODEL, images=[label for label,_ in images]))
             print(key, score, flush=True)
             return
