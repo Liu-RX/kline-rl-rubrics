@@ -1,0 +1,849 @@
+[
+  {
+    "id": "kline_extra_K02",
+    "query": "首日均线常被截断，完整预热和错误口径要并排看。标的是南山铝业（600219.SH），取2026-08-03至2026-09-11。同区间交付可离线打开的单文件HTML日K线，前复权叠MA5、MA20，支持缩放。视觉和交互稍微讲究一点——按专业量化复盘终端的视觉规范打磨（深浅协调、拒绝粗糙原生样式），做成上下双画布：主画布画蜡烛与均线（Y轴自适应高低点），副画布画同色每日成交量柱；在K线峰值和谷值处打上最高/最低价气泡标签，浮窗完整显示开高低收、昨收、涨跌幅、手数与均线，并且支持鼠标滚轮缩放和底部滑块拖拽，带跨主副图上下同步的十字准星，最后顶上放核心指标卡（最新收盘/涨跌/计算结果），底下附红绿涨跌着色的现代斑马纹逐日明细表。\n向前另取至少30个交易日做预热，用完整20日收盘均值对比首日直接拿一条收盘作均值的错误做法，列出首日完整MA20、首日错误截断均价及偏差（错误值减完整MA20）；再算末日MA20和收盘相对MA20的乖离率（以MA20为分母）。两个首日均值必须同口径比较，偏差保留方向。检索公开行情，前复权以2026-10-16为基准；成交量单位股。\n\n图表与计算结果注明数据来源、取数时间和价格口径，区间只用实际交易日，所需均线历史另取。蜡烛红阳绿阴、相等用灰色，单日涨跌幅与蜡烛颜色分别判断。无法取得的数据如实说明，不补造。",
+    "title": "南山铝业",
+    "ticker": "600219.SH",
+    "group": "dev",
+    "runs": [
+      {
+        "run_id": "kline_extra_K02__r01",
+        "files": [
+          "600219_daily_kline_20260803_20260911.html"
+        ],
+        "pages": [
+          "600219_daily_kline_20260803_20260911.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K02__r02",
+        "files": [
+          "600219_kline_20260803-20260911.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "600219_kline_20260803-20260911.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K02__r03",
+        "files": [
+          "600219_kline.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "600219_kline.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K02__r04",
+        "files": [
+          "600219_日K线_20260803-20260911.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "600219_日K线_20260803-20260911.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K02__r05",
+        "files": [
+          "南山铝业600219_日K线复盘_20260803-20260911.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "南山铝业600219_日K线复盘_20260803-20260911.html"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kline_02",
+    "query": "想研究一下微软（MSFT）从2026-04-01到2026-06-30这段的收益分布，看是不是少数交易日贡献了大部分涨幅。请生成一个HTML的蜡烛图页面，日线、前复权含拆股分红、以区间末为基准，支持缩放和悬停看日期与开高低收量，最高最低点标注，同时显示区间涨跌幅和最大回撤，逐日行情数据保留成可核对的形式。",
+    "title": "微软",
+    "ticker": "MSFT",
+    "group": "dev",
+    "runs": [
+      {
+        "run_id": "kline_02__r01",
+        "files": [
+          "msft_candlestick_2026Q2.html",
+          "msft_daily_data.csv",
+          "final_answer.md",
+          "delivery.json"
+        ],
+        "pages": [
+          "msft_candlestick_2026Q2.html"
+        ]
+      },
+      {
+        "run_id": "kline_02__r02",
+        "files": [
+          "msft_q2_2026_candlestick.html",
+          "msft_q2_2026_daily_data.csv",
+          "msft_q2_2026_analysis.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "msft_q2_2026_candlestick.html"
+        ]
+      },
+      {
+        "run_id": "kline_02__r03",
+        "files": [
+          "msft_candlestick.html",
+          "msft_daily_data.csv",
+          "msft_analysis.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "msft_candlestick.html"
+        ]
+      },
+      {
+        "run_id": "kline_02__r04",
+        "files": [
+          "msft_candles_2026Q2.html",
+          "msft_daily_2026Q2.csv",
+          "analysis.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "msft_candles_2026Q2.html"
+        ]
+      },
+      {
+        "run_id": "kline_02__r05",
+        "files": [
+          "msft_candlestick.html",
+          "msft_daily_data.csv",
+          "final_answer.md"
+        ],
+        "pages": [
+          "msft_candlestick.html"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kline_04",
+    "query": "基于英伟达（NVDA）2026-01-02到2026-11-30的日线行情，生成一个交互式HTML蜡烛图页面。图上标注区间最高最低点，缩放和悬停看日期及OHLCV都要有，涨跌幅取首末交易日收盘价，最大回撤用逐日收盘序列逐日算。页面设原始报价与前复权报价的切换开关，前复权口径含拆股与现金分红、以区间截止日2026-11-30为基准；切换后报价、统计数值和可导出的逐日明细保持同步，并能查出任意一天两种报价的差值。",
+    "title": "英伟达",
+    "ticker": "NVDA",
+    "group": "dev",
+    "runs": [
+      {
+        "run_id": "kline_04__r01",
+        "files": [
+          "nvda_candlestick.html",
+          "nvda_daily_detail.csv",
+          "report.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "nvda_candlestick.html"
+        ]
+      },
+      {
+        "run_id": "kline_04__r02",
+        "files": [
+          "nvda_candlestick.html",
+          "nvda_daily_20260102_20261130.csv",
+          "nvda_report.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "nvda_candlestick.html"
+        ]
+      },
+      {
+        "run_id": "kline_04__r03",
+        "files": [
+          "nvda_candlestick.html",
+          "nvda_daily_detail.csv",
+          "final_answer.md",
+          "delivery.json"
+        ],
+        "pages": [
+          "nvda_candlestick.html"
+        ]
+      },
+      {
+        "run_id": "kline_04__r04",
+        "files": [
+          "NVDA_candlestick.html",
+          "NVDA_daily_detail.csv",
+          "NVDA_report.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "NVDA_candlestick.html"
+        ]
+      },
+      {
+        "run_id": "kline_04__r05",
+        "files": [
+          "nvda_candlestick.html",
+          "nvda_daily_detail.csv",
+          "final_answer.md"
+        ],
+        "pages": [
+          "nvda_candlestick.html"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kline_05",
+    "query": "沃尔玛（WMT）从2026-01-02到2026-03-31的日K线，能不能做成一个网页里能缩放、悬停看OHLCV的蜡烛图？我关心的是这段时间涨跌和成交量是不是一块儿动，哪里放量了价格却没怎么走。框选一段以后，要能看到这段一共成交多少股、最大量出在哪天、这段价格最高最低是多少。区间涨跌幅和最大回撤也标在图上，最高最低分别落在哪根K线要指出来。前复权、基准取3月31日，涨跌幅按首末交易日收盘价，最大回撤按逐日收盘算。逐日开高低收和成交量另附一份，方便我回头核对。",
+    "title": "沃尔玛",
+    "ticker": "WMT",
+    "group": "dev",
+    "runs": [
+      {
+        "run_id": "kline_05__r01",
+        "files": [
+          "wmt_candlestick.html",
+          "wmt_daily_2026Q1.csv",
+          "final_answer.md",
+          "delivery.json"
+        ],
+        "pages": [
+          "wmt_candlestick.html"
+        ]
+      },
+      {
+        "run_id": "kline_05__r02",
+        "files": [
+          "wmt_candlestick.html",
+          "wmt_daily_ohlcv.csv",
+          "wmt_analysis_report.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "wmt_candlestick.html"
+        ]
+      },
+      {
+        "run_id": "kline_05__r03",
+        "files": [
+          "wmt_candlestick.html",
+          "wmt_daily_ohlcv.csv",
+          "wmt_daily_ohlcv.html",
+          "report.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "wmt_candlestick.html",
+          "wmt_daily_ohlcv.html"
+        ]
+      },
+      {
+        "run_id": "kline_05__r04",
+        "files": [
+          "wmt_candlestick.html",
+          "wmt_daily_ohlcv.csv",
+          "final_answer.md"
+        ],
+        "pages": [
+          "wmt_candlestick.html"
+        ]
+      },
+      {
+        "run_id": "kline_05__r05",
+        "files": [
+          "wmt_kline.html",
+          "wmt_daily_ohlcv.csv",
+          "report.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "wmt_kline.html"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kline_07",
+    "query": "耐克（NKE）2026-04-01至2026-09-30这段，我想弄明白两件事：季度之间的趋势是怎么演化的，以及隔夜跳空对整段区间表现各自起了多大作用。做一个可缩放的HTML蜡烛图给我，悬停能看到每天的开盘、最高、最低、收盘和成交量，区间最高最低点标注清楚，同时显示区间涨跌幅和最大回撤。涨跌幅按首末交易日收盘价，回撤用逐日收盘序列，前复权含拆股和分红、以区间结束日为基准，逐日数据保留下来供复核。隔夜跳空绝对幅度最大的三天单独标出来，点开能看前后各五个交易日。",
+    "title": "耐克",
+    "ticker": "NKE",
+    "group": "dev",
+    "runs": [
+      {
+        "run_id": "kline_07__r01",
+        "files": [
+          "nke_candlestick.html",
+          "nke_daily_adjusted.csv",
+          "report.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "nke_candlestick.html"
+        ]
+      },
+      {
+        "run_id": "kline_07__r02",
+        "files": [
+          "nke_candlestick.html",
+          "nke_daily_data.csv",
+          "nke_data.json",
+          "nke_analysis.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "nke_candlestick.html"
+        ]
+      },
+      {
+        "run_id": "kline_07__r03",
+        "files": [
+          "nke_candlestick.html",
+          "nke_daily_data.csv",
+          "nke_analysis_report.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "nke_candlestick.html"
+        ]
+      },
+      {
+        "run_id": "kline_07__r04",
+        "files": [
+          "nke_kline_20260401_20260930.html",
+          "nke_daily_20260401_20260930.csv",
+          "final_answer.md"
+        ],
+        "pages": [
+          "nke_kline_20260401_20260930.html"
+        ]
+      },
+      {
+        "run_id": "kline_07__r05",
+        "files": [
+          "nke_candlestick.html",
+          "nke_daily_data.csv",
+          "final_answer.md"
+        ],
+        "pages": [
+          "nke_candlestick.html"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kline_08",
+    "query": "亚马逊（AMZN）从2026-01-02到2026-11-30的日线，我想自己动手捋一遍按月持有的感受：哪几个月回撤压得难受，哪个月反弹最猛，整段拿下来和只看某一个月差别在哪。想要一个可交互的HTML K线蜡烛图，能缩放、悬停看日期和开高低收量，把区间涨跌幅和最大回撤标出来，最高最低点也标在图上；口径按前复权（含拆股和现金分红，以区间结束日为基准），涨跌幅用首末交易日收盘价，回撤用逐日收盘序列。再给我个按月份切换的视图，切过去就重算那个月的收益、最大回撤和当月高低点，整段视图随时能切回来，逐日明细保留着我要核对。",
+    "title": "亚马逊",
+    "ticker": "AMZN",
+    "group": "dev",
+    "runs": [
+      {
+        "run_id": "kline_08__r01",
+        "files": [
+          "AMZN_2026_daily_candlestick.html",
+          "data/amzn_daily_2026.csv",
+          "AMZN_2026_monthly_review.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "AMZN_2026_daily_candlestick.html"
+        ]
+      },
+      {
+        "run_id": "kline_08__r02",
+        "files": [
+          "AMZN_kline_2026.html",
+          "AMZN_daily_2026.csv",
+          "metrics.json",
+          "final_answer.md"
+        ],
+        "pages": [
+          "AMZN_kline_2026.html"
+        ]
+      },
+      {
+        "run_id": "kline_08__r03",
+        "files": [
+          "AMZN_2026_kline.html",
+          "report.md",
+          "AMZN_2026_daily.csv",
+          "AMZN_2026_monthly.csv",
+          "final_answer.md"
+        ],
+        "pages": [
+          "AMZN_2026_kline.html"
+        ]
+      },
+      {
+        "run_id": "kline_08__r04",
+        "files": [
+          "amzn_candlestick.html",
+          "amzn_daily_2026.csv",
+          "final_answer.md"
+        ],
+        "pages": [
+          "amzn_candlestick.html"
+        ]
+      },
+      {
+        "run_id": "kline_08__r05",
+        "files": [
+          "amzn_candles_2026.html",
+          "amzn_daily_2026.csv",
+          "final_answer.md"
+        ],
+        "pages": [
+          "amzn_candles_2026.html"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kline_09",
+    "query": "研究需要一张TSLA（特斯拉）2026-01-02至2026-11-30的可交互K线HTML页面，蜡烛图为主，支持缩放与悬停显示日期和OHLCV，最高价与最低价要在图上标出对应的交易日；日线、周线聚合两种展示可以切换，但区间涨跌幅（首末收盘价）与最大回撤（逐日收盘序列）必须沿用日频原区间的结果，前复权以区间结束日为基准，逐日行情数据要全部保留以便复核。",
+    "title": "特斯拉",
+    "ticker": "TSLA",
+    "group": "dev",
+    "runs": [
+      {
+        "run_id": "kline_09__r01",
+        "files": [
+          "TSLA_2026_kline.html",
+          "data/TSLA_2026_daily_front_adjusted.csv",
+          "data/TSLA_2026_weekly_front_adjusted.csv",
+          "report.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "TSLA_2026_kline.html"
+        ]
+      },
+      {
+        "run_id": "kline_09__r02",
+        "files": [
+          "TSLA_kline_2026.html",
+          "TSLA_daily_20260102_20261130.csv",
+          "TSLA_daily_20260102_20261130.json",
+          "report.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "TSLA_kline_2026.html"
+        ]
+      },
+      {
+        "run_id": "kline_09__r03",
+        "files": [
+          "tsla_kline.html",
+          "data/tsla_daily.csv",
+          "data/tsla_daily.json",
+          "TSLA_2026_区间分析报告.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "tsla_kline.html"
+        ]
+      },
+      {
+        "run_id": "kline_09__r04",
+        "files": [
+          "TSLA_kline_2026.html",
+          "TSLA_daily_2026.csv",
+          "final_answer.md",
+          "delivery.json"
+        ],
+        "pages": [
+          "TSLA_kline_2026.html"
+        ]
+      },
+      {
+        "run_id": "kline_09__r05",
+        "files": [
+          "TSLA_kline_2026.html",
+          "tsla_daily_2026.csv",
+          "TSLA_kline_report.md",
+          "final_answer.md"
+        ],
+        "pages": [
+          "TSLA_kline_2026.html"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kline_extra_K01",
+    "query": "同区间交付可离线打开的单文件HTML日K线，前复权叠MA5、MA20，支持缩放。视觉和交互稍微讲究一点——按专业量化复盘终端的视觉规范打磨（深浅协调、拒绝粗糙原生样式），画布上下对齐两栏：上方蜡烛叠均线（纵轴按波动区间自适应）、下方紧接同色量能副图；图上用气泡标出区间最高/最低价和关键日，浮窗对齐展示四价、昨收、涨跌幅、手数与均线，并且内置滚轮缩放和底部滑块控制条，悬停时主图与成交量副图触发同步十字准星，最后顶部用摘要卡片亮出收盘价、区间表现和本题计算结果，下方配数字右对齐的千分位逐日行情表。朋友问K线颜色能不能直接当作上涨天数，我准备用两套参照对齐数一遍。标的是儒意电影（002739.SZ），取2026-03-06至2026-04-17。分别统计收盘大于开盘的阳线数、收盘大于昨收的真上涨数、收盘大于开盘但收盘小于昨收的假阳线数，以及收盘小于开盘但收盘大于昨收的假阴线数，再给假阳线与假阴线合计。相等时不计入对应的严格大小分类，但不影响另一项条件单独成立时的计数。上述计数使用不复权四价及行情源的当日有效昨收或除权参考价，首日需要的基准另取；图表使用前复权价并明确标识，不混用两套价格。检索公开行情，前复权以2026-10-16为基准；成交量单位股。\n\n图表与计算结果注明数据来源、取数时间和价格口径，区间只用实际交易日，所需均线历史另取。蜡烛红阳绿阴、相等用灰色，单日涨跌幅与蜡烛颜色分别判断。无法取得的数据如实说明，不补造。",
+    "title": "儒意电影",
+    "ticker": "002739.SZ",
+    "group": "dev",
+    "runs": [
+      {
+        "run_id": "kline_extra_K01__r01",
+        "files": [
+          "儒意电影002739_日K线复盘_20260306-20260417.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "儒意电影002739_日K线复盘_20260306-20260417.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K01__r02",
+        "files": [
+          "002739_kline_20260306_20260417.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "002739_kline_20260306_20260417.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K01__r03",
+        "files": [
+          "002739_kline_20260306_20260417.html"
+        ],
+        "pages": [
+          "002739_kline_20260306_20260417.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K01__r04",
+        "files": [
+          "002739_kline.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "002739_kline.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K01__r05",
+        "files": [
+          "002739_kline_review.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "002739_kline_review.html"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kline_extra_K03",
+    "query": "帮我核一下：中国通号（688009.SH）2026年3月20日到3月31日，用区间总成交额除以总成交股数算出这段的VWAP，看看它比最后一天不复权收盘价高还是低，给出元/股差值（VWAP减末日收盘）和相对末日收盘的偏离百分比。另外做一个能放大看的K线网页，附图画上成交量柱状图并注明单位。每个数都要能复算。\n\n请联网取公开真实行情，核对原始成交量、成交额的单位后统一到股和元；使用同一统计范围的实际成交额，不用收盘价乘量代替。价格不复权，区间按实际交易日取数。网页交付可离线打开的单文件HTML，鼠标悬停能看日期、开高低收和成交量，支持缩放，页面列计算结果、数据来源和取数时间。",
+    "title": "中国通号",
+    "ticker": "688009.SH",
+    "group": "dev",
+    "runs": [
+      {
+        "run_id": "kline_extra_K03__r01",
+        "files": [
+          "final_answer.md",
+          "kline_688009.html"
+        ],
+        "pages": [
+          "kline_688009.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K03__r02",
+        "files": [
+          "final_answer.md",
+          "688009_vwap_chart.html"
+        ],
+        "pages": [
+          "688009_vwap_chart.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K03__r03",
+        "files": [
+          "final_answer.md",
+          "vwap_chart.html"
+        ],
+        "pages": [
+          "vwap_chart.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K03__r04",
+        "files": [
+          "final_answer.md",
+          "chart_688009.html"
+        ],
+        "pages": [
+          "chart_688009.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K03__r05",
+        "files": [
+          "vwap_688009.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "vwap_688009.html"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kline_extra_K04",
+    "query": "我手上有 NextEra Energy（NEE）在 2026 年初到四月初的一段行情，想确认一下这支公用事业龙头在二月底到四月初这段时间的短期涨幅到底该怎么算。具体来说，我需要拿 2 月 24 日收盘到 4 月 9 日收盘这个区间的价格回报，按百分数保留一位小数，然后你帮我生成一个离线可打开的 HTML K 线图，显示这段时间的日线蜡烛，图上标注每日涨跌幅、成交量，涨跌配色按美股习惯绿涨红跌，蜡烛方向看收盘对开盘。另外，NEE 在这段时间有没有拆股、分红之类的公司行动？如果有的话要不要调整价格？我看到有些数据源给的是复权价，有些是原始价，不太确定该用哪个。你帮我从公开网页上取 2026 年 2 月到 4 月的真实行情，查一下这期间 NEE 的公司行动记录（10-K/8-K 或者公司公告都行），然后按正确的价格回报口径算出这个涨幅，顺便说明一下如果直接用含股息调整的价格会差多少。\n\n这里的价格回报不包含现金股息再投资；如区间内有拆股，应消除拆股对价格可比性的影响。含股息调整价算出的回报另列，与价格回报的差用百分点表示，不把两者混叫同一种收益。日期按纽约当地交易日，价格标美元，首日日涨跌幅另取窗口前一交易日基准。页面注明采用的行情字段、公司行动依据和取数时间，缺失信息如实说明。",
+    "title": "NextEra Energy",
+    "ticker": "NEE",
+    "group": "dev",
+    "runs": [
+      {
+        "run_id": "kline_extra_K04__r01",
+        "files": [
+          "nee_kline.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "nee_kline.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K04__r02",
+        "files": [
+          "NEE_kline_2026-02-24_2026-04-09.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "NEE_kline_2026-02-24_2026-04-09.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K04__r03",
+        "files": [
+          "nee_kline_2026-02-24_2026-04-09.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "nee_kline_2026-02-24_2026-04-09.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K04__r04",
+        "files": [
+          "NEE_kline_20260224_20260409.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "NEE_kline_20260224_20260409.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K04__r05",
+        "files": [
+          "NEE_kline_2026.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "NEE_kline_2026.html"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kline_extra_K08",
+    "query": "量价四象限里，相等该归哪边会直接影响四格总数。\n标的是君正集团（601216.SH），取2026-05-11至2026-06-24。\n\n价涨定义为当日不复权收盘>行情源的有效昨收或除权参考价，量增定义为成交量>前一交易日成交量；首日所需比较数据另取；相等一律归入“不涨/不增”，次日是否上涨沿用同一规则。先列价涨量增、价涨量不增、价不涨量增、价不涨量不增四个象限的天数，再只看下一交易日仍在该观察区间内的价涨量增日，给可观察价涨量增数和价涨量增后次日上涨率；没有可观察信号时计数记0，上涨率记不适用并说明。\n同区间交付可离线打开的单文件HTML日K线，前复权叠MA5、MA20，支持缩放。前端页面别画得太糙：画布上下对齐两栏：上方蜡烛叠均线（纵轴按波动区间自适应）、下方紧接同色量能副图，支持滚轮缩放、左右拖拽与底部时间滑块，同时打通主副图的十字准星联动；图上用气泡标出区间最高/最低价和关键日，浮窗对齐展示四价、昨收、涨跌幅、手数与均线；同时按卖方深度研报图表审美排版（去粗黑框、配柔和红绿与浅网格），顶上放核心行情与计算结果摘要卡，底下配表头清晰、红绿涨跌标签和小数对齐的逐日明细表。检索公开行情，前复权以2026-10-16为基准；成交量单位股。\n\n图表与计算结果注明数据来源、取数时间和价格口径，区间只用实际交易日，所需均线历史另取。蜡烛红阳绿阴、相等用灰色，单日涨跌幅与蜡烛颜色分别判断。无法取得的数据如实说明，不补造。",
+    "title": "君正集团",
+    "ticker": "601216.SH",
+    "group": "dev",
+    "runs": [
+      {
+        "run_id": "kline_extra_K08__r01",
+        "files": [
+          "601216_daily_kline.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "601216_daily_kline.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K08__r02",
+        "files": [
+          "601216_kline_quadrant.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "601216_kline_quadrant.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K08__r03",
+        "files": [
+          "final_answer.md",
+          "君正集团_601216_量价四象限日K线_20260511-20260624.html"
+        ],
+        "pages": [
+          "君正集团_601216_量价四象限日K线_20260511-20260624.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K08__r04",
+        "files": [
+          "601216_kline_20260511-20260624.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "601216_kline_20260511-20260624.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K08__r05",
+        "files": [
+          "601216_量价四象限_日K线.html"
+        ],
+        "pages": [
+          "601216_量价四象限_日K线.html"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kline_extra_K09",
+    "query": "调仓脚本卡在整手取整和现金上限上，想把边界条件说明白。\n标的是烽火通信（600498.SH），取2026-04-07至2026-05-19。\n\n末日按不复权收盘估值，账户里有100股股票和20000元现金，目标股票权重是40%。算出期末总资产和调仓前股票权重；再按调仓前总资产确定目标股票市值，算买正卖负的调仓股数，股数按目标市值与当前股票市值之差除以末日不复权收盘，再按100股整倍数向零取整，买入不能超过现金，卖出不能做成负持仓，费用忽略；最后给出调仓后股票权重。\n同区间交付可离线打开的单文件HTML日K线，前复权叠MA5、MA20，支持缩放。图表和页面细节得跟上：顶部配核心指标看板卡，底部提供带成交量单位标注、千分位与红绿涨跌高亮的逐日明细表，中间采用主图蜡烛均线（开启Y轴自适应范围不归零）加底部红涨绿跌量柱副图的双图结构（采用买方桌面行情工作台的模块化卡片设计（视觉层次干净）），挂载滚轮缩放与底部范围滑块（主副图同步伸缩），开启上下联动的十字光标，且图面自动标注区间最高价与最低价气泡，配全字段悬浮提示框（含四价、昨收、涨跌幅、成交量及均线）。检索公开行情，前复权以2026-10-16为基准；现金交易使用不复权价格，成交量单位股。\n\n图表与计算结果注明数据来源、取数时间和价格口径，区间只用实际交易日，所需均线历史另取。蜡烛红阳绿阴、相等用灰色，单日涨跌幅与蜡烛颜色分别判断。无法取得的数据如实说明，不补造。",
+    "title": "烽火通信",
+    "ticker": "600498.SH",
+    "group": "dev",
+    "runs": [
+      {
+        "run_id": "kline_extra_K09__r01",
+        "files": [
+          "600498_kline_20260407_20260519.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "600498_kline_20260407_20260519.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K09__r02",
+        "files": [
+          "烽火通信600498_日K线_2026-04-07至2026-05-19.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "烽火通信600498_日K线_2026-04-07至2026-05-19.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K09__r03",
+        "files": [
+          "600498_烽火通信_日K线.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "600498_烽火通信_日K线.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K09__r04",
+        "files": [
+          "600498_kline_2026-04-07_2026-05-19.html",
+          "final_answer.md"
+        ],
+        "pages": [
+          "600498_kline_2026-04-07_2026-05-19.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K09__r05",
+        "files": [
+          "600498_kline.html"
+        ],
+        "pages": [
+          "600498_kline.html"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kline_extra_K10",
+    "query": "表姐夫听说广合科技（001389.SZ）最近动静不小，跑来问我现在是个什么形态，我不太敢拍胸脯，得先自己看清楚。行情这块请联网检索公开数据，取截至2026-10-16（含当日）最近60个实际交易日的日线，开高低收加成交量，不要按星期几倒推交易日。若历史覆盖不足就如实说明，别凑数。拿到之后帮我过几道关：最低价压在开盘价或收盘价上面不行，最高价被开盘价或收盘价顶穿不行，允许误差按1e-06；成交量出现负数直接挑出来，一丝都不容；日期得是唯一的，完全重复的记录去重，同一天数据打架的两条都保留、都标出来，不要替我选。可疑的行走单独隔离，原表保持原样别动，也别让它们混进后面的计算，同时列异常行数量及剔除前后有效记录数、区间最高价和最低价的变化；清洗前仅以同源原始数据中可解析的数值作机械对照，不作为有效行情结论，无法比较的项说明原因。零成交量的记录按规则剔除，但不要写成停牌。最后拿这份同源数据做个能直接离线打开的单文件HTML网页K线，逐根悬浮能看到日期和那天的开、高、低、收、量，单位写明白，注明取数时点，上面加MA20并补足预热历史，预热日不计入这60日观察窗。原始价口径别标成复权价，数据缺了或者你也不确定的，说一声就行。\n\n如果没有发现异常就如实写0。页面支持缩放和拖动，原始文件、隔离记录与最终使用的数据一并保留，注明来源和取数时间。",
+    "title": "广合科技",
+    "ticker": "001389.SZ",
+    "group": "dev",
+    "runs": [
+      {
+        "run_id": "kline_extra_K10__r01",
+        "files": [
+          "kline_001389SZ.html",
+          "raw_ifind_001389SZ_20260101_20261016.json",
+          "quarantine_001389SZ.csv",
+          "clean_used_001389SZ.csv",
+          "final_answer.md"
+        ],
+        "pages": [
+          "kline_001389SZ.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K10__r02",
+        "files": [
+          "kline_001389SZ.html",
+          "data/raw_001389SZ_20261016.json",
+          "data/quarantined_001389SZ_20261016.csv",
+          "data/cleaned_001389SZ_20261016.csv",
+          "data/final_used_001389SZ_20261016.json",
+          "scripts/01_fetch_and_clean.py",
+          "scripts/02_verify_stats.py",
+          "scripts/03_build_html.py",
+          "final_answer.md"
+        ],
+        "pages": [
+          "kline_001389SZ.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K10__r03",
+        "files": [
+          "001389_kline.html",
+          "001389_raw_original.csv",
+          "001389_isolated_abnormal.csv",
+          "001389_final_used.csv",
+          "final_answer.md"
+        ],
+        "pages": [
+          "001389_kline.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K10__r04",
+        "files": [
+          "kline_001389.html",
+          "data/raw_daily_001389.json",
+          "data/raw_daily_001389.csv",
+          "data/quarantine_records.csv",
+          "data/final_used_data.csv",
+          "data/analysis_summary.json",
+          "data/chart_data.json",
+          "scripts/analyze.py",
+          "scripts/build_html.py",
+          "final_answer.md"
+        ],
+        "pages": [
+          "kline_001389.html"
+        ]
+      },
+      {
+        "run_id": "kline_extra_K10__r05",
+        "files": [
+          "广合科技_001389.SZ_K线.html",
+          "raw_original_001389.SZ.csv",
+          "final_used_001389.SZ.csv",
+          "isolated_records_001389.SZ.csv",
+          "final_answer.md"
+        ],
+        "pages": [
+          "广合科技_001389.SZ_K线.html"
+        ]
+      }
+    ]
+  }
+]

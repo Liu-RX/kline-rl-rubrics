@@ -5,6 +5,9 @@
 !*.md
 !*.css
 !index.html
+!app.js
+!debug_set.json
+!evaluation/atomic/rules/*.json
 !kline_rubric_knowledge.json
 !kline_rubric_prompts.json
 !.gitignore
