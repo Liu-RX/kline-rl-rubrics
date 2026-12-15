@@ -30,7 +30,49 @@ function verdicts(lossOnly) {
   }).join("") || '<tr><td colspan="4">全部满分</td></tr>';
 }
 
+function visualComparison() {
+  const offset = query.rules.objective.length;
+  const items = query.rules.subjective.map((rule,i) => {
+    const [score,reason] = run.rows[offset+i];
+    const [previous,oldReason] = run.previousVisual[i];
+    return `<tr><td>${escapeText(rule)}</td><td>${previous}</td>
+      <td style="color:${score === 1 ? "#067564" : "#b54708"}"><b>${score}</b></td>
+      <td>${escapeText(reason)}
+        <details><summary style="cursor:pointer">上次依据${run.repeat ? "与复测" : ""}</summary>
+          <p>${escapeText(oldReason)}</p>
+          ${run.repeat ? `<p>复测 ${run.repeat[i][0]} 分　${escapeText(run.repeat[i][1])}</p>` : ""}
+        </details></td></tr>`;
+  }).join("");
+  const stats = [["previous","原 0.1 分档"],["binary","二值模拟"],["three","三档重评"]].map(([key,name]) => {
+    const row = window.THREE[key];
+    return `<tr><td>${name}</td><td>${row.average.toFixed(2)}</td><td>${row.spread.toFixed(2)}</td>
+      <td>${row.distance.toFixed(2)}</td><td>${row.ties} / 130</td><td>${row.full} / 65</td></tr>`;
+  }).join("");
+  const scores = query.runs.map(r => `<button class="query-button" style="background:${r===run ? "#e0f2ef" : "#f3f6fa"};color:#153653;width:auto"
+    data-run="${r.run_id}" aria-pressed="${r===run}">${label(r)}　${(100*r.previousScore).toFixed(2)} → ${percent(r)}</button>`).join("");
+  const distribution = window.THREE.visual;
+  const ranges = queries.map(q => {
+    const [oldRange,binaryRange,newRange] = window.THREE.queries[q.title];
+    return `<tr><td><button type="button" class="table-run" data-id="${q.id}">${escapeText(q.title)}</button></td>
+      <td>${oldRange.toFixed(2)}</td><td>${binaryRange.toFixed(2)}</td><td>${newRange.toFixed(2)}</td></tr>`;
+  }).join("");
+  return `<section id="visual" class="panel"><h2>视觉重评 · ${label(run)}</h2>
+    <p>1 分　正常可读　　0.5 分　轻微干扰　　0 分　影响核心阅读或操作</p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:14px 0">${scores}</div>
+    <div class="table-scroll"><table style="min-width:700px"><thead><tr>
+      <th style="width:28%">视觉项</th><th>原分</th><th>三档</th><th>重评依据</th></tr></thead><tbody>${items}</tbody></table></div>
+    <p>评判截图　${run.visualShots.map(id => `<a class="source-link" target="_blank" rel="noopener" href="${run.shots[id]}">${escapeText(id)}</a>`).join("　")}</p>
+    <h3>全调试集 · 百分制</h3>
+    <div class="table-scroll"><table><thead><tr><th>方案</th><th>均分</th><th>同题平均极差</th><th>同题平均两两分差</th><th>同分对数</th><th>满分产物</th></tr></thead>
+    <tbody>${stats}</tbody></table></div><p>二值模拟将原视觉项低于 1 的判为 0。三档由模型重新看图评判，客观项沿用合并版。复测只用于观察稳定性。</p>
+    <p>视觉项分布　正常 ${distribution[1] || 0}　轻微 ${distribution[0.5] || 0}　明显 ${distribution[0] || 0}</p>
+    <details><summary style="cursor:pointer">逐题比较最高分与最低分之差</summary>
+    <table><thead><tr><th>Query</th><th>原 0.1 分档</th><th>二值模拟</th><th>三档重评</th></tr></thead>
+    <tbody>${ranges}</tbody></table></details></section>`;
+}
+
 function compareRules() {
+  if (window.THREE) return visualComparison();
   if (!query.mapping) return "";
   const additions = query.rules.objective.filter((_,i) => !query.mapping[i].length)
     .concat(query.rules.subjective.slice(3));
@@ -91,7 +133,8 @@ function render() {
       ${query.runs.map(r => `<button class="track-row" data-run="${r.run_id}" aria-pressed="${run === r}">
         <span class="run-id">${label(r)}</span><span class="track"><i class="plotted-point" style="--lo:${percent(r)}%"></i></span>
         <strong>${percent(r)}%</strong></button>`).join("")}</div>
-      ${run.screen ? `<p>${label(run)}　原子版 ${run.before.toFixed(4)}　合并版 ${run.score.toFixed(4)}　<a class="source-link" href="../../atomic/dashboard/index.html">原子版看板</a> · <a class="source-link" href="../../harness_follow_up/dashboard/index.html">旧版看板</a></p>` : ""}</section>
+      ${window.THREE ? `<p>${label(run)}　合并版 ${run.previousScore.toFixed(4)}　三档版 ${run.score.toFixed(4)}　<a class="source-link" href="../dashboard/index.html">合并版看板</a></p>` :
+        run.screen ? `<p>${label(run)}　原子版 ${run.before.toFixed(4)}　合并版 ${run.score.toFixed(4)}　<a class="source-link" href="../../atomic/dashboard/index.html">原子版看板</a> · <a class="source-link" href="../../harness_follow_up/dashboard/index.html">旧版看板</a></p>` : ""}</section>
     <section class="panel" id="results"><div class="section-head"><h2>${label(run)} · 原始产物</h2>
       <select id="pages">${run.pages.map((file,i) => `<option value="${i}">${escapeText(file)}</option>`).join("")}</select></div>
       ${obstruction[0] < 1 ? `<p style="padding:12px;background:#fff5e5;color:#873907;border-radius:6px"><strong>主图遮挡 · ${obstruction[0]} 分</strong>　${escapeText(obstruction[1])}　<a class="source-link" target="_blank" rel="noopener" href="${run.shots.D}">查看主图细节</a></p>` : ""}
@@ -105,8 +148,9 @@ function render() {
       <label><input type="checkbox" id="loss"> 仅看扣分</label></div>
       <div class="table-scroll"><table style="white-space:normal;table-layout:fixed;width:100%"><thead><tr>
       <th style="width:112px">条目</th><th>Rubric</th><th style="width:70px">分数</th><th>判分依据</th></tr></thead><tbody id="verdicts"></tbody></table></div></section>
-    <section class="panel" id="evaluation"><h2>评测管线</h2><p>按题拆分规则，排除来源查验。每份产物由 ${run.model} 选择浏览器动作，查看渲染截图、交互状态和交付文件。客观项取 0 或 1，主观项步长 0.1，全部等权平均。</p>
-      ${run.screen ? "<p>合并字段全部满足得 1 分。沿用未改动项的 Agent 回执，重新评判字段组、补充项与视觉项。</p>" : ""}
+    <section class="panel" id="evaluation"><h2>评测管线</h2><p>${window.THREE ? `${run.model} 只接收视觉规则和原浏览器截图，独立判定 0、0.5、1 三档。客观项复用原分，全部等权平均。` :
+      `按题拆分规则，排除来源查验。每份产物由 ${run.model} 选择浏览器动作，查看渲染截图、交互状态和交付文件。客观项取 0 或 1，主观项步长 0.1，全部等权平均。`}</p>
+      ${run.screen && !window.THREE ? "<p>合并字段全部满足得 1 分。沿用未改动项的 Agent 回执，重新评判字段组、补充项与视觉项。</p>" : ""}
       <a class="source-link" href="${run.receipt}">逐项回执</a> · <a class="source-link" href="../${run.screen ? "published" : "rules"}/${query.id}.json">本题 Rubrics</a></section>`;
   find("#pages").onchange = event => {
     find("#product-frame").src = find("#open").href = run.links[event.target.value];
