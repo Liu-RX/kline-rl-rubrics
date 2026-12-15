@@ -1,0 +1,45 @@
+.batch-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem 1.2rem;
+  margin: .8rem 0 0;
+  padding: .55rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #eaf3f7;
+  color: #38536d;
+  font-size: .83rem;
+}
+
+.batch-strip strong { color: #103a51; font-variant-numeric: tabular-nums; }
+.batch-strip a { margin-left: auto; }
+
+.rule-table td:first-child { min-width: 4.5rem; width: 5rem; }
+.rule-table td:nth-child(2) { white-space: normal; }
+.rule-table td:nth-child(3) { width: 7rem; }
+.rule-table code { color: #38536d; overflow-wrap: anywhere; }
+.coverage-panel .trace { margin-top: .1rem; }
+.rule-table { margin-top: .5rem; }
+
+.qc-findings { margin: .65rem 0 1rem; }
+.qc-findings > summary, .regression-list > summary {
+  width: fit-content;
+  color: #345671;
+  cursor: pointer;
+  font-size: .89rem;
+  font-weight: 650;
+}
+.qc-findings ul, .regression-list ul { margin: .4rem 0; padding-left: 0; list-style: none; }
+.qc-finding { border-left: 2px solid #83b8b7; margin-top: .5rem; padding: .36rem .6rem; background: #eef6f8; }
+.qc-finding header { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .55rem; font-size: .87rem; }
+.qc-finding p { margin-top: .27rem; font-size: .86rem; overflow-wrap: anywhere; }
+.qc-finding .text-button + .text-button { margin-left: .8rem; }
+.shot-meta { margin-top: .35rem; font-size: .8rem; }
+.regression-list { margin: .65rem 0; }
+.regression-list li { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; border-bottom: 1px solid var(--line); padding: .35rem 0; font-size: .86rem; }
+
+@media (max-width: 715px) {
+  .rule-table td:nth-child(2) { min-width: 11rem; }
+  .batch-strip a { margin-left: 0; }
+}

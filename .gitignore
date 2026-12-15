@@ -1,0 +1,11 @@
+*
+!*/
+!*.py
+!*.sh
+!*.md
+!*.css
+!index.html
+!kline_rubric_knowledge.json
+!kline_rubric_prompts.json
+!.gitignore
+__pycache__/

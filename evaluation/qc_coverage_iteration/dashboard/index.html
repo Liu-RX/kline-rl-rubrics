@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="查看 K 线质检覆盖回归的 rubrics、逐产物评分与实测证据。">
+  <title>K 线质检覆盖看板</title>
+  <link rel="stylesheet" href="../../1214_rl_iteration/dashboard/styles.css">
+  <link rel="stylesheet" href="coverage.css">
+  <script defer src="data.js"></script>
+  <script defer src="../../1214_rl_iteration/dashboard/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到内容</a>
+  <aside class="sidebar" aria-label="Query 列表">
+    <a class="brand" href="#overview">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>K 线评测看板<small>质检覆盖回归</small></span>
+    </a>
+    <div class="sidebar-tools">
+      <label class="search">
+        <span aria-hidden="true"></span><input id="search" type="search" autocomplete="off" placeholder="搜索名称、代码或 ID" aria-label="搜索 query">
+      </label>
+      <div class="group-filter" id="group-filter" role="group" aria-label="按评测结果筛选 query">
+        <button type="button" data-group="all" aria-pressed="true">全部</button>
+        <button type="button" data-group="attention" aria-pressed="false">有待核</button>
+        <button type="button" data-group="capped" aria-pressed="false">有封顶</button>
+      </div>
+    </div>
+    <div class="query-list" id="query-list"></div>
+    <div class="sidebar-foot" id="sidebar-foot"></div>
+  </aside>
+  <main id="main">
+    <header class="topbar">
+      <span class="top-current">金融专项 <span aria-hidden="true">/</span> 质检覆盖回归</span>
+      <nav aria-label="页面章节">
+        <a href="#overview">评分总览</a><a href="#coverage">质检覆盖</a><a href="#criteria">Rubrics</a>
+        <a href="#generation">生成管线</a><a href="#evaluation">评测管线</a>
+      </nav>
+    </header>
+    <div class="content" id="content">
+      <p>正在读取本地评测数据…</p>
+    </div>
+  </main>
+</body>
+</html>
