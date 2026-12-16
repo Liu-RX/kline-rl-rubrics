@@ -17,5 +17,6 @@ __pycache__/
 !evaluation/combined/rules/*.json
 !evaluation/combined/library.json
 !evaluation/qc_audit/spec/*.json
+!evaluation/p0/spec/*.json
 !evaluation/combined/published/kline_*.json
 evaluation/combined/published/*__r*.json

@@ -73,6 +73,18 @@ function visualComparison() {
 
 function objectiveAudit() {
   const audit = run.audit;
+  const ws = audit.workspace;
+  const evidence = ws ? `<div style="padding:14px;background:#eff8f7;border-radius:10px;overflow-wrap:anywhere">
+    <strong>Workspace · ${escapeText(ws.symbol)}　${ws.vendor}　${ws.days} 个交易日</strong>
+    <p>原始响应 ${ws.files} 份 · 日线底稿 ${ws.days} 行 · OHLCV 和已解析均线超出容差 ${ws.diff} 个值 · 完整浮窗读数 ${ws.tips} 次</p>
+    <p>${ws.borrowed ? '同题补充 '+ws.borrowed+' 个字段，详见行情文件' : '逐日行情取自本份工作目录'}。各工作目录按同题交易日核对，供应商差异单列。</p>
+    <p>已采集 ${ws.states.map(escapeText).join(' / ')}${ws.brush?' · 框选 '+ws.brush+' 次':''}</p>
+    <details><summary style="cursor:pointer">评测模型读取了 ${ws.reads.length} 个文件片段</summary>${ws.reads.map(escapeText).join('<br>')}</details>
+    <p>${[['market','原始值与复算'],['browser','浏览器记录'],['decisions','模型取证及判分'],...(ws.feedback?[['feedback','操作复评']]:[])].map(([k,v])=>'<a class="source-link" href="../'+k+'/'+run.run_id+'.json">'+v+'</a>').join('　')}
+    <a class="source-link" href="../common/${query.id}.json">同题行情</a>
+    ${ws.outside?'<a class="source-link" href="../outside/'+run.run_id+'.json">窗外底稿 '+ws.outside+' 行（含预热或上下文）</a>':''}
+    ${ws.indicators?'<a class="source-link" href="../indicators/'+run.run_id+'.json">浮窗指标 '+ws.indicators+' 个读数</a>':''}
+    ${ws.review?'<a class="source-link" href="../review/'+run.run_id+'.json">异常复判</a>':''}</p></div>` : '';
   const stats = window.QC;
   const rules = query.rules.objective;
   const changes = audit.updates.map(({index,category,previous,reason}) =>
@@ -89,6 +101,7 @@ function objectiveAudit() {
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin:14px 0">${scores}</div>
     ${changes ? `<div class="table-scroll"><table style="min-width:690px"><thead><tr><th>变化</th><th style="width:34%">验收条件</th><th>新增扣分依据</th></tr></thead><tbody>${changes}</tbody></table></div>` : "<p>本次复核未新增扣分。</p>"}
     ${related ? `<details open><summary>同一根因的下游影响，沿用原分</summary><ul>${related}</ul></details>` : ""}
+    ${evidence}
     <p>本份重评 ${audit.reviewed.length} 个客观项　${audit.reference ? "有冻结行情复算记录" : "缺少可对齐的冻结行情，行情真值未核实"}　
       <a class="source-link" href="${audit.proof}">浏览器与复算证据</a></p>
     <p>边界测试截图　${["initial","zoom","pan"].filter(k=>run.shots[k]).map((k,i)=>
@@ -163,7 +176,7 @@ function render() {
       ${query.runs.map(r => `<button class="track-row" data-run="${r.run_id}" aria-pressed="${run === r}">
         <span class="run-id">${label(r)}</span><span class="track"><i class="plotted-point" style="--lo:${percent(r)}%"></i></span>
         <strong>${percent(r)}%</strong></button>`).join("")}</div>
-      ${window.QC ? '<a class="source-link" href="../../combined/three_level/index.html">上一版三档看板</a>' :
+      ${run.audit?.workspace ? '<a class="source-link" href="../../qc_audit/dashboard/index.html">上一版客观质检看板</a>' : window.QC ? '<a class="source-link" href="../../combined/three_level/index.html">上一版三档看板</a>' :
         window.THREE ? `<p>${label(run)}　合并版 ${run.previousScore.toFixed(4)}　三档版 ${run.score.toFixed(4)}　<a class="source-link" href="../dashboard/index.html">合并版看板</a></p>` :
         run.screen ? `<p>${label(run)}　原子版 ${run.before.toFixed(4)}　合并版 ${run.score.toFixed(4)}　<a class="source-link" href="../../atomic/dashboard/index.html">原子版看板</a> · <a class="source-link" href="../../harness_follow_up/dashboard/index.html">旧版看板</a></p>` : ""}</section>
     <section class="panel" id="results"><div class="section-head"><h2>${label(run)} · 原始产物</h2>
