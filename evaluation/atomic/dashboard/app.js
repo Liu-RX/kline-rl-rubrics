@@ -27,12 +27,12 @@ function verdicts(lossOnly) {
   const count = query.rules.objective.length;
   const rules = query.rules.objective.concat(query.rules.subjective);
   const order = rules.map((_, i) => i).sort((a,b) => run.rows[a][0] - run.rows[b][0]);
-  find("#verdicts").innerHTML = order.filter(i => !lossOnly || run.rows[i][0] < 1).map(i => {
+  find("#verdicts").innerHTML = order.filter(i => (!lossOnly || run.rows[i][0] < 1) && (!window.loopPanel || loopPanel.matches(query,i))).map(i => {
     const [score, evidence] = run.rows[i];
-    return `<tr><td>${i < count ? "客观" : "主观"} R${String(i+1).padStart(2,"0")}</td>
+    return `<tr><td>${i < count ? "客观" : "主观"} R${String(i+1).padStart(2,"0")}${window.loopPanel?loopPanel.tag(query,i):""}</td>
       <td style="white-space:normal">${escapeText(rules[i])}</td><td style="color:${score < 1 ? "#b54708" : "#067564"}"><strong>${score}</strong></td>
       <td>${escapeText(evidence)}</td></tr>`;
-  }).join("") || '<tr><td colspan="4">全部满分</td></tr>';
+  }).join("") || '<tr><td colspan="4">当前筛选下没有扣分项</td></tr>';
 }
 
 function visualComparison() {
@@ -219,6 +219,7 @@ function render() {
     find("#action").textContent = typeof action === "string" ? action : JSON.stringify(action);
   };
   for (const selector of ["#pages","#shots"]) find(selector).dispatchEvent(new Event("change"));
+  if(window.loopPanel) loopPanel.mount(query,run);
   find("#loss").onchange = event => verdicts(event.target.checked);
   verdicts(false);
 }

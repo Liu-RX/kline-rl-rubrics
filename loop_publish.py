@@ -1,5 +1,6 @@
 """Publish all decisions with first pass and review provenance."""
 import re
+from loop_categories import annotate
 from statistics import mean
 from loop_rules import LOOP, read, save, OUT, json
 
@@ -95,6 +96,10 @@ def build():
     page.mkdir(exist_ok=True)
     html=(OUT/'dashboard/index.html').read_text('utf8').replace('留出集','视觉复核').replace('src="app.js"','src="../../regression/dashboard/app.js"').replace('新扣分','改判或视觉扣分')
     debug,library,stats=debug_cases()
+    for q in qs+debug:
+        annotate(q)
+    html=html.replace('<script defer src="data.js">','<link rel="stylesheet" href="pipeline.css">\n  <script defer src="app.js"></script>\n  <script defer src="data.js">')
+    html=html.replace('<a href="#comparison">客观复核', '<a href="#generation">规则生成</a><a href="#comparison">判分复核')
     html=html.replace('<div class="group-filter"', '''<div class="group-filter" role="group" aria-label="选择样本集">
         <button type="button" data-set="all" aria-pressed="true">全部</button>
         <button type="button" data-set="held" aria-pressed="false">留出集</button>
