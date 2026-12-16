@@ -1,17 +1,19 @@
 from render_probe import BASE,read,save,queries,held
 from p0_market import OUT
 from statistics import median
-from math import hypot
+from math import isfinite
 
 
 def candles(plot):
     bars={}
     lengths=[abs(a-b) for x,a,b,c in plot.get('lines',[])]
     for x,a,b,color in plot.get('lines',[]):
+        if not all(map(isfinite,(x,a,b))):continue
         top,bot=sorted([a,b])
         if bot-top>plot['height']*.45 and lengths.count(bot-top)>1:continue
         options=[]
         for u,y,z,fill,w in plot.get('boxes',[]):
+            if not all(map(isfinite,(u,y,z,w))):continue
             if abs(u-x)>1.25 or w<=0:continue
             l,h=sorted([y,z])
             err=max(0,top-l,h-bot)
