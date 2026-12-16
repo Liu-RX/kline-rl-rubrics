@@ -1,6 +1,7 @@
 """Keep immutable first scores and blind annotations separate from regression."""
 from regress_judge import *
 from statistics import mean
+from urllib.parse import unquote
 
 def build():
     first=json.loads((BASE/'dashboard/data.js').read_text('utf8').split('=',1)[1].strip().rstrip(';'))
@@ -42,8 +43,24 @@ def build():
     print(summary)
     page=OUT/'dashboard'
     page.mkdir(exist_ok=True)
-    template=(BASE/'dashboard/index.html').read_text('utf8').replace('逐根验证与 Holdout 盲评对照','已知样本回归 · 首评与新版对照').replace('src=app.js','src=../../render/dashboard/app.js')
+    template=(BASE.parent/'p0/dashboard/index.html').read_text('utf8').replace('Workspace 行情','留出集').replace('脚本质检','逐根质检')
+    template=template.replace('<script defer src="../../atomic','<script defer src="app.js"></script>\n  <script defer src="../../atomic')
+    groups={}
+    for r in result:
+        tid=r['id']
+        key=tid.split('__')[0]
+        ticker=' / '.join(sorted({x.split()[0] for x in r['series']}))
+        group=groups.setdefault(key,dict(id=key,title=r['title'],query=r['task'],ticker=ticker,
+                              group='held',rules=read(OUT/'rules'/(key+'.json')),runs=[]))
+        shots={}
+        for suffix,label in [('', 'D'),('initial','首次悬停'),('zoom','缩放'),('pan','平移'),('周线','周线'),('BAC','切换 BAC')]:
+            image=BASE/'shots'/(tid+suffix+'.png')
+            if image.exists():shots[label]='../../render/shots/'+image.name
+        if (OUT/'shots'/(tid+'.png')).exists():shots['周线连续缩放']='../shots/'+tid+'.png'
+        group['runs'].append(dict(r,run_id=tid,pages=[unquote(r['link'].split('/')[-1])],links=[r['link']],
+            receipt='../published/'+tid+'.json',shots=shots,actions={'D':'默认视图'},
+            audit=dict(updates=[c for c in r['changes'] if c['new']==0])))
     (page/'index.html').write_text(template,'utf8')
-    (page/'data.js').write_text('const data='+json.dumps(result,ensure_ascii=False,allow_nan=False)+';','utf8')
+    (page/'data.js').write_text('window.ATOMIC='+json.dumps(list(groups.values()),ensure_ascii=False,allow_nan=False)+';','utf8')
 
 if __name__=='__main__':build()

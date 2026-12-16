@@ -1,4 +1,47 @@
-<!doctype html><html lang="zh"><meta charset=utf-8><title>逐根验证 · Holdout 盲评对照</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#173449;font:15px/1.65 "Microsoft YaHei",sans-serif}header{padding:16px 3%;background:#142e43;color:white;font-size:20px}main{display:grid;grid-template-columns:225px 1fr;max-width:1540px;margin:auto;gap:20px;padding:18px}article{min-width:0}section,nav{background:white;padding:16px;border-radius:12px;margin-bottom:15px}nav{position:sticky;top:8px;max-height:96vh;overflow:auto}button{display:block;cursor:pointer;padding:9px;border:0;border-radius:6px;color:inherit;background:white;width:100%;text-align:left}button:hover,.on{background:#dcf5f0;color:#006859}b{float:right}h2,h3{margin:0 0 8px}a{color:#06756b}img{width:100%}td{vertical-align:top;padding:8px;border-bottom:1px solid #eee}table{width:100%;border-collapse:collapse;font-size:14px}.alert{background:#fff0dd;padding:10px}summary{cursor:pointer;color:#05776c}details{margin:10px 0}small{color:#577085}@media(max-width:720px){main{display:block}nav{position:static;max-height:180px}}</style>
-<header>金融专项　/　已知样本回归 · 首评与新版对照</header><main><nav></nav><article></article></main>
-<script src=data.js></script><script src=../../render/dashboard/app.js></script></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="查看 金融 harness 的 K 线 rubrics、留出集回归与调试结果。">
+  <title>K 线评测看板 · 留出集 · Agent 评测</title>
+  <link rel="stylesheet" href="../../1214_rl_iteration/dashboard/styles.css">
+  <link rel="stylesheet" href="../../qc_coverage_iteration/dashboard/coverage.css">
+  <link rel="stylesheet" href="../../harness_follow_up/dashboard/harness.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="../../atomic/dashboard/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到内容</a>
+  <aside class="sidebar" aria-label="Query 列表">
+    <a class="brand" href="#overview">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>K 线评测看板<small>留出集 · Agent 评测</small></span>
+    </a>
+    <div class="sidebar-tools">
+      <label class="search">
+        <span aria-hidden="true"></span><input id="search" type="search" autocomplete="off" placeholder="搜索名称、代码或 ID" aria-label="搜索 query">
+      </label>
+      <div class="group-filter" id="group-filter" role="group" aria-label="按评测结果筛选 query">
+        <button type="button" data-group="all" aria-pressed="true">全部</button>
+        <button type="button" data-group="loss" aria-pressed="false">有扣分</button>
+        <button type="button" data-group="changed" aria-pressed="false">新扣分</button>
+      </div>
+    </div>
+    <div class="query-list" id="query-list"></div>
+    <div class="sidebar-foot" id="sidebar-foot"></div>
+  </aside>
+  <main id="main">
+    <header class="topbar">
+      <span class="top-current">金融专项 <span aria-hidden="true">/</span> 留出集回归</span>
+      <nav aria-label="页面章节">
+        <a href="#overview">总览</a><a href="#comparison">客观复核</a><a href="#screen">逐根质检</a><a href="#criteria">逐项判分</a>
+        <a href="#evaluation">评测管线</a><a href="#distribution">评分分布</a><a href="#results">评测结果</a>
+      </nav>
+    </header>
+    <div class="content" id="content"><p>正在读取本地评测数据…</p></div>
+  </main>
+</body>
+</html>

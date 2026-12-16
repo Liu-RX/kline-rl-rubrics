@@ -114,6 +114,7 @@ function objectiveAudit() {
 }
 
 function compareRules() {
+  if (window.regressionView) return regressionView.compare(query,run);
   if (window.QC) return objectiveAudit();
   if (window.THREE) return visualComparison();
   if (!query.mapping) return "";
@@ -134,6 +135,7 @@ function compareRules() {
 }
 
 function screening() {
+  if (window.regressionView) return regressionView.screen(run);
   if (!run.screen) return "";
   const qc = run.screen;
   const status = {pass:"脚本通过",fail:"触发风险",unknown:"证据不足"}[qc.decision];
@@ -192,7 +194,7 @@ function render() {
       <label><input type="checkbox" id="loss"> 仅看扣分</label></div>
       <div class="table-scroll"><table style="white-space:normal;table-layout:fixed;width:100%"><thead><tr>
       <th style="width:112px">条目</th><th>Rubric</th><th style="width:70px">分数</th><th>判分依据</th></tr></thead><tbody id="verdicts"></tbody></table></div></section>
-    <section class="panel" id="evaluation"><h2>评测管线</h2><p>${window.QC ? "重新运行客观取证及质检代码，Agent 按新规则和实测矛盾重评相关条目。沿用三档视觉判分及其余原有判定，全部等权平均。" :
+    <section class="panel" id="evaluation"><h2>评测管线</h2><p>${window.regressionView ? regressionView.description : window.QC ? "重新运行客观取证及质检代码，Agent 按新规则和实测矛盾重评相关条目。沿用三档视觉判分及其余原有判定，全部等权平均。" :
       window.THREE ? `${run.model} 只接收视觉规则和原浏览器截图，独立判定 0、0.5、1 三档。客观项复用原分，全部等权平均。` :
       `按题拆分规则，排除来源查验。每份产物由 ${run.model} 选择浏览器动作，查看渲染截图、交互状态和交付文件。客观项取 0 或 1，主观项步长 0.1，全部等权平均。`}</p>
       ${run.screen && !window.THREE && !window.QC ? "<p>合并字段全部满足得 1 分。沿用未改动项的 Agent 回执，重新评判字段组、补充项与视觉项。</p>" : ""}
