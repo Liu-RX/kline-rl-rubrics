@@ -24,6 +24,19 @@ def explain_precision(reason,returns):
         if abs(v['error'])>.01:
             return reason+f"按行情参照精度复算有 {len(errors)} 天偏差超过 0.005 个百分点，{day} 参照 {v['expected']}%，页面 {v['actual']}%，偏差超过 0.01 个百分点。"
 
+def debug_cases():
+    src=(OUT.parent/'p0/dashboard/data.js').read_text('utf8')
+    def data(key):
+        return json.JSONDecoder().raw_decode(src.split('window.'+key+' =',1)[1].lstrip())[0]
+    cases={q['id']:q for q in data('ATOMIC')}
+    picks={'kline_05':'R01 回撤标注遮挡，R02、R05 复权偏差',
+           'kline_extra_K04':'R03 两日高低价和成交量错位',
+           'kline_09':'R01 周线悬停起始日期错误',
+           'kline_extra_K02':'R01 悬停涨跌幅偏差'}
+    for key,note in picks.items():
+        cases[key]['debugNote']=note
+    return [cases[k] for k in picks],data('SCREENING'),data('QC')
+
 def build():
     qs=json.loads((OUT/'dashboard/data.js').read_text('utf8').split('=',1)[1].strip().rstrip(';'))
     blind={k:v for p in (LOOP/'blind').glob('*.json') for k,v in read(p).items()}
@@ -81,8 +94,16 @@ def build():
     page=LOOP/'dashboard'
     page.mkdir(exist_ok=True)
     html=(OUT/'dashboard/index.html').read_text('utf8').replace('留出集','视觉复核').replace('src="app.js"','src="../../regression/dashboard/app.js"').replace('新扣分','改判或视觉扣分')
+    debug,library,stats=debug_cases()
+    html=html.replace('<div class="group-filter"', '''<div class="group-filter" role="group" aria-label="选择样本集">
+        <button type="button" data-set="all" aria-pressed="true">全部</button>
+        <button type="button" data-set="held" aria-pressed="false">留出集</button>
+        <button type="button" data-set="dev" aria-pressed="false">调试集</button>
+      </div>
+      <div class="group-filter"''').replace('改判或视觉扣分','复核变化').replace('逐根质检','质检证据')
     (page/'index.html').write_text(html,'utf8')
-    (page/'data.js').write_text('window.LOOP=true;window.ATOMIC='+json.dumps(qs,ensure_ascii=False,allow_nan=False)+';','utf8')
+    payload=dict(LOOP=True,ATOMIC=qs+debug,SCREENING=library,DEBUG_STATS=stats)
+    (page/'data.js').write_text(''.join('window.'+k+'='+json.dumps(v,ensure_ascii=False,allow_nan=False)+';' for k,v in payload.items()),'utf8')
     runs=[r for q in qs for r in q['runs']]
     for k in ['before','score']:
         print(k,mean(r[k] for r in runs),sum(r[k]==1 for r in runs),[len(set(r[k] for r in q['runs'])) for q in qs])

@@ -7,7 +7,7 @@ window.regressionView = {
       rows.map(row=>'<tr>'+row.map(t=>'<td style="white-space:normal">'+escapeText(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
   },
   compare(q,r) {
-    const all=window.ATOMIC.flatMap(x=>x.runs);
+    const all=window.ATOMIC.filter(x=>!x.debugNote).flatMap(x=>x.runs);
     const round=v=>(100*v).toFixed(2);
     const scores=q.runs.map(x=>`<button class="query-button" style="background:${x===r?'#d1efea':'#f1f5fa'};color:#153653;width:auto"
       data-run="${x.run_id}" aria-pressed="${x===r}">${label(x)}　${round(x.before)} → ${round(x.score)}　新增扣分 ${x.audit.updates.length}</button>`).join('');

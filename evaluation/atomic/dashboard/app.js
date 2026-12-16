@@ -1,6 +1,7 @@
 const queries = window.ATOMIC;
 const find = selector => document.querySelector(selector);
-let query = queries.find(q => q.id === "kline_05") || queries[0];
+let query = window.LOOP ? queries[0] : queries.find(q => q.id === "kline_05") || queries[0];
+let dataset = "all";
 let run = query.runs[0];
 let group = "all";
 const escapeText = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
@@ -9,12 +10,16 @@ const percent = item => (100 * item.score).toFixed(2);
 
 function sidebar() {
   const term = find("#search").value.toLowerCase();
-  const visible = queries.filter(q => (group === "all" || q.runs.some(r =>
+  const visible = queries.filter(q => (dataset==="all" || dataset===q.group) && (group === "all" || q.runs.some(r =>
     group === "loss" ? r.score < 1 : group === "changed" ? r.audit.updates.length : r.rows[q.rules.objective.length][0] < 1)) &&
     [q.title,q.id,q.query,q.ticker].join(" ").toLowerCase().includes(term));
   find("#query-list").innerHTML = visible.map(q =>
     `<button class="query-button" data-id="${q.id}" aria-current="${q === query}">
-      <span>${escapeText(q.title)}</span><small>${escapeText(q.ticker)}</small></button>`).join("");
+      <span>${escapeText(q.title)}</span><small>${window.LOOP?(q.debugNote?"调试 · ":"留出 · "):""}${escapeText(q.ticker)}</small></button>`).join("");
+  if(window.LOOP){
+    find("#sidebar-foot").textContent = visible.length+" 道 query · "+visible.flatMap(q=>q.runs).length+" 份产物";
+    return visible;
+  }
   find("#sidebar-foot").textContent = queries.length + " 道 query · " + queries.flatMap(q => q.runs).length + " 份产物";
 }
 
@@ -85,7 +90,7 @@ function objectiveAudit() {
     ${ws.outside?'<a class="source-link" href="../outside/'+run.run_id+'.json">窗外底稿 '+ws.outside+' 行（含预热或上下文）</a>':''}
     ${ws.indicators?'<a class="source-link" href="../indicators/'+run.run_id+'.json">浮窗指标 '+ws.indicators+' 个读数</a>':''}
     ${ws.review?'<a class="source-link" href="../review/'+run.run_id+'.json">异常复判</a>':''}</p></div>` : '';
-  const stats = window.QC;
+  const stats = window.DEBUG_STATS || window.QC;
   const rules = query.rules.objective;
   const changes = audit.updates.map(({index,category,previous,reason}) =>
     `<tr><td>R${index+1}<br>${category}</td><td style="white-space:normal">${escapeText(rules[index])}</td>
@@ -114,6 +119,9 @@ function objectiveAudit() {
 }
 
 function compareRules() {
+  if(query.debugNote) return objectiveAudit().replace('客观复核 ·','调试集历史复核 ·')
+    .replace('<p>全调试集',`<p><strong>${escapeText(query.debugNote)}</strong></p><p>沿用 P0 评测规则和得分，未按新版重评。以下为全调试集`)
+    .replace(/href="\.\.\/(?!\.\.\/)/g,'href="../../p0/');
   if (window.regressionView) return regressionView.compare(query,run);
   if (window.QC) return objectiveAudit();
   if (window.THREE) return visualComparison();
@@ -135,13 +143,13 @@ function compareRules() {
 }
 
 function screening() {
-  if (window.regressionView) return regressionView.screen(run);
+  if (window.regressionView && !query.debugNote) return regressionView.screen(run);
   if (!run.screen) return "";
   const qc = run.screen;
   const status = {pass:"脚本通过",fail:"触发风险",unknown:"证据不足"}[qc.decision];
   const examples = [...new Set(qc.signals.map(s => s.text || s.a).filter(Boolean))].slice(0,5);
   const reasons = qc.reasons.map(r => r.rule || r.reasons?.join(", ") || r.check).filter(Boolean);
-  const batch = queries.flatMap(q => q.runs);
+  const batch = queries.flatMap(q => q.runs).filter(r=>r.screen);
   const breakdown = ["pass","fail","unknown"].map(key=>batch.filter(r=>r.screen.decision===key).length);
   const library = window.SCREENING.map(check => {
     const hits = batch.filter(r => r.screen.titles.includes(check.title)).length;
@@ -154,7 +162,7 @@ function screening() {
     ${reasons.length ? `<p>需复核　${escapeText(reasons.join(" · "))}</p>` : ""}
     ${examples.length ? `<p>涉及文字　${escapeText(examples.join(" · "))}</p>` : ""}
     <p>脚本检查 900 × 460 和 1280 × 900 两种视口。命中项供 Agent 看图复核，同一问题只在对应规则计分。</p>
-    <p>全调试集　${breakdown[0]} 份通过　${breakdown[1]} 份触发风险　${breakdown[2]} 份证据不足</p>
+    <p>${query.debugNote?"所选调试案例":"全调试集"}　${breakdown[0]} 份通过　${breakdown[1]} 份触发风险　${breakdown[2]} 份证据不足</p>
     <details style="margin:1rem 0"><summary style="cursor:pointer">查看 13 条脚本规则的命中分布</summary>
       <div class="table-scroll"><table><thead><tr><th>规则</th><th>命中产物数</th><th>触发条件</th></tr></thead>
       <tbody>${library}</tbody></table></div><p>只统计脚本明确命中的规则。复核线索单独列出，同一份产物可命中多条。</p></details>
@@ -166,6 +174,8 @@ function render() {
   const count = run.rows.length;
   const obstruction = run.rows[query.rules.objective.length];
   const sum = run.rows.reduce((n,row) => n+row[0],0).toFixed(1);
+  const spec = run.audit?.workspace ? (query.debugNote ? "../../p0/spec" : "../spec") : run.screen ? "../published" : "../rules";
+  const receipt = query.debugNote ? run.receipt.replace(/^\.\.\//,"../../p0/") : run.receipt;
   const metrics = [["客观项",query.rules.objective.length],["主观项",query.rules.subjective.length],
     ["本题均分", (query.runs.reduce((n,r) => n+r.score,0)/query.runs.length).toFixed(4)], [label(run)+" 得分",run.score.toFixed(4)]];
   find("#content").innerHTML = `
@@ -194,11 +204,11 @@ function render() {
       <label><input type="checkbox" id="loss"> 仅看扣分</label></div>
       <div class="table-scroll"><table style="white-space:normal;table-layout:fixed;width:100%"><thead><tr>
       <th style="width:112px">条目</th><th>Rubric</th><th style="width:70px">分数</th><th>判分依据</th></tr></thead><tbody id="verdicts"></tbody></table></div></section>
-    <section class="panel" id="evaluation"><h2>评测管线</h2><p>${window.regressionView ? regressionView.description : window.QC ? "重新运行客观取证及质检代码，Agent 按新规则和实测矛盾重评相关条目。沿用三档视觉判分及其余原有判定，全部等权平均。" :
+    <section class="panel" id="evaluation"><h2>评测管线</h2><p>${query.debugNote ? "调试集历史评测 · P0 工作目录行情复算和交互复核，视觉沿用历史三档判分。与留出集规则不同。" : window.regressionView ? regressionView.description : window.QC ? "重新运行客观取证及质检代码，Agent 按新规则和实测矛盾重评相关条目。沿用三档视觉判分及其余原有判定，全部等权平均。" :
       window.THREE ? `${run.model} 只接收视觉规则和原浏览器截图，独立判定 0、0.5、1 三档。客观项复用原分，全部等权平均。` :
       `按题拆分规则，排除来源查验。每份产物由 ${run.model} 选择浏览器动作，查看渲染截图、交互状态和交付文件。客观项取 0 或 1，主观项步长 0.1，全部等权平均。`}</p>
       ${run.screen && !window.THREE && !window.QC ? "<p>合并字段全部满足得 1 分。沿用未改动项的 Agent 回执，重新评判字段组、补充项与视觉项。</p>" : ""}
-      <a class="source-link" href="${run.receipt}">逐项回执</a> · <a class="source-link" href="../${run.screen ? "published" : "rules"}/${query.id}.json">本题 Rubrics</a></section>`;
+      <a class="source-link" href="${receipt}">逐项回执</a> · <a class="source-link" href="${spec}/${query.id}.json">本题 Rubrics</a></section>`;
   find("#pages").onchange = event => {
     find("#product-frame").src = find("#open").href = run.links[event.target.value];
   };
@@ -218,7 +228,12 @@ document.addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button) return;
   const {id,run:runId,group:filter} = button.dataset;
-  if (filter) {
+  if (button.dataset.set) {
+    dataset=button.dataset.set;
+    for (const item of document.querySelectorAll("[data-set]")) item.setAttribute("aria-pressed",item===button);
+    const visible=sidebar();
+    if(visible.length && !visible.includes(query)) find("#query-list button").click();
+  } else if (filter) {
     group = filter;
     for (const item of document.querySelectorAll("[data-group]")) item.setAttribute("aria-pressed",item === button);
     sidebar();

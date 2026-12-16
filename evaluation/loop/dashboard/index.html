@@ -24,10 +24,15 @@
       <label class="search">
         <span aria-hidden="true"></span><input id="search" type="search" autocomplete="off" placeholder="搜索名称、代码或 ID" aria-label="搜索 query">
       </label>
+      <div class="group-filter" role="group" aria-label="选择样本集">
+        <button type="button" data-set="all" aria-pressed="true">全部</button>
+        <button type="button" data-set="held" aria-pressed="false">留出集</button>
+        <button type="button" data-set="dev" aria-pressed="false">调试集</button>
+      </div>
       <div class="group-filter" id="group-filter" role="group" aria-label="按评测结果筛选 query">
         <button type="button" data-group="all" aria-pressed="true">全部</button>
         <button type="button" data-group="loss" aria-pressed="false">有扣分</button>
-        <button type="button" data-group="changed" aria-pressed="false">改判或视觉扣分</button>
+        <button type="button" data-group="changed" aria-pressed="false">复核变化</button>
       </div>
     </div>
     <div class="query-list" id="query-list"></div>
@@ -37,7 +42,7 @@
     <header class="topbar">
       <span class="top-current">金融专项 <span aria-hidden="true">/</span> 视觉复核回归</span>
       <nav aria-label="页面章节">
-        <a href="#overview">总览</a><a href="#comparison">客观复核</a><a href="#screen">逐根质检</a><a href="#criteria">逐项判分</a>
+        <a href="#overview">总览</a><a href="#comparison">客观复核</a><a href="#screen">质检证据</a><a href="#criteria">逐项判分</a>
         <a href="#evaluation">评测管线</a><a href="#distribution">评分分布</a><a href="#results">评测结果</a>
       </nav>
     </header>
