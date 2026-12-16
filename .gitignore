@@ -20,5 +20,6 @@ __pycache__/
 !evaluation/p0/spec/*.json
 !evaluation/render/rules/*.json
 !evaluation/regression/rules/*.json
+!evaluation/loop/rules/*.json
 !evaluation/combined/published/kline_*.json
 evaluation/combined/published/*__r*.json
