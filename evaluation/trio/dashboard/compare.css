@@ -41,9 +41,16 @@ tr.risk{color:#953f14;background:#fff7ed}
 @media(max-width:950px){.vote-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.vote-grid>div{padding:.55rem}.item{padding:.55rem}section{scroll-margin-top:1rem}}
 
-#generation .original{white-space:pre-wrap}
-#generation table{width:100%;min-width:690px;table-layout:fixed}
-#generation :is(td,th){text-align:left;white-space:normal;overflow-wrap:anywhere;vertical-align:top}
-#generation :is(td,th):nth-child(-n+2){width:6rem}
-#generation .table-scroll{max-height:58vh;overflow:auto}
-#generation thead th{position:sticky;top:0;background:#eff5fa;z-index:1}
+
+.phase{display:block;border-top:1px solid #dce6ef;padding-top:.45rem;margin-top:.5rem}
+.phase em{display:block;font-weight:650;font-style:normal;color:#106b65;font-size:.78rem}
+#rules .original{white-space:pre-wrap}
+#rules table{width:100%;min-width:860px}
+#rules :is(td,th){vertical-align:top}
+#rules :is(td,th):nth-child(3){width:100%;min-width:260px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#rules details{margin:0}
+#rules td summary{font-weight:500;color:#23465a}
+#rules .discount{color:#a44310;background:#fff0df;padding:.2rem .35rem;border-radius:4px}
+#rules .table-scroll{max-height:54vh;overflow:auto}
+#rules thead th{position:sticky;top:0;background:#eff5fa;z-index:1}
+@media(min-width:1101px){.pipe-steps li{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr}.pipe-steps p{grid-column:1/-1;display:grid;grid-template-rows:auto 1fr auto}}

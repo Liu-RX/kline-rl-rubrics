@@ -15,12 +15,19 @@
 <div class="sidebar-foot" id="foot"></div>
 </aside>
 <main><header class="topbar"><span class="top-current">金融专项 / 三模型实验</span>
-<nav><a href="#overview">总览</a><a href="#metrics">检出表现</a><a href="#votes">票数分析</a><a href="#generation">规则生成</a><a href="#cases">同题对照</a><a href="#criteria">逐项判分</a><a href="#evidence">取证记录</a><a href="../../agent/dashboard/index.html">上轮看板</a></nav></header>
-<div class="content">
-<section class="hero" id="overview"></section>
+<nav><a href="#generation">01 规则生成</a><a href="#agent">02 Agent 评测</a><a href="#rules">03 案例与判分</a><a href="#metrics">04 检出表现</a><a href="#votes">票数分析</a><a href="../../agent/dashboard/index.html">上轮看板</a></nav></header>
+<div class="content" id="overview">
+<section class="panel pipe" id="generation"></section>
+<section class="panel pipe" id="agent"></section>
+<section class="panel pipe" id="rules"></section>
+<section class="panel" id="cases"></section>
+<section class="panel" id="criteria"><div class="section-head"><h2 id="verdictTitle"></h2>
+<div class="controls"><select id="category" aria-label="规则类型"></select><select id="filter" aria-label="筛选判分"></select></div></div>
+<div id="verdicts"></div></section>
+<section class="panel" id="evidence"></section>
 <section class="panel" id="metrics">
-<div class="section-head"><h2>检出表现 · 全调试集</h2><select id="scope" aria-label="选择统计范围"></select></div>
-<div id="matrix"></div>
+<div class="section-head"><h2>04　检出表现 · 全调试集</h2><select id="scope" aria-label="选择统计范围"></select></div>
+<p id="baseline"></p><div id="matrix"></div>
 <details><summary>查看两两并集、三票一致和分类组合</summary><div id="alternatives"></div></details>
 <details><summary>样本、评测方式与指标定义</summary><div id="method"></div></details>
 <details><summary>抽查旧参照 · 有些新增告警值得保留</summary>
@@ -34,10 +41,4 @@
 <select id="chooseQueue" aria-label="筛选复查清单"><option>单票告警</option><option>三者共同漏筛</option><option>三者一致但参照未扣</option><option>并集误报</option></select>
 <div id="queue"></div></details>
 <a href="../comparison.csv" download>下载逐项 CSV</a>　<a href="../report.md">实验报告</a></section>
-<section class="panel pipe" id="generation"></section>
-<section class="panel" id="cases"></section>
-<section class="panel" id="criteria"><div class="section-head"><h2 id="verdictTitle"></h2>
-<div class="controls"><select id="category" aria-label="规则类型"></select><select id="filter" aria-label="筛选判分"></select></div></div>
-<div id="verdicts"></div></section>
-<section class="panel" id="evidence"></section>
 </div></main></body></html>
