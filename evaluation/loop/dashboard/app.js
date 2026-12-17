@@ -31,7 +31,7 @@ window.loopPanel = {
       ["校验与补充",`校验主规则数量和非空文本。题面明确但清单遗漏的要求最多补 2 条，本题补入 ${n-q.anchors.length} 条。`],
       ["加入视觉规则",`加入蜡烛遮挡、标注裁切与互遮、坐标轴、页面布局。全题共用 ${n} 条客观和 ${v} 条视觉规则。`]
     ];
-    return `<section class="panel pipe" id="generation"><div class="section-head"><h2>Rubrics 生成管线</h2><small>${dev?"调试集 · P0 历史规则":"留出集 · 本轮规则"}　${terms.length} 条</small></div>
+    return `<section class="panel pipe" id="generation"><div class="section-head"><h2>Rubrics 生成管线</h2><small>${dev?"调试集 · P0 规则":"留出集 · 本轮规则"}　${terms.length} 条</small></div>
       ${this.flow(steps)}
       <details><summary>查看原始 Query 与逐条合成对照</summary>
         <p>${escapeText(q.query)}</p>
@@ -84,7 +84,7 @@ window.loopPanel = {
     const panel=find("#evaluation");
     panel.classList.add("pipe");
     const links=[...panel.querySelectorAll("a")];
-    panel.innerHTML=this.evaluation(q,r);
+    panel.innerHTML=r.agent?agentView.flow(q,r):this.evaluation(q,r);
     panel.append(links[0]," · ",links[1]);
     const cats=["全部",...this.names.filter(x=>q.categories.includes(x))];
     find("#criteria .section-head").insertAdjacentHTML("afterend",

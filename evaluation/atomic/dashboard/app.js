@@ -31,7 +31,7 @@ function verdicts(lossOnly) {
     const [score, evidence] = run.rows[i];
     return `<tr><td>${i < count ? "客观" : "主观"} R${String(i+1).padStart(2,"0")}${window.loopPanel?loopPanel.tag(query,i):""}</td>
       <td style="white-space:normal">${escapeText(rules[i])}</td><td style="color:${score < 1 ? "#b54708" : "#067564"}"><strong>${score}</strong></td>
-      <td>${escapeText(evidence)}</td></tr>`;
+      <td>${run.agent?`<a data-evidence="${run.rows[i][2]}" href="#tool${run.rows[i][2]}">E${run.rows[i][2]}</a>　`:""}${escapeText(evidence)}</td></tr>`;
   }).join("") || '<tr><td colspan="4">当前筛选下没有扣分项</td></tr>';
 }
 
@@ -119,6 +119,7 @@ function objectiveAudit() {
 }
 
 function compareRules() {
+  if(run.agent) return agentView.compare(query,run);
   if(query.debugNote) return objectiveAudit().replace('客观复核 ·','调试集历史复核 ·')
     .replace('<p>全调试集',`<p><strong>${escapeText(query.debugNote)}</strong></p><p>沿用 P0 评测规则和得分，未按新版重评。以下为全调试集`)
     .replace(/href="\.\.\/(?!\.\.\/)/g,'href="../../p0/');
@@ -143,6 +144,7 @@ function compareRules() {
 }
 
 function screening() {
+  if(run.agent) return agentView.evidence(run);
   if (window.regressionView && !query.debugNote) return regressionView.screen(run);
   if (!run.screen) return "";
   const qc = run.screen;

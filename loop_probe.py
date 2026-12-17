@@ -30,13 +30,13 @@ def overlaps(p):
     return sorted(hits,key=lambda h:-(3*h['body']+h['wick']))
 
 
-def batch(q):
+def batch(q,root=LOOP):
     with sync_playwright() as pw:
         b=pw.chromium.launch(channel='msedge')
         for r in q['runs']:
             tid=r['run_id']
             w=DATA/'tasks'/tid/'workspace'
-            folder=LOOP/'shots'/tid
+            folder=root/'shots'/tid
             folder.mkdir(parents=True,exist_ok=True)
             p=b.new_page(offline=True,viewport=dict(width=1440,height=900))
             p.route('**/*',lambda a:a.continue_() if a.request.url.startswith(w.as_uri()+'/') else a.abort())
@@ -54,7 +54,11 @@ def batch(q):
                     p.wait_for_timeout(400)
                 plots=p.evaluate(GET)
                 boxes=p.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].filter(c=>c.clientWidth>200&&c.clientHeight>75).map(c=>{const {left,top,width,height}=c.getBoundingClientRect();return [left,top,width,height,c.labels||[]]})""")
-                idx=max(range(len(plots)),key=lambda i:len(plots[i].get('lines',[])))
+                if not plots or not boxes:
+                    p.screenshot(path=folder/(state+'.png'))
+                    records[state]=[]
+                    break
+                idx=max(range(min(len(plots),len(boxes))),key=lambda i:len(plots[i].get('lines',[])))
                 left,top,width,height,_=boxes[idx]
                 p.screenshot(path=folder/(state+'.png'))
                 candidates=[]
@@ -71,10 +75,15 @@ def batch(q):
                     file=state+str(i)+'.png'
                     p.screenshot(path=folder/file,clip=dict(x=x,y=y,width=min(1440-x,r1-l+210),height=min(900-y,b1-u+184)))
                     hit['crop']=file
-            save(LOOP/'probes'/(tid+'.json'),records)
+            save(root/'probes'/(tid+'.json'),records)
             p.close()
         b.close()
 
 
 if __name__=='__main__':
-    with ThreadPoolExecutor(5) as pool:list(pool.map(batch,held()))
+    if '--dev' in sys.argv:
+        from agent_harness import HOME
+        from p0_agent import queries
+        with ThreadPoolExecutor(3) as pool:list(pool.map(lambda q:batch(q,HOME),queries()))
+    else:
+        with ThreadPoolExecutor(5) as pool:list(pool.map(batch,held()))

@@ -100,6 +100,7 @@ def build():
         annotate(q)
     html=html.replace('<script defer src="data.js">','<link rel="stylesheet" href="pipeline.css">\n  <script defer src="app.js"></script>\n  <script defer src="data.js">')
     html=html.replace('<a href="#comparison">客观复核', '<a href="#generation">规则生成</a><a href="#comparison">判分复核')
+    html=html.replace('<a href="#overview">总览', '<a href="../../agent/dashboard/index.html">新版 Agent 调试集</a><a href="#overview">总览')
     html=html.replace('<div class="group-filter"', '''<div class="group-filter" role="group" aria-label="选择样本集">
         <button type="button" data-set="all" aria-pressed="true">全部</button>
         <button type="button" data-set="held" aria-pressed="false">留出集</button>
