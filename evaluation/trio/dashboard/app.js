@@ -10,7 +10,7 @@ const tr=(cells,cls='',attr='')=>'<tr class="'+cls+'" '+attr+'>'+cells.map(x=>'<
 const bar=(v,color='')=>`<div class="metric-line">${pct(v)}<span><b class="${color}" style="width:${100*v}%"></b></span></div>`;
 const models=Object.keys(s.models);
 let q=queries.find(x=>x.id==='kline_05')||queries[0],r=q.runs[0];
-$('baseline').textContent=`全调试集共 ${queries.length} 道题、${s.products} 份产物、${total.total} 个逐项判断。参照来自上轮结合 Codex 盲评的复核终判，仅用于事后对照。误报表示模型扣分而参照未扣，参照本身也可能漏判。`;
+$('baseline').textContent=`全调试集共 ${queries.length} 道题、${s.products} 份产物、${s.metrics["全部条目"][3].total} 个逐项判断。参照来自上轮结合 Codex 盲评的复核终判，仅用于事后对照。误报表示模型扣分而参照未扣，参照本身也可能漏判。`;
 $('foot').textContent=queries.length+' 道 query · '+s.products+' 份产物';
 $('scope').innerHTML=options(Object.keys(s.metrics));
 $('method').innerHTML=`<p>${Object.values(s.models).map(esc).join(' · ')}。三者读取同一份题面、规则、默认图、主图、窄屏图及适用的局部截图，共享冻结行情、自动质检和操作记录。每份产物各自选择一至两轮额外工具，不共享其他模型结论。复核终判仅用于事后对照，可能存在错漏。</p>
