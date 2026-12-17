@@ -73,7 +73,8 @@ def collect(partial=False):
                 if 'crop' in x:shots['局部 '+x['crop']]='../../agent/shots/'+t+'/'+x['crop']
             runs.append(dict(id=t,rows=rows,scores=scores,ref=ref['score'],checks=checks,
                              links=r['links'],shots=shots))
-        if runs:result.append(dict(id=q['id'],title=q['title'],query=q['query'],ticker=q['ticker'],runs=runs))
+        if runs:result.append(dict(id=q['id'],title=q['title'],query=q['query'],ticker=q['ticker'],runs=runs,
+                                   atomic=q['atomic'],mapping=q['mapping'],methods=[c['method'] for c in q['checks']]))
     return result
 
 def summarize(qs):

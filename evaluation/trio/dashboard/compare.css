@@ -40,3 +40,10 @@ tr.risk{color:#953f14;background:#fff7ed}
 #cases h2 small{font-size:.82rem;color:#627388}
 @media(max-width:950px){.vote-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.vote-grid>div{padding:.55rem}.item{padding:.55rem}section{scroll-margin-top:1rem}}
+
+#generation .original{white-space:pre-wrap}
+#generation table{width:100%;min-width:690px;table-layout:fixed}
+#generation :is(td,th){text-align:left;white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+#generation :is(td,th):nth-child(-n+2){width:6rem}
+#generation .table-scroll{max-height:58vh;overflow:auto}
+#generation thead th{position:sticky;top:0;background:#eff5fa;z-index:1}

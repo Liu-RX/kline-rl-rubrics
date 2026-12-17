@@ -57,7 +57,36 @@ function evidence(){
  $('shots').onchange=()=>$('full').href=$('shot').src=r.shots[$('shots').value];
  $('shots').onchange();
 }
+function generation(){
+ const objective=r.rows.filter(x=>!x.visual).length;
+ const mapped=q.mapping.filter(ids=>ids.length).length;
+ const combined=q.mapping.filter(ids=>ids.length>1).length;
+ const steps=[
+  ['拆解题面',`提取标的、时间范围、价格口径和交付要求，得到 ${q.atomic.length} 条客观原子规则。排除来源与检索路径查验。`],
+  ['合并同类字段',`共 ${combined} 组由多条规则合并。相同悬停位置或逐日明细的字段一起验收，独立计算和操作分开判分。共 ${mapped} 条可追溯到原子规则。`],
+  ['对照专项质检',`匹配 ${q.methods.length} 项检查，细化验收条件。另有 ${objective-mapped} 条客观项没有原子规则映射。脚本命中仅提供核查线索。`],
+  ['加入视觉规则',`共 ${objective} 条客观项（0 或 1 分）和 ${r.rows.length-objective} 条视觉项（0、0.5 或 1 分）。同题 ${q.runs.length} 份产物和三个模型共用这套规则。`]
+ ];
+ const lines=r.rows.map((x,i)=>{
+  const ids=q.mapping[i]||[];
+  const source=x.visual?'通用视觉规则':ids.length?ids.map(id=>'A'+id+' · '+esc(q.atomic[id-1])).join('<br>'):'补充项 · 无原子规则映射';
+  return tr([`<button class="choose" data-rule="${x.id}">R${String(x.id).padStart(2,'0')} ↗</button>`,esc(x.category),source,esc(x.term)]);
+ });
+ $('generation').innerHTML=`<div class="section-head"><h2>Rubrics 生成管线</h2><small>${esc(q.title)} · ${r.rows.length} 条</small></div>
+ ${window.loopPanel.flow(steps)}
+ <details><summary>查看原始 Query 与逐条合成对照</summary>
+ <p class="original">${esc(q.query)}</p>
+ <p>点击规则编号，查看当前所选产物的三模型判分。跳转时会清除判分筛选。</p>
+ ${table(['编号','类别','合并前的原子规则或补充方式','最终验收条件'],lines)}</details>
+ <details><summary>查看本题匹配的质检方法</summary><p>${q.methods.map(esc).join(' · ')}</p></details>`;
+}
+$('generation').onclick=e=>{
+ const b=e.target.closest('[data-rule]');if(!b)return;
+ $('filter').value='全部规则';$('category').selectedIndex=0;verdicts();
+ $('rubric-'+b.dataset.rule).scrollIntoView({block:'center'});
+};
 function detail(reset){
+ if(reset)generation();
  sidebar();
  $('cases').innerHTML=`<h2>${esc(q.title)} <small>${esc(q.ticker)}</small></h2>
  <details><summary>查看原始 Query</summary><p>${esc(q.query)}</p></details>
@@ -70,7 +99,9 @@ $('search').oninput=sidebar;
 $('category').onchange=$('filter').onchange=verdicts;
 $('query-list').onclick=e=>{
  const b=e.target.closest('[data-id]');if(!b)return;
- q=queries.find(x=>x.id===b.dataset.id);r=q.runs[0];detail(true);$('cases').scrollIntoView();
+ const rect=$('generation').getBoundingClientRect();
+ const target=rect.top<innerHeight/2&&rect.bottom>100?'generation':'cases';
+ q=queries.find(x=>x.id===b.dataset.id);r=q.runs[0];detail(true);$(target).scrollIntoView();
 };
 $('cases').onclick=e=>{
  const b=e.target.closest('[data-run]');if(!b)return;

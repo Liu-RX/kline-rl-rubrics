@@ -3,7 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>K 线评测 · 三模型对照</title>
 <link rel="stylesheet" href="../../1214_rl_iteration/dashboard/styles.css">
+<link rel="stylesheet" href="../../loop/dashboard/pipeline.css">
 <link rel="stylesheet" href="compare.css">
+<script defer src="../../loop/dashboard/app.js"></script>
 <script defer src="data.js"></script><script defer src="app.js"></script>
 </head><body>
 <aside class="sidebar">
@@ -13,7 +15,7 @@
 <div class="sidebar-foot" id="foot"></div>
 </aside>
 <main><header class="topbar"><span class="top-current">金融专项 / 三模型实验</span>
-<nav><a href="#overview">总览</a><a href="#metrics">检出表现</a><a href="#votes">票数分析</a><a href="#cases">同题对照</a><a href="#criteria">逐项判分</a><a href="#evidence">取证记录</a><a href="../../agent/dashboard/index.html">上轮看板</a></nav></header>
+<nav><a href="#overview">总览</a><a href="#metrics">检出表现</a><a href="#votes">票数分析</a><a href="#generation">规则生成</a><a href="#cases">同题对照</a><a href="#criteria">逐项判分</a><a href="#evidence">取证记录</a><a href="../../agent/dashboard/index.html">上轮看板</a></nav></header>
 <div class="content">
 <section class="hero" id="overview"></section>
 <section class="panel" id="metrics">
@@ -32,6 +34,7 @@
 <select id="chooseQueue" aria-label="筛选复查清单"><option>单票告警</option><option>三者共同漏筛</option><option>三者一致但参照未扣</option><option>并集误报</option></select>
 <div id="queue"></div></details>
 <a href="../comparison.csv" download>下载逐项 CSV</a>　<a href="../report.md">实验报告</a></section>
+<section class="panel pipe" id="generation"></section>
 <section class="panel" id="cases"></section>
 <section class="panel" id="criteria"><div class="section-head"><h2 id="verdictTitle"></h2>
 <div class="controls"><select id="category" aria-label="规则类型"></select><select id="filter" aria-label="筛选判分"></select></div></div>
