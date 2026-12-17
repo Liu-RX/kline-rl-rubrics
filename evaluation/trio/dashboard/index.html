@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K 线评测 · 三模型对照</title>
+<link rel="stylesheet" href="../../1214_rl_iteration/dashboard/styles.css">
+<link rel="stylesheet" href="compare.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head><body>
+<aside class="sidebar">
+<a class="brand" href="#overview"><span class="brand-mark"><i></i><i></i><i></i></span><span>K 线评测看板<small>三模型对照 · 调试集</small></span></a>
+<div class="sidebar-tools"><label class="search"><span></span><input id="search" placeholder="搜索名称、标的或 ID" aria-label="搜索题目"></label></div>
+<div class="query-list" id="query-list"></div>
+<div class="sidebar-foot" id="foot"></div>
+</aside>
+<main><header class="topbar"><span class="top-current">金融专项 / 三模型实验</span>
+<nav><a href="#overview">总览</a><a href="#metrics">检出表现</a><a href="#votes">票数分析</a><a href="#cases">同题对照</a><a href="#criteria">逐项判分</a><a href="#evidence">取证记录</a><a href="../../agent/dashboard/index.html">上轮看板</a></nav></header>
+<div class="content">
+<section class="hero" id="overview"></section>
+<section class="panel" id="metrics">
+<div class="section-head"><h2>检出表现 · 全调试集</h2><select id="scope" aria-label="选择统计范围"></select></div>
+<div id="matrix"></div>
+<details><summary>查看两两并集、三票一致和分类组合</summary><div id="alternatives"></div></details>
+<details><summary>样本、评测方式与指标定义</summary><div id="method"></div></details>
+<details><summary>抽查旧参照 · 有些新增告警值得保留</summary>
+<p>“误报”表示上轮对应条目未扣分。以下回看未改动原始统计。</p>
+<p><a href="../../atomic/release/kline_04__r05/N.png">英伟达 R05 窄屏图</a>的日期标签挤在一起。<a href="../../agent/shots/kline_extra_K01__r05/default0.png">儒意电影 R05 最低价标签</a>覆盖左侧绿色蜡烛的右上角。这两处三模型均告警，旧参照均通过。</p>
+<p>同样是三票，<a href="../../agent/shots/kline_extra_K01__r04/default0.png">儒意电影 R04 最大跌幅标签</a>仅贴近红色实体下缘，是否足以影响判读仍有分歧。</p>
+</details>
+</section>
+<section class="panel" id="votes"><h2>同一条规则，有几个模型发现问题？</h2><div id="votechart"></div>
+<details><summary>跨题复查清单 · 单票、共同漏筛和参照分歧</summary>
+<select id="chooseQueue" aria-label="筛选复查清单"><option>单票告警</option><option>三者共同漏筛</option><option>三者一致但参照未扣</option><option>并集误报</option></select>
+<div id="queue"></div></details>
+<a href="../comparison.csv" download>下载逐项 CSV</a>　<a href="../report.md">实验报告</a></section>
+<section class="panel" id="cases"></section>
+<section class="panel" id="criteria"><div class="section-head"><h2 id="verdictTitle"></h2>
+<div class="controls"><select id="category" aria-label="规则类型"></select><select id="filter" aria-label="筛选判分"></select></div></div>
+<div id="verdicts"></div></section>
+<section class="panel" id="evidence"></section>
+</div></main></body></html>

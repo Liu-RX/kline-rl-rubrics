@@ -106,6 +106,7 @@ def publish(held=False):
     page.mkdir(exist_ok=True)
     template=(OUT.parent/'loop/dashboard/index.html').read_text('utf8')
     template=template.replace('<a href="../../agent/dashboard/index.html">新版 Agent 调试集</a>','<a href="../report.md">调试报告</a>')
+    template=template.replace('<a href="#overview">总览','<a href="../../trio/dashboard/index.html">三模型对照</a><a href="#overview">总览')
     template=template.replace('视觉复核','自主取证').replace('href="pipeline.css"','href="../../loop/dashboard/pipeline.css"')
     template=template.replace('src="app.js"','src="../../loop/dashboard/app.js"></script><script defer src="app.js"')
     if not held:

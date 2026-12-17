@@ -1,3 +1,11 @@
+const requestedRun=new URLSearchParams(location.search).get('run');
+if(requestedRun)window.addEventListener('DOMContentLoaded',()=>{
+ const q=window.ATOMIC.find(x=>x.runs.some(r=>r.run_id===requestedRun));
+ if(!q)return;
+ document.querySelector('[data-id="'+q.id+'"]').click();
+ document.querySelector('#comparison [data-run="'+requestedRun+'"]').click();
+ document.getElementById('comparison').scrollIntoView();
+});
 window.agentView={
  compare(q,r){
   const a=r.agent;
