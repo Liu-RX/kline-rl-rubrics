@@ -3,7 +3,7 @@ from collections import Counter
 from statistics import mean,median
 from itertools import combinations
 import csv,json
-from trio_judge import BASE,HOME,MODELS,read,save
+from trio_judge import BASE,HOME,MODELS,read,save,prompt_templates
 from agent_publish import groups,annotate
 
 NAMES=list(MODELS)+['任一命中','至少两票','三票一致']
@@ -99,7 +99,7 @@ if __name__=='__main__':
     print([(m['name'],m['tp'],m['fp'],m['fn']) for m in summary['metrics']['全部条目']])
     folder=BASE/'dashboard'
     folder.mkdir(exist_ok=True)
-    (folder/'data.js').write_text('window.TRIO='+json.dumps(dict(summary=summary,queries=qs),ensure_ascii=False,allow_nan=False)+';','utf8')
+    (folder/'data.js').write_text('window.TRIO='+json.dumps(dict(summary=summary,queries=qs,prompts=prompt_templates()),ensure_ascii=False,allow_nan=False)+';','utf8')
     with (BASE/'comparison.csv').open('w',encoding='utf-8-sig',newline='') as stream:
         out=csv.writer(stream)
         out.writerow(['题目','产物','编号','分类','规则',*POLICIES,'参照分','票数','并集对照',*[k+'依据' for k in MODELS],'参照依据'])

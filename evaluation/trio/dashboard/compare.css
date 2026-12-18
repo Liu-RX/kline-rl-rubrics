@@ -54,3 +54,7 @@ tr.risk{color:#953f14;background:#fff7ed}
 #rules .table-scroll{max-height:54vh;overflow:auto}
 #rules thead th{position:sticky;top:0;background:#eff5fa;z-index:1}
 @media(min-width:1101px){.pipe-steps li{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr}.pipe-steps p{grid-column:1/-1;display:grid;grid-template-rows:auto 1fr auto}}
+
+.templates{border-top:1px solid #dce6ef;margin-top:1rem;padding-top:.9rem;min-width:0}
+.templates h3{font-size:1rem;margin:0 0 .6rem}
+.templates pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7fb;border-radius:8px;padding:1rem;line-height:1.75;font-size:.85rem;color:#243f58}

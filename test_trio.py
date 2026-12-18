@@ -1,8 +1,15 @@
 import unittest
 from trio_report import metrics,compare,merge,collect,BASE
-from trio_judge import validate
+from trio_judge import validate,judge_prompt,prompt_templates
 
 class Trio(unittest.TestCase):
+    def test_templates(self):
+        p=prompt_templates()
+        self.assertIn('必须提供calls',p['first'])
+        self.assertEqual(p['second'],judge_prompt(1,2,20))
+        self.assertEqual(p['final'].replace('{objectiveCount}','20'),judge_prompt(1,3,20))
+        self.assertEqual(p['failed']+p['empty'],judge_prompt(1,1,20,False,'empty model response'))
+
     def test_rules(self):
         self.assertEqual(merge([1,0,.5],True)[:6],[1,0,.5,0,.5,1])
         self.assertEqual(merge([1,0,1],False)[-2:],[0,1])

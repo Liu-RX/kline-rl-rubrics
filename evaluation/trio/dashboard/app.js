@@ -58,13 +58,38 @@ function stages(rows){
  return window.loopPanel.flow(rows.map(([title,input,action,output])=>[title,
   [['输入',input],['处理',action],['输出',output]].map(([k,v])=>`<span class="phase"><em>${k}</em>${esc(v)}</span>`).join('')]));
 }
-$('agent').innerHTML=`<div class="section-head"><h2>02　评测 Agent 如何判分</h2><small>${models.map(esc).join(' · ')} 独立执行前三步</small></div>
+function promptPanel(){
+ const p=window.TRIO.prompts;
+ const rounds=[
+  ['第 1 次请求 · 选择工具',p.first,'首次请求必须提交取证目标和工具调用。'],
+  ['第 2 次请求 · 提交评分或追加取证',p.second,'收到首轮结果后，证据足够就直接评分，有冲突可再取证一次。'],
+  ['第 3 次请求 · 仅提交评分',p.final,'完成两轮取证后进入终判。若此前已有成功取证，从第 4 次请求起也强制收尾。{objectiveCount} 运行时替换为本题客观项数。'],
+  ['异常分支 · 工具全部失败',p.failed,'尚无成功结果时使用。仍受两轮上限约束，无法取得有效证据则本次评测失败。'],
+  ['异常分支 · 空响应后追加',p.empty,'已有取证轮次且上次返回空内容时，将这句话追加到当轮系统提示词末尾。']
+ ];
+ const payload={
+  query:'题面',criteria:'编号 → 规则文本',count:'总条数',objectiveCount:'客观项数',
+  files:'工作目录索引',delivery:'交付文件清单',verify:'自动核验结果',signals:'候选疑点',
+  operations:'操作记录与初始页面文本',overlaps:'默认视图遮挡线索',imageKey:'截图名称说明',
+  history:'累计工具调用与返回值，初始为空数组',plans:'累计取证目标，初始为空数组',
+  round:'已执行取证轮数 + 1',retry:'仅重试时可能附带的错误提示'
+ };
+ return `<div class="templates"><h3>各轮 Prompt 模板</h3>
+ <details><summary>每轮共用的用户消息 · JSON 字段与图片</summary>
+ <p>下方用字段说明代替实际数据。每次发送最新 JSON，随后附默认图、主图、窄屏图、适用的局部截图和最近最多 3 张工具截图。</p>
+ <pre>${esc(JSON.stringify(payload,null,2))}</pre></details>
+ ${rounds.map(([title,text,note])=>`<details><summary>${title}</summary><p>${esc(note)}</p><pre>${esc(text)}</pre></details>`).join('')}</div>`;
+}
+$('agent').innerHTML=`<div class="section-head"><h2>02　评测 Agent 如何判分</h2><small>${Object.values(s.models).map(esc).join(' · ')}</small></div>
  ${stages([
   ['准备证据','题面、编号规则、当前产物和只读工作目录。','Harness 整理文件索引、行情核验结果、交互记录、默认图、主图、窄屏与局部截图。','三个模型收到相同初始证据，彼此看不到判分，也看不到历史参照。'],
   ['自主取证','初始证据和脚本提示的疑点。','每个模型首轮自选 1 至 4 次工具调用。可读文件、复算行情、回放操作或在浏览器悬停、缩放、下载。有冲突时可再查一轮。','该模型取得的读数、截图与工具记录。脚本命中只提供线索。'],
   ['逐条判分','编号规则与该模型收集的证据。','核对实际交付和交互结果，亲看截图。客观项判 0 或 1。视觉严重受阻判 0，局部受影响判 0.5，无明显影响判 1。','每个模型提交一份逐条分数，所有扣分项附读数、位置或工具证据。'],
   ['汇总与对照','三份通过格式和分值校验的判分。','程序按同一产物和规则编号对齐。并集取最低分，两票取中位数。各列逐条等权平均后乘 100。','三份独立总分与组合分。低于 1 的条目记为告警，再与历史参照比较检出表现。']
- ])}`;
+ ])}
+ <p>三个模型各自完成前三步。模型自选核查目标、工具和参数，Harness 执行调用。每轮最多 4 次，最多 2 轮，至少 1 次调用成功才能提交有效判分。</p>
+ <p>正常需要 2 或 3 次模型请求，最后一次用于提交评分。每次评测含重试最多请求 8 次，重试不会增加取证轮数。</p>
+ ${promptPanel()}`;
 function generation(){
  const objective=r.rows.filter(x=>!x.visual).length;
  const mapped=q.mapping.filter(ids=>ids.length).length;
