@@ -27,6 +27,10 @@ def ask(model, prompt, payload, images=()):
                 base64.b64encode(p).decode())) for p in images]
     body = dict(model=model, messages=[dict(role='system',content=prompt),
                                       dict(role='user',content=content)], max_tokens=8192)
+    if model.startswith('qwen'):
+        body['enable_thinking']=False
+    if model.startswith('deepseek'):
+        body['thinking']={'type':'disabled'}
     req = Request(base+'/chat/completions', data=json.dumps(body).encode(),
                   headers={'Content-Type':'application/json'})
     req.add_unredirected_header('Authorization','Bearer '+config['model_key'])
