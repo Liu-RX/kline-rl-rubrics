@@ -23,3 +23,5 @@ __pycache__/
 !evaluation/loop/rules/*.json
 !evaluation/combined/published/kline_*.json
 evaluation/combined/published/*__r*.json
+/.venv/
+!v2/catalog.json
