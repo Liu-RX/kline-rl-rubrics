@@ -70,6 +70,29 @@ def investigate(spec,tools,model,budget):
                 raise
 
 
+def adjudicate(primary,second):
+    """Keep the two blind reports intact. Abstain when their scores differ."""
+    left=primary['rows']
+    right=second['rows']
+    if [x['id'] for x in left]!=[x['id'] for x in right]:
+        raise ValueError('incomparable rules')
+    conflicts=[a['id'] for a,b in zip(left,right) if a['score']!=b['score']]
+    return dict(conflicts=conflicts,status='needs_review' if conflicts or primary['unresolved']
+                else 'agreement',mean=None if conflicts else primary['mean'])
+
+
+def run(args,spec,version,folder,model):
+    folder.mkdir(exist_ok=False,parents=True)
+    tools=Tools(args.page,args.market,args.trace,folder)
+    try:
+        report=investigate(spec,tools,model,args.budget)
+        save(folder/'decision.json',dict(version=version,**report))
+        print(report['mean'],report['dimensions'],report['unresolved'])
+        return report
+    finally:
+        tools.close()
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     for k in ('spec','page','out'):
@@ -78,16 +101,15 @@ if __name__=='__main__':
     p.add_argument('--trace',type=Path)
     p.add_argument('--model',default='gemini-3.8-flash')
     p.add_argument('--budget',type=int,default=8)
+    p.add_argument('--reviewer',help='Independent model for uncertain or failed core outcomes')
+    p.add_argument('--audit-all',action='store_true')
     args=p.parse_args()
     spec=json.loads(args.spec.read_text())
     version=spec.pop('version')
     if spec['questions'] or digest(spec)!=version or spec['catalog']!=digest(CAT):
         raise ValueError('unresolved or modified rubric')
-    args.out.mkdir(exist_ok=False,parents=True)
-    tools=Tools(args.page,args.market,args.trace,args.out)
-    try:
-        report=investigate(spec,tools,args.model,args.budget)
-        save(args.out/'decision.json',dict(version=version,**report))
-        print(report['mean'],report['dimensions'],report['unresolved'])
-    finally:
-        tools.close()
+    primary=run(args,spec,version,args.out,args.model)
+    if args.reviewer and (args.audit_all or primary['failed_gates'] or primary['unresolved']
+                          or any(r['score']==.5 for r in primary['rows'])):
+        second=run(args,spec,version,args.out/'review',args.reviewer)
+        save(args.out/'adjudication.json',adjudicate(primary,second))
