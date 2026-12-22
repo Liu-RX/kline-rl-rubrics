@@ -53,3 +53,24 @@ class Pipeline(unittest.TestCase):
     def test_trace_scope(self):
         rows=normalize([['F8',[1],'预热','trace','窗外行情',0],['V2',[1],'浮窗','visual','悬停',0]])
         self.assertEqual([r[3] for r in rows],['read','action','visual'])
+
+    def test_disagreement(self):
+        from .judge import adjudicate
+        a=evaluate(self.items,{'1':[0,'wrong',[1,2]]},self.log,{2})
+        b=evaluate(self.items,{'1':[1,'right',[1,2]]},self.log,{2})
+        self.assertIsNone(adjudicate(a,b)['mean'])
+        self.assertEqual(adjudicate(b,b)['mean'],1)
+
+    def test_aggregate_scope(self):
+        from .finalize import refine
+        row=['V2',[1],'悬停','action','实测',0]
+        spec=compile_spec(self.q,dict(self.d,items=self.d['items']+[row]))
+        result=refine(spec,dict(core=[1],actions=[]))
+        self.assertIn('首末交易日',result['items'][1]['statement'])
+
+    def test_same_rule_different_action(self):
+        from .finalize import refine
+        row=['V3',[1],'改变范围','action','实测',0]
+        spec=compile_spec(self.q,dict(self.d,items=self.d['items']+[row]))
+        result=refine(spec,dict(core=[1],actions=[[1,'放大','视窗'],[[1],'平移','视窗']]))
+        self.assertEqual(len(result['items']),3)

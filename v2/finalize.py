@@ -1,7 +1,7 @@
 """Resolve action granularity and gate priority from the query, without seeing any answers."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import json,sys
+import json,re,sys
 from .generate import compile_spec,digest,save,split
 from .gateway import ask
 
@@ -20,6 +20,9 @@ def refine(spec,edit):
         raise ValueError('invalid core selection')
     # Keep explicit specialist requirements even when a reviewer favors delivery details.
     required={n for n,r in enumerate(old,1) if r['ref'] in {'F10','M9','M10','M11','M12','M13','M7'}}
+    # A user-selected scope has its own output contract, even for generic sums.
+    required.update(n for n,r in enumerate(old,1) if r['kind']=='math'
+                    and re.search('选区|框选|选中区间|自选区间|选定范围',r['statement']))
     if required:
         core=required | {n for n in core if old[n-1]['ref'] not in ('F4','F9','F7')}
     rows=[]
@@ -35,7 +38,7 @@ def refine(spec,edit):
         rows.append([i['ref'],[src[v] for v in i['source_quote']],term,i['kind'],i['observable'],int(n in core)])
     for index,term,need in actions:
         indices=index if isinstance(index,list) else [index]
-        rows.append(['V3',[int(i) for i in indices],term,'action',need,0])
+        rows.append(['V3',[int(i) for i in indices],term,'action',need+'；记录操作前后可见区间或选区，对照画面变化与题面预期。',0])
     return compile_spec(spec['query'],dict(slots=spec['slots'],items=rows,questions=[]))
 
 
