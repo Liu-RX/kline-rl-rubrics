@@ -12,7 +12,7 @@ def build(base):
     th,summary{background:#edf5f7;padding:12px}details{margin:12px 0}summary{cursor:pointer}
     tr.bad{background:#fff0dc}a{color:#07646c}small{color:#47656c}</style>
     <h1>K 线评测 · V2</h1><h2>合成网页实测</h2><p>逐项平均仅供诊断。缺证不出均分，核心项失败另列。</p>''']
-    for path in sorted((base/'control/regression').glob('*/decision.json')):
+    for path in sorted((base/'control/regression').glob('*/regated.json')):
         a=json.loads(path.read_text())
         chunks.append(f"<details open><summary>{h(path.parent.name)} · {a['mean']} · 核心失败 {len(a['failed_gates'])}</summary><table>")
         for i in a['rows']:
@@ -22,7 +22,7 @@ def build(base):
             chunks.append(f"<tr class='{css}'><td>{h(i['ref'])}</td><td>{i['score']}</td><td>{h(i['why'])} {links}</td></tr>")
         chunks.append('</table></details>')
     chunks.append('<h2>调试集生成规则</h2><p>历史分为旧版独立评测，仅作对照。新版未对原交付重判。</p>')
-    for f in sorted((base/'second').glob('*.json')):
+    for f in sorted((base/'final').glob('*.json')):
         if f.name.endswith('.review.json'):
             continue
         a=json.loads(f.read_text())
