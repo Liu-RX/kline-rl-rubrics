@@ -1,0 +1,644 @@
+{
+  "task_id": "kline_extra_K03",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "completion_tokens": 1752,
+        "prompt_tokens": 16526,
+        "total_tokens": 18278,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 19.237
+    }
+  ],
+  "scores": [
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_extra_K03",
+        "rubrics_sha256": "9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，CANVAS主图渲染出33个绘制对象，K线可辨识"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 8个交易日2026-03-20~03-31，首/中/末日OHLC与冻结iFinD原始价一致，无周末混入"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 成交量股、成交额元，Σ成交额2,064,894,261与Σ量368,726,278复算VWAP=5.6000735，非收盘价×量"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算Σ额/Σ量=5.6000735076，与页面5.6001一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 差值-0.0799265、偏离-1.40716%，方向VWAP更低，与页面一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 页面列8个交易日并说明周末休市，日期集合完整"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末悬停均显示日期、开高低收、成交量，数值与明细一致"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化且拖动像素变化，但无按钮缩放控件，缩放后K线与量柱对齐未实测"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 列明同花顺iFinD date_sequence接口、字段与取数时间2026-12-04"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 列逐日明细、Σ额、Σ量、公式，可独立复算全部结果"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 副图注明单位股，K线颜色与涨跌一致，量柱与明细方向一致"
+          }
+        },
+        "run_id": "kline_extra_K03__r01"
+      },
+      "score": {
+        "query_id": "kline_extra_K03",
+        "run_id": "kline_extra_K03__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "scored",
+        "score_range": [
+          95.9286,
+          95.9286
+        ],
+        "reward": 0.959286,
+        "caps": [],
+        "unknown": []
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_extra_K03",
+        "rubrics_sha256": "9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，CANVAS主图渲染出33个绘制对象，K线可辨识"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 8个交易日2026-03-20~03-31，首/中/末日OHLC与冻结iFinD原始价一致，无周末混入"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 成交量股、成交额元，Σ成交额2,064,894,261与Σ量368,726,278复算VWAP=5.6000735，非收盘价×量"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算Σ额/Σ量=5.6000735076，与页面5.6001一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 差值-0.0799265、偏离-1.40716%，方向VWAP更低，与页面一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 页面列8个交易日并说明周末休市，日期集合完整"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末悬停均显示日期、开高低收、成交量，数值与明细一致"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化且拖动像素变化，但无按钮缩放控件，缩放后K线与量柱对齐未实测"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 列明同花顺iFinD date_sequence接口、字段与取数时间2026-12-04"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 列逐日明细、Σ额、Σ量、公式，可独立复算全部结果"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 副图注明单位股，K线颜色与涨跌一致，量柱与明细方向一致"
+          }
+        },
+        "run_id": "kline_extra_K03__r01"
+      }
+    },
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_extra_K03",
+        "rubrics_sha256": "9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，CANVAS主图渲染30个对象"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末日OHLC与冻结iFinD原始价一致，8个交易日"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 单位股/元，Σ额2,064,894,261与Σ量368,726,278复算VWAP=5.6000735"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算5.6000735076与页面5.6001一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 差值-0.0799265、偏离-1.40716%，方向VWAP更低一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 列8个交易日并说明周末休市"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末悬停显示日期、开高低收、成交量，数值与明细一致"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 有放大/缩小/重置按钮，滚轮canvas变化，缩放后未见错位"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 列同花顺iFinD接口、字段与取数时间2026-12-04 02:32 UTC"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 列逐日明细、Σ额、Σ量、公式，可复算"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 副图注明单位股，K线颜色与涨跌一致"
+          }
+        },
+        "run_id": "kline_extra_K03__r02"
+      },
+      "score": {
+        "query_id": "kline_extra_K03",
+        "run_id": "kline_extra_K03__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "scored",
+        "score_range": [
+          100,
+          100
+        ],
+        "reward": 1.0,
+        "caps": [],
+        "unknown": []
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_extra_K03",
+        "rubrics_sha256": "9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，CANVAS主图渲染30个对象"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末日OHLC与冻结iFinD原始价一致，8个交易日"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 单位股/元，Σ额2,064,894,261与Σ量368,726,278复算VWAP=5.6000735"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算5.6000735076与页面5.6001一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 差值-0.0799265、偏离-1.40716%，方向VWAP更低一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 列8个交易日并说明周末休市"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末悬停显示日期、开高低收、成交量，数值与明细一致"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 有放大/缩小/重置按钮，滚轮canvas变化，缩放后未见错位"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 列同花顺iFinD接口、字段与取数时间2026-12-04 02:32 UTC"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 列逐日明细、Σ额、Σ量、公式，可复算"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 副图注明单位股，K线颜色与涨跌一致"
+          }
+        },
+        "run_id": "kline_extra_K03__r02"
+      }
+    },
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_extra_K03",
+        "rubrics_sha256": "9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，CANVAS主图渲染39个对象"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末日OHLC与冻结iFinD原始价一致；图表含03-19、04-02但区间统计仍为8日"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 单位股/元，Σ额2,064,894,261与Σ量368,726,278复算VWAP=5.6000735"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算5.6000735076与页面5.600074一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 差值-0.079926、偏离-1.4072%，方向VWAP更低一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 列8个交易日并说明周末不计入"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末悬停显示日期、开高低收、成交量，数值与明细一致"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 有放大/缩小/重置按钮，滚轮canvas变化，缩放后日期对齐未见错位"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 列同花顺iFinD接口、字段与取数时间2026-12-04 02:32 UTC"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 列逐日明细、Σ额、Σ量、公式，可复算"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 副图注明单位股，K线颜色与涨跌一致"
+          }
+        },
+        "run_id": "kline_extra_K03__r03"
+      },
+      "score": {
+        "query_id": "kline_extra_K03",
+        "run_id": "kline_extra_K03__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "scored",
+        "score_range": [
+          100,
+          100
+        ],
+        "reward": 1.0,
+        "caps": [],
+        "unknown": []
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_extra_K03",
+        "rubrics_sha256": "9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，CANVAS主图渲染39个对象"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末日OHLC与冻结iFinD原始价一致；图表含03-19、04-02但区间统计仍为8日"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 单位股/元，Σ额2,064,894,261与Σ量368,726,278复算VWAP=5.6000735"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算5.6000735076与页面5.600074一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 差值-0.079926、偏离-1.4072%，方向VWAP更低一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 列8个交易日并说明周末不计入"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末悬停显示日期、开高低收、成交量，数值与明细一致"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 有放大/缩小/重置按钮，滚轮canvas变化，缩放后日期对齐未见错位"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 列同花顺iFinD接口、字段与取数时间2026-12-04 02:32 UTC"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 列逐日明细、Σ额、Σ量、公式，可复算"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 副图注明单位股，K线颜色与涨跌一致"
+          }
+        },
+        "run_id": "kline_extra_K03__r03"
+      }
+    },
+    {
+      "label": "D",
+      "judgement": {
+        "query_id": "kline_extra_K03",
+        "rubrics_sha256": "9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，CANVAS主图渲染19个对象"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末日OHLC与冻结iFinD原始价一致，8个交易日"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 单位股/元，Σ额2,064,894,261与Σ量368,726,278复算VWAP=5.6000735"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算5.6000735076与页面5.600074一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 差值-0.0799265、偏离-1.40716%，方向VWAP更低一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 列8个交易日并说明周末休市"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末悬停显示日期、开高低收、成交量，数值与明细一致"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 有重置/显示全部按钮，滚轮canvas变化，但无明确放大/缩小按钮，缩放后对齐未实测"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 列同花顺iFinD接口、字段与取数时间2026-12-04 02:33:09 UTC"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 列逐日明细、Σ额、Σ量、公式，可复算"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 副图注明单位股，K线颜色与涨跌一致"
+          }
+        },
+        "run_id": "kline_extra_K03__r04"
+      },
+      "score": {
+        "query_id": "kline_extra_K03",
+        "run_id": "kline_extra_K03__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "scored",
+        "score_range": [
+          95.9286,
+          95.9286
+        ],
+        "reward": 0.959286,
+        "caps": [],
+        "unknown": []
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_extra_K03",
+        "rubrics_sha256": "9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，CANVAS主图渲染19个对象"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末日OHLC与冻结iFinD原始价一致，8个交易日"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 单位股/元，Σ额2,064,894,261与Σ量368,726,278复算VWAP=5.6000735"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算5.6000735076与页面5.600074一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 差值-0.0799265、偏离-1.40716%，方向VWAP更低一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 列8个交易日并说明周末休市"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末悬停显示日期、开高低收、成交量，数值与明细一致"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 有重置/显示全部按钮，滚轮canvas变化，但无明确放大/缩小按钮，缩放后对齐未实测"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 列同花顺iFinD接口、字段与取数时间2026-12-04 02:33:09 UTC"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 列逐日明细、Σ额、Σ量、公式，可复算"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 副图注明单位股，K线颜色与涨跌一致"
+          }
+        },
+        "run_id": "kline_extra_K03__r04"
+      }
+    },
+    {
+      "label": "E",
+      "judgement": {
+        "query_id": "kline_extra_K03",
+        "rubrics_sha256": "9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，CANVAS主图渲染34个对象"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末日OHLC与冻结iFinD原始价一致，8个交易日"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 单位股/元，Σ额2,064,894,261与Σ量368,726,278复算VWAP=5.6000735"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算5.6000735076与页面5.6001一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 差值-0.0799265、偏离-1.40716%，方向VWAP更低一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 列8个交易日并说明周末休市"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末悬停显示日期、开高低收、成交量，数值与明细一致"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 有全部/放大/缩小/左移/右移按钮，滚轮canvas变化，缩放后未见错位"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 列同花顺iFinD接口、字段与取数时间2026-12-11 00:23:17 UTC"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 列逐日明细、Σ额、Σ量、公式，可复算"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 副图注明单位股，K线颜色与涨跌一致"
+          }
+        },
+        "run_id": "kline_extra_K03__r05"
+      },
+      "score": {
+        "query_id": "kline_extra_K03",
+        "run_id": "kline_extra_K03__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "scored",
+        "score_range": [
+          100,
+          100
+        ],
+        "reward": 1.0,
+        "caps": [],
+        "unknown": []
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_extra_K03",
+        "rubrics_sha256": "9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，CANVAS主图渲染34个对象"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末日OHLC与冻结iFinD原始价一致，8个交易日"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 单位股/元，Σ额2,064,894,261与Σ量368,726,278复算VWAP=5.6000735"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算5.6000735076与页面5.6001一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 差值-0.0799265、偏离-1.40716%，方向VWAP更低一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 列8个交易日并说明周末休市"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末悬停显示日期、开高低收、成交量，数值与明细一致"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 有全部/放大/缩小/左移/右移按钮，滚轮canvas变化，缩放后未见错位"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 列同花顺iFinD接口、字段与取数时间2026-12-11 00:23:17 UTC"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 列逐日明细、Σ额、Σ量、公式，可复算"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 副图注明单位股，K线颜色与涨跌一致"
+          }
+        },
+        "run_id": "kline_extra_K03__r05"
+      }
+    }
+  ]
+}

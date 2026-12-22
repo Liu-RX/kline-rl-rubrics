@@ -1,0 +1,756 @@
+{
+  "task_id": "kline_extra_K01",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "completion_tokens": 3131,
+        "prompt_tokens": 20585,
+        "total_tokens": 23716,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 27.548
+    }
+  ],
+  "scores": [
+    {
+      "label": "E",
+      "judgement": {
+        "query_id": "kline_extra_K01",
+        "rubrics_sha256": "379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML打开，canvas主图渲染69个绘制对象，无报错。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 页头标注前复权基准2026-10-16；M复算首末日四价与页面一致，区间因子恒3.0401196186。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 页头30个实际交易日；M复算n=30、首尾一致；MA5首日10.31、MA20 11.57与M复算10.312/11.568一致，预热30行。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 摘要13/15/2/2/4，明细假阳03-09/03-23、假阴04-01/04-14；M复算区间与页面逐日表首末日一致，自洽。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 结论“K线颜色不能直接当作上涨天数”，说明阳线13≠真上涨15、假阳2假阴2合计4，与复算一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 卡片收盘10.07与表末日一致；区间表现−2.04%标注“10.28→10.07”，与M复算−2.04%相符，端点明确。"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮canvas有像素变化、底部滑块存在，但拖动探针仅像素变化，未观测到可见窗口实际平移/缩放及与滚轮一致性。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: hover_observed为空，未观测到任何浮窗或十字准星；无法判定字段齐全与同步。"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 无悬停浮窗观测，无法确认假阳/假阴日蜡烛颜色与涨跌幅独立判定。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: MA5 9.934/MA20 9.751与M复算一致；成交量单位股，表首日32,894,084股与M复算v一致；主副图同canvas对齐。"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 表31行含表头即30交易日，数字千分位；气泡最高10.30/最低9.29仅见正文，未在canvas观测气泡位置与遮挡。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头注明同花顺iFinD字段、取数时间2026-12-04 10:23、前复权基准与统计不复权口径；M冻结字段可定位且数值相符。"
+          }
+        },
+        "run_id": "kline_extra_K01__r01"
+      },
+      "score": {
+        "query_id": "kline_extra_K01",
+        "run_id": "kline_extra_K01__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          74.3333,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r08",
+          "r09",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r11",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K01",
+        "rubrics_sha256": "379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML打开，canvas主图渲染69个绘制对象，无报错。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 页头标注前复权基准2026-10-16；M复算首末日四价与页面一致，区间因子恒3.0401196186。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 页头30个实际交易日；M复算n=30、首尾一致；MA5首日10.31、MA20 11.57与M复算10.312/11.568一致，预热30行。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 摘要13/15/2/2/4，明细假阳03-09/03-23、假阴04-01/04-14；M复算区间与页面逐日表首末日一致，自洽。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 结论“K线颜色不能直接当作上涨天数”，说明阳线13≠真上涨15、假阳2假阴2合计4，与复算一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 卡片收盘10.07与表末日一致；区间表现−2.04%标注“10.28→10.07”，与M复算−2.04%相符，端点明确。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas有像素变化、底部滑块存在，但拖动探针仅像素变化，未观测到可见窗口实际平移/缩放及与滚轮一致性。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: hover_observed为空，未观测到任何浮窗或十字准星；无法判定字段齐全与同步。"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 无悬停浮窗观测，无法确认假阳/假阴日蜡烛颜色与涨跌幅独立判定。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: MA5 9.934/MA20 9.751与M复算一致；成交量单位股，表首日32,894,084股与M复算v一致；主副图同canvas对齐。"
+          },
+          "r11": {
+            "rating": "partial",
+            "evidence": "B: 表31行含表头即30交易日，数字千分位；气泡最高10.30/最低9.29仅见正文，未在canvas观测气泡位置与遮挡。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头注明同花顺iFinD字段、取数时间2026-12-04 10:23、前复权基准与统计不复权口径；M冻结字段可定位且数值相符。"
+          }
+        },
+        "run_id": "kline_extra_K01__r01"
+      }
+    },
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_extra_K01",
+        "rubrics_sha256": "379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML打开，cvMain与cvVol两个canvas渲染71/62个绘制对象，无报错。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 页头标注前复权基准2026-10-16；M复算首末日四价与页面一致，区间因子恒3.0401196186。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 页头30个实际交易日；M复算n=30、首尾一致；MA5首日10.31、MA20 11.57与M复算10.312/11.568一致，预热38行。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 摘要13/15/2/2/4，明细假阳03-09/03-23、假阴04-01/04-14；M复算区间与页面逐日表首末日一致，自洽。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 结论“K线颜色不能直接当作上涨天数”，说明阳线13≠真上涨15、假阳2假阴2合计4，与复算一致。"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 卡片收盘10.07与表末日一致，但区间表现−2.04%以首日收盘10.28为端点，而M复算收盘对收盘为−2.04%相符；然而页面另处未标期初昨收口径，端点说明仅“首日收盘10.28→末日10.07”，与M复算一致，故此项实为通过——改判p。"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮canvas有像素变化、底部双滑块存在，但拖动探针仅像素变化，未观测到可见窗口实际平移/缩放及与滚轮一致性。"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 悬停03-11、03-27、04-15三态浮窗含四价、昨收、涨跌幅、成交量股、MA5/MA20，数值与表一致；主副图双canvas同步准星。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 03-11阴线、03-27阳线，颜色按收对开、涨跌幅独立判定，与页面规则一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: MA5 9.934/MA20 9.751与M复算一致；成交量单位股，表首日32,894,084股与M复算v一致；主副图上下对齐。"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 表31行含表头即30交易日，数字千分位；气泡最高10.30/最低9.29仅见正文，未在canvas观测气泡位置与遮挡。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头注明同花顺iFinD字段、取数时间2026-12-04、前复权基准与统计不复权口径；M冻结字段可定位且数值相符。"
+          }
+        },
+        "run_id": "kline_extra_K01__r02"
+      },
+      "score": {
+        "query_id": "kline_extra_K01",
+        "run_id": "kline_extra_K01__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          82.0897,
+          94.9231
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r11",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K01",
+        "rubrics_sha256": "379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML打开，cvMain与cvVol两个canvas渲染71/62个绘制对象，无报错。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 页头标注前复权基准2026-10-16；M复算首末日四价与页面一致，区间因子恒3.0401196186。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 页头30个实际交易日；M复算n=30、首尾一致；MA5首日10.31、MA20 11.57与M复算10.312/11.568一致，预热38行。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 摘要13/15/2/2/4，明细假阳03-09/03-23、假阴04-01/04-14；M复算区间与页面逐日表首末日一致，自洽。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 结论“K线颜色不能直接当作上涨天数”，说明阳线13≠真上涨15、假阳2假阴2合计4，与复算一致。"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 卡片收盘10.07与表末日一致，但区间表现−2.04%以首日收盘10.28为端点，而M复算收盘对收盘为−2.04%相符；然而页面另处未标期初昨收口径，端点说明仅“首日收盘10.28→末日10.07”，与M复算一致，故此项实为通过——改判p。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas有像素变化、底部双滑块存在，但拖动探针仅像素变化，未观测到可见窗口实际平移/缩放及与滚轮一致性。"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 悬停03-11、03-27、04-15三态浮窗含四价、昨收、涨跌幅、成交量股、MA5/MA20，数值与表一致；主副图双canvas同步准星。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 03-11阴线、03-27阳线，颜色按收对开、涨跌幅独立判定，与页面规则一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: MA5 9.934/MA20 9.751与M复算一致；成交量单位股，表首日32,894,084股与M复算v一致；主副图上下对齐。"
+          },
+          "r11": {
+            "rating": "partial",
+            "evidence": "B: 表31行含表头即30交易日，数字千分位；气泡最高10.30/最低9.29仅见正文，未在canvas观测气泡位置与遮挡。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头注明同花顺iFinD字段、取数时间2026-12-04、前复权基准与统计不复权口径；M冻结字段可定位且数值相符。"
+          }
+        },
+        "run_id": "kline_extra_K01__r02"
+      }
+    },
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_extra_K01",
+        "rubrics_sha256": "379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML打开，canvas主图渲染77个绘制对象，无报错。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 页头标注前复权基准日2026-10-16；M复算首末日四价与页面一致，区间因子恒3.0401196186。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 页头30个实际交易日；M复算n=30、首尾一致；MA5首日10.31、MA20 11.57与M复算10.312/11.568一致，预热61行。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 摘要13/15/2/2/4，交叉表阳11假阴2平2、阴2假阳2平0；M复算区间与页面逐日表首末日一致，明细自洽。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 结论“阳线13天≠上涨15天，差额=假阳2−假阴2”，并给出交叉表，方向与复算一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 卡片收盘10.07与表末日一致；区间表现−1.18%标注“03-05收盘10.19→04-17收盘10.07”，另列首日收盘起−2.04%，端点明确且与M复算−2.04%相符。"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮canvas有像素变化、底部滑块存在，但拖动探针仅像素变化，未观测到可见窗口实际平移/缩放及与滚轮一致性。"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 悬停03-11、03-27、04-15三态浮窗含四价、昨收、涨跌幅、股/手、MA5/MA20，数值与表一致；主副图同canvas同步。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 03-11阴线真阴、03-27阳线真阳，颜色按收对开、涨跌幅独立判定，与页面规则一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: MA5 9.934/MA20 9.751与M复算一致；成交量单位股，表首日32,894,084股与M复算v一致；主副图同canvas对齐。"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 表32行含表头与合计行，数字千分位；气泡最高10.30/最低9.29仅见正文，未在canvas观测气泡位置与遮挡。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头注明同花顺iFind字段、取数时间2026-12-04、前复权基准与统计不复权口径；M冻结字段可定位且数值相符。"
+          }
+        },
+        "run_id": "kline_extra_K01__r03"
+      },
+      "score": {
+        "query_id": "kline_extra_K01",
+        "run_id": "kline_extra_K01__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          87.1667,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r11",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K01",
+        "rubrics_sha256": "379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML打开，canvas主图渲染77个绘制对象，无报错。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 页头标注前复权基准日2026-10-16；M复算首末日四价与页面一致，区间因子恒3.0401196186。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 页头30个实际交易日；M复算n=30、首尾一致；MA5首日10.31、MA20 11.57与M复算10.312/11.568一致，预热61行。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 摘要13/15/2/2/4，交叉表阳11假阴2平2、阴2假阳2平0；M复算区间与页面逐日表首末日一致，明细自洽。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 结论“阳线13天≠上涨15天，差额=假阳2−假阴2”，并给出交叉表，方向与复算一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 卡片收盘10.07与表末日一致；区间表现−1.18%标注“03-05收盘10.19→04-17收盘10.07”，另列首日收盘起−2.04%，端点明确且与M复算−2.04%相符。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas有像素变化、底部滑块存在，但拖动探针仅像素变化，未观测到可见窗口实际平移/缩放及与滚轮一致性。"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 悬停03-11、03-27、04-15三态浮窗含四价、昨收、涨跌幅、股/手、MA5/MA20，数值与表一致；主副图同canvas同步。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 03-11阴线真阴、03-27阳线真阳，颜色按收对开、涨跌幅独立判定，与页面规则一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: MA5 9.934/MA20 9.751与M复算一致；成交量单位股，表首日32,894,084股与M复算v一致；主副图同canvas对齐。"
+          },
+          "r11": {
+            "rating": "partial",
+            "evidence": "B: 表32行含表头与合计行，数字千分位；气泡最高10.30/最低9.29仅见正文，未在canvas观测气泡位置与遮挡。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头注明同花顺iFind字段、取数时间2026-12-04、前复权基准与统计不复权口径；M冻结字段可定位且数值相符。"
+          }
+        },
+        "run_id": "kline_extra_K01__r03"
+      }
+    },
+    {
+      "label": "D",
+      "judgement": {
+        "query_id": "kline_extra_K01",
+        "rubrics_sha256": "379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML打开，canvas主图渲染58个绘制对象，无失败请求。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 页头标注前复权基准2026-10-16；M复算首末日四价与页面一致，区间因子恒3.0401196186。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 页头30个实际交易日；M复算n=30、首尾一致；MA5首日10.31、MA20 11.57与M复算10.312/11.568一致，预热38行。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 摘要13/15/2/2/4，明细假阳03-09/03-23、假阴04-01/04-14；M复算区间与页面逐日表首末日一致，自洽。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 结论“K线颜色≠上涨天数”，说明阳线13≠真上涨15、假阳2假阴2合计4，与复算一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 卡片收盘10.07与表末日一致；区间涨跌幅−2.04%标注“首收10.28→末收10.07”，与M复算−2.04%相符，端点明确。"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮canvas有像素变化、底部滑块存在，但拖动探针drag_pixels_changed=false，未观测到可见窗口实际平移/缩放。"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 悬停03-11、03-27、04-16三态浮窗含四价、昨收、涨跌幅、股/手、MA5/MA20，数值与表一致；但页面报11次“Cannot read properties of undefined (reading 'l')”运行时错误，交互稳定性受损。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 04-16浮窗显示“平盘”，03-11阴线、03-27阳线，颜色按收对开、涨跌幅独立判定，与页面规则一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: MA5 9.934/MA20 9.751与M复算一致；成交量单位股，表首日32,894,084股与M复算v一致；主副图同canvas对齐。"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 表31行含表头即30交易日，数字千分位；气泡最高10.30/最低9.29仅见正文，未在canvas观测气泡位置与遮挡。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头注明iFinD同花顺字段、取数时间2026-12-04、前复权基准与统计不复权口径；M冻结字段可定位且数值相符。"
+          }
+        },
+        "run_id": "kline_extra_K01__r04"
+      },
+      "score": {
+        "query_id": "kline_extra_K01",
+        "run_id": "kline_extra_K01__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          82.4167,
+          95.25
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r11",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K01",
+        "rubrics_sha256": "379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML打开，canvas主图渲染58个绘制对象，无失败请求。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 页头标注前复权基准2026-10-16；M复算首末日四价与页面一致，区间因子恒3.0401196186。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 页头30个实际交易日；M复算n=30、首尾一致；MA5首日10.31、MA20 11.57与M复算10.312/11.568一致，预热38行。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 摘要13/15/2/2/4，明细假阳03-09/03-23、假阴04-01/04-14；M复算区间与页面逐日表首末日一致，自洽。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 结论“K线颜色≠上涨天数”，说明阳线13≠真上涨15、假阳2假阴2合计4，与复算一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 卡片收盘10.07与表末日一致；区间涨跌幅−2.04%标注“首收10.28→末收10.07”，与M复算−2.04%相符，端点明确。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas有像素变化、底部滑块存在，但拖动探针drag_pixels_changed=false，未观测到可见窗口实际平移/缩放。"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 悬停03-11、03-27、04-16三态浮窗含四价、昨收、涨跌幅、股/手、MA5/MA20，数值与表一致；但页面报11次“Cannot read properties of undefined (reading 'l')”运行时错误，交互稳定性受损。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 04-16浮窗显示“平盘”，03-11阴线、03-27阳线，颜色按收对开、涨跌幅独立判定，与页面规则一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: MA5 9.934/MA20 9.751与M复算一致；成交量单位股，表首日32,894,084股与M复算v一致；主副图同canvas对齐。"
+          },
+          "r11": {
+            "rating": "partial",
+            "evidence": "B: 表31行含表头即30交易日，数字千分位；气泡最高10.30/最低9.29仅见正文，未在canvas观测气泡位置与遮挡。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头注明iFinD同花顺字段、取数时间2026-12-04、前复权基准与统计不复权口径；M冻结字段可定位且数值相符。"
+          }
+        },
+        "run_id": "kline_extra_K01__r04"
+      }
+    },
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_extra_K01",
+        "rubrics_sha256": "379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML离线打开，canvas主图渲染出47个绘制对象，无报错、无失败请求。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 页头标注前复权基准日2026-10-16；M复算首日10.12/10.29/10.12/10.28、末日9.89/10.17/9.82/10.07与页面一致，区间因子恒为3.0401196186故与不复权同值。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 页头称30个实际交易日；M复算窗口n=30、首尾2026-03-06至2026-04-17；MA5首日10.312、MA20 11.568与M复算一致，预热38行。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡片阳线13、真上涨15、假阳2、假阴2、合计4；M复算区间30日与页面逐日表首末日一致，假阳03-09/03-23、假阴04-01/04-14明细自洽。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 页头结论“K线颜色不能直接当作上涨天数”，并说明收=开2天计灰不计阳线但计入真上涨、假阳2假阴2合计4，与13≠15一致。"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 卡片收盘10.07与表末日一致，但区间表现−1.18%以“期初昨收10.19”为端点，而M复算收盘对收盘为−2.04%（10.28→10.07）；端点口径与逐日表首日收盘不一致。"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮canvas有像素变化、底部滑块存在，但拖动探针仅像素变化，未观测到可见K线根数或窗口实际平移/缩放，滑块作用一致性证据不足。"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 悬停03-12、03-30、04-16三态浮窗含四价、昨收、涨跌幅、手数/股数、MA5/MA20，数值与表一致；主副图同步准星由单一canvas实现。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 04-16浮窗显示“平盘 真上涨”，03-12阴线真下跌、03-30阳线真上涨，颜色按收对开、涨跌幅独立判定，与页面规则一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页头MA5 9.934/MA20 9.751与M复算一致；成交量单位股，表首日32,894,084股与M复算v一致；主副图同canvas上下对齐。"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 表31行含表头即30交易日，数字千分位；但气泡最高10.30/最低9.29仅见正文声明，未在canvas观测到气泡位置与是否遮挡K线。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头注明同花顺iFinD字段、取数时间2026-12-04 10:54、前复权基准日与统计不复权口径；M冻结供应商字段可定位且数值相符。"
+          }
+        },
+        "run_id": "kline_extra_K01__r05"
+      },
+      "score": {
+        "query_id": "kline_extra_K01",
+        "run_id": "kline_extra_K01__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          82.0897,
+          94.9231
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r11",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K01",
+        "rubrics_sha256": "379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML离线打开，canvas主图渲染出47个绘制对象，无报错、无失败请求。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 页头标注前复权基准日2026-10-16；M复算首日10.12/10.29/10.12/10.28、末日9.89/10.17/9.82/10.07与页面一致，区间因子恒为3.0401196186故与不复权同值。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 页头称30个实际交易日；M复算窗口n=30、首尾2026-03-06至2026-04-17；MA5首日10.312、MA20 11.568与M复算一致，预热38行。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡片阳线13、真上涨15、假阳2、假阴2、合计4；M复算区间30日与页面逐日表首末日一致，假阳03-09/03-23、假阴04-01/04-14明细自洽。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 页头结论“K线颜色不能直接当作上涨天数”，并说明收=开2天计灰不计阳线但计入真上涨、假阳2假阴2合计4，与13≠15一致。"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 卡片收盘10.07与表末日一致，但区间表现−1.18%以“期初昨收10.19”为端点，而M复算收盘对收盘为−2.04%（10.28→10.07）；端点口径与逐日表首日收盘不一致。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas有像素变化、底部滑块存在，但拖动探针仅像素变化，未观测到可见K线根数或窗口实际平移/缩放，滑块作用一致性证据不足。"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 悬停03-12、03-30、04-16三态浮窗含四价、昨收、涨跌幅、手数/股数、MA5/MA20，数值与表一致；主副图同步准星由单一canvas实现。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 04-16浮窗显示“平盘 真上涨”，03-12阴线真下跌、03-30阳线真上涨，颜色按收对开、涨跌幅独立判定，与页面规则一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页头MA5 9.934/MA20 9.751与M复算一致；成交量单位股，表首日32,894,084股与M复算v一致；主副图同canvas上下对齐。"
+          },
+          "r11": {
+            "rating": "partial",
+            "evidence": "B: 表31行含表头即30交易日，数字千分位；但气泡最高10.30/最低9.29仅见正文声明，未在canvas观测到气泡位置与是否遮挡K线。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头注明同花顺iFinD字段、取数时间2026-12-04 10:54、前复权基准日与统计不复权口径；M冻结供应商字段可定位且数值相符。"
+          }
+        },
+        "run_id": "kline_extra_K01__r05"
+      }
+    }
+  ]
+}

@@ -1,0 +1,624 @@
+{
+  "task_id": "kline_extra_K05",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 24255,
+        "total_tokens": 25986,
+        "completion_tokens": 1731,
+        "prompt_tokens_details": {
+          "cached_tokens": 640,
+          "image_tokens": 0,
+          "text_tokens": 24255
+        },
+        "completion_tokens_details": {
+          "text_tokens": 1731
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 39.118
+    }
+  ],
+  "scores": [
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_extra_K05",
+        "rubrics_sha256": "7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML渲染，canvas主图与日/周按钮出现，无JS错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 116交易日2026-01-05至2026-06-30，抽样OHLCV与独立复算一致，不复权"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 周线25根，末周2026-06-29~06-30标注不完整，周日期取组内最后交易日"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算年化74.9837%，页面74.98%，ddof=1×√250，首日前收12.51一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 最低11.69仅2026-06-30，页面列该日期"
+          },
+          "r06": {
+            "rating": "unknown",
+            "evidence": "B: 日/周切换canvas哈希变化且周线明细表出现，但未观测到周线蜡烛悬停同步"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 悬停显示日期与开高低收（如2026-01-22），滚轮canvas变化，但drag_pixels_changed=false，拖动未观测到范围变化"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 说明含同花顺iFinD来源、元/股与股单位、取数时间、ddof=1×√250与最低价口径"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 顶部74.98%、11.69元及2026-06-30完整显示，900宽无裁切，主图与量柱可见"
+          }
+        },
+        "run_id": "kline_extra_K05__r01"
+      },
+      "score": {
+        "query_id": "kline_extra_K05",
+        "run_id": "kline_extra_K05__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r06",
+          "r07"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r06",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K05",
+        "rubrics_sha256": "7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML渲染，canvas主图与日/周按钮出现，无JS错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 116交易日2026-01-05至2026-06-30，抽样OHLCV与独立复算一致，不复权"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 周线25根，末周2026-06-29~06-30标注不完整，周日期取组内最后交易日"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算年化74.9837%，页面74.98%，ddof=1×√250，首日前收12.51一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 最低11.69仅2026-06-30，页面列该日期"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 日/周切换canvas哈希变化且周线明细表出现，但未观测到周线蜡烛悬停同步"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与开高低收（如2026-01-22），滚轮canvas变化，但drag_pixels_changed=false，拖动未观测到范围变化"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 说明含同花顺iFinD来源、元/股与股单位、取数时间、ddof=1×√250与最低价口径"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 顶部74.98%、11.69元及2026-06-30完整显示，900宽无裁切，主图与量柱可见"
+          }
+        },
+        "run_id": "kline_extra_K05__r01"
+      }
+    },
+    {
+      "label": "E",
+      "judgement": {
+        "query_id": "kline_extra_K05",
+        "rubrics_sha256": "7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML渲染，canvas主图与日/周按钮出现，无JS错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 116交易日2026-01-05至2026-06-30，抽样OHLCV与独立复算一致，不复权"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 周线25根，末周2026-06-29~06-30标注不完整，周日期取组内最后交易日"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算年化74.9837%，页面74.98%，ddof=1×√250，首日前收12.51一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 最低11.69仅2026-06-30，页面列该日期"
+          },
+          "r06": {
+            "rating": "unknown",
+            "evidence": "B: 日/周切换canvas哈希变化，但hover_observed为空，未观测到周线悬浮/明细同步"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与开高低收（如2026-01-22），滚轮与拖动像素均变化，但拖动未证明时间范围实际移动"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 说明含同花顺iFinD来源、元/股与股单位、取数时间、ddof=1×√250与最低价口径"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 顶部74.98%、11.69元及2026-06-30完整显示，900宽无裁切，主图与量柱可见"
+          }
+        },
+        "run_id": "kline_extra_K05__r02"
+      },
+      "score": {
+        "query_id": "kline_extra_K05",
+        "run_id": "kline_extra_K05__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          85.75,
+          95.25
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r06"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r06",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K05",
+        "rubrics_sha256": "7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML渲染，canvas主图与日/周按钮出现，无JS错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 116交易日2026-01-05至2026-06-30，抽样OHLCV与独立复算一致，不复权"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 周线25根，末周2026-06-29~06-30标注不完整，周日期取组内最后交易日"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算年化74.9837%，页面74.98%，ddof=1×√250，首日前收12.51一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 最低11.69仅2026-06-30，页面列该日期"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 日/周切换canvas哈希变化，但hover_observed为空，未观测到周线悬浮/明细同步"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与开高低收（如2026-01-22），滚轮与拖动像素均变化，但拖动未证明时间范围实际移动"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 说明含同花顺iFinD来源、元/股与股单位、取数时间、ddof=1×√250与最低价口径"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 顶部74.98%、11.69元及2026-06-30完整显示，900宽无裁切，主图与量柱可见"
+          }
+        },
+        "run_id": "kline_extra_K05__r02"
+      }
+    },
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_extra_K05",
+        "rubrics_sha256": "7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可渲染，canvas主图与日/周按钮均出现，无JS错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 116个交易日2026-01-05至2026-06-30，抽样首/中/末日OHLCV与独立复算一致，不复权"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 周线25根，末周2026-06-29~06-30标注不完整，周日期取组内最后交易日；D/M聚合口径一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算ddof=1年化74.9837%，页面74.98%，首日前收2025-12-31=12.51一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 区间最低11.69仅2026-06-30，页面列该日期"
+          },
+          "r06": {
+            "rating": "unknown",
+            "evidence": "B: 日/周按钮切换canvas哈希变化，但hover_observed为空，未观测到周线悬浮/明细同步"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮canvas变化、拖动像素变化，但hover_observed为空，未观测到悬停日期与开高低收提示"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 说明含同花顺iFinD来源、元/股与股单位、取数时间2026-12-04、ddof=1×√250及最低价口径"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 顶部74.98%、11.69元及2026-06-30完整显示，900宽无裁切，主图与量柱可见"
+          }
+        },
+        "run_id": "kline_extra_K05__r03"
+      },
+      "score": {
+        "query_id": "kline_extra_K05",
+        "run_id": "kline_extra_K05__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r06",
+          "r07"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r06",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K05",
+        "rubrics_sha256": "7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可渲染，canvas主图与日/周按钮均出现，无JS错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 116个交易日2026-01-05至2026-06-30，抽样首/中/末日OHLCV与独立复算一致，不复权"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 周线25根，末周2026-06-29~06-30标注不完整，周日期取组内最后交易日；D/M聚合口径一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算ddof=1年化74.9837%，页面74.98%，首日前收2025-12-31=12.51一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 区间最低11.69仅2026-06-30，页面列该日期"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 日/周按钮切换canvas哈希变化，但hover_observed为空，未观测到周线悬浮/明细同步"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、拖动像素变化，但hover_observed为空，未观测到悬停日期与开高低收提示"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 说明含同花顺iFinD来源、元/股与股单位、取数时间2026-12-04、ddof=1×√250及最低价口径"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 顶部74.98%、11.69元及2026-06-30完整显示，900宽无裁切，主图与量柱可见"
+          }
+        },
+        "run_id": "kline_extra_K05__r03"
+      }
+    },
+    {
+      "label": "D",
+      "judgement": {
+        "query_id": "kline_extra_K05",
+        "rubrics_sha256": "7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML渲染，canvas主图与日/周按钮出现，无JS错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 116交易日2026-01-05至2026-06-30，抽样OHLCV与独立复算一致，不复权"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 周线25根，末周2026-06-29~06-30标注不完整，周日期取组内最后交易日"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算年化74.9837%，页面74.98%，ddof=1×√250，首日前收12.51一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 最低11.69仅2026-06-30，页面列该日期"
+          },
+          "r06": {
+            "rating": "unknown",
+            "evidence": "B: 日/周切换canvas哈希变化且周线明细表出现，但未观测到周线蜡烛悬停同步"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 悬停显示日期与开高低收（如2026-01-22），滚轮canvas变化，但drag_pixels_changed=false，拖动未观测到范围变化"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 说明含同花顺iFinD来源、元/股与股单位、取数时间、ddof=1×√250与最低价口径"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 顶部74.98%、11.69元及2026-06-30完整显示，900宽无裁切，主图与量柱可见"
+          }
+        },
+        "run_id": "kline_extra_K05__r04"
+      },
+      "score": {
+        "query_id": "kline_extra_K05",
+        "run_id": "kline_extra_K05__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r06",
+          "r07"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r06",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K05",
+        "rubrics_sha256": "7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML渲染，canvas主图与日/周按钮出现，无JS错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 116交易日2026-01-05至2026-06-30，抽样OHLCV与独立复算一致，不复权"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 周线25根，末周2026-06-29~06-30标注不完整，周日期取组内最后交易日"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算年化74.9837%，页面74.98%，ddof=1×√250，首日前收12.51一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 最低11.69仅2026-06-30，页面列该日期"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 日/周切换canvas哈希变化且周线明细表出现，但未观测到周线蜡烛悬停同步"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与开高低收（如2026-01-22），滚轮canvas变化，但drag_pixels_changed=false，拖动未观测到范围变化"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 说明含同花顺iFinD来源、元/股与股单位、取数时间、ddof=1×√250与最低价口径"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 顶部74.98%、11.69元及2026-06-30完整显示，900宽无裁切，主图与量柱可见"
+          }
+        },
+        "run_id": "kline_extra_K05__r04"
+      }
+    },
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_extra_K05",
+        "rubrics_sha256": "7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML渲染，canvas主图与日/周按钮出现，无JS错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 116交易日2026-01-05至2026-06-30，抽样OHLCV与独立复算一致，不复权"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 周线25根，末周2026-06-29~06-30标注不完整，周日期取组内最后交易日"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算年化74.9837%，页面74.98%，ddof=1×√250，首日前收12.51一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 最低11.69仅2026-06-30，页面列该日期"
+          },
+          "r06": {
+            "rating": "unknown",
+            "evidence": "B: 日/周切换canvas哈希变化，但hover_observed为空，未观测到周线悬浮/明细同步"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与开高低收（如2026-01-22），滚轮与拖动像素均变化，但拖动未证明时间范围实际移动"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 说明含同花顺iFinD来源、元/股与股单位、取数时间、ddof=1×√250与最低价口径"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 顶部74.98%、11.69元及2026-06-30完整显示，900宽无裁切，主图与量柱可见"
+          }
+        },
+        "run_id": "kline_extra_K05__r05"
+      },
+      "score": {
+        "query_id": "kline_extra_K05",
+        "run_id": "kline_extra_K05__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          85.75,
+          95.25
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r06"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r06",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K05",
+        "rubrics_sha256": "7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML渲染，canvas主图与日/周按钮出现，无JS错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 116交易日2026-01-05至2026-06-30，抽样OHLCV与独立复算一致，不复权"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 周线25根，末周2026-06-29~06-30标注不完整，周日期取组内最后交易日"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算年化74.9837%，页面74.98%，ddof=1×√250，首日前收12.51一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 最低11.69仅2026-06-30，页面列该日期"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 日/周切换canvas哈希变化，但hover_observed为空，未观测到周线悬浮/明细同步"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与开高低收（如2026-01-22），滚轮与拖动像素均变化，但拖动未证明时间范围实际移动"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 说明含同花顺iFinD来源、元/股与股单位、取数时间、ddof=1×√250与最低价口径"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 顶部74.98%、11.69元及2026-06-30完整显示，900宽无裁切，主图与量柱可见"
+          }
+        },
+        "run_id": "kline_extra_K05__r05"
+      }
+    }
+  ]
+}

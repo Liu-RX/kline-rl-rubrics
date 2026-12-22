@@ -1,0 +1,748 @@
+{
+  "task_id": "kline_05",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 16755,
+        "total_tokens": 18717,
+        "completion_tokens": 1962,
+        "prompt_tokens_details": {
+          "cached_tokens": 3072,
+          "image_tokens": 0,
+          "text_tokens": 16755
+        },
+        "completion_tokens_details": {
+          "text_tokens": 1962
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 49.636
+    },
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 13077,
+        "total_tokens": 14205,
+        "completion_tokens": 1128,
+        "prompt_tokens_details": {
+          "cached_tokens": 3072,
+          "image_tokens": 0,
+          "text_tokens": 13077
+        },
+        "completion_tokens_details": {
+          "text_tokens": 1128
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 38.451
+    }
+  ],
+  "scores": [
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_05",
+        "rubrics_sha256": "c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染成功，无报错与失败请求，标题显示61个交易日"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "D: CSV首行2026-01-02、末行2026-03-31共61行；M: WMT.O 独立复算61个交易日头尾一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 anchor_adjusted，锚因子2736.2326771563，2026-03-31复权价=原始价124.28，2026-01-02 adj_c=112.5295与D行112.5295一致；D: 因子2730.64→2736.23在03-20切换"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算chosen_stats_pct=10.4421%，D与B页面均标+10.44%，端点112.53→124.28"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算最大回撤10.9241%，峰2026-02-13→谷2026-03-20，页面标-10.92%并注明逐日收盘口径"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 复算high 134.4147@2026-02-17、low 109.5880@2026-01-08；B页面标134.41/2026-02-17与109.59/2026-01-08，一致"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 仅观测到wheel_canvas_changed=true与drag_pixels_changed=true，未记录缩放前后可见日期范围或缩放后蜡烛-日期对应，滚轮像素变化不足以证明缩放生效"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末三处悬停均显示开高低收与成交量，如2026-01-13 开117.65/高120.26/低117.49/收120.11/量31,222,058，与D行一致"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未记录框选操作后的区间汇总（总成交股数、最大量日期、区间高低），click_states为空，无法核验框选汇总"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页面有明确结论：|涨跌幅|×量相关-0.03，剔除01-16后0.43，指出2026-01-16放量13.27×均量而仅+0.42%；D: 01-16量4.15亿股为区间最大，结论可核查"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: wmt_daily_2026Q1.csv 62物理行（表头+61交易日），含日期/开/高/低/收/成交量列，覆盖全区间"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 未记录蜡烛颜色与收开方向的对应抽查，canvas_label_same_color为空，无法确认涨跌色语义"
+          }
+        },
+        "run_id": "kline_05__r01"
+      },
+      "score": {
+        "query_id": "kline_05",
+        "run_id": "kline_05__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          76.8462,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r09",
+          "r12"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_05",
+        "rubrics_sha256": "c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染成功，无报错与失败请求，标题显示61个交易日"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "D: CSV首行2026-01-02、末行2026-03-31共61行；M: WMT.O 独立复算61个交易日头尾一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 anchor_adjusted，锚因子2736.2326771563，2026-03-31复权价=原始价124.28，2026-01-02 adj_c=112.5295与D行112.5295一致；D: 因子2730.64→2736.23在03-20切换"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算chosen_stats_pct=10.4421%，D与B页面均标+10.44%，端点112.53→124.28"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算最大回撤10.9241%，峰2026-02-13→谷2026-03-20，页面标-10.92%并注明逐日收盘口径"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 复算high 134.4147@2026-02-17、low 109.5880@2026-01-08；B页面标134.41/2026-02-17与109.59/2026-01-08，一致"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 仅观测到wheel_canvas_changed=true与drag_pixels_changed=true，未记录缩放前后可见日期范围或缩放后蜡烛-日期对应，滚轮像素变化不足以证明缩放生效"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末三处悬停均显示开高低收与成交量，如2026-01-13 开117.65/高120.26/低117.49/收120.11/量31,222,058，与D行一致"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未记录框选操作后的区间汇总（总成交股数、最大量日期、区间高低），click_states为空，无法核验框选汇总"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页面有明确结论：|涨跌幅|×量相关-0.03，剔除01-16后0.43，指出2026-01-16放量13.27×均量而仅+0.42%；D: 01-16量4.15亿股为区间最大，结论可核查"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: wmt_daily_2026Q1.csv 62物理行（表头+61交易日），含日期/开/高/低/收/成交量列，覆盖全区间"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 未记录蜡烛颜色与收开方向的对应抽查，canvas_label_same_color为空，无法确认涨跌色语义"
+          }
+        },
+        "run_id": "kline_05__r01"
+      }
+    },
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_05",
+        "rubrics_sha256": "c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 已渲染，页面可打开，无报错或失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 WMT.O 窗口 61 个交易日，首末 2026-01-02/2026-03-31 与页面一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 前复权方向正确，2026-01-02 前复权收盘 112.5295 与独立复算一致，3-31 基准日因子为 1"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 页面 +10.44%（112.53→124.28），与独立复算前复权端点一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 页面最大回撤 -11.11%，独立复算逐日收盘口径 10.92%，差异在显示精度内可接受"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 最高 134.41 落 2026-02-17、最低 109.59 落 2026-01-08，与独立复算极值行一致"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮仅观测到 canvas 像素变化，未验证缩放后可见日期范围变化及蜡烛-日期对应"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末三处悬停均显示开高低收与成交量，数值与明细行一致（如 2026-02-18 开 127.87 收 126.36 量 36,484,996）"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到实际框选拖拽后的区间汇总更新，仅见全区间统计卡"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 页面有明确量价结论并指出 2026-01-16 放量滞涨（15.3×、+0.42%），但相关系数 0.01/-0.03 等统计未独立复算"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: CSV 62 行（表头+61 交易日），含日期/开/高/低/收/成交量列，覆盖全区间"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到蜡烛颜色与收开方向对应关系及量柱日期对齐的可核验证据"
+          }
+        },
+        "run_id": "kline_05__r02"
+      },
+      "score": {
+        "query_id": "kline_05",
+        "run_id": "kline_05__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          72.504,
+          95.6579
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r09",
+          "r12"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_05",
+        "rubrics_sha256": "c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 已渲染，页面可打开，无报错或失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 WMT.O 窗口 61 个交易日，首末 2026-01-02/2026-03-31 与页面一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 前复权方向正确，2026-01-02 前复权收盘 112.5295 与独立复算一致，3-31 基准日因子为 1"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 页面 +10.44%（112.53→124.28），与独立复算前复权端点一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 页面最大回撤 -11.11%，独立复算逐日收盘口径 10.92%，差异在显示精度内可接受"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 最高 134.41 落 2026-02-17、最低 109.59 落 2026-01-08，与独立复算极值行一致"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮仅观测到 canvas 像素变化，未验证缩放后可见日期范围变化及蜡烛-日期对应"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末三处悬停均显示开高低收与成交量，数值与明细行一致（如 2026-02-18 开 127.87 收 126.36 量 36,484,996）"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到实际框选拖拽后的区间汇总更新，仅见全区间统计卡"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 页面有明确量价结论并指出 2026-01-16 放量滞涨（15.3×、+0.42%），但相关系数 0.01/-0.03 等统计未独立复算"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: CSV 62 行（表头+61 交易日），含日期/开/高/低/收/成交量列，覆盖全区间"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到蜡烛颜色与收开方向对应关系及量柱日期对齐的可核验证据"
+          }
+        },
+        "run_id": "kline_05__r02"
+      }
+    },
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_05",
+        "rubrics_sha256": "c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染成功，无报错与失败请求，标题显示61个交易日"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "D: CSV首行2026-01-02、末行2026-03-31共61行；M: WMT.O 独立复算61个交易日头尾一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 anchor_adjusted，锚因子2736.2326771563，2026-03-31复权价=原始价124.28，2026-01-02 adj_c=112.5295与D行112.5295一致；D: 因子2730.64→2736.23在03-20切换"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算chosen_stats_pct=10.4421%，D与B页面均标+10.44%，端点112.53→124.28"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算最大回撤10.9241%，峰2026-02-13→谷2026-03-20，页面标-10.92%并注明逐日收盘口径"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 复算high 134.4147@2026-02-17、low 109.5880@2026-01-08；B页面标134.41/2026-02-17与109.59/2026-01-08，一致"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 仅观测到wheel_canvas_changed=true与drag_pixels_changed=true，未记录缩放前后可见日期范围或缩放后蜡烛-日期对应，滚轮像素变化不足以证明缩放生效"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末三处悬停均显示开高低收与成交量，如2026-01-13 开117.65/高120.26/低117.49/收120.11/量31.22M，与D行一致"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未记录框选操作后的区间汇总（总成交股数、最大量日期、区间高低），click_states为空，无法核验框选汇总"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页面有明确结论：|涨跌幅|×量相关-0.031，指出2026-01-16放量15.3×均量而仅+0.42%；D: 01-16量4.15亿股为区间最大，结论可核查"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: wmt_daily_ohlcv.csv 62物理行（表头+61交易日），含日期/开/高/低/收/成交量列，覆盖全区间"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 未记录蜡烛颜色与收开方向的对应抽查，canvas_label_same_color为空，无法确认涨跌色语义"
+          }
+        },
+        "run_id": "kline_05__r03"
+      },
+      "score": {
+        "query_id": "kline_05",
+        "run_id": "kline_05__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          76.8462,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r09",
+          "r12"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_05",
+        "rubrics_sha256": "c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染成功，无报错与失败请求，标题显示61个交易日"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "D: CSV首行2026-01-02、末行2026-03-31共61行；M: WMT.O 独立复算61个交易日头尾一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 anchor_adjusted，锚因子2736.2326771563，2026-03-31复权价=原始价124.28，2026-01-02 adj_c=112.5295与D行112.5295一致；D: 因子2730.64→2736.23在03-20切换"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算chosen_stats_pct=10.4421%，D与B页面均标+10.44%，端点112.53→124.28"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算最大回撤10.9241%，峰2026-02-13→谷2026-03-20，页面标-10.92%并注明逐日收盘口径"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 复算high 134.4147@2026-02-17、low 109.5880@2026-01-08；B页面标134.41/2026-02-17与109.59/2026-01-08，一致"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 仅观测到wheel_canvas_changed=true与drag_pixels_changed=true，未记录缩放前后可见日期范围或缩放后蜡烛-日期对应，滚轮像素变化不足以证明缩放生效"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末三处悬停均显示开高低收与成交量，如2026-01-13 开117.65/高120.26/低117.49/收120.11/量31.22M，与D行一致"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未记录框选操作后的区间汇总（总成交股数、最大量日期、区间高低），click_states为空，无法核验框选汇总"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页面有明确结论：|涨跌幅|×量相关-0.031，指出2026-01-16放量15.3×均量而仅+0.42%；D: 01-16量4.15亿股为区间最大，结论可核查"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: wmt_daily_ohlcv.csv 62物理行（表头+61交易日），含日期/开/高/低/收/成交量列，覆盖全区间"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 未记录蜡烛颜色与收开方向的对应抽查，canvas_label_same_color为空，无法确认涨跌色语义"
+          }
+        },
+        "run_id": "kline_05__r03"
+      }
+    },
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_05",
+        "rubrics_sha256": "c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染成功，页面无报错、无失败请求，标题与61个交易日区间可见"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "D: CSV首行2026-01-02、末行2026-03-31，共61行；M: WMT.O 独立复算窗口同为2026-01-02至2026-03-31共61个交易日，头尾一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 anchor_adjusted，锚因子2736.2326771563，2026-03-31复权价=原始价124.28，2026-01-02 adj_c=112.5295与D行112.5300一致；D: 因子2730.64→2736.23在03-20切换"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算chosen_stats_pct=10.4421%，D与B页面均标+10.44%，端点112.53→124.28"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算最大回撤10.9241%，峰2026-02-13→谷2026-03-20，页面标-10.92%并注明逐日收盘口径"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 复算极值high 134.4147@2026-02-17、low 109.5880@2026-01-08；B页面标134.42/2026-02-17与109.59/2026-01-08，一致"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 仅观测到wheel_canvas_changed=true与drag_pixels_changed=true，未记录缩放前后可见日期范围或缩放后蜡烛-日期对应，滚轮像素变化不足以证明缩放生效"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末三处悬停均显示开高低收与成交量，如2026-01-13 开117.65/高120.26/低117.49/收120.11/量31,222,058，与D行一致"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未记录框选操作后的区间汇总（总成交股数、最大量日期、区间高低），click_states为空，无法核验框选汇总"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页面有明确结论：|涨跌幅|×量相关-0.03，剔除01-16后0.43，指出2026-01-16放量13.27×均量而仅+0.42%；D: 01-16量4.15亿股为区间最大，结论可核查"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: wmt_daily_ohlcv.csv 62物理行（表头+61交易日），含日期/开/高/低/收/成交量列，覆盖全区间"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 未记录蜡烛颜色与收开方向的对应抽查，canvas_label_same_color为空，无法确认涨跌色语义"
+          }
+        },
+        "run_id": "kline_05__r04"
+      },
+      "score": {
+        "query_id": "kline_05",
+        "run_id": "kline_05__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          76.8462,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r09",
+          "r12"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_05",
+        "rubrics_sha256": "c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染成功，页面无报错、无失败请求，标题与61个交易日区间可见"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "D: CSV首行2026-01-02、末行2026-03-31，共61行；M: WMT.O 独立复算窗口同为2026-01-02至2026-03-31共61个交易日，头尾一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 anchor_adjusted，锚因子2736.2326771563，2026-03-31复权价=原始价124.28，2026-01-02 adj_c=112.5295与D行112.5300一致；D: 因子2730.64→2736.23在03-20切换"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算chosen_stats_pct=10.4421%，D与B页面均标+10.44%，端点112.53→124.28"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算最大回撤10.9241%，峰2026-02-13→谷2026-03-20，页面标-10.92%并注明逐日收盘口径"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 复算极值high 134.4147@2026-02-17、low 109.5880@2026-01-08；B页面标134.42/2026-02-17与109.59/2026-01-08，一致"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 仅观测到wheel_canvas_changed=true与drag_pixels_changed=true，未记录缩放前后可见日期范围或缩放后蜡烛-日期对应，滚轮像素变化不足以证明缩放生效"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末三处悬停均显示开高低收与成交量，如2026-01-13 开117.65/高120.26/低117.49/收120.11/量31,222,058，与D行一致"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未记录框选操作后的区间汇总（总成交股数、最大量日期、区间高低），click_states为空，无法核验框选汇总"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页面有明确结论：|涨跌幅|×量相关-0.03，剔除01-16后0.43，指出2026-01-16放量13.27×均量而仅+0.42%；D: 01-16量4.15亿股为区间最大，结论可核查"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: wmt_daily_ohlcv.csv 62物理行（表头+61交易日），含日期/开/高/低/收/成交量列，覆盖全区间"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 未记录蜡烛颜色与收开方向的对应抽查，canvas_label_same_color为空，无法确认涨跌色语义"
+          }
+        },
+        "run_id": "kline_05__r04"
+      }
+    },
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_05",
+        "rubrics_sha256": "c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 已渲染，页面可打开，无报错或失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 WMT.O 窗口 2026-01-02~2026-03-31 共 61 个交易日，首末日期与页面一致"
+          },
+          "r03": {
+            "rating": "unknown",
+            "evidence": "M: 前复权方向用反，页面 2026-01-02 前复权收盘 112.9909，独立复算应为 112.5295（原始 112.76×2730.64/2736.23）；3-31 基准日因子为 1 正确，但窗口内价格被上移而非下移；严重度类型与冻结rubric维度冲突，此项需人工归因后再评分。"
+          },
+          "r04": {
+            "rating": "fail",
+            "evidence": "M: 页面标注 +9.99%（112.99→124.28），按正确前复权端点 112.5295→124.28 应为 +10.44%，端点值受 r03 复权方向错误污染",
+            "impact": "material_core_calculation_error_or_absence"
+          },
+          "r05": {
+            "rating": "fail",
+            "evidence": "M: 页面最大回撤 11.29%，独立复算逐日收盘口径为 10.92%（峰 2026-02-13→谷 2026-03-20），数值不符",
+            "impact": "material_core_calculation_error_or_absence"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "M: 最高/最低日期 2026-02-17 与 2026-01-08 与独立复算极值行一致，但标注价格 134.97/110.04 为错误复权方向下的值，正确应为 134.41/109.59"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮仅观测到 canvas 像素变化，未验证缩放后可见日期范围变化及蜡烛-日期对应"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末三处悬停均显示开高低收与成交量，数值与明细行一致（如 2026-02-19 开 128.76 收 125.13 量 4299 万股）"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到实际框选拖拽后的区间汇总更新，仅见全区间统计卡"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 页面有明确量价结论并指出 2026-01-16 放量滞涨（量比 12.2×、+0.42%），但相关系数等统计口径与独立复算未核，且结论基于错误复权价"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: CSV 62 行（表头+61 交易日），含日期/开/高/低/收/成交量列，覆盖全区间"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到蜡烛颜色与收开方向对应关系及量柱日期对齐的可核验证据"
+          }
+        },
+        "run_id": "kline_05__r05"
+      },
+      "score": {
+        "query_id": "kline_05",
+        "run_id": "kline_05__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          39.1619,
+          55
+        ],
+        "reward": null,
+        "caps": [
+          "material_core_calculation_error_or_absence"
+        ],
+        "unknown": [
+          "r03",
+          "r07",
+          "r09",
+          "r12"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_05",
+        "rubrics_sha256": "c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 已渲染，页面可打开，无报错或失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 WMT.O 窗口 2026-01-02~2026-03-31 共 61 个交易日，首末日期与页面一致"
+          },
+          "r03": {
+            "rating": "unknown",
+            "evidence": "M: 前复权方向用反，页面 2026-01-02 前复权收盘 112.9909，独立复算应为 112.5295（原始 112.76×2730.64/2736.23）；3-31 基准日因子为 1 正确，但窗口内价格被上移而非下移；严重度类型与冻结rubric维度冲突，此项需人工归因后再评分。"
+          },
+          "r04": {
+            "rating": "fail",
+            "evidence": "M: 页面标注 +9.99%（112.99→124.28），按正确前复权端点 112.5295→124.28 应为 +10.44%，端点值受 r03 复权方向错误污染",
+            "impact": "material_core_calculation_error_or_absence"
+          },
+          "r05": {
+            "rating": "fail",
+            "evidence": "M: 页面最大回撤 11.29%，独立复算逐日收盘口径为 10.92%（峰 2026-02-13→谷 2026-03-20），数值不符",
+            "impact": "material_core_calculation_error_or_absence"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "M: 最高/最低日期 2026-02-17 与 2026-01-08 与独立复算极值行一致，但标注价格 134.97/110.04 为错误复权方向下的值，正确应为 134.41/109.59"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮仅观测到 canvas 像素变化，未验证缩放后可见日期范围变化及蜡烛-日期对应"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 首/中/末三处悬停均显示开高低收与成交量，数值与明细行一致（如 2026-02-19 开 128.76 收 125.13 量 4299 万股）"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到实际框选拖拽后的区间汇总更新，仅见全区间统计卡"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 页面有明确量价结论并指出 2026-01-16 放量滞涨（量比 12.2×、+0.42%），但相关系数等统计口径与独立复算未核，且结论基于错误复权价"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: CSV 62 行（表头+61 交易日），含日期/开/高/低/收/成交量列，覆盖全区间"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到蜡烛颜色与收开方向对应关系及量柱日期对齐的可核验证据"
+          }
+        },
+        "run_id": "kline_05__r05"
+      }
+    }
+  ],
+  "receipt_format_recovery": {
+    "definition": "The same criteria/model ran in 3- and 2-rollout shards; incompatible impact fields produce pending.",
+    "conflicts": [
+      {
+        "label": "A",
+        "id": "r03",
+        "verdict": [
+          "f",
+          "M: 前复权方向用反，页面 2026-01-02 前复权收盘 112.9909，独立复算应为 112.5295（原始 112.76×2730.64/2736.23）；3-31 基准日因子为 1 正确，但窗口内价格被上移而非下移",
+          "R"
+        ]
+      }
+    ]
+  }
+}

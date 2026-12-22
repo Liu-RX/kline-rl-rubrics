@@ -1,0 +1,731 @@
+{
+  "task_id": "kline_01",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 23303,
+        "total_tokens": 25727,
+        "completion_tokens": 2424,
+        "prompt_tokens_details": {
+          "cached_tokens": 640,
+          "image_tokens": 0,
+          "text_tokens": 23303
+        },
+        "completion_tokens_details": {
+          "text_tokens": 2424
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 23.001
+    }
+  ],
+  "scores": [
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_01",
+        "rubrics_sha256": "07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，控件与标题可见，无报错或失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源窗口 2026-07-01~2026-09-30 共 64 行，明细 64 行且首末一致；D 明细日期与源一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 以 292.7847432851 为基准复算 07-01 前复权 293.1871/296.3344/288.9458/294.1263 与明细一致；08-10 因子跳变对应除息，无拆股"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 333.02/294.1263294-1=13.2235%，页面 +13.22% 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算最大回撤 11.0472%，峰 2026-07-28、谷 2026-08-12，页面 -11.05% 与峰谷日一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 页面有专门对照说明，指出涨跌幅只取首末两点、回撤为路径依赖，并给出 07-28→08-12 段与 +2.76% 谷底相对期初"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 三处悬浮均显示日期、开高低收、成交量，数值与明细行一致（如 07-13 收 317.04、量 43,257,804）"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 有放大/缩小/复位按钮且滚轮画布变化，但未观测到缩放后可见日期范围收窄/放宽及缩放后悬浮定位，仅像素变化不足以证明"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 页面图例称 ▲▼ 标注区间最高/最低，但未观测到标记实际落在 09-22 与 07-01 蜡烛上"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 区间统计面板在默认视图可见，+13.22% 与 -11.05% 完整可读，窄视口无裁切"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: 明细 64 行含日期与开高低收成交量，首/中/末行与图价一致，可复算两项统计"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页面注明同花顺 iFinD date_sequence、前复权公式、基准日 2026-09-30 及 08-10 除息"
+          }
+        },
+        "run_id": "kline_01__r01"
+      },
+      "score": {
+        "query_id": "kline_01",
+        "run_id": "kline_01__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          85.5,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08",
+          "r09"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_01",
+        "rubrics_sha256": "07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，控件与标题可见，无报错或失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源窗口 2026-07-01~2026-09-30 共 64 行，明细 64 行且首末一致；D 明细日期与源一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 以 292.7847432851 为基准复算 07-01 前复权 293.1871/296.3344/288.9458/294.1263 与明细一致；08-10 因子跳变对应除息，无拆股"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 333.02/294.1263294-1=13.2235%，页面 +13.22% 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算最大回撤 11.0472%，峰 2026-07-28、谷 2026-08-12，页面 -11.05% 与峰谷日一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 页面有专门对照说明，指出涨跌幅只取首末两点、回撤为路径依赖，并给出 07-28→08-12 段与 +2.76% 谷底相对期初"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 三处悬浮均显示日期、开高低收、成交量，数值与明细行一致（如 07-13 收 317.04、量 43,257,804）"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 有放大/缩小/复位按钮且滚轮画布变化，但未观测到缩放后可见日期范围收窄/放宽及缩放后悬浮定位，仅像素变化不足以证明"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 页面图例称 ▲▼ 标注区间最高/最低，但未观测到标记实际落在 09-22 与 07-01 蜡烛上"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 区间统计面板在默认视图可见，+13.22% 与 -11.05% 完整可读，窄视口无裁切"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: 明细 64 行含日期与开高低收成交量，首/中/末行与图价一致，可复算两项统计"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页面注明同花顺 iFinD date_sequence、前复权公式、基准日 2026-09-30 及 08-10 除息"
+          }
+        },
+        "run_id": "kline_01__r01"
+      }
+    },
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_01",
+        "rubrics_sha256": "07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，控件与标题可见，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源 64 行窗口一致；D 明细 64 行首末一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 07-01 前复权 293.1871/296.3344/288.9458/294.1263 与明细一致，基准因子一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 13.2235%，页面 +13.22% 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 11.0472%，峰 07-28、谷 08-12，页面 -11.05% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 页面有「为什么两者完全不是一回事」说明，指出涨跌幅两点、回撤路径，与数值一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 三处悬浮显示日期、开高低收、成交量，数值与明细一致（如 09-25 收 341.07、量 30,002,507）"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 有重置/放大/缩小按钮且滚轮画布变化，但未观测到缩放后可见范围变化及缩放后悬浮定位"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 页面称区间最高/最低蜡烛已标出，但未观测到标记实际落在 09-22 与 07-01"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 统计面板默认可见，+13.22% 与 -11.05% 完整可读，窄视口无裁切"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: 明细 64 行含日期与开高低收成交量，抽样行与图价一致，可复算统计"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 注明同花顺 iFinD、前复权公式、基准日 2026-09-30 与 08-10 除息"
+          }
+        },
+        "run_id": "kline_01__r02"
+      },
+      "score": {
+        "query_id": "kline_01",
+        "run_id": "kline_01__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          85.5,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08",
+          "r09"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_01",
+        "rubrics_sha256": "07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，控件与标题可见，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源 64 行窗口一致；D 明细 64 行首末一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 07-01 前复权 293.1871/296.3344/288.9458/294.1263 与明细一致，基准因子一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 13.2235%，页面 +13.22% 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 11.0472%，峰 07-28、谷 08-12，页面 -11.05% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 页面有「为什么两者完全不是一回事」说明，指出涨跌幅两点、回撤路径，与数值一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 三处悬浮显示日期、开高低收、成交量，数值与明细一致（如 09-25 收 341.07、量 30,002,507）"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 有重置/放大/缩小按钮且滚轮画布变化，但未观测到缩放后可见范围变化及缩放后悬浮定位"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 页面称区间最高/最低蜡烛已标出，但未观测到标记实际落在 09-22 与 07-01"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 统计面板默认可见，+13.22% 与 -11.05% 完整可读，窄视口无裁切"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: 明细 64 行含日期与开高低收成交量，抽样行与图价一致，可复算统计"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 注明同花顺 iFinD、前复权公式、基准日 2026-09-30 与 08-10 除息"
+          }
+        },
+        "run_id": "kline_01__r02"
+      }
+    },
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_01",
+        "rubrics_sha256": "07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，控件与标题可见，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源 64 行窗口一致；D 明细 64 行首末 2026-07-01/2026-09-30"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 07-01 前复权 293.1871/296.3344/288.9458/294.1263 与明细一致，基准因子 292.7847432851"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 13.2235%，页面 +13.22% 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 11.0472%，峰 07-28、谷 08-12，页面 -11.05% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 页面有「为什么终点涨跌幅≠最深回撤」对照说明，与 +13.22%/-11.05% 及峰谷日一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 三处悬浮显示日期、开高低收、成交量，数值与明细一致（如 08-19 收 316.83、量 50,505,646）"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 有区间按钮与放大/缩小/复位，滚轮画布变化，但未观测到缩放后可见范围变化及缩放后悬浮定位"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 页面称黄/蓝虚线标签标出最高最低蜡烛，但未观测到标记实际位置"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 统计面板默认可见，+13.22% 与 -11.05% 完整可读，窄视口无裁切"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: 明细 64 行含日期与开高低收成交量，抽样行与图价一致，可复算统计"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 注明同花顺 iFinD、前复权公式、基准日 2026-09-30 与 08-10 除息"
+          }
+        },
+        "run_id": "kline_01__r03"
+      },
+      "score": {
+        "query_id": "kline_01",
+        "run_id": "kline_01__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          85.5,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08",
+          "r09"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_01",
+        "rubrics_sha256": "07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，控件与标题可见，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源 64 行窗口一致；D 明细 64 行首末 2026-07-01/2026-09-30"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 07-01 前复权 293.1871/296.3344/288.9458/294.1263 与明细一致，基准因子 292.7847432851"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 13.2235%，页面 +13.22% 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 11.0472%，峰 07-28、谷 08-12，页面 -11.05% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 页面有「为什么终点涨跌幅≠最深回撤」对照说明，与 +13.22%/-11.05% 及峰谷日一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 三处悬浮显示日期、开高低收、成交量，数值与明细一致（如 08-19 收 316.83、量 50,505,646）"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 有区间按钮与放大/缩小/复位，滚轮画布变化，但未观测到缩放后可见范围变化及缩放后悬浮定位"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 页面称黄/蓝虚线标签标出最高最低蜡烛，但未观测到标记实际位置"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 统计面板默认可见，+13.22% 与 -11.05% 完整可读，窄视口无裁切"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: 明细 64 行含日期与开高低收成交量，抽样行与图价一致，可复算统计"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 注明同花顺 iFinD、前复权公式、基准日 2026-09-30 与 08-10 除息"
+          }
+        },
+        "run_id": "kline_01__r03"
+      }
+    },
+    {
+      "label": "D",
+      "judgement": {
+        "query_id": "kline_01",
+        "rubrics_sha256": "07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，控件与标题可见，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源 64 行窗口一致；D 明细 64 行首末一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 07-01 前复权 293.1871/296.3344/288.9458/294.1263 与明细一致，基准因子一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 13.2235%，页面 +13.22% 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 11.0472%，峰 07-28、谷 08-12，页面 -11.05% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 页面有「两个数字，两个问题」对照说明，与 +13.22%/-11.05% 及峰谷日一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 三处悬浮显示日期、开高低收、成交量，数值与明细一致（如 08-18 收 310.03、量 5342.5万）"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 有缩小/放大/全览按钮且滚轮画布变化，但未观测到缩放后可见范围变化及缩放后悬浮定位"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 图例称区间最高/最低已标出，但未观测到标记实际落在 09-22 与 07-01"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 统计面板默认可见，+13.22% 与 -11.05% 完整可读，窄视口无裁切"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: 明细 64 行含日期与开高低收成交量，抽样行与图价一致，可复算统计"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 注明同花顺 iFinD、前复权公式、基准日 2026-09-30 与 08-10 除息"
+          }
+        },
+        "run_id": "kline_01__r04"
+      },
+      "score": {
+        "query_id": "kline_01",
+        "run_id": "kline_01__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          85.5,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08",
+          "r09"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_01",
+        "rubrics_sha256": "07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，控件与标题可见，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源 64 行窗口一致；D 明细 64 行首末一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 07-01 前复权 293.1871/296.3344/288.9458/294.1263 与明细一致，基准因子一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 13.2235%，页面 +13.22% 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 11.0472%，峰 07-28、谷 08-12，页面 -11.05% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 页面有「两个数字，两个问题」对照说明，与 +13.22%/-11.05% 及峰谷日一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 三处悬浮显示日期、开高低收、成交量，数值与明细一致（如 08-18 收 310.03、量 5342.5万）"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 有缩小/放大/全览按钮且滚轮画布变化，但未观测到缩放后可见范围变化及缩放后悬浮定位"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 图例称区间最高/最低已标出，但未观测到标记实际落在 09-22 与 07-01"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 统计面板默认可见，+13.22% 与 -11.05% 完整可读，窄视口无裁切"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: 明细 64 行含日期与开高低收成交量，抽样行与图价一致，可复算统计"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 注明同花顺 iFinD、前复权公式、基准日 2026-09-30 与 08-10 除息"
+          }
+        },
+        "run_id": "kline_01__r04"
+      }
+    },
+    {
+      "label": "E",
+      "judgement": {
+        "query_id": "kline_01",
+        "rubrics_sha256": "07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 priceCv 与回撤副图正常渲染，控件与标题可见，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源 64 行窗口一致；D 明细 64 行首末一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 07-01 前复权 293.1871/296.3344/288.9458/294.1263 与明细一致，基准因子一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 13.2235%，页面 +13.22% 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 11.0472%，峰 07-28、谷 08-12，页面 -11.05% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 页面有「为什么 +13.22% 和 -11.05% 完全不是一回事」说明，含路径分解与 +2.76% 谷底相对起点"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 三处悬浮显示日期、开高低收、成交量，数值与明细一致（如 09-23 收 337.02、量 31,658,823）"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 有重置/缩小/放大按钮且滚轮画布变化，但未观测到缩放后可见范围变化及缩放后悬浮定位"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 图例称区间最高/最低已标出，但未观测到标记实际落在 09-22 与 07-01"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 统计面板默认可见，+13.22% 与 -11.05% 完整可读，窄视口无裁切"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: 明细 64 行含日期与开高低收成交量，抽样行与图价一致，可复算统计"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 注明同花顺 iFinD、前复权公式、基准日 2026-09-30 与 08-10 除息"
+          }
+        },
+        "run_id": "kline_01__r05"
+      },
+      "score": {
+        "query_id": "kline_01",
+        "run_id": "kline_01__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          85.5,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08",
+          "r09"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_01",
+        "rubrics_sha256": "07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 priceCv 与回撤副图正常渲染，控件与标题可见，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源 64 行窗口一致；D 明细 64 行首末一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 07-01 前复权 293.1871/296.3344/288.9458/294.1263 与明细一致，基准因子一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 13.2235%，页面 +13.22% 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 11.0472%，峰 07-28、谷 08-12，页面 -11.05% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 页面有「为什么 +13.22% 和 -11.05% 完全不是一回事」说明，含路径分解与 +2.76% 谷底相对起点"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 三处悬浮显示日期、开高低收、成交量，数值与明细一致（如 09-23 收 337.02、量 31,658,823）"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 有重置/缩小/放大按钮且滚轮画布变化，但未观测到缩放后可见范围变化及缩放后悬浮定位"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 图例称区间最高/最低已标出，但未观测到标记实际落在 09-22 与 07-01"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 统计面板默认可见，+13.22% 与 -11.05% 完整可读，窄视口无裁切"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "D: 明细 64 行含日期与开高低收成交量，抽样行与图价一致，可复算统计"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 注明同花顺 iFinD、前复权公式、基准日 2026-09-30 与 08-10 除息"
+          }
+        },
+        "run_id": "kline_01__r05"
+      }
+    }
+  ]
+}

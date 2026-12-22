@@ -1,0 +1,724 @@
+{
+  "task_id": "kline_extra_K07",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 19297,
+        "completion_tokens": 2887,
+        "total_tokens": 22184,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "image_tokens": 0,
+          "text_tokens": 19297
+        },
+        "prompt_cache_miss_tokens": 19297
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 29.288
+    }
+  ],
+  "scores": [
+    {
+      "label": "E",
+      "judgement": {
+        "query_id": "kline_extra_K07",
+        "rubrics_sha256": "e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 已渲染（chart -533963563 像素），无报错与失败请求，可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 35 个交易日，首 2026-08-04、末 2026-09-21，与明细表头尾一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 9.809187862，首日前收 4.74，首日收益 +2.53%，与明细一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 mean=-0.00075257、stdev=0.02721183、annual=0.43025674，与摘要卡 -0.0753%/2.7212%/43.03% 相符。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 outliers 仅 2026-08-10，与摘要卡 1 天一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡列出均值、样本标准差、年化波动率、异常天数，与明细复算一致。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 图例含阳线/阴线/平盘三态，但 Y 轴不归零与成交量同色未完全确认，存在局部证据缺口。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮与拖拽仅观测像素变化，未验证可见蜡烛数量或时间范围移动；缩略条与十字线联动、高低点气泡未直接观测，交互证据不足。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-08-10 显示开4.86/高5.30/低4.83/收5.30/昨收4.82/涨跌+9.96%/量198,845,098股/MA5 4.94/MA20 4.63，字段齐全。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡含核心行情与四项结果；明细表头含日期/开高低收/昨收/涨跌幅/成交量/MA5/MA20，数值对齐。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面可见数据来源 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16、成交量单位股。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 浅色网格、柔和红绿、无粗黑边框，层级清晰，符合研报审美。"
+          }
+        },
+        "run_id": "kline_extra_K07__r01"
+      },
+      "score": {
+        "query_id": "kline_extra_K07",
+        "run_id": "kline_extra_K07__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          86.9206,
+          97.7778
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K07",
+        "rubrics_sha256": "e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 已渲染（chart -533963563 像素），无报错与失败请求，可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 35 个交易日，首 2026-08-04、末 2026-09-21，与明细表头尾一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 9.809187862，首日前收 4.74，首日收益 +2.53%，与明细一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 mean=-0.00075257、stdev=0.02721183、annual=0.43025674，与摘要卡 -0.0753%/2.7212%/43.03% 相符。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 outliers 仅 2026-08-10，与摘要卡 1 天一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡列出均值、样本标准差、年化波动率、异常天数，与明细复算一致。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 图例含阳线/阴线/平盘三态，但 Y 轴不归零与成交量同色未完全确认，存在局部证据缺口。"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮与拖拽仅观测像素变化，未验证可见蜡烛数量或时间范围移动；缩略条与十字线联动、高低点气泡未直接观测，交互证据不足。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-08-10 显示开4.86/高5.30/低4.83/收5.30/昨收4.82/涨跌+9.96%/量198,845,098股/MA5 4.94/MA20 4.63，字段齐全。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡含核心行情与四项结果；明细表头含日期/开高低收/昨收/涨跌幅/成交量/MA5/MA20，数值对齐。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面可见数据来源 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16、成交量单位股。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 浅色网格、柔和红绿、无粗黑边框，层级清晰，符合研报审美。"
+          }
+        },
+        "run_id": "kline_extra_K07__r01"
+      }
+    },
+    {
+      "label": "D",
+      "judgement": {
+        "query_id": "kline_extra_K07",
+        "rubrics_sha256": "e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 已渲染（chart -1872748832 像素），无报错与失败请求，可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 35 个交易日，首 2026-08-04、末 2026-09-21，与明细表头尾一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 9.809187862，首日前收 4.74，首日收益 +2.53%，与明细一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 mean=-0.00075257、stdev=0.02721183、annual=0.43025674，与摘要卡 -0.0753%/2.7212%/43.03% 相符。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 outliers 仅 2026-08-10，与摘要卡 1 天一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡列出均值、样本标准差、年化波动率、异常天数，与明细复算一致。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 图例含阳线/阴线/平盘三态，但 Y 轴不归零与成交量同色未完全确认，存在局部证据缺口。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮与拖拽仅观测像素变化，未验证可见蜡烛数量或时间范围移动；缩略条与十字线联动、高低点气泡未直接观测，交互证据不足。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-08-10 显示开4.86/高5.30/低4.83/收5.30/昨收4.82/涨跌+9.96%/量198,845,098股/MA5 4.94/MA20 4.63，字段齐全。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡含核心行情与四项结果；明细表头含日期/开高低收/昨收/涨跌幅/成交量/成交额/MA5/MA20，数值对齐。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面可见数据来源同花顺 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16、成交量单位股。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 浅色网格、柔和红绿、无粗黑边框，层级清晰，符合研报审美。"
+          }
+        },
+        "run_id": "kline_extra_K07__r02"
+      },
+      "score": {
+        "query_id": "kline_extra_K07",
+        "run_id": "kline_extra_K07__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          86.9206,
+          97.7778
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K07",
+        "rubrics_sha256": "e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 已渲染（chart -1872748832 像素），无报错与失败请求，可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 35 个交易日，首 2026-08-04、末 2026-09-21，与明细表头尾一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 9.809187862，首日前收 4.74，首日收益 +2.53%，与明细一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 mean=-0.00075257、stdev=0.02721183、annual=0.43025674，与摘要卡 -0.0753%/2.7212%/43.03% 相符。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 outliers 仅 2026-08-10，与摘要卡 1 天一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡列出均值、样本标准差、年化波动率、异常天数，与明细复算一致。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 图例含阳线/阴线/平盘三态，但 Y 轴不归零与成交量同色未完全确认，存在局部证据缺口。"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮与拖拽仅观测像素变化，未验证可见蜡烛数量或时间范围移动；缩略条与十字线联动、高低点气泡未直接观测，交互证据不足。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-08-10 显示开4.86/高5.30/低4.83/收5.30/昨收4.82/涨跌+9.96%/量198,845,098股/MA5 4.94/MA20 4.63，字段齐全。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡含核心行情与四项结果；明细表头含日期/开高低收/昨收/涨跌幅/成交量/成交额/MA5/MA20，数值对齐。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面可见数据来源同花顺 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16、成交量单位股。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 浅色网格、柔和红绿、无粗黑边框，层级清晰，符合研报审美。"
+          }
+        },
+        "run_id": "kline_extra_K07__r02"
+      }
+    },
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_extra_K07",
+        "rubrics_sha256": "e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 已渲染（cvMain 913297620 像素），页面无报错、无失败请求，可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算窗口 35 个交易日，首 2026-08-04、末 2026-09-21，与明细表头尾一致，无周末记录。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点复权因子 9.809187862，首日前收 2026-08-03=4.74，首日收益 4.86/4.74−1=+2.53%，与明细一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 mean=-0.00075257、stdev_ddof1=0.02721183、annual250=0.43025674，与摘要卡 -0.0753%/2.7212%/43.03% 相符。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 outliers_2sd 仅 2026-08-10，与摘要卡 1 天一致；次大 09-15 偏离 4.96%<5.44% 未计入。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡同时列出均值、样本标准差、年化波动率、异常天数四项，且与明细复算一致。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 主图有 MA5/MA20 与成交量副图，但页面图例写“阳线（收>开）/阴线（收<开）”，未提供平盘灰色图例；Y 轴不归零与成交量同色无法从取样完全确认，存在局部图例缺陷。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮与拖拽仅观测到像素变化，未验证可见蜡烛数量或时间范围移动；缩略条拖动未实测；十字线联动与高低点气泡未直接观测，交互证据不足。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-08-10 显示开4.86/高5.30/低4.83/收5.30/昨收4.82/涨跌+9.96%/量198,845,098股/MA5 4.94/MA20 4.63，字段齐全且单位股。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 顶部摘要卡含核心行情与四项结果；明细表头含日期/开高低收/昨收/涨跌幅/成交量/成交额/MA5/MA20，数值列对齐。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面可见数据来源同花顺 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16、成交量单位股。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页面采用浅色网格与柔和红绿，无粗黑边框，层级为标题/摘要卡/主图/副图/明细表，符合研报审美。"
+          }
+        },
+        "run_id": "kline_extra_K07__r03"
+      },
+      "score": {
+        "query_id": "kline_extra_K07",
+        "run_id": "kline_extra_K07__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          86.9206,
+          97.7778
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K07",
+        "rubrics_sha256": "e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 已渲染（cvMain 913297620 像素），页面无报错、无失败请求，可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算窗口 35 个交易日，首 2026-08-04、末 2026-09-21，与明细表头尾一致，无周末记录。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点复权因子 9.809187862，首日前收 2026-08-03=4.74，首日收益 4.86/4.74−1=+2.53%，与明细一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 mean=-0.00075257、stdev_ddof1=0.02721183、annual250=0.43025674，与摘要卡 -0.0753%/2.7212%/43.03% 相符。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 outliers_2sd 仅 2026-08-10，与摘要卡 1 天一致；次大 09-15 偏离 4.96%<5.44% 未计入。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡同时列出均值、样本标准差、年化波动率、异常天数四项，且与明细复算一致。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 主图有 MA5/MA20 与成交量副图，但页面图例写“阳线（收>开）/阴线（收<开）”，未提供平盘灰色图例；Y 轴不归零与成交量同色无法从取样完全确认，存在局部图例缺陷。"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮与拖拽仅观测到像素变化，未验证可见蜡烛数量或时间范围移动；缩略条拖动未实测；十字线联动与高低点气泡未直接观测，交互证据不足。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-08-10 显示开4.86/高5.30/低4.83/收5.30/昨收4.82/涨跌+9.96%/量198,845,098股/MA5 4.94/MA20 4.63，字段齐全且单位股。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 顶部摘要卡含核心行情与四项结果；明细表头含日期/开高低收/昨收/涨跌幅/成交量/成交额/MA5/MA20，数值列对齐。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面可见数据来源同花顺 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16、成交量单位股。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页面采用浅色网格与柔和红绿，无粗黑边框，层级为标题/摘要卡/主图/副图/明细表，符合研报审美。"
+          }
+        },
+        "run_id": "kline_extra_K07__r03"
+      }
+    },
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_extra_K07",
+        "rubrics_sha256": "e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 已渲染（chart 127559131 像素），无报错与失败请求，可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 35 个交易日，首 2026-08-04、末 2026-09-21，与明细表头尾一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 9.809187862，首日前收 4.74，首日收益 +2.53%，与明细一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 mean=-0.00075257、stdev=0.02721183、annual=0.43025674，与摘要卡 -0.0753%/2.7212%/43.03% 相符。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 outliers 仅 2026-08-10，与摘要卡 1 天一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡列出均值、样本标准差、年化波动率、异常天数，与明细复算一致。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 图例写“阳线（收≥开）/阴线（收<开）/平盘（收=开）”，但收≥开把平盘并入阳线，与题设相等用灰色冲突；Y 轴不归零与成交量同色未完全确认。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮与拖拽仅观测像素变化，未验证可见蜡烛数量或时间范围移动；缩略条与十字线联动、高低点气泡未直接观测，交互证据不足。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-08-10 显示开4.860/高5.300/低4.830/收5.300/昨收4.820/涨跌+9.96%/量198,845,098股/MA5 4.940/MA20 4.633，字段齐全。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡含核心行情与四项结果；明细表头含日期/开高低收/昨收/涨跌幅/成交量/MA5/MA20，数值对齐。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面可见数据来源同花顺 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16、成交量单位股。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 浅色网格、柔和红绿、无粗黑边框，层级清晰，符合研报审美。"
+          }
+        },
+        "run_id": "kline_extra_K07__r04"
+      },
+      "score": {
+        "query_id": "kline_extra_K07",
+        "run_id": "kline_extra_K07__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          86.9206,
+          97.7778
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K07",
+        "rubrics_sha256": "e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 已渲染（chart 127559131 像素），无报错与失败请求，可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 35 个交易日，首 2026-08-04、末 2026-09-21，与明细表头尾一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 9.809187862，首日前收 4.74，首日收益 +2.53%，与明细一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 mean=-0.00075257、stdev=0.02721183、annual=0.43025674，与摘要卡 -0.0753%/2.7212%/43.03% 相符。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 outliers 仅 2026-08-10，与摘要卡 1 天一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡列出均值、样本标准差、年化波动率、异常天数，与明细复算一致。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 图例写“阳线（收≥开）/阴线（收<开）/平盘（收=开）”，但收≥开把平盘并入阳线，与题设相等用灰色冲突；Y 轴不归零与成交量同色未完全确认。"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮与拖拽仅观测像素变化，未验证可见蜡烛数量或时间范围移动；缩略条与十字线联动、高低点气泡未直接观测，交互证据不足。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-08-10 显示开4.860/高5.300/低4.830/收5.300/昨收4.820/涨跌+9.96%/量198,845,098股/MA5 4.940/MA20 4.633，字段齐全。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡含核心行情与四项结果；明细表头含日期/开高低收/昨收/涨跌幅/成交量/MA5/MA20，数值对齐。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面可见数据来源同花顺 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16、成交量单位股。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 浅色网格、柔和红绿、无粗黑边框，层级清晰，符合研报审美。"
+          }
+        },
+        "run_id": "kline_extra_K07__r04"
+      }
+    },
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_extra_K07",
+        "rubrics_sha256": "e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 已渲染（chart -318581681 像素），无报错与失败请求，可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 35 个交易日，首 2026-08-04、末 2026-09-21，与明细表头尾一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 9.809187862，首日前收 4.74，首日收益 +2.53%，与明细一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 mean=-0.00075257、stdev=0.02721183、annual=0.43025674，与摘要卡 -0.08%/2.72%/43.03% 相符。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 outliers 仅 2026-08-10，与摘要卡 1 天一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡列出均值、样本标准差、年化波动率、异常天数，与明细复算一致。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 图例写“阳线（收≥开）/阴线（收<开）”，把平盘并入阳线，与题设相等用灰色冲突；Y 轴不归零与成交量同色未完全确认。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮与拖拽仅观测像素变化，未验证可见蜡烛数量或时间范围移动；缩略条与十字线联动、高低点气泡未直接观测，交互证据不足。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-08-10 显示开4.86/高5.30/低4.83/收5.30/昨收4.82/涨跌+9.96%/量198,845,098股/MA5 4.94/MA20 4.63，字段齐全。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡含核心行情与四项结果；明细表头含日期/开高低收/昨收/涨跌幅/成交量/MA5/MA20，数值对齐。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面可见数据来源同花顺 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16、成交量单位股。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 浅色网格、柔和红绿、无粗黑边框，层级清晰，符合研报审美。"
+          }
+        },
+        "run_id": "kline_extra_K07__r05"
+      },
+      "score": {
+        "query_id": "kline_extra_K07",
+        "run_id": "kline_extra_K07__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          86.9206,
+          97.7778
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K07",
+        "rubrics_sha256": "e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 已渲染（chart -318581681 像素），无报错与失败请求，可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 35 个交易日，首 2026-08-04、末 2026-09-21，与明细表头尾一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 9.809187862，首日前收 4.74，首日收益 +2.53%，与明细一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 mean=-0.00075257、stdev=0.02721183、annual=0.43025674，与摘要卡 -0.08%/2.72%/43.03% 相符。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 outliers 仅 2026-08-10，与摘要卡 1 天一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡列出均值、样本标准差、年化波动率、异常天数，与明细复算一致。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 图例写“阳线（收≥开）/阴线（收<开）”，把平盘并入阳线，与题设相等用灰色冲突；Y 轴不归零与成交量同色未完全确认。"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮与拖拽仅观测像素变化，未验证可见蜡烛数量或时间范围移动；缩略条与十字线联动、高低点气泡未直接观测，交互证据不足。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-08-10 显示开4.86/高5.30/低4.83/收5.30/昨收4.82/涨跌+9.96%/量198,845,098股/MA5 4.94/MA20 4.63，字段齐全。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 摘要卡含核心行情与四项结果；明细表头含日期/开高低收/昨收/涨跌幅/成交量/MA5/MA20，数值对齐。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面可见数据来源同花顺 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16、成交量单位股。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 浅色网格、柔和红绿、无粗黑边框，层级清晰，符合研报审美。"
+          }
+        },
+        "run_id": "kline_extra_K07__r05"
+      }
+    }
+  ]
+}

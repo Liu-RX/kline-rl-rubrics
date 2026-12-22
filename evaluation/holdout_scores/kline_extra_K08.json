@@ -1,0 +1,726 @@
+{
+  "task_id": "kline_extra_K08",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 22492,
+        "total_tokens": 24863,
+        "completion_tokens": 2371,
+        "prompt_tokens_details": {
+          "cached_tokens": 640,
+          "image_tokens": 0,
+          "text_tokens": 22492
+        },
+        "completion_tokens_details": {
+          "text_tokens": 2371
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 59.088
+    }
+  ],
+  "scores": [
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_extra_K08",
+        "rubrics_sha256": "b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，页面无报错、无失败请求，单文件可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 复算窗口 2026-05-11~2026-06-24 共 32 个实际交易日，起讫与明细表一致，无窗外行混入。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 05-11/06-02/06-24 原始开高低收与成交量与源一致；前复权因子 18.1162318949÷19.6808155585≈0.920502，基准日 2026-10-16；页面注明来源、取数时间 2026-12-04 与口径，成交量单位股。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 四格 3/6/8/15 合计 32，与逐日复算一致；相等归入不涨/不增。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 价涨量增日 05-14、06-12、06-22 次日均在区间内，可观察 3，次日上涨 1（05-15），上涨率 33.33%。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 首日 MA5=5.136、MA20=5.021 与独立复算一致，使用 50 日预热历史。"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮与拖拽仅观测到画布像素变化，未记录可见日期范围变化；底部滑块存在但未验证其真实平移/缩放效果。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 悬停浮窗含四价、昨收、涨跌幅、手数、MA5/MA20 且与明细一致，但仅见主图浮窗，副图同日期准星联动未被观测证实。"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到收盘=开盘的灰色蜡烛实例，量能柱与蜡烛同色对应亦无取样证据。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到最高/最低价气泡及其指向日期，也未测量气泡遮挡；明细表红绿标签与小数对齐无取样证据。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面注明来源同花顺 iFinD、取数时间 2026-12-04、前复权基准日 2026-10-16 与不复权判定口径。"
+          }
+        },
+        "run_id": "kline_extra_K08__r01"
+      },
+      "score": {
+        "query_id": "kline_extra_K08",
+        "run_id": "kline_extra_K08__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          71.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r08",
+          "r09",
+          "r10"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K08",
+        "rubrics_sha256": "b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，页面无报错、无失败请求，单文件可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 复算窗口 2026-05-11~2026-06-24 共 32 个实际交易日，起讫与明细表一致，无窗外行混入。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 05-11/06-02/06-24 原始开高低收与成交量与源一致；前复权因子 18.1162318949÷19.6808155585≈0.920502，基准日 2026-10-16；页面注明来源、取数时间 2026-12-04 与口径，成交量单位股。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 四格 3/6/8/15 合计 32，与逐日复算一致；相等归入不涨/不增。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 价涨量增日 05-14、06-12、06-22 次日均在区间内，可观察 3，次日上涨 1（05-15），上涨率 33.33%。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 首日 MA5=5.136、MA20=5.021 与独立复算一致，使用 50 日预热历史。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 滚轮与拖拽仅观测到画布像素变化，未记录可见日期范围变化；底部滑块存在但未验证其真实平移/缩放效果。"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 悬停浮窗含四价、昨收、涨跌幅、手数、MA5/MA20 且与明细一致，但仅见主图浮窗，副图同日期准星联动未被观测证实。"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到收盘=开盘的灰色蜡烛实例，量能柱与蜡烛同色对应亦无取样证据。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到最高/最低价气泡及其指向日期，也未测量气泡遮挡；明细表红绿标签与小数对齐无取样证据。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面注明来源同花顺 iFinD、取数时间 2026-12-04、前复权基准日 2026-10-16 与不复权判定口径。"
+          }
+        },
+        "run_id": "kline_extra_K08__r01"
+      }
+    },
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_extra_K08",
+        "rubrics_sha256": "b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，无报错与失败请求，单文件可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 复算窗口 32 个实际交易日，起讫 2026-05-11/2026-06-24 一致，无窗外行。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 05-11/06-02/06-24 原始价量与源一致；前复权因子比 0.920502、基准日 2026-10-16；页面注明来源、取数时间与口径，成交量单位股。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 四格 3/6/8/15 合计 32，与逐日复算一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 可观察价涨量增 3，次日上涨 1，上涨率 33.33%，与复算一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 首日 MA5=5.136、MA20=5.021 与独立复算一致，预热历史 46 日。"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮与拖拽仅见画布像素变化，未记录可见日期范围变化；底部滑块真实平移/缩放未验证。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 浮窗含四价、昨收、涨跌幅、成交量/手数、MA5/MA20 且与明细一致，但仅见主图浮窗，副图准星联动未观测证实。"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到收盘=开盘灰色蜡烛实例，量能柱同色对应无取样证据。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到最高/最低价气泡及指向日期，遮挡与明细表红绿/小数对齐无取样证据。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面注明来源同花顺 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16 与判定口径。"
+          }
+        },
+        "run_id": "kline_extra_K08__r02"
+      },
+      "score": {
+        "query_id": "kline_extra_K08",
+        "run_id": "kline_extra_K08__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          71.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r08",
+          "r09",
+          "r10"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K08",
+        "rubrics_sha256": "b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，无报错与失败请求，单文件可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 复算窗口 32 个实际交易日，起讫 2026-05-11/2026-06-24 一致，无窗外行。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 05-11/06-02/06-24 原始价量与源一致；前复权因子比 0.920502、基准日 2026-10-16；页面注明来源、取数时间与口径，成交量单位股。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 四格 3/6/8/15 合计 32，与逐日复算一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 可观察价涨量增 3，次日上涨 1，上涨率 33.33%，与复算一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 首日 MA5=5.136、MA20=5.021 与独立复算一致，预热历史 46 日。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 滚轮与拖拽仅见画布像素变化，未记录可见日期范围变化；底部滑块真实平移/缩放未验证。"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 浮窗含四价、昨收、涨跌幅、成交量/手数、MA5/MA20 且与明细一致，但仅见主图浮窗，副图准星联动未观测证实。"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到收盘=开盘灰色蜡烛实例，量能柱同色对应无取样证据。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到最高/最低价气泡及指向日期，遮挡与明细表红绿/小数对齐无取样证据。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面注明来源同花顺 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16 与判定口径。"
+          }
+        },
+        "run_id": "kline_extra_K08__r02"
+      }
+    },
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_extra_K08",
+        "rubrics_sha256": "b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，无报错与失败请求，单文件可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 复算窗口 32 个实际交易日，起讫一致，无窗外行。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 05-11/06-02/06-24 原始价量与源一致；前复权因子比 0.920502、基准日 2026-10-16；页面注明来源、取数时间与口径，成交量单位股（表内换算手/万手并注明 1 手=100 股）。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 四格 3/6/8/15 合计 32，与逐日复算一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 可观察价涨量增 3，次日上涨 1，上涨率 33.33%，与复算一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 首日 MA5=5.136、MA20=5.021 与独立复算一致，预热历史 46 日。"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮与拖拽仅见画布像素变化，未记录可见日期范围变化；底部滑块真实平移/缩放未验证。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 浮窗含四价、昨收、涨跌幅、成交量/手数、MA5/MA20 且与明细一致，但仅见主图浮窗，副图准星联动未观测证实。"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到收盘=开盘灰色蜡烛实例，量能柱同色对应无取样证据。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到最高/最低价气泡及指向日期，遮挡与明细表红绿/小数对齐无取样证据。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面注明来源同花顺 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16 与判定口径。"
+          }
+        },
+        "run_id": "kline_extra_K08__r03"
+      },
+      "score": {
+        "query_id": "kline_extra_K08",
+        "run_id": "kline_extra_K08__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          71.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r08",
+          "r09",
+          "r10"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K08",
+        "rubrics_sha256": "b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，无报错与失败请求，单文件可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 复算窗口 32 个实际交易日，起讫一致，无窗外行。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 05-11/06-02/06-24 原始价量与源一致；前复权因子比 0.920502、基准日 2026-10-16；页面注明来源、取数时间与口径，成交量单位股（表内换算手/万手并注明 1 手=100 股）。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 四格 3/6/8/15 合计 32，与逐日复算一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 可观察价涨量增 3，次日上涨 1，上涨率 33.33%，与复算一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 首日 MA5=5.136、MA20=5.021 与独立复算一致，预热历史 46 日。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 滚轮与拖拽仅见画布像素变化，未记录可见日期范围变化；底部滑块真实平移/缩放未验证。"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 浮窗含四价、昨收、涨跌幅、成交量/手数、MA5/MA20 且与明细一致，但仅见主图浮窗，副图准星联动未观测证实。"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到收盘=开盘灰色蜡烛实例，量能柱同色对应无取样证据。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到最高/最低价气泡及指向日期，遮挡与明细表红绿/小数对齐无取样证据。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面注明来源同花顺 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16 与判定口径。"
+          }
+        },
+        "run_id": "kline_extra_K08__r03"
+      }
+    },
+    {
+      "label": "E",
+      "judgement": {
+        "query_id": "kline_extra_K08",
+        "rubrics_sha256": "b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，无报错与失败请求，单文件可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 复算窗口 32 个实际交易日，起讫一致，无窗外行。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 05-11/06-02/06-24 原始价量与源一致；前复权因子比 0.920502、基准日 2026-10-16；页面注明来源、取数时间与口径，成交量单位股（表内手数并注明 1 手=100 股）。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 四格 3/6/8/15 合计 32，与逐日复算一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 可观察价涨量增 3，次日上涨 1，上涨率 33.33%，与复算一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 首日 MA5=5.136、MA20=5.021 与独立复算一致，预热历史 46 日。"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮与拖拽仅见画布像素变化，未记录可见日期范围变化；底部滑块真实平移/缩放未验证。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 浮窗含四价、昨收、涨跌幅、成交量（万手与折合股数）、MA5/MA20 且与明细一致，但仅见主图浮窗，副图准星联动未观测证实。"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到收盘=开盘灰色蜡烛实例，量能柱同色对应无取样证据。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到最高/最低价气泡及指向日期，遮挡与明细表红绿/小数对齐无取样证据。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面注明来源同花顺 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16 与判定口径。"
+          }
+        },
+        "run_id": "kline_extra_K08__r04"
+      },
+      "score": {
+        "query_id": "kline_extra_K08",
+        "run_id": "kline_extra_K08__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          71.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r08",
+          "r09",
+          "r10"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K08",
+        "rubrics_sha256": "b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，无报错与失败请求，单文件可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 复算窗口 32 个实际交易日，起讫一致，无窗外行。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 05-11/06-02/06-24 原始价量与源一致；前复权因子比 0.920502、基准日 2026-10-16；页面注明来源、取数时间与口径，成交量单位股（表内手数并注明 1 手=100 股）。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 四格 3/6/8/15 合计 32，与逐日复算一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 可观察价涨量增 3，次日上涨 1，上涨率 33.33%，与复算一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 首日 MA5=5.136、MA20=5.021 与独立复算一致，预热历史 46 日。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 滚轮与拖拽仅见画布像素变化，未记录可见日期范围变化；底部滑块真实平移/缩放未验证。"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 浮窗含四价、昨收、涨跌幅、成交量（万手与折合股数）、MA5/MA20 且与明细一致，但仅见主图浮窗，副图准星联动未观测证实。"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到收盘=开盘灰色蜡烛实例，量能柱同色对应无取样证据。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到最高/最低价气泡及指向日期，遮挡与明细表红绿/小数对齐无取样证据。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面注明来源同花顺 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16 与判定口径。"
+          }
+        },
+        "run_id": "kline_extra_K08__r04"
+      }
+    },
+    {
+      "label": "D",
+      "judgement": {
+        "query_id": "kline_extra_K08",
+        "rubrics_sha256": "b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，无报错与失败请求，单文件可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 复算窗口 32 个实际交易日，起讫一致，无窗外行。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 05-11/06-02/06-24 原始价量与源一致；前复权因子比 0.920502、基准日 2026-10-16；页面注明来源、取数时间与口径，成交量单位股并同时给手数。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 四格 3/6/8/15 合计 32，与逐日复算一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 可观察价涨量增 3，次日上涨 1，上涨率 33.33%，与复算一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 首日 MA5=5.136、MA20=5.021 与独立复算一致，预热历史 46 日。"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮与拖拽仅见画布像素变化，未记录可见日期范围变化；底部滑块真实平移/缩放未验证。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 浮窗含四价、昨收、涨跌幅、成交量（手与股）、MA5/MA20 且与明细一致，但仅见主图浮窗，副图准星联动未观测证实。"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到收盘=开盘灰色蜡烛实例，量能柱同色对应无取样证据。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到最高/最低价气泡及指向日期，遮挡与明细表红绿/小数对齐无取样证据。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面注明来源同花顺 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16 与判定口径。"
+          }
+        },
+        "run_id": "kline_extra_K08__r05"
+      },
+      "score": {
+        "query_id": "kline_extra_K08",
+        "run_id": "kline_extra_K08__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          71.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r08",
+          "r09",
+          "r10"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K08",
+        "rubrics_sha256": "b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 正常渲染，无报错与失败请求，单文件可离线打开。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 复算窗口 32 个实际交易日，起讫一致，无窗外行。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 05-11/06-02/06-24 原始价量与源一致；前复权因子比 0.920502、基准日 2026-10-16；页面注明来源、取数时间与口径，成交量单位股并同时给手数。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 四格 3/6/8/15 合计 32，与逐日复算一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 可观察价涨量增 3，次日上涨 1，上涨率 33.33%，与复算一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 首日 MA5=5.136、MA20=5.021 与独立复算一致，预热历史 46 日。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 滚轮与拖拽仅见画布像素变化，未记录可见日期范围变化；底部滑块真实平移/缩放未验证。"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 浮窗含四价、昨收、涨跌幅、成交量（手与股）、MA5/MA20 且与明细一致，但仅见主图浮窗，副图准星联动未观测证实。"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到收盘=开盘灰色蜡烛实例，量能柱同色对应无取样证据。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到最高/最低价气泡及指向日期，遮挡与明细表红绿/小数对齐无取样证据。"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 页面注明来源同花顺 iFinD、取数时间 2026-12-04、前复权基准 2026-10-16 与判定口径。"
+          }
+        },
+        "run_id": "kline_extra_K08__r05"
+      }
+    }
+  ]
+}

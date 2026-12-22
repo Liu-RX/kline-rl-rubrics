@@ -48,3 +48,10 @@ python generate_kline_rubrics_llm.py kline_extra_K02.txt --output sample.json --
 | [kline_extra_K08](evaluation/qc_audit/spec/kline_extra_K08.json) | 君正集团 | 601216.SH | 5 |
 | [kline_extra_K09](evaluation/qc_audit/spec/kline_extra_K09.json) | 烽火通信 | 600498.SH | 5 |
 | [kline_extra_K10](evaluation/qc_audit/spec/kline_extra_K10.json) | 广合科技 | 001389.SZ | 5 |
+
+## 已归档的规则与判分
+
+- **固定调试集**使用 [13 套实际规则](evaluation/agent/rules)。按 run_id 查 [独立判分](evaluation/agent/standalone) 和 [复审终判](evaluation/agent/published)，各 65 份。上表链接为加工前的基准规则，实际判分请用本段的规则。
+- **三模型盲评**见 [逐项对照 CSV](evaluation/trio/comparison.csv) 和 [汇总 JSON](evaluation/trio/summary.json)。按产物和编号定位 2,325 条记录中的每一项，对比 Gemini、Qwen、DeepSeek 的分数、理由和参照判分。
+- **留出集**见 [5 套规则](evaluation/loop/rules) 和 [25 份结果](evaluation/loop/published)。克隆后可在浏览器打开 agent、loop 和 trio 各自的 dashboard/index.html 查看数据，原始交付和取证截图需本地补齐。
+- **早期生产批次**见 [全量规则](kline_rl_rubrics.json)、[奖励映射](kline_rl_reward_map.json)、[模型试产](kline_rl_llm_pilot.json) 和 [分数表](evaluation/kline_rl_rollout_scores.csv)。另存有 [开发批次](evaluation/dev_final_rubrics.json) 与 [历史留出批次](evaluation/holdout_rubrics.json)。历史留出批次的 [首轮结果](evaluation/holdout_scores) 中 kline_05 失败，见 [补跑结果](evaluation/holdout_parallel_scores/kline_05.json)。历史批次与当前调试集划分不同。

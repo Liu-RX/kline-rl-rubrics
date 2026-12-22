@@ -1,0 +1,803 @@
+{
+  "task_id": "kline_extra_K02",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "ed89a72ae0f56a82e81e7cc060f647c5208a6fc7375f29588e06633293ef72e5",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 22382,
+        "total_tokens": 25007,
+        "completion_tokens": 2625,
+        "prompt_tokens_details": {
+          "cached_tokens": 1280,
+          "image_tokens": 0,
+          "text_tokens": 22382
+        },
+        "completion_tokens_details": {
+          "text_tokens": 2625
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 65.639
+    }
+  ],
+  "scores": [
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_extra_K02",
+        "rubrics_sha256": "ed89a72ae0f56a82e81e7cc060f647c5208a6fc7375f29588e06633293ef72e5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: mainCv/subCv 双画布渲染，主图可辨识，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 30 个交易日，首 2026-08-03 末 2026-09-11，预热 44 日另取；M 复算 n=30"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末复算 adj 价与明细一致，成交量 1,986,156 手=198,615,625 股量级正确"
+          },
+          "r04": {
+            "rating": "partial",
+            "evidence": "B/M: 首日偏差显示 +0.39，全精度 0.38354631，按同一显示精度应为 0.38"
+          },
+          "r05": {
+            "rating": "blocked_by_root",
+            "root": "r04",
+            "evidence": "B/M: 末日乖离率显示 -1.30，全精度 -1.26997132，按同一显示精度应为 -1.27，与首日提前舍入同源"
+          },
+          "r06": {
+            "rating": "blocked_by_root",
+            "root": "r04",
+            "evidence": "B/M: 同一提前舍入问题在指标卡的下游显示"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮与滑块像素变化已观测，但未验证主副图时间轴同步及跨图十字准星指向同一日"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 浮窗含开高低收/昨收/涨跌幅/手数/MA5/MA20，但未见峰值谷值气泡标签证据"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 双画布存在，但 Y 轴自适应、MA 线数值吻合、量柱同色对齐均未实测"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未见平盘灰蜡烛或开收与昨收方向背离的着色实测"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅标题文本，未目视确认深浅协调与控件非原生样式"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页脚注明同花顺 iFind、取数 2026-12-04、前复权基准 2026-10-16、成交量单位股"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 明细 30 行，首/末/中行开高低收与 M 复算一致，含昨收/涨跌幅/MA5/MA20"
+          }
+        },
+        "run_id": "kline_extra_K02__r01"
+      },
+      "score": {
+        "query_id": "kline_extra_K02",
+        "run_id": "kline_extra_K02__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          58.5714,
+          79.4286
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r09",
+          "r10",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r04",
+          "from": "pass",
+          "why": "B/M: 首日偏差显示 +0.39，全精度 0.38354631，按同一显示精度应为 0.38"
+        },
+        {
+          "id": "r05",
+          "from": "partial",
+          "why": "same initial-deviation root"
+        },
+        {
+          "id": "r05",
+          "from": "blocked_by_root",
+          "why": "same early-rounding root, separate observed value"
+        },
+        {
+          "id": "r06",
+          "from": "partial",
+          "why": "same displayed-bias root"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K02",
+        "rubrics_sha256": "ed89a72ae0f56a82e81e7cc060f647c5208a6fc7375f29588e06633293ef72e5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: mainCv/subCv 双画布渲染，主图可辨识，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 30 个交易日，首 2026-08-03 末 2026-09-11，预热 44 日另取；M 复算 n=30"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末复算 adj 价与明细一致，成交量 1,986,156 手=198,615,625 股量级正确"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 完整 MA20 4.071455、错误值 4.455002、偏差 +0.383546，页面 4.07/4.46/+0.39 一致"
+          },
+          "r05": {
+            "rating": "partial",
+            "evidence": "M: 末日 MA20 4.617689 正确，但乖离显示 -1.30% 与全精度 -1.26997%（应 -1.27%）不符，属舍入偏差"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 指标卡含最新收盘 4.56、-0.17/-3.59%、首日对照与末日乖离，但乖离 -1.30% 与复算 -1.27% 不一致"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 滚轮与滑块像素变化已观测，但未验证主副图时间轴同步及跨图十字准星指向同一日"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 浮窗含开高低收/昨收/涨跌幅/手数/MA5/MA20，但未见峰值谷值气泡标签证据"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 双画布存在，但 Y 轴自适应、MA 线数值吻合、量柱同色对齐均未实测"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未见平盘灰蜡烛或开收与昨收方向背离的着色实测"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅标题文本，未目视确认深浅协调与控件非原生样式"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页脚注明同花顺 iFind、取数 2026-12-04、前复权基准 2026-10-16、成交量单位股"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 明细 30 行，首/末/中行开高低收与 M 复算一致，含昨收/涨跌幅/MA5/MA20"
+          }
+        },
+        "run_id": "kline_extra_K02__r01"
+      }
+    },
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_extra_K02",
+        "rubrics_sha256": "ed89a72ae0f56a82e81e7cc060f647c5208a6fc7375f29588e06633293ef72e5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: cvMain/cvVol 双画布渲染，主图可辨识，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 30 个交易日，首 2026-08-03 末 2026-09-11，预热 44 日另取；M 复算 n=30"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末复算 adj 价与明细一致（4.4550/4.5401/4.5590），成交量 198,615,625 股量级正确"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 完整 MA20 4.071455、错误值 4.455002、偏差 +0.383546，页面 4.0715/4.4550/+0.3835 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 末日 MA20 4.617689、乖离 -1.26997%，页面 4.6177/-1.27% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 指标卡含最新收盘 4.559、-0.170/-3.60%、首日对照与末日乖离，与明细一致"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮与滑块像素变化已观测，但未验证主副图时间轴同步及跨图十字准星指向同一日"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 浮窗含开高低收/昨收/涨跌幅/手数/MA5/MA20，但未见峰值谷值气泡标签证据"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 双画布存在，但 Y 轴自适应、MA 线数值吻合、量柱同色对齐均未实测"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未见平盘灰蜡烛或开收与昨收方向背离的着色实测"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅标题文本，未目视确认深浅协调与控件非原生样式"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页脚注明同花顺 iFind、取数 2026-12-04、前复权基准 2026-10-16、成交量单位股"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 明细 30 行，首/末/中行开高低收与 M 复算一致，含昨收/涨跌幅/MA5/MA20"
+          }
+        },
+        "run_id": "kline_extra_K02__r02"
+      },
+      "score": {
+        "query_id": "kline_extra_K02",
+        "run_id": "kline_extra_K02__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          75.0714,
+          95.9286
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r09",
+          "r10",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K02",
+        "rubrics_sha256": "ed89a72ae0f56a82e81e7cc060f647c5208a6fc7375f29588e06633293ef72e5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: cvMain/cvVol 双画布渲染，主图可辨识，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 30 个交易日，首 2026-08-03 末 2026-09-11，预热 44 日另取；M 复算 n=30"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末复算 adj 价与明细一致（4.4550/4.5401/4.5590），成交量 198,615,625 股量级正确"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 完整 MA20 4.071455、错误值 4.455002、偏差 +0.383546，页面 4.0715/4.4550/+0.3835 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 末日 MA20 4.617689、乖离 -1.26997%，页面 4.6177/-1.27% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 指标卡含最新收盘 4.559、-0.170/-3.60%、首日对照与末日乖离，与明细一致"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 滚轮与滑块像素变化已观测，但未验证主副图时间轴同步及跨图十字准星指向同一日"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 浮窗含开高低收/昨收/涨跌幅/手数/MA5/MA20，但未见峰值谷值气泡标签证据"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 双画布存在，但 Y 轴自适应、MA 线数值吻合、量柱同色对齐均未实测"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未见平盘灰蜡烛或开收与昨收方向背离的着色实测"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅标题文本，未目视确认深浅协调与控件非原生样式"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页脚注明同花顺 iFind、取数 2026-12-04、前复权基准 2026-10-16、成交量单位股"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 明细 30 行，首/末/中行开高低收与 M 复算一致，含昨收/涨跌幅/MA5/MA20"
+          }
+        },
+        "run_id": "kline_extra_K02__r02"
+      }
+    },
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_extra_K02",
+        "rubrics_sha256": "ed89a72ae0f56a82e81e7cc060f647c5208a6fc7375f29588e06633293ef72e5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: cMain/cVol 双画布渲染，主图可辨识，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 30 个交易日，首 2026-08-03 末 2026-09-11，预热 44 日另取；M 复算 n=30"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末复算 adj 价与明细一致，成交量 1,986,156 手=198,615,625 股量级正确"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 完整 MA20 4.071455、错误值 4.455002、偏差 +0.383546，页面 4.071/4.455/0.384 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 末日 MA20 4.617689、乖离 -1.26997%，页面 4.618/-1.27% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 指标卡含最新收盘 4.56、-0.17/-3.60%、首日对照与末日乖离，与明细一致"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮与滑块像素变化已观测，但未验证主副图时间轴同步及跨图十字准星指向同一日"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 浮窗含开高低收/昨收/涨跌幅/手数/MA5/MA20，但未见峰值谷值气泡标签证据"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 双画布存在，但 Y 轴自适应、MA 线数值吻合、量柱同色对齐均未实测"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未见平盘灰蜡烛或开收与昨收方向背离的着色实测"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅标题文本，未目视确认深浅协调与控件非原生样式"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页脚注明同花顺 iFinD、取数 2026-12-04、前复权基准 2026-10-16、成交量单位股"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 明细 30 行，首/末/中行开高低收与 M 复算一致，含昨收/涨跌幅/MA5/MA20"
+          }
+        },
+        "run_id": "kline_extra_K02__r03"
+      },
+      "score": {
+        "query_id": "kline_extra_K02",
+        "run_id": "kline_extra_K02__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          75.0714,
+          95.9286
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r09",
+          "r10",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K02",
+        "rubrics_sha256": "ed89a72ae0f56a82e81e7cc060f647c5208a6fc7375f29588e06633293ef72e5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: cMain/cVol 双画布渲染，主图可辨识，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 30 个交易日，首 2026-08-03 末 2026-09-11，预热 44 日另取；M 复算 n=30"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末复算 adj 价与明细一致，成交量 1,986,156 手=198,615,625 股量级正确"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 完整 MA20 4.071455、错误值 4.455002、偏差 +0.383546，页面 4.071/4.455/0.384 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 末日 MA20 4.617689、乖离 -1.26997%，页面 4.618/-1.27% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 指标卡含最新收盘 4.56、-0.17/-3.60%、首日对照与末日乖离，与明细一致"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 滚轮与滑块像素变化已观测，但未验证主副图时间轴同步及跨图十字准星指向同一日"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 浮窗含开高低收/昨收/涨跌幅/手数/MA5/MA20，但未见峰值谷值气泡标签证据"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 双画布存在，但 Y 轴自适应、MA 线数值吻合、量柱同色对齐均未实测"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未见平盘灰蜡烛或开收与昨收方向背离的着色实测"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅标题文本，未目视确认深浅协调与控件非原生样式"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页脚注明同花顺 iFinD、取数 2026-12-04、前复权基准 2026-10-16、成交量单位股"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 明细 30 行，首/末/中行开高低收与 M 复算一致，含昨收/涨跌幅/MA5/MA20"
+          }
+        },
+        "run_id": "kline_extra_K02__r03"
+      }
+    },
+    {
+      "label": "E",
+      "judgement": {
+        "query_id": "kline_extra_K02",
+        "rubrics_sha256": "ed89a72ae0f56a82e81e7cc060f647c5208a6fc7375f29588e06633293ef72e5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: mainCv/volCv 双画布渲染，主图可辨识，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 30 个交易日，首 2026-08-03 末 2026-09-11，预热 44 日另取；M 复算 n=30"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末复算 adj 价与明细一致，成交量 1,986,156 手=198,615,625 股量级正确"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 完整 MA20 4.071455、错误值 4.455002、偏差 +0.383546，页面 4.0715/4.4550/+0.3835 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 末日 MA20 4.617689、乖离 -1.26997%，页面 4.6177/-1.27% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 指标卡含最新收盘 4.5590、-3.60%、首日对照与末日乖离，与明细一致"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮与滑块像素变化已观测，但未验证主副图时间轴同步及跨图十字准星指向同一日"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 浮窗含开高低收/昨收/涨跌幅/手数/MA5/MA20，但未见峰值谷值气泡标签证据"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 双画布存在，但 Y 轴自适应、MA 线数值吻合、量柱同色对齐均未实测"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未见平盘灰蜡烛或开收与昨收方向背离的着色实测"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅标题文本，未目视确认深浅协调与控件非原生样式"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页脚注明同花顺 iFinD、取数 2026-12-04、前复权基准 2026-10-16、成交量单位股"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 明细 30 行，首/末/中行开高低收与 M 复算一致，含昨收/涨跌幅/MA5/MA20"
+          }
+        },
+        "run_id": "kline_extra_K02__r04"
+      },
+      "score": {
+        "query_id": "kline_extra_K02",
+        "run_id": "kline_extra_K02__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          75.0714,
+          95.9286
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r09",
+          "r10",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K02",
+        "rubrics_sha256": "ed89a72ae0f56a82e81e7cc060f647c5208a6fc7375f29588e06633293ef72e5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: mainCv/volCv 双画布渲染，主图可辨识，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 30 个交易日，首 2026-08-03 末 2026-09-11，预热 44 日另取；M 复算 n=30"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末复算 adj 价与明细一致，成交量 1,986,156 手=198,615,625 股量级正确"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 完整 MA20 4.071455、错误值 4.455002、偏差 +0.383546，页面 4.0715/4.4550/+0.3835 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 末日 MA20 4.617689、乖离 -1.26997%，页面 4.6177/-1.27% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 指标卡含最新收盘 4.5590、-3.60%、首日对照与末日乖离，与明细一致"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 滚轮与滑块像素变化已观测，但未验证主副图时间轴同步及跨图十字准星指向同一日"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 浮窗含开高低收/昨收/涨跌幅/手数/MA5/MA20，但未见峰值谷值气泡标签证据"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 双画布存在，但 Y 轴自适应、MA 线数值吻合、量柱同色对齐均未实测"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未见平盘灰蜡烛或开收与昨收方向背离的着色实测"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅标题文本，未目视确认深浅协调与控件非原生样式"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页脚注明同花顺 iFinD、取数 2026-12-04、前复权基准 2026-10-16、成交量单位股"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 明细 30 行，首/末/中行开高低收与 M 复算一致，含昨收/涨跌幅/MA5/MA20"
+          }
+        },
+        "run_id": "kline_extra_K02__r04"
+      }
+    },
+    {
+      "label": "D",
+      "judgement": {
+        "query_id": "kline_extra_K02",
+        "rubrics_sha256": "ed89a72ae0f56a82e81e7cc060f647c5208a6fc7375f29588e06633293ef72e5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: cvMain/cvVol 双画布渲染，主图可辨识，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 30 个交易日，首 2026-08-03 末 2026-09-11，预热 44 日另取；M 复算 n=30"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末复算 adj 价与明细一致，成交量 198.62 万手=198,615,625 股量级正确"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 完整 MA20 4.071455、错误值 4.455002、偏差 +0.383546，页面 4.07/4.46/+0.38 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 末日 MA20 4.617689、乖离 -1.26997%，页面 4.62/-1.27% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 指标卡含最新收盘 4.56、-0.17/-3.60%、首日对照与末日乖离，与明细一致"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮与滑块像素变化已观测，但未验证主副图时间轴同步及跨图十字准星指向同一日"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 浮窗含开高低收/昨收/涨跌幅/手数/MA5/MA20，但未见峰值谷值气泡标签证据"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 双画布存在，但 Y 轴自适应、MA 线数值吻合、量柱同色对齐均未实测"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未见平盘灰蜡烛或开收与昨收方向背离的着色实测"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅标题文本，未目视确认深浅协调与控件非原生样式"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页脚注明同花顺 iFinD、取数 2026-12-04、前复权基准 2026-10-16、成交量单位股"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 明细 30 行，首/末/中行开高低收与 M 复算一致，含昨收/涨跌幅/MA5/MA20"
+          }
+        },
+        "run_id": "kline_extra_K02__r05"
+      },
+      "score": {
+        "query_id": "kline_extra_K02",
+        "run_id": "kline_extra_K02__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          75.0714,
+          95.9286
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r09",
+          "r10",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K02",
+        "rubrics_sha256": "ed89a72ae0f56a82e81e7cc060f647c5208a6fc7375f29588e06633293ef72e5",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: cvMain/cvVol 双画布渲染，主图可辨识，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 30 个交易日，首 2026-08-03 末 2026-09-11，预热 44 日另取；M 复算 n=30"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 首/中/末复算 adj 价与明细一致，成交量 198.62 万手=198,615,625 股量级正确"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 完整 MA20 4.071455、错误值 4.455002、偏差 +0.383546，页面 4.07/4.46/+0.38 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 末日 MA20 4.617689、乖离 -1.26997%，页面 4.62/-1.27% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 指标卡含最新收盘 4.56、-0.17/-3.60%、首日对照与末日乖离，与明细一致"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 滚轮与滑块像素变化已观测，但未验证主副图时间轴同步及跨图十字准星指向同一日"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 浮窗含开高低收/昨收/涨跌幅/手数/MA5/MA20，但未见峰值谷值气泡标签证据"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 双画布存在，但 Y 轴自适应、MA 线数值吻合、量柱同色对齐均未实测"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 未见平盘灰蜡烛或开收与昨收方向背离的着色实测"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅标题文本，未目视确认深浅协调与控件非原生样式"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页脚注明同花顺 iFinD、取数 2026-12-04、前复权基准 2026-10-16、成交量单位股"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 明细 30 行，首/末/中行开高低收与 M 复算一致，含昨收/涨跌幅/MA5/MA20"
+          }
+        },
+        "run_id": "kline_extra_K02__r05"
+      }
+    }
+  ]
+}

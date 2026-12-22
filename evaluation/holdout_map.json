@@ -1,0 +1,1085 @@
+{
+  "rubric_version": "4.5-release-evidence",
+  "knowledge": "kline-qc-1",
+  "prompts": "experience-rubrics-7-frozen-constraints",
+  "dimensions": {
+    "market": 25,
+    "result": 33,
+    "interaction": 19,
+    "evidence": 13,
+    "visual": 10
+  },
+  "ratings": {
+    "pass": 1,
+    "partial": 0.5,
+    "fail": 0,
+    "unknown": null,
+    "blocked_by_root": null
+  },
+  "caps": {
+    "no_usable_primary_chart": 0,
+    "verified_fake_or_material_market_error": 35,
+    "material_core_calculation_error_or_absence": 55,
+    "broken_required_key_operation": 75
+  },
+  "tasks": [
+    {
+      "query_id": "kline_01",
+      "query_sha256": "6e6187b4df4693ade087631a1ac45252abad70771e6efd59cd001daad1ca4f8a",
+      "rubrics_sha256": "07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039",
+      "required_floor": [
+        "r01"
+      ],
+      "gate_positions": {
+        "r01": 0
+      },
+      "items": [
+        {
+          "id": "r02",
+          "office_index": 1,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r03",
+          "office_index": 2,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r04",
+          "office_index": 3,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r05",
+          "office_index": 4,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r06",
+          "office_index": 5,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r07",
+          "office_index": 6,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r08",
+          "office_index": 7,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r09",
+          "office_index": 8,
+          "dimension": "visual",
+          "weight": 4
+        },
+        {
+          "id": "r10",
+          "office_index": 9,
+          "dimension": "visual",
+          "weight": 4
+        },
+        {
+          "id": "r11",
+          "office_index": 10,
+          "dimension": "evidence",
+          "weight": 4
+        },
+        {
+          "id": "r12",
+          "office_index": 11,
+          "dimension": "evidence",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "query_id": "kline_02",
+      "query_sha256": "f76fd2355efcc22a5817ffc8cd1bad59e5b27e103d51fe14bd092624920b8ec8",
+      "rubrics_sha256": "35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830",
+      "required_floor": [
+        "r01"
+      ],
+      "gate_positions": {
+        "r01": 0
+      },
+      "items": [
+        {
+          "id": "r02",
+          "office_index": 1,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r03",
+          "office_index": 2,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r04",
+          "office_index": 3,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r05",
+          "office_index": 4,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r06",
+          "office_index": 5,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r07",
+          "office_index": 6,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r08",
+          "office_index": 7,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r09",
+          "office_index": 8,
+          "dimension": "visual",
+          "weight": 3
+        },
+        {
+          "id": "r10",
+          "office_index": 9,
+          "dimension": "evidence",
+          "weight": 4
+        },
+        {
+          "id": "r11",
+          "office_index": 10,
+          "dimension": "visual",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "query_id": "kline_04",
+      "query_sha256": "9e493da7f81904f3e22c82ad1fc38d981cca0cfb0d1ac047225d47e0e79cdaf8",
+      "rubrics_sha256": "84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12",
+      "required_floor": [
+        "r01"
+      ],
+      "gate_positions": {
+        "r01": 0
+      },
+      "items": [
+        {
+          "id": "r02",
+          "office_index": 1,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r03",
+          "office_index": 2,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r04",
+          "office_index": 3,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r05",
+          "office_index": 4,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r06",
+          "office_index": 5,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r07",
+          "office_index": 6,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r08",
+          "office_index": 7,
+          "dimension": "interaction",
+          "weight": 3
+        },
+        {
+          "id": "r09",
+          "office_index": 8,
+          "dimension": "result",
+          "weight": 3
+        },
+        {
+          "id": "r10",
+          "office_index": 9,
+          "dimension": "result",
+          "weight": 3
+        },
+        {
+          "id": "r11",
+          "office_index": 10,
+          "dimension": "visual",
+          "weight": 3
+        },
+        {
+          "id": "r12",
+          "office_index": 11,
+          "dimension": "evidence",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "query_id": "kline_05",
+      "query_sha256": "10e103d1c315385afc1154d569950643508bc7e68a09409b33f5dbce31fb650b",
+      "rubrics_sha256": "c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149",
+      "required_floor": [
+        "r01"
+      ],
+      "gate_positions": {
+        "r01": 0
+      },
+      "items": [
+        {
+          "id": "r02",
+          "office_index": 1,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r03",
+          "office_index": 2,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r04",
+          "office_index": 3,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r05",
+          "office_index": 4,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r06",
+          "office_index": 5,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r07",
+          "office_index": 6,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r08",
+          "office_index": 7,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r09",
+          "office_index": 8,
+          "dimension": "interaction",
+          "weight": 5
+        },
+        {
+          "id": "r10",
+          "office_index": 9,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r11",
+          "office_index": 10,
+          "dimension": "evidence",
+          "weight": 4
+        },
+        {
+          "id": "r12",
+          "office_index": 11,
+          "dimension": "visual",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "query_id": "kline_07",
+      "query_sha256": "760b0348d68990f21897277e85c30bec700ad52d723ae8ff150097c93f8bd3d6",
+      "rubrics_sha256": "f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825",
+      "required_floor": [
+        "r01"
+      ],
+      "gate_positions": {
+        "r01": 0
+      },
+      "items": [
+        {
+          "id": "r02",
+          "office_index": 1,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r03",
+          "office_index": 2,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r04",
+          "office_index": 3,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r05",
+          "office_index": 4,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r06",
+          "office_index": 5,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r07",
+          "office_index": 6,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r08",
+          "office_index": 7,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r09",
+          "office_index": 8,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r10",
+          "office_index": 9,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r11",
+          "office_index": 10,
+          "dimension": "visual",
+          "weight": 3
+        },
+        {
+          "id": "r12",
+          "office_index": 11,
+          "dimension": "evidence",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "query_id": "kline_09",
+      "query_sha256": "d894d5c580bfa3c34fa1ad4945093262e844d426cf98a3d01f350bfbda02430c",
+      "rubrics_sha256": "793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f",
+      "required_floor": [
+        "r01"
+      ],
+      "gate_positions": {
+        "r01": 0
+      },
+      "items": [
+        {
+          "id": "r02",
+          "office_index": 1,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r03",
+          "office_index": 2,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r04",
+          "office_index": 3,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r05",
+          "office_index": 4,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r06",
+          "office_index": 5,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r07",
+          "office_index": 6,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r08",
+          "office_index": 7,
+          "dimension": "visual",
+          "weight": 4
+        },
+        {
+          "id": "r09",
+          "office_index": 8,
+          "dimension": "evidence",
+          "weight": 4
+        },
+        {
+          "id": "r10",
+          "office_index": 9,
+          "dimension": "evidence",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "query_id": "kline_10",
+      "query_sha256": "2c3c89ff9482d4bb45ee97d7b6db4e00a0526d15e6f6dda21e860d5368f3d70e",
+      "rubrics_sha256": "0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a",
+      "required_floor": [
+        "r01"
+      ],
+      "gate_positions": {
+        "r01": 0
+      },
+      "items": [
+        {
+          "id": "r02",
+          "office_index": 1,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r03",
+          "office_index": 2,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r04",
+          "office_index": 3,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r05",
+          "office_index": 4,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r06",
+          "office_index": 5,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r07",
+          "office_index": 6,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r08",
+          "office_index": 7,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r09",
+          "office_index": 8,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r10",
+          "office_index": 9,
+          "dimension": "visual",
+          "weight": 4
+        },
+        {
+          "id": "r11",
+          "office_index": 10,
+          "dimension": "visual",
+          "weight": 4
+        },
+        {
+          "id": "r12",
+          "office_index": 11,
+          "dimension": "evidence",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "query_id": "kline_extra_K01",
+      "query_sha256": "6f559ff0ecc0718fc8760f6c681d19b411092722b9e3b79ae261b99c0b9f1cd5",
+      "rubrics_sha256": "379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63",
+      "required_floor": [
+        "r01"
+      ],
+      "gate_positions": {
+        "r01": 0
+      },
+      "items": [
+        {
+          "id": "r02",
+          "office_index": 1,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r03",
+          "office_index": 2,
+          "dimension": "market",
+          "weight": 4
+        },
+        {
+          "id": "r04",
+          "office_index": 3,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r05",
+          "office_index": 4,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r06",
+          "office_index": 5,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r07",
+          "office_index": 6,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r08",
+          "office_index": 7,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r09",
+          "office_index": 8,
+          "dimension": "visual",
+          "weight": 3
+        },
+        {
+          "id": "r10",
+          "office_index": 9,
+          "dimension": "visual",
+          "weight": 3
+        },
+        {
+          "id": "r11",
+          "office_index": 10,
+          "dimension": "visual",
+          "weight": 3
+        },
+        {
+          "id": "r12",
+          "office_index": 11,
+          "dimension": "evidence",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "query_id": "kline_extra_K03",
+      "query_sha256": "1015050104078db51cad1894a18116f4e8a7e060ec87fbd0a4849e06c0b95c31",
+      "rubrics_sha256": "9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5",
+      "required_floor": [
+        "r01"
+      ],
+      "gate_positions": {
+        "r01": 0
+      },
+      "items": [
+        {
+          "id": "r02",
+          "office_index": 1,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r03",
+          "office_index": 2,
+          "dimension": "market",
+          "weight": 4
+        },
+        {
+          "id": "r04",
+          "office_index": 3,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r05",
+          "office_index": 4,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r06",
+          "office_index": 5,
+          "dimension": "result",
+          "weight": 3
+        },
+        {
+          "id": "r07",
+          "office_index": 6,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r08",
+          "office_index": 7,
+          "dimension": "interaction",
+          "weight": 3
+        },
+        {
+          "id": "r09",
+          "office_index": 8,
+          "dimension": "evidence",
+          "weight": 4
+        },
+        {
+          "id": "r10",
+          "office_index": 9,
+          "dimension": "evidence",
+          "weight": 4
+        },
+        {
+          "id": "r11",
+          "office_index": 10,
+          "dimension": "visual",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "query_id": "kline_extra_K05",
+      "query_sha256": "fb8989d305a73e2689318bec5d0ee4af39e5e7a62b0608ad52f202478a1a1970",
+      "rubrics_sha256": "7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2",
+      "required_floor": [
+        "r01"
+      ],
+      "gate_positions": {
+        "r01": 0
+      },
+      "items": [
+        {
+          "id": "r02",
+          "office_index": 1,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r03",
+          "office_index": 2,
+          "dimension": "market",
+          "weight": 4
+        },
+        {
+          "id": "r04",
+          "office_index": 3,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r05",
+          "office_index": 4,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r06",
+          "office_index": 5,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r07",
+          "office_index": 6,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r08",
+          "office_index": 7,
+          "dimension": "evidence",
+          "weight": 3
+        },
+        {
+          "id": "r09",
+          "office_index": 8,
+          "dimension": "visual",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "query_id": "kline_extra_K06",
+      "query_sha256": "798282a90c2f6bcd2440f54a34c09a613916485667b4ba8e8025bd3ddddbd7f7",
+      "rubrics_sha256": "f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f",
+      "required_floor": [
+        "r01"
+      ],
+      "gate_positions": {
+        "r01": 0
+      },
+      "items": [
+        {
+          "id": "r02",
+          "office_index": 1,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r03",
+          "office_index": 2,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r04",
+          "office_index": 3,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r05",
+          "office_index": 4,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r06",
+          "office_index": 5,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r07",
+          "office_index": 6,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r08",
+          "office_index": 7,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r09",
+          "office_index": 8,
+          "dimension": "interaction",
+          "weight": 3
+        },
+        {
+          "id": "r10",
+          "office_index": 9,
+          "dimension": "visual",
+          "weight": 3
+        },
+        {
+          "id": "r11",
+          "office_index": 10,
+          "dimension": "visual",
+          "weight": 3
+        },
+        {
+          "id": "r12",
+          "office_index": 11,
+          "dimension": "visual",
+          "weight": 2
+        },
+        {
+          "id": "r13",
+          "office_index": 12,
+          "dimension": "evidence",
+          "weight": 4
+        },
+        {
+          "id": "r14",
+          "office_index": 13,
+          "dimension": "evidence",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "query_id": "kline_extra_K07",
+      "query_sha256": "d7fc424bd50adc1930ad2cb81197f43e4ebf2e6b0e0f8178a83f433b71c66a79",
+      "rubrics_sha256": "e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a",
+      "required_floor": [
+        "r01"
+      ],
+      "gate_positions": {
+        "r01": 0
+      },
+      "items": [
+        {
+          "id": "r02",
+          "office_index": 1,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r03",
+          "office_index": 2,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r04",
+          "office_index": 3,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r05",
+          "office_index": 4,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r06",
+          "office_index": 5,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r07",
+          "office_index": 6,
+          "dimension": "visual",
+          "weight": 4
+        },
+        {
+          "id": "r08",
+          "office_index": 7,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r09",
+          "office_index": 8,
+          "dimension": "interaction",
+          "weight": 3
+        },
+        {
+          "id": "r10",
+          "office_index": 9,
+          "dimension": "visual",
+          "weight": 3
+        },
+        {
+          "id": "r11",
+          "office_index": 10,
+          "dimension": "evidence",
+          "weight": 4
+        },
+        {
+          "id": "r12",
+          "office_index": 11,
+          "dimension": "visual",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "query_id": "kline_extra_K08",
+      "query_sha256": "024608d47454f9180520227dd684750c2fbf9cb5c7d92aeaa46a3691973a3278",
+      "rubrics_sha256": "b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf",
+      "required_floor": [
+        "r01"
+      ],
+      "gate_positions": {
+        "r01": 0
+      },
+      "items": [
+        {
+          "id": "r02",
+          "office_index": 1,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r03",
+          "office_index": 2,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r04",
+          "office_index": 3,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r05",
+          "office_index": 4,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r06",
+          "office_index": 5,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r07",
+          "office_index": 6,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r08",
+          "office_index": 7,
+          "dimension": "interaction",
+          "weight": 3
+        },
+        {
+          "id": "r09",
+          "office_index": 8,
+          "dimension": "visual",
+          "weight": 3
+        },
+        {
+          "id": "r10",
+          "office_index": 9,
+          "dimension": "visual",
+          "weight": 3
+        },
+        {
+          "id": "r11",
+          "office_index": 10,
+          "dimension": "evidence",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "query_id": "kline_extra_K09",
+      "query_sha256": "fac4fb1d73bca7017391c606ffe335b14c723771ea316f3d672568cbcf7363ee",
+      "rubrics_sha256": "8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109",
+      "required_floor": [
+        "r01"
+      ],
+      "gate_positions": {
+        "r01": 0
+      },
+      "items": [
+        {
+          "id": "r02",
+          "office_index": 1,
+          "dimension": "market",
+          "weight": 5
+        },
+        {
+          "id": "r03",
+          "office_index": 2,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r04",
+          "office_index": 3,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r05",
+          "office_index": 4,
+          "dimension": "result",
+          "weight": 5
+        },
+        {
+          "id": "r06",
+          "office_index": 5,
+          "dimension": "result",
+          "weight": 4
+        },
+        {
+          "id": "r07",
+          "office_index": 6,
+          "dimension": "evidence",
+          "weight": 4
+        },
+        {
+          "id": "r08",
+          "office_index": 7,
+          "dimension": "visual",
+          "weight": 4
+        },
+        {
+          "id": "r09",
+          "office_index": 8,
+          "dimension": "interaction",
+          "weight": 4
+        },
+        {
+          "id": "r10",
+          "office_index": 9,
+          "dimension": "visual",
+          "weight": 3
+        }
+      ]
+    }
+  ]
+}

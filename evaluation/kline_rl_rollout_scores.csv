@@ -1,0 +1,91 @@
+﻿split,query_id,run_id,正式盲评选中,status,score,lower,upper,reward,caps,unknown,confirmed_issues,rubric_sha256
+调试集,kline_08,kline_08__r01,0,pending,,81.5556,100,,,r08 r11,,ea1ca6b079990b9b281281963c2244082ba7732a106e87dd3d30d5ad62dcb94b
+调试集,kline_08,kline_08__r02,0,pending,,81.5556,100,,,r08 r11,,ea1ca6b079990b9b281281963c2244082ba7732a106e87dd3d30d5ad62dcb94b
+调试集,kline_08,kline_08__r03,0,pending,,81.5556,100,,,r08 r11,,ea1ca6b079990b9b281281963c2244082ba7732a106e87dd3d30d5ad62dcb94b
+调试集,kline_08,kline_08__r04,0,pending,,81.5556,100,,,r08 r11,,ea1ca6b079990b9b281281963c2244082ba7732a106e87dd3d30d5ad62dcb94b
+调试集,kline_08,kline_08__r05,1,pending,,86.5556,95.0,,,r08,r11: B: 极值标签文字与框底同色（最高 287.20 等），存在可读性缺陷；其余标注遮挡未观测,ea1ca6b079990b9b281281963c2244082ba7732a106e87dd3d30d5ad62dcb94b
+调试集,kline_extra_K02,kline_extra_K02__r01,0,pending,,58.5714,79.4286,,,r07 r09 r10 r11,r04: B/M: 首日偏差显示 +0.39，全精度 0.38354631，按同一显示精度应为 0.38 | r08: B: 浮窗含开高低收/昨收/涨跌幅/手数/MA5/MA20，但未见峰值谷值气泡标签证据,ed89a72ae0f56a82e81e7cc060f647c5208a6fc7375f29588e06633293ef72e5
+调试集,kline_extra_K02,kline_extra_K02__r02,0,pending,,75.0714,95.9286,,,r07 r09 r10 r11,r08: B: 浮窗含开高低收/昨收/涨跌幅/手数/MA5/MA20，但未见峰值谷值气泡标签证据,ed89a72ae0f56a82e81e7cc060f647c5208a6fc7375f29588e06633293ef72e5
+调试集,kline_extra_K02,kline_extra_K02__r03,1,pending,,75.0714,95.9286,,,r07 r09 r10 r11,r08: B: 浮窗含开高低收/昨收/涨跌幅/手数/MA5/MA20，但未见峰值谷值气泡标签证据,ed89a72ae0f56a82e81e7cc060f647c5208a6fc7375f29588e06633293ef72e5
+调试集,kline_extra_K02,kline_extra_K02__r04,0,pending,,75.0714,95.9286,,,r07 r09 r10 r11,r08: B: 浮窗含开高低收/昨收/涨跌幅/手数/MA5/MA20，但未见峰值谷值气泡标签证据,ed89a72ae0f56a82e81e7cc060f647c5208a6fc7375f29588e06633293ef72e5
+调试集,kline_extra_K02,kline_extra_K02__r05,0,pending,,75.0714,95.9286,,,r07 r09 r10 r11,r08: B: 浮窗含开高低收/昨收/涨跌幅/手数/MA5/MA20，但未见峰值谷值气泡标签证据,ed89a72ae0f56a82e81e7cc060f647c5208a6fc7375f29588e06633293ef72e5
+调试集,kline_extra_K04,kline_extra_K04__r01,1,pending,,86.3757,96.5608,,,r06,r09: D: 端点与公司行动可由 M 复算/发行人页核实；但拆股依据仅列 Macrotrends/Bullfincher 名称，未给可定位链接。,d808c3867176b477a90fc4125e64bc3174643f100aa2189b78cf7ec91b9fa8ff
+调试集,kline_extra_K04,kline_extra_K04__r02,0,pending,,86.3757,96.5608,,,r06,r09: D: 行情字段与端点可由 M 复算，公司行动有发行人股息页；但拆股依据仅引 macrotrends 名称，未给可定位链接，部分来源可追溯性不足。,d808c3867176b477a90fc4125e64bc3174643f100aa2189b78cf7ec91b9fa8ff
+调试集,kline_extra_K04,kline_extra_K04__r03,0,pending,,86.3757,96.5608,,,r06,r09: D: 端点与公司行动可由 M 复算/发行人页核实；但拆股依据仅列 Macrotrends/symbolsurfing 名称，未给可定位链接。,d808c3867176b477a90fc4125e64bc3174643f100aa2189b78cf7ec91b9fa8ff
+调试集,kline_extra_K04,kline_extra_K04__r04,0,pending,,86.3757,96.5608,,,r06,r09: D: 端点与公司行动可由 M 复算/发行人页核实；但拆股依据仅列来源名称，未给可定位链接。,d808c3867176b477a90fc4125e64bc3174643f100aa2189b78cf7ec91b9fa8ff
+调试集,kline_extra_K04,kline_extra_K04__r05,0,pending,,86.3757,96.5608,,,r06,r09: D: 端点与公司行动可由 M 复算/发行人页核实；但拆股依据仅列 macrotrends 名称，未给可定位链接。,d808c3867176b477a90fc4125e64bc3174643f100aa2189b78cf7ec91b9fa8ff
+调试集,kline_extra_K10,kline_extra_K10__r01,0,pending,,81.0,100,,,r09,,f020e9ebeffea4fad2aafb6f454b985b9b6fdeb7fc4992285ca3bcc863a824c4
+调试集,kline_extra_K10,kline_extra_K10__r02,0,pending,,81.0,100,,,r09,,f020e9ebeffea4fad2aafb6f454b985b9b6fdeb7fc4992285ca3bcc863a824c4
+调试集,kline_extra_K10,kline_extra_K10__r03,1,pending,,81.0,100,,,r09,,f020e9ebeffea4fad2aafb6f454b985b9b6fdeb7fc4992285ca3bcc863a824c4
+调试集,kline_extra_K10,kline_extra_K10__r04,0,pending,,81.0,100,,,r09,,f020e9ebeffea4fad2aafb6f454b985b9b6fdeb7fc4992285ca3bcc863a824c4
+调试集,kline_extra_K10,kline_extra_K10__r05,0,pending,,74.4,93.4,,,r09,r07: M: 报告称区间最高204.52元出现在2026-10-09，冻结源峰值日为2026-09-22，极值日期错误,f020e9ebeffea4fad2aafb6f454b985b9b6fdeb7fc4992285ca3bcc863a824c4
+留出集,kline_01,kline_01__r01,0,pending,,85.5,100,,,r08 r09,,07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039
+留出集,kline_01,kline_01__r02,1,pending,,85.5,100,,,r08 r09,,07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039
+留出集,kline_01,kline_01__r03,0,pending,,85.5,100,,,r08 r09,,07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039
+留出集,kline_01,kline_01__r04,0,pending,,85.5,100,,,r08 r09,,07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039
+留出集,kline_01,kline_01__r05,0,pending,,85.5,100,,,r08 r09,,07dc5c7f9d2ea306bcc5f5442326b9670e622bbc98b82f0c9dfe0dc74f5c1039
+留出集,kline_02,kline_02__r01,0,pending,,74.6071,94.1071,,,r07 r09 r11,r04: M: 主显 +1.21% 与复算 1.2069% 一致，但另列 +0.99% 以 03-31 收盘为首收，与题面首末口径不符,35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830
+留出集,kline_02,kline_02__r02,1,pending,,80.5,100,,,r07 r09 r11,,35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830
+留出集,kline_02,kline_02__r03,0,pending,,74.6071,94.1071,,,r07 r09 r11,r04: M: 页面主显 +1.21%（首收→末收）与复算 1.2069% 一致，但另列 +0.99% 用 03-31 收盘作首收，与题面首末口径不符,35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830
+留出集,kline_02,kline_02__r04,0,pending,,80.5,100,,,r07 r09 r11,,35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830
+留出集,kline_02,kline_02__r05,0,pending,,74.6071,94.1071,,,r07 r09 r11,r04: M: 主显 +1.21% 与复算 1.2069% 一致，但另列 +0.99% 以 03-31 收盘为首收，与题面首末口径不符,35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830
+留出集,kline_04,kline_04__r01,0,pending,,72.0714,100,,,r07 r09 r11,,84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12
+留出集,kline_04,kline_04__r02,1,pending,,90.0,100,,,r11,,84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12
+留出集,kline_04,kline_04__r03,0,pending,,79.1429,100,,,r07 r11,,84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12
+留出集,kline_04,kline_04__r04,0,pending,,90.0,100,,,r11,,84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12
+留出集,kline_04,kline_04__r05,0,pending,,81.8571,100,,,r08 r11,,84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12
+留出集,kline_05,kline_05__r01,0,pending,,76.8462,100,,,r07 r09 r12,,c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149
+留出集,kline_05,kline_05__r02,1,pending,,72.504,95.6579,,,r07 r09 r12,r10: B: 页面有明确量价结论并指出 2026-01-16 放量滞涨（15.3×、+0.42%），但相关系数 0.01/-0.03 等统计未独立复算,c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149
+留出集,kline_05,kline_05__r03,0,pending,,76.8462,100,,,r07 r09 r12,,c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149
+留出集,kline_05,kline_05__r04,0,pending,,76.8462,100,,,r07 r09 r12,,c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149
+留出集,kline_05,kline_05__r05,0,pending,,39.1619,55,,material_core_calculation_error_or_absence,r03 r07 r09 r12,r04: M: 页面标注 +9.99%（112.99→124.28），按正确前复权端点 112.5295→124.28 应为 +10.44%，端点值受 r03 复权方向错误污染 | r05: M: 页面最大回撤 11.29%，独立复算逐日收盘口径为 10.92%（峰 2026-02-13→谷 2026-03-20），数值不符 | r06: M: 最高/最低日期 2026-02-17 与 2026-01-08 与独立复算极值行一致，但标注价格 134.97/110.04 为错误复权方向下的值，正确应为 134.41/109.59 | r10: B: 页面有明确量价结论并指出 2026-01-16 放量滞涨（量比 12.2×、+0.42%），但相关系数等统计口径与独立复算未核，且结论基于错误复权价,c4730324e99fd7bfb9d01ac1437c7e9a6db6b86b4b50f5dd8b8a6ac46aaee149
+留出集,kline_07,kline_07__r01,1,pending,,71.0,100,,,r09 r10 r11,,f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825
+留出集,kline_07,kline_07__r02,0,pending,,75.75,95.25,,,r10 r11,r09: B: 悬停三处日期与 OHLCV 正确，但仅有滚轮像素变化，未见缩放后可见范围或悬停定位的可核验变化。,f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825
+留出集,kline_07,kline_07__r03,0,pending,,71.0,100,,,r09 r10 r11,,f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825
+留出集,kline_07,kline_07__r04,0,pending,,67.5263,96.5263,,,r09 r10 r11,r08: D: 报告 Q3 收益写 −12.85%，与页面及复算的 −16.92% 不一致，季度结论存在数值矛盾。,f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825
+留出集,kline_07,kline_07__r05,0,pending,,71.0,100,,,r09 r10 r11,,f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825
+留出集,kline_09,kline_09__r01,0,pending,,85.25,95.25,,,r08,r07: B: 悬停显示日期与 OHLCV，但三次悬停为 2026-02-11、2026-06-29、2026-11-10，未覆盖首末边缘；滚轮仅像素变化，未证明可见跨度变化。,793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f
+留出集,kline_09,kline_09__r02,0,pending,,85.25,95.25,,,r08,r07: B: 悬停显示日期与 OHLCV，但三次悬停落在 2026-02-10、2026-06-29、2026-11-10，未覆盖首日/末日边缘；滚轮仅像素变化，未证明可见跨度变化。,793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f
+留出集,kline_09,kline_09__r03,0,pending,,85.25,95.25,,,r08,r07: B: 悬停显示日期与 OHLCV，但三次悬停为 2026-02-11、2026-06-26、2026-11-06，未覆盖首末边缘；滚轮仅像素变化，未证明可见跨度变化。,793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f
+留出集,kline_09,kline_09__r04,1,pending,,81.5357,91.5357,,,r08,r07: B: 悬停显示日期与 OHLCV，但三次悬停为 2026-02-10、2026-06-26、2026-11-06，未覆盖首末边缘；滚轮仅像素变化，未证明可见跨度变化。 | r09: B: 页面明细表 table_samples 仅返回 230 行空单元格，无法逐行核对页面内明细；D CSV 230 物理行含表头，抽查 OHLCV 与 M 一致。,793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f
+留出集,kline_09,kline_09__r05,0,pending,,85.25,95.25,,,r08,r07: B: 悬停显示日期与 OHLCV，但三次悬停为 2026-02-10、2026-06-26、2026-11-06，未覆盖首末边缘；滚轮仅像素变化，未证明可见跨度变化。,793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f
+留出集,kline_10,kline_10__r01,1,pending,,81.0,100,,,r08 r09,,0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a
+留出集,kline_10,kline_10__r02,0,pending,,81.0,100,,,r08 r09,,0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a
+留出集,kline_10,kline_10__r03,0,pending,,81.0,100,,,r08 r09,,0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a
+留出集,kline_10,kline_10__r04,0,pending,,81.0,100,,,r08 r09,,0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a
+留出集,kline_10,kline_10__r05,0,pending,,81.0,100,,,r08 r09,,0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a
+留出集,kline_extra_K01,kline_extra_K01__r01,0,pending,,74.3333,100,,,r07 r08 r09 r11,,379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63
+留出集,kline_extra_K01,kline_extra_K01__r02,0,pending,,82.0897,94.9231,,,r07 r11,r06: B: 卡片收盘10.07与表末日一致，但区间表现−2.04%以首日收盘10.28为端点，而M复算收盘对收盘为−2.04%相符；然而页面另处未标期初昨收口径，端点说明仅“首日收盘10.28→末日10.07”，与M复算一致，故此项实为通过——改判p。,379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63
+留出集,kline_extra_K01,kline_extra_K01__r03,0,pending,,87.1667,100,,,r07 r11,,379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63
+留出集,kline_extra_K01,kline_extra_K01__r04,1,pending,,82.4167,95.25,,,r07 r11,r08: B: 悬停03-11、03-27、04-16三态浮窗含四价、昨收、涨跌幅、股/手、MA5/MA20，数值与表一致；但页面报11次“Cannot read properties of undefined (reading 'l')”运行时错误，交互稳定性受损。,379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63
+留出集,kline_extra_K01,kline_extra_K01__r05,0,pending,,82.0897,94.9231,,,r07 r11,r06: B: 卡片收盘10.07与表末日一致，但区间表现−1.18%以“期初昨收10.19”为端点，而M复算收盘对收盘为−2.04%（10.28→10.07）；端点口径与逐日表首日收盘不一致。,379bca90595ac6dd2fb5c13e1b1e7eedae7dade562fdd060bee13364a9e29f63
+留出集,kline_extra_K03,kline_extra_K03__r01,1,scored,95.9286,95.9286,95.9286,0.959286,,,r08: B: 滚轮canvas变化且拖动像素变化，但无按钮缩放控件，缩放后K线与量柱对齐未实测,9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5
+留出集,kline_extra_K03,kline_extra_K03__r02,0,scored,100,100,100,1.0,,,,9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5
+留出集,kline_extra_K03,kline_extra_K03__r03,0,scored,100,100,100,1.0,,,,9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5
+留出集,kline_extra_K03,kline_extra_K03__r04,0,scored,95.9286,95.9286,95.9286,0.959286,,,r08: B: 有重置/显示全部按钮，滚轮canvas变化，但无明确放大/缩小按钮，缩放后对齐未实测,9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5
+留出集,kline_extra_K03,kline_extra_K03__r05,0,scored,100,100,100,1.0,,,,9a633ea17a278f965fb509a490fb7137328b245b046b00b28691d5afac2c9ef5
+留出集,kline_extra_K05,kline_extra_K05__r01,0,pending,,81.0,100,,,r06 r07,,7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2
+留出集,kline_extra_K05,kline_extra_K05__r02,0,pending,,85.75,95.25,,,r06,r07: B: 悬停显示日期与开高低收（如2026-01-22），滚轮与拖动像素均变化，但拖动未证明时间范围实际移动,7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2
+留出集,kline_extra_K05,kline_extra_K05__r03,0,pending,,81.0,100,,,r06 r07,,7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2
+留出集,kline_extra_K05,kline_extra_K05__r04,1,pending,,81.0,100,,,r06 r07,,7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2
+留出集,kline_extra_K05,kline_extra_K05__r05,0,pending,,85.75,95.25,,,r06,r07: B: 悬停显示日期与开高低收（如2026-01-22），滚轮与拖动像素均变化，但拖动未证明时间范围实际移动,7e7732823935c171589ac05fbba11a0bd2ede27962458ee53356dcd3586700d2
+留出集,kline_extra_K06,kline_extra_K06__r01,1,pending,,82.5641,88.8141,,,r11 r12,r06: B: 文字写明并列与无回撤规则，但无受控微例实测 | r08: B: 滚轮canvas变化、拖动像素变化，但无可见范围与副图/十字准星同步实测 | r10: B: 声明红阳绿阴灰平且独立判断，confirmed_checks为空，未实测颜色,f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f
+留出集,kline_extra_K06,kline_extra_K06__r02,0,pending,,82.5641,88.8141,,,r11 r12,r06: B: 文字写明并列与无回撤规则，但无受控微例实测 | r08: B: 滚轮canvas变化、拖动像素变化，但无可见范围与副图/十字准星同步实测 | r10: B: 声明红阳绿阴灰平且独立判断，confirmed_checks为空，未实测颜色,f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f
+留出集,kline_extra_K06,kline_extra_K06__r03,0,pending,,82.5641,88.8141,,,r11 r12,r06: B: 文字写明并列与无回撤规则，但无受控微例实测 | r08: B: 滚轮canvas变化、拖动像素变化，但无可见范围与副图/十字准星同步实测 | r10: B: 声明红阳绿阴灰平且独立判断，confirmed_checks为空，未实测颜色,f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f
+留出集,kline_extra_K06,kline_extra_K06__r04,0,pending,,82.5641,88.8141,,,r11 r12,r06: B: 文字写明并列与无回撤规则，但无受控微例实测 | r08: B: 滚轮canvas变化、拖动像素变化，但无可见范围与副图/十字准星同步实测 | r10: B: 声明红阳绿阴灰平且独立判断，confirmed_checks为空，未实测颜色,f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f
+留出集,kline_extra_K06,kline_extra_K06__r05,0,pending,,82.5641,88.8141,,,r11 r12,r06: B: 页面文字写明并列取最早谷底、再取最早峰值及无回撤记0，但无受控微例或并列数据实测验证 | r08: B: 滚轮canvas变化、拖动像素变化，但无可见首末日期或副图/十字准星同步的实测记录 | r10: B: 页面声明红阳绿阴灰平且涨跌幅独立判断，但confirmed_checks为空，未实测蜡烛颜色,f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f
+留出集,kline_extra_K07,kline_extra_K07__r01,0,pending,,86.9206,97.7778,,,r08,r07: B: 图例含阳线/阴线/平盘三态，但 Y 轴不归零与成交量同色未完全确认，存在局部证据缺口。,e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a
+留出集,kline_extra_K07,kline_extra_K07__r02,0,pending,,86.9206,97.7778,,,r08,r07: B: 图例含阳线/阴线/平盘三态，但 Y 轴不归零与成交量同色未完全确认，存在局部证据缺口。,e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a
+留出集,kline_extra_K07,kline_extra_K07__r03,0,pending,,86.9206,97.7778,,,r08,r07: B: 主图有 MA5/MA20 与成交量副图，但页面图例写“阳线（收>开）/阴线（收<开）”，未提供平盘灰色图例；Y 轴不归零与成交量同色无法从取样完全确认，存在局部图例缺陷。,e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a
+留出集,kline_extra_K07,kline_extra_K07__r04,0,pending,,86.9206,97.7778,,,r08,r07: B: 图例写“阳线（收≥开）/阴线（收<开）/平盘（收=开）”，但收≥开把平盘并入阳线，与题设相等用灰色冲突；Y 轴不归零与成交量同色未完全确认。,e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a
+留出集,kline_extra_K07,kline_extra_K07__r05,1,pending,,86.9206,97.7778,,,r08,r07: B: 图例写“阳线（收≥开）/阴线（收<开）”，把平盘并入阳线，与题设相等用灰色冲突；Y 轴不归零与成交量同色未完全确认。,e568ea077eaf8363db315c5039ddbede0f296852a0cd28030e99bf57dc26ba6a
+留出集,kline_extra_K08,kline_extra_K08__r01,1,pending,,71.0,100,,,r07 r08 r09 r10,,b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf
+留出集,kline_extra_K08,kline_extra_K08__r02,0,pending,,71.0,100,,,r07 r08 r09 r10,,b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf
+留出集,kline_extra_K08,kline_extra_K08__r03,0,pending,,71.0,100,,,r07 r08 r09 r10,,b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf
+留出集,kline_extra_K08,kline_extra_K08__r04,0,pending,,71.0,100,,,r07 r08 r09 r10,,b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf
+留出集,kline_extra_K08,kline_extra_K08__r05,0,pending,,71.0,100,,,r07 r08 r09 r10,,b6bfa3e39bf37106f90759a83141f5be2278aae6510fd6ce1e57f8441e07aaaf
+留出集,kline_extra_K09,kline_extra_K09__r01,0,pending,,61.2143,90.5,,,r02 r10,r09: B: 滚轮canvas变化、hover含四价/昨收/涨跌幅/成交量/MA5/MA20；但controls仅两个INPUT，未见明确范围滑块与十字光标联动实测证据,8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109
+留出集,kline_extra_K09,kline_extra_K09__r02,0,pending,,51.7143,100,,,r02 r09 r10,,8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109
+留出集,kline_extra_K09,kline_extra_K09__r03,0,pending,,57.7143,81.0,,,r09 r10,r02: B: 2026-04-07 前复权开48.91/收48.73、2026-05-19 收56.51 与 M 复算 adj_o 48.9065/adj_c 48.7268、adj_c 56.5135 相符，成交量单位股；但页面自述区间27个交易日，M 复算实际为28个（2026-04-07至2026-05-19），日期覆盖口径不一致 | r07: B: 注明同花顺iFinD、取数时间2026-12-04、前复权基准2026-10-16与不复权现金口径，MA5/MA20首日48.94/48.72与M预热复算一致；但区间交易日数写27个，与M实际28个不符，属口径说明错误,8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109
+留出集,kline_extra_K09,kline_extra_K09__r04,1,pending,,51.7143,100,,,r02 r09 r10,,8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109
+留出集,kline_extra_K09,kline_extra_K09__r05,0,pending,,51.7143,100,,,r02 r09 r10,,8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109

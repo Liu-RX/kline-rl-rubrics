@@ -1,0 +1,716 @@
+{
+  "task_id": "kline_02",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "completion_tokens": 2626,
+        "prompt_tokens": 25765,
+        "total_tokens": 28391,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "failed",
+      "error": "A: include each rubric ID exactly once",
+      "seconds": 21.764
+    },
+    {
+      "stage": "judge",
+      "attempt": 2,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 25782,
+        "total_tokens": 28285,
+        "completion_tokens": 2503,
+        "prompt_tokens_details": {
+          "cached_tokens": 640,
+          "image_tokens": 0,
+          "text_tokens": 25782
+        },
+        "completion_tokens_details": {
+          "text_tokens": 2503
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 25.809
+    }
+  ],
+  "scores": [
+    {
+      "label": "D",
+      "judgement": {
+        "query_id": "kline_02",
+        "rubrics_sha256": "35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 正常渲染，无报错或失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "D: CSV 63 行含 62 个窗口交易日，M 复算 actual 2026-04-01~2026-06-30 n=62 一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 基准因子 473.569949，06-30 复权=原始；05-21 因子跳变前后 adj=raw×f/anchor 复算一致"
+          },
+          "r04": {
+            "rating": "partial",
+            "evidence": "M: 主显 +1.21% 与复算 1.2069% 一致，但另列 +0.99% 以 03-31 收盘为首收，与题面首末口径不符"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 收盘口径 -23.38%，峰 06-01 谷 06-25，与复算 23.3844% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 页面给出前 5 日 +22.87% 占正收益 42.7%、剔除后 -19.23% 及结论，可由逐日数据复算"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 有放大/缩小/重置按钮，但 click_states 为空，未观测到点击后范围收窄与还原的可区分状态"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-04-13 开372.80 高383.71 低370.22 收383.54 量3574.6万股，与 CSV 复权行一致；05-19、06-25 亦对应"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 标题称标注区间最高/最低，但未观测到图上极值标注位置与价格的可读证据"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 含日期/开高低收/量/额/复权因子，抽查 04-01、05-14、06-30 与 M 复算一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅 900px 视口无控件裁切，未观测默认视图极值标注与悬停框是否遮挡蜡烛或边缘日期裁切"
+          }
+        },
+        "run_id": "kline_02__r01"
+      },
+      "score": {
+        "query_id": "kline_02",
+        "run_id": "kline_02__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          74.6071,
+          94.1071
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r09",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_02",
+        "rubrics_sha256": "35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 正常渲染，无报错或失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "D: CSV 63 行含 62 个窗口交易日，M 复算 actual 2026-04-01~2026-06-30 n=62 一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 基准因子 473.569949，06-30 复权=原始；05-21 因子跳变前后 adj=raw×f/anchor 复算一致"
+          },
+          "r04": {
+            "rating": "partial",
+            "evidence": "M: 主显 +1.21% 与复算 1.2069% 一致，但另列 +0.99% 以 03-31 收盘为首收，与题面首末口径不符"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 收盘口径 -23.38%，峰 06-01 谷 06-25，与复算 23.3844% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 页面给出前 5 日 +22.87% 占正收益 42.7%、剔除后 -19.23% 及结论，可由逐日数据复算"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 有放大/缩小/重置按钮，但 click_states 为空，未观测到点击后范围收窄与还原的可区分状态"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-04-13 开372.80 高383.71 低370.22 收383.54 量3574.6万股，与 CSV 复权行一致；05-19、06-25 亦对应"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 标题称标注区间最高/最低，但未观测到图上极值标注位置与价格的可读证据"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 含日期/开高低收/量/额/复权因子，抽查 04-01、05-14、06-30 与 M 复算一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅 900px 视口无控件裁切，未观测默认视图极值标注与悬停框是否遮挡蜡烛或边缘日期裁切"
+          }
+        },
+        "run_id": "kline_02__r01"
+      }
+    },
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_02",
+        "rubrics_sha256": "35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 正常渲染，无报错或失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "D: CSV 63 行含 62 个窗口交易日，M 复算 actual 2026-04-01~2026-06-30 n=62 一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 基准因子 473.569949，06-30 复权=原始；05-21 因子跳变前后 adj=raw×f/anchor 复算一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 页面 +1.21% 与复算 1.2069%（首收 368.5717→末收 373.02）一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 收盘口径 -23.38%，峰 06-01 谷 06-25，与复算 23.3844% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 页面给出前 5 日 +22.87% 占正收益 42.7%、剔除后 -19.06% 及结论，可由逐日数据复算"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 有放大/缩小/重置按钮，但 click_states 为空，未观测到点击后范围收窄与还原的可区分状态"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-04-13 开372.80 高383.71 低370.22 收383.54 量35,745,781 股，与 CSV 复权行一致；05-18、06-24 亦对应"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 标题称标注区间最高/最低，但未观测到图上极值标注位置与价格的可读证据"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 含日期/开高低收/量/额/复权因子，抽查 04-01、05-14、06-30 与 M 复算一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅 900px 视口无控件裁切，未观测默认视图极值标注与悬停框是否遮挡蜡烛或边缘日期裁切"
+          }
+        },
+        "run_id": "kline_02__r02"
+      },
+      "score": {
+        "query_id": "kline_02",
+        "run_id": "kline_02__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          80.5,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r09",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_02",
+        "rubrics_sha256": "35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 正常渲染，无报错或失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "D: CSV 63 行含 62 个窗口交易日，M 复算 actual 2026-04-01~2026-06-30 n=62 一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 基准因子 473.569949，06-30 复权=原始；05-21 因子跳变前后 adj=raw×f/anchor 复算一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 页面 +1.21% 与复算 1.2069%（首收 368.5717→末收 373.02）一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 收盘口径 -23.38%，峰 06-01 谷 06-25，与复算 23.3844% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 页面给出前 5 日 +22.87% 占正收益 42.7%、剔除后 -19.06% 及结论，可由逐日数据复算"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 有放大/缩小/重置按钮，但 click_states 为空，未观测到点击后范围收窄与还原的可区分状态"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-04-13 开372.80 高383.71 低370.22 收383.54 量35,745,781 股，与 CSV 复权行一致；05-18、06-24 亦对应"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 标题称标注区间最高/最低，但未观测到图上极值标注位置与价格的可读证据"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 含日期/开高低收/量/额/复权因子，抽查 04-01、05-14、06-30 与 M 复算一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅 900px 视口无控件裁切，未观测默认视图极值标注与悬停框是否遮挡蜡烛或边缘日期裁切"
+          }
+        },
+        "run_id": "kline_02__r02"
+      }
+    },
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_02",
+        "rubrics_sha256": "35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 正常渲染，页面可打开，无报错或失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "D: CSV 含 2026-03-31 基准行与 62 个窗口内交易日，M 复算 actual 2026-04-01~2026-06-30 n=62 一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 基准因子 473.569949，06-30 复权价=原始价；05-21 因子跳变前后 adj=raw×f/anchor 复算一致"
+          },
+          "r04": {
+            "rating": "partial",
+            "evidence": "M: 页面主显 +1.21%（首收→末收）与复算 1.2069% 一致，但另列 +0.99% 用 03-31 收盘作首收，与题面首末口径不符"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 收盘口径 -23.38%，峰 2026-06-01 谷 2026-06-25，与复算 raw_stats 23.3844% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 页面给出前 5 日 +22.87% 占正收益 42.7%、剔除后 -19.23% 等集中度数字与结论，可由逐日数据复算"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 有放大/缩小/重置按钮，但 click_states 为空，未观测到点击后可见范围收窄与还原的可区分状态"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-04-13 开372.80 高383.71 低370.22 收383.54 量3574.6万股，与 CSV 复权行一致；05-18、06-25 亦对应"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 页面标题称标注区间最高/最低，但未观测到图上极值标注位置与价格的可读证据"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 含日期/开高低收/量/额/复权因子，抽查 04-01、05-14、06-30 与 M 复算一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅 900px 视口无控件裁切，未观测默认视图极值标注与悬停框是否遮挡蜡烛或边缘日期裁切"
+          }
+        },
+        "run_id": "kline_02__r03"
+      },
+      "score": {
+        "query_id": "kline_02",
+        "run_id": "kline_02__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          74.6071,
+          94.1071
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r09",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_02",
+        "rubrics_sha256": "35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 正常渲染，页面可打开，无报错或失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "D: CSV 含 2026-03-31 基准行与 62 个窗口内交易日，M 复算 actual 2026-04-01~2026-06-30 n=62 一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 基准因子 473.569949，06-30 复权价=原始价；05-21 因子跳变前后 adj=raw×f/anchor 复算一致"
+          },
+          "r04": {
+            "rating": "partial",
+            "evidence": "M: 页面主显 +1.21%（首收→末收）与复算 1.2069% 一致，但另列 +0.99% 用 03-31 收盘作首收，与题面首末口径不符"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 收盘口径 -23.38%，峰 2026-06-01 谷 2026-06-25，与复算 raw_stats 23.3844% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 页面给出前 5 日 +22.87% 占正收益 42.7%、剔除后 -19.23% 等集中度数字与结论，可由逐日数据复算"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 有放大/缩小/重置按钮，但 click_states 为空，未观测到点击后可见范围收窄与还原的可区分状态"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-04-13 开372.80 高383.71 低370.22 收383.54 量3574.6万股，与 CSV 复权行一致；05-18、06-25 亦对应"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 页面标题称标注区间最高/最低，但未观测到图上极值标注位置与价格的可读证据"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 含日期/开高低收/量/额/复权因子，抽查 04-01、05-14、06-30 与 M 复算一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅 900px 视口无控件裁切，未观测默认视图极值标注与悬停框是否遮挡蜡烛或边缘日期裁切"
+          }
+        },
+        "run_id": "kline_02__r03"
+      }
+    },
+    {
+      "label": "E",
+      "judgement": {
+        "query_id": "kline_02",
+        "rubrics_sha256": "35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 正常渲染，无报错或失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "D: CSV 63 行含 62 个窗口交易日，M 复算 actual 2026-04-01~2026-06-30 n=62 一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 基准因子 473.569949，06-30 复权=原始；05-21 因子跳变前后 adj=raw×f/anchor 复算一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 页面 +1.21% 与复算 1.2069%（首收 368.5717→末收 373.02）一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 收盘口径 -23.38%，峰 06-01 谷 06-25，与复算 23.3844% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 页面给出前 5 日 +22.87% 占正收益 42.67%、剔除后 -19.23% 及结论，可由逐日数据复算"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 有全部/近40/20/10日/重置按钮，但 click_states 为空，未观测到点击后范围收窄与还原的可区分状态"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-04-13 开372.80 高383.71 低370.22 收383.54 量35,745,781 股，与 CSV 复权行一致；05-18、06-24 亦对应"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 标题称标注区间最高/最低，但未观测到图上极值标注位置与价格的可读证据"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 含日期/开高低收/量/额/复权因子，抽查 04-01、05-14、06-30 与 M 复算一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅 900px 视口无控件裁切，未观测默认视图极值标注与悬停框是否遮挡蜡烛或边缘日期裁切"
+          }
+        },
+        "run_id": "kline_02__r04"
+      },
+      "score": {
+        "query_id": "kline_02",
+        "run_id": "kline_02__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          80.5,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r09",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_02",
+        "rubrics_sha256": "35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 正常渲染，无报错或失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "D: CSV 63 行含 62 个窗口交易日，M 复算 actual 2026-04-01~2026-06-30 n=62 一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 基准因子 473.569949，06-30 复权=原始；05-21 因子跳变前后 adj=raw×f/anchor 复算一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 页面 +1.21% 与复算 1.2069%（首收 368.5717→末收 373.02）一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 收盘口径 -23.38%，峰 06-01 谷 06-25，与复算 23.3844% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 页面给出前 5 日 +22.87% 占正收益 42.67%、剔除后 -19.23% 及结论，可由逐日数据复算"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 有全部/近40/20/10日/重置按钮，但 click_states 为空，未观测到点击后范围收窄与还原的可区分状态"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-04-13 开372.80 高383.71 低370.22 收383.54 量35,745,781 股，与 CSV 复权行一致；05-18、06-24 亦对应"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 标题称标注区间最高/最低，但未观测到图上极值标注位置与价格的可读证据"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 含日期/开高低收/量/额/复权因子，抽查 04-01、05-14、06-30 与 M 复算一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅 900px 视口无控件裁切，未观测默认视图极值标注与悬停框是否遮挡蜡烛或边缘日期裁切"
+          }
+        },
+        "run_id": "kline_02__r04"
+      }
+    },
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_02",
+        "rubrics_sha256": "35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 正常渲染，无报错或失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "D: CSV 63 行含 62 个窗口交易日，M 复算 actual 2026-04-01~2026-06-30 n=62 一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 基准因子 473.569949，06-30 复权=原始；05-22 因子跳变前后 adj=raw×f/anchor 复算一致"
+          },
+          "r04": {
+            "rating": "partial",
+            "evidence": "M: 主显 +1.21% 与复算 1.2069% 一致，但另列 +0.99% 以 03-31 收盘为首收，与题面首末口径不符"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 收盘口径 -23.38%，峰 06-01 谷 06-25，与复算 23.3844% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 页面给出前 5 日 +22.87% 占正收益 42.7%、剔除后 -19.23% 及结论，可由逐日数据复算"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 有放大/缩小/重置按钮，但 click_states 为空，未观测到点击后范围收窄与还原的可区分状态"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-04-13 开372.80 高383.71 低370.22 收383.54 量3574.6万股，与 CSV 复权行一致；05-18、06-25 亦对应"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 标题称标注区间最高/最低，但未观测到图上极值标注位置与价格的可读证据"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 含日期/开高低收/量/额/复权因子，抽查 04-01、05-14、06-30 与 M 复算一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅 900px 视口无控件裁切，未观测默认视图极值标注与悬停框是否遮挡蜡烛或边缘日期裁切"
+          }
+        },
+        "run_id": "kline_02__r05"
+      },
+      "score": {
+        "query_id": "kline_02",
+        "run_id": "kline_02__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          74.6071,
+          94.1071
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r09",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r07",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_02",
+        "rubrics_sha256": "35119c635294d8b0a5ed95f4f2ddc5270955eda598e0cfb3631b3a17c1c7b830",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 canvas 正常渲染，无报错或失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "D: CSV 63 行含 62 个窗口交易日，M 复算 actual 2026-04-01~2026-06-30 n=62 一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 基准因子 473.569949，06-30 复权=原始；05-22 因子跳变前后 adj=raw×f/anchor 复算一致"
+          },
+          "r04": {
+            "rating": "partial",
+            "evidence": "M: 主显 +1.21% 与复算 1.2069% 一致，但另列 +0.99% 以 03-31 收盘为首收，与题面首末口径不符"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 收盘口径 -23.38%，峰 06-01 谷 06-25，与复算 23.3844% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B/D: 页面给出前 5 日 +22.87% 占正收益 42.7%、剔除后 -19.23% 及结论，可由逐日数据复算"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 有放大/缩小/重置按钮，但 click_states 为空，未观测到点击后范围收窄与还原的可区分状态"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 悬停 2026-04-13 开372.80 高383.71 低370.22 收383.54 量3574.6万股，与 CSV 复权行一致；05-18、06-25 亦对应"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 标题称标注区间最高/最低，但未观测到图上极值标注位置与价格的可读证据"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 含日期/开高低收/量/额/复权因子，抽查 04-01、05-14、06-30 与 M 复算一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 仅 900px 视口无控件裁切，未观测默认视图极值标注与悬停框是否遮挡蜡烛或边缘日期裁切"
+          }
+        },
+        "run_id": "kline_02__r05"
+      }
+    }
+  ]
+}

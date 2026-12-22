@@ -1,0 +1,757 @@
+{
+  "task_id": "kline_07",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 26543,
+        "total_tokens": 30970,
+        "completion_tokens": 4427,
+        "prompt_tokens_details": {
+          "cached_tokens": 640,
+          "image_tokens": 0,
+          "text_tokens": 26543
+        },
+        "completion_tokens_details": {
+          "text_tokens": 4427
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "failed",
+      "error": "A: include each rubric ID exactly once",
+      "seconds": 30.07
+    },
+    {
+      "stage": "judge",
+      "attempt": 2,
+      "model": "deepseek-v4.1-flash-1017",
+      "status": "failed",
+      "error": "TimeoutError",
+      "seconds": 155.065
+    },
+    {
+      "stage": "judge",
+      "attempt": 3,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "completion_tokens": 1863,
+        "prompt_tokens": 26554,
+        "total_tokens": 28417,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 24.878
+    }
+  ],
+  "scores": [
+    {
+      "label": "E",
+      "judgement": {
+        "query_id": "kline_07",
+        "rubrics_sha256": "f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染，无报错。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 126 行，起讫一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 OHLCV 与独立复算一致，价格关系成立。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 基准因子复算首末收盘与产物一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 −19.12%，与页面一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 复算 −23.80%，与页面一致。"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 复算前三 04-01、08-25、08-04，与页面标注一致。"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "D: 报告给出财季分段与跳空/日内分解，关键数字与逐日数据复算一致。"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 悬停三处日期与 OHLCV 正确，但缩放仅见滚轮像素变化，未见可见范围或悬停定位的可核验变化。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: click_states 为空，跳空徽标点击展开与返回未观测到。"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到区间高低点标注位置与遮挡情况。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "D: nke_daily_adjusted.csv 含日期、复权/原始 OHLC、因子、成交量、跳空与日收益字段。"
+          }
+        },
+        "run_id": "kline_07__r01"
+      },
+      "score": {
+        "query_id": "kline_07",
+        "run_id": "kline_07__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          71.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r09",
+          "r10",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r09",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_07",
+        "rubrics_sha256": "f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染，无报错。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 126 行，起讫一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 OHLCV 与独立复算一致，价格关系成立。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 基准因子复算首末收盘与产物一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 −19.12%，与页面一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 复算 −23.80%，与页面一致。"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 复算前三 04-01、08-25、08-04，与页面标注一致。"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "D: 报告给出财季分段与跳空/日内分解，关键数字与逐日数据复算一致。"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 悬停三处日期与 OHLCV 正确，但缩放仅见滚轮像素变化，未见可见范围或悬停定位的可核验变化。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: click_states 为空，跳空徽标点击展开与返回未观测到。"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到区间高低点标注位置与遮挡情况。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "D: nke_daily_adjusted.csv 含日期、复权/原始 OHLC、因子、成交量、跳空与日收益字段。"
+          }
+        },
+        "run_id": "kline_07__r01"
+      }
+    },
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_07",
+        "rubrics_sha256": "f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 已渲染，页面无报错、无失败请求，标题与区间正确。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算窗口 126 行，起讫 2026-04-01/2026-09-30，与产物一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 04-01/07-02/09-30 等 OHLCV 与独立复算一致，low≤min(o,c)、high≥max(o,c) 成立。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 以 240.96501091128 为基准复算首末收盘 43.7699→35.40，与产物同口径一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 (35.40/43.7699−1)=−19.12%，与页面一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 逐日收盘峰谷复算 −23.80%（05-28→09-30），与页面一致。"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 复算跳空前三为 04-01、08-04、08-25，与页面标注一致，首日按 03-31 前收处理。"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "D: 报告给出 Q2 −7.20%/Q3 −16.92% 分段与跳空/日内分解，数值与逐日数据复算一致。"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 悬停三处日期与 OHLCV 正确，但仅有滚轮像素变化，未见缩放后可见范围或悬停定位的可核验变化。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: click_states 为空，三个跳空徽标点击后是否展开前后各五日、能否返回均未观测到。"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 页面标题声称标注区间高低点，但未观测到标注位置与遮挡情况，无法核验。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "D: nke_daily_data.csv 含日期、原始/复权 OHLC、成交量、复权因子与跳空字段，可复核。"
+          }
+        },
+        "run_id": "kline_07__r02"
+      },
+      "score": {
+        "query_id": "kline_07",
+        "run_id": "kline_07__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          75.75,
+          95.25
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r10",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_07",
+        "rubrics_sha256": "f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 已渲染，页面无报错、无失败请求，标题与区间正确。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算窗口 126 行，起讫 2026-04-01/2026-09-30，与产物一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 04-01/07-02/09-30 等 OHLCV 与独立复算一致，low≤min(o,c)、high≥max(o,c) 成立。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 以 240.96501091128 为基准复算首末收盘 43.7699→35.40，与产物同口径一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 (35.40/43.7699−1)=−19.12%，与页面一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 逐日收盘峰谷复算 −23.80%（05-28→09-30），与页面一致。"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 复算跳空前三为 04-01、08-04、08-25，与页面标注一致，首日按 03-31 前收处理。"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "D: 报告给出 Q2 −7.20%/Q3 −16.92% 分段与跳空/日内分解，数值与逐日数据复算一致。"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 悬停三处日期与 OHLCV 正确，但仅有滚轮像素变化，未见缩放后可见范围或悬停定位的可核验变化。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: click_states 为空，三个跳空徽标点击后是否展开前后各五日、能否返回均未观测到。"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 页面标题声称标注区间高低点，但未观测到标注位置与遮挡情况，无法核验。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "D: nke_daily_data.csv 含日期、原始/复权 OHLC、成交量、复权因子与跳空字段，可复核。"
+          }
+        },
+        "run_id": "kline_07__r02"
+      }
+    },
+    {
+      "label": "D",
+      "judgement": {
+        "query_id": "kline_07",
+        "rubrics_sha256": "f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染，无报错。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 126 行，起讫一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 OHLCV 与独立复算一致，价格关系成立。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 基准因子复算首末收盘与产物一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 −19.12%，与页面一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 复算 −23.80%，与页面一致。"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 复算前三 04-01、08-25、08-04，与页面标注一致。"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "D: 报告给出 Q2 −7.20%/Q3 −16.92% 分段与跳空/日内分解，关键数字与逐日数据复算一致。"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 悬停三处日期与 OHLCV 正确，但缩放仅见滚轮像素变化，未见可见范围或悬停定位的可核验变化。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: click_states 为空，跳空徽标点击展开与返回未观测到。"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到区间高低点标注位置与遮挡情况。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "D: nke_daily_data.csv 含原始/复权 OHLC、成交量、复权因子与跳空/日内拆分字段。"
+          }
+        },
+        "run_id": "kline_07__r03"
+      },
+      "score": {
+        "query_id": "kline_07",
+        "run_id": "kline_07__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          71.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r09",
+          "r10",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r09",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_07",
+        "rubrics_sha256": "f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染，无报错。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 126 行，起讫一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 OHLCV 与独立复算一致，价格关系成立。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 基准因子复算首末收盘与产物一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 −19.12%，与页面一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 复算 −23.80%，与页面一致。"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 复算前三 04-01、08-25、08-04，与页面标注一致。"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "D: 报告给出 Q2 −7.20%/Q3 −16.92% 分段与跳空/日内分解，关键数字与逐日数据复算一致。"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 悬停三处日期与 OHLCV 正确，但缩放仅见滚轮像素变化，未见可见范围或悬停定位的可核验变化。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: click_states 为空，跳空徽标点击展开与返回未观测到。"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到区间高低点标注位置与遮挡情况。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "D: nke_daily_data.csv 含原始/复权 OHLC、成交量、复权因子与跳空/日内拆分字段。"
+          }
+        },
+        "run_id": "kline_07__r03"
+      }
+    },
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_07",
+        "rubrics_sha256": "f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染，无报错。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 126 行，起讫一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 OHLCV 与独立复算一致，价格关系成立。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 基准因子复算首末收盘与产物一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 −19.12%，与页面一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 复算 −23.80%，与页面一致。"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 复算前三 04-01、08-25、08-04，与页面标注一致。"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "D: 报告 Q3 收益写 −12.85%，与页面及复算的 −16.92% 不一致，季度结论存在数值矛盾。"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 悬停三处日期与 OHLCV 正确，但缩放仅见滚轮像素变化，未见可见范围或悬停定位的可核验变化。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: click_states 为空，跳空徽标点击展开与返回未观测到。"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到区间高低点标注位置与遮挡情况。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "D: nke_daily_20260401_20260930.csv 含原始/复权 OHLC、前收、跳空、涨跌幅、成交量与因子。"
+          }
+        },
+        "run_id": "kline_07__r04"
+      },
+      "score": {
+        "query_id": "kline_07",
+        "run_id": "kline_07__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          67.5263,
+          96.5263
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r09",
+          "r10",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r09",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_07",
+        "rubrics_sha256": "f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染，无报错。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 126 行，起讫一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 OHLCV 与独立复算一致，价格关系成立。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 基准因子复算首末收盘与产物一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 −19.12%，与页面一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 复算 −23.80%，与页面一致。"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 复算前三 04-01、08-25、08-04，与页面标注一致。"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "D: 报告 Q3 收益写 −12.85%，与页面及复算的 −16.92% 不一致，季度结论存在数值矛盾。"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 悬停三处日期与 OHLCV 正确，但缩放仅见滚轮像素变化，未见可见范围或悬停定位的可核验变化。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: click_states 为空，跳空徽标点击展开与返回未观测到。"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到区间高低点标注位置与遮挡情况。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "D: nke_daily_20260401_20260930.csv 含原始/复权 OHLC、前收、跳空、涨跌幅、成交量与因子。"
+          }
+        },
+        "run_id": "kline_07__r04"
+      }
+    },
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_07",
+        "rubrics_sha256": "f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染，无报错，标题区间正确。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 126 行，起讫与产物一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 04-01/07-02/09-30 OHLCV 与独立复算一致，价格关系成立。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 基准因子复算首末收盘与产物一致（43.7699→35.40）。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 −19.12%，与页面一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 复算 −23.80%（05-28→09-30），与页面一致。"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 复算前三 04-01、08-04、08-25，与页面标注一致。"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "D: 报告给出 Q2/Q3 分段与跳空分解，关键数字与逐日数据复算一致。"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 悬停三处日期与 OHLCV 正确，但缩放仅见滚轮像素变化，未见可见范围或悬停定位的可核验变化。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: click_states 为空，三个跳空徽标点击展开与返回未观测到。"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到区间高低点标注位置与遮挡情况。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "D: nke_daily_data.csv 含日期、原始/复权 OHLC、成交量、复权因子与跳空字段。"
+          }
+        },
+        "run_id": "kline_07__r05"
+      },
+      "score": {
+        "query_id": "kline_07",
+        "run_id": "kline_07__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          71.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r09",
+          "r10",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r09",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_07",
+        "rubrics_sha256": "f9c5b386a0431cb930cdd0f1612694914d235c9683a145d6dc4f9b72286ed825",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染，无报错，标题区间正确。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 126 行，起讫与产物一致。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 04-01/07-02/09-30 OHLCV 与独立复算一致，价格关系成立。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 基准因子复算首末收盘与产物一致（43.7699→35.40）。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 −19.12%，与页面一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 复算 −23.80%（05-28→09-30），与页面一致。"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 复算前三 04-01、08-04、08-25，与页面标注一致。"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "D: 报告给出 Q2/Q3 分段与跳空分解，关键数字与逐日数据复算一致。"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 悬停三处日期与 OHLCV 正确，但缩放仅见滚轮像素变化，未见可见范围或悬停定位的可核验变化。"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: click_states 为空，三个跳空徽标点击展开与返回未观测到。"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 未观测到区间高低点标注位置与遮挡情况。"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "D: nke_daily_data.csv 含日期、原始/复权 OHLC、成交量、复权因子与跳空字段。"
+          }
+        },
+        "run_id": "kline_07__r05"
+      }
+    }
+  ]
+}

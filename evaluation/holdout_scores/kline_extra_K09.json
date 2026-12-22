@@ -1,0 +1,694 @@
+{
+  "task_id": "kline_extra_K09",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 20580,
+        "total_tokens": 22850,
+        "completion_tokens": 2270,
+        "prompt_tokens_details": {
+          "cached_tokens": 640,
+          "image_tokens": 0,
+          "text_tokens": 20580
+        },
+        "completion_tokens_details": {
+          "text_tokens": 2270
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 31.609
+    }
+  ],
+  "scores": [
+    {
+      "label": "D",
+      "judgement": {
+        "query_id": "kline_extra_K09",
+        "rubrics_sha256": "8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: mainC与volC两个canvas渲染，无报错、无失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "unknown",
+            "evidence": "B: 2026-04-07 前复权48.91/48.73、2026-05-19 56.51 与 M 复算相符，成交量单位股；但页面写28个交易日，M 复算窗口 n=28 但 actual 仅首尾，逐日覆盖未核验"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 25,661.00元、22.06%，与 M 末日不复权56.61一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 目标10,264.40、差额+4,603.40、+81.3178股，符号正确"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 向零取整0股，现金与负持仓约束均满足"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 调仓后权重22.06%，未成交口径正确"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 注明来源、取数时间2026-12-04、前复权基准2026-10-16与不复权口径，MA首日48.94/48.72与M预热复算一致"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 指标卡、主图蜡烛+MA5/MA20、量柱副图三区存在，量柱红涨绿跌"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、hover含四价/昨收/涨跌幅/成交量/MA5/MA20；但controls仅两个INPUT，未见明确范围滑块与十字光标联动实测证据"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 表头成交量(股)、千分位、涨跌幅红绿；未观测收盘=开盘灰色蜡烛样本，蜡烛与涨跌幅分别判断缺实证"
+          }
+        },
+        "run_id": "kline_extra_K09__r01"
+      },
+      "score": {
+        "query_id": "kline_extra_K09",
+        "run_id": "kline_extra_K09__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          61.2143,
+          90.5
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r02",
+          "r10"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r02",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r10",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K09",
+        "rubrics_sha256": "8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: mainC与volC两个canvas渲染，无报错、无失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "partial",
+            "evidence": "B: 2026-04-07 前复权48.91/48.73、2026-05-19 56.51 与 M 复算相符，成交量单位股；但页面写28个交易日，M 复算窗口 n=28 但 actual 仅首尾，逐日覆盖未核验"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 25,661.00元、22.06%，与 M 末日不复权56.61一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 目标10,264.40、差额+4,603.40、+81.3178股，符号正确"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 向零取整0股，现金与负持仓约束均满足"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 调仓后权重22.06%，未成交口径正确"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 注明来源、取数时间2026-12-04、前复权基准2026-10-16与不复权口径，MA首日48.94/48.72与M预热复算一致"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 指标卡、主图蜡烛+MA5/MA20、量柱副图三区存在，量柱红涨绿跌"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、hover含四价/昨收/涨跌幅/成交量/MA5/MA20；但controls仅两个INPUT，未见明确范围滑块与十字光标联动实测证据"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 表头成交量(股)、千分位、涨跌幅红绿；未观测收盘=开盘灰色蜡烛样本，蜡烛与涨跌幅分别判断缺实证"
+          }
+        },
+        "run_id": "kline_extra_K09__r01"
+      }
+    },
+    {
+      "label": "E",
+      "judgement": {
+        "query_id": "kline_extra_K09",
+        "rubrics_sha256": "8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: mainCv与volCv两个canvas渲染，无报错、无失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "unknown",
+            "evidence": "B: 2026-04-07 前复权48.91/48.73、2026-05-19 56.51 与 M 复算相符，成交量单位股；但页面写28个交易日，M 复算窗口 n=28 但 actual 仅首尾，逐日覆盖未核验"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 25,661.00元、22.06%，与 M 末日不复权56.61一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 目标10,264.40、差额+4,603.40、+81.32股，符号正确"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 向零取整0股，现金上限300股与负持仓约束均满足"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 调仓后权重22.06%，未成交口径正确"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 注明来源、取数时间2026-12-04 03:06 UTC、前复权基准2026-10-16与不复权口径，MA首日48.94/48.72与M预热复算一致"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 指标卡、主图蜡烛+MA5/MA20、量柱副图三区存在，量柱红涨绿跌"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮canvas变化、hover含四价/昨收/涨跌幅/成交量/MA5/MA20；但controls仅复位区间按钮，未见范围滑块控件，主副图同步伸缩与十字光标联动无实测证据"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 表头成交量(股)、千分位、涨跌幅红绿；未观测收盘=开盘灰色蜡烛样本，蜡烛与涨跌幅分别判断缺实证"
+          }
+        },
+        "run_id": "kline_extra_K09__r02"
+      },
+      "score": {
+        "query_id": "kline_extra_K09",
+        "run_id": "kline_extra_K09__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          51.7143,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r02",
+          "r09",
+          "r10"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r02",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r09",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r10",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K09",
+        "rubrics_sha256": "8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: mainCv与volCv两个canvas渲染，无报错、无失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "partial",
+            "evidence": "B: 2026-04-07 前复权48.91/48.73、2026-05-19 56.51 与 M 复算相符，成交量单位股；但页面写28个交易日，M 复算窗口 n=28 但 actual 仅首尾，逐日覆盖未核验"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 25,661.00元、22.06%，与 M 末日不复权56.61一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 目标10,264.40、差额+4,603.40、+81.32股，符号正确"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 向零取整0股，现金上限300股与负持仓约束均满足"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 调仓后权重22.06%，未成交口径正确"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 注明来源、取数时间2026-12-04 03:06 UTC、前复权基准2026-10-16与不复权口径，MA首日48.94/48.72与M预热复算一致"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 指标卡、主图蜡烛+MA5/MA20、量柱副图三区存在，量柱红涨绿跌"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、hover含四价/昨收/涨跌幅/成交量/MA5/MA20；但controls仅复位区间按钮，未见范围滑块控件，主副图同步伸缩与十字光标联动无实测证据"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 表头成交量(股)、千分位、涨跌幅红绿；未观测收盘=开盘灰色蜡烛样本，蜡烛与涨跌幅分别判断缺实证"
+          }
+        },
+        "run_id": "kline_extra_K09__r02"
+      }
+    },
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_extra_K09",
+        "rubrics_sha256": "8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图与量柱两个 canvas 均渲染，页面无报错、无失败请求，单文件可离线打开"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "partial",
+            "evidence": "B: 2026-04-07 前复权开48.91/收48.73、2026-05-19 收56.51 与 M 复算 adj_o 48.9065/adj_c 48.7268、adj_c 56.5135 相符，成交量单位股；但页面自述区间27个交易日，M 复算实际为28个（2026-04-07至2026-05-19），日期覆盖口径不一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 100×56.61+20000=25,661.00，权重5,661/25,661=22.06%，与 M 末日不复权收盘56.61一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 目标市值0.4×25,661=10,264.40，差额+4,603.40，÷56.61=+81.32股，符号为正买入，与复算一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 81.32股按100股向零取整为0股，买入0≤现金20,000，卖出0不超持仓100股"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 未成交，调仓后持仓100股、现金20,000，权重5,661/25,661=22.06%，口径正确"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 注明同花顺iFinD、取数时间2026-12-04、前复权基准2026-10-16与不复权现金口径，MA5/MA20首日48.94/48.72与M预热复算一致；但区间交易日数写27个，与M实际28个不符，属口径说明错误"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 顶部指标卡、主图蜡烛+MA5/MA20、底部量柱副图三区存在，量柱红涨绿跌，Y轴自适应"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮canvas变化、hover提示含四价/昨收/涨跌幅/成交量/MA5/MA20；但controls仅缩小/放大/重置按钮，未见底部范围滑块控件，主副图同步伸缩与十字光标联动无实测证据"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 明细表头标注成交量（股）、数值千分位、涨跌幅红绿高亮；但未观测到收盘=开盘的灰色蜡烛样本，蜡烛颜色与涨跌幅分别判断缺实证"
+          }
+        },
+        "run_id": "kline_extra_K09__r03"
+      },
+      "score": {
+        "query_id": "kline_extra_K09",
+        "run_id": "kline_extra_K09__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          57.7143,
+          81.0
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r09",
+          "r10"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r09",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r10",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K09",
+        "rubrics_sha256": "8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图与量柱两个 canvas 均渲染，页面无报错、无失败请求，单文件可离线打开"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "partial",
+            "evidence": "B: 2026-04-07 前复权开48.91/收48.73、2026-05-19 收56.51 与 M 复算 adj_o 48.9065/adj_c 48.7268、adj_c 56.5135 相符，成交量单位股；但页面自述区间27个交易日，M 复算实际为28个（2026-04-07至2026-05-19），日期覆盖口径不一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 100×56.61+20000=25,661.00，权重5,661/25,661=22.06%，与 M 末日不复权收盘56.61一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 目标市值0.4×25,661=10,264.40，差额+4,603.40，÷56.61=+81.32股，符号为正买入，与复算一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 81.32股按100股向零取整为0股，买入0≤现金20,000，卖出0不超持仓100股"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 未成交，调仓后持仓100股、现金20,000，权重5,661/25,661=22.06%，口径正确"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 注明同花顺iFinD、取数时间2026-12-04、前复权基准2026-10-16与不复权现金口径，MA5/MA20首日48.94/48.72与M预热复算一致；但区间交易日数写27个，与M实际28个不符，属口径说明错误"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 顶部指标卡、主图蜡烛+MA5/MA20、底部量柱副图三区存在，量柱红涨绿跌，Y轴自适应"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、hover提示含四价/昨收/涨跌幅/成交量/MA5/MA20；但controls仅缩小/放大/重置按钮，未见底部范围滑块控件，主副图同步伸缩与十字光标联动无实测证据"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 明细表头标注成交量（股）、数值千分位、涨跌幅红绿高亮；但未观测到收盘=开盘的灰色蜡烛样本，蜡烛颜色与涨跌幅分别判断缺实证"
+          }
+        },
+        "run_id": "kline_extra_K09__r03"
+      }
+    },
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_extra_K09",
+        "rubrics_sha256": "8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: mainCv与volCv两个canvas渲染，无报错、无失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "unknown",
+            "evidence": "B: 2026-04-07 前复权48.91/48.73、2026-05-19 56.51 与 M 复算相符，成交量单位股；但页面写28个交易日，M 复算窗口 n=28 但 actual 仅首尾，逐日覆盖未核验"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 25,661元、22.06%，与 M 末日不复权56.61一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 目标10,264.40、差额+4,603.40、+81.32股，符号正确"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 向零取整0股，现金上限300股与负持仓约束均满足"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 调仓后权重22.06%，未成交口径正确"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 注明来源、取数时间、前复权基准2026-10-16与不复权口径，MA首日48.94/48.72与M预热复算一致"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 指标卡、主图蜡烛+MA5/MA20、量柱副图三区存在，量柱红涨绿跌"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮canvas变化、hover含四价/昨收/涨跌幅/成交量/MA5/MA20；但controls为空，未见范围滑块控件，主副图同步伸缩与十字光标联动无实测证据"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 表头成交量(股)、千分位、涨跌幅红绿；未观测收盘=开盘灰色蜡烛样本，蜡烛与涨跌幅分别判断缺实证"
+          }
+        },
+        "run_id": "kline_extra_K09__r04"
+      },
+      "score": {
+        "query_id": "kline_extra_K09",
+        "run_id": "kline_extra_K09__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          51.7143,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r02",
+          "r09",
+          "r10"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r02",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r09",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r10",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K09",
+        "rubrics_sha256": "8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: mainCv与volCv两个canvas渲染，无报错、无失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "partial",
+            "evidence": "B: 2026-04-07 前复权48.91/48.73、2026-05-19 56.51 与 M 复算相符，成交量单位股；但页面写28个交易日，M 复算窗口 n=28 但 actual 仅首尾，逐日覆盖未核验"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 25,661元、22.06%，与 M 末日不复权56.61一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 目标10,264.40、差额+4,603.40、+81.32股，符号正确"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 向零取整0股，现金上限300股与负持仓约束均满足"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 调仓后权重22.06%，未成交口径正确"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 注明来源、取数时间、前复权基准2026-10-16与不复权口径，MA首日48.94/48.72与M预热复算一致"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 指标卡、主图蜡烛+MA5/MA20、量柱副图三区存在，量柱红涨绿跌"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、hover含四价/昨收/涨跌幅/成交量/MA5/MA20；但controls为空，未见范围滑块控件，主副图同步伸缩与十字光标联动无实测证据"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 表头成交量(股)、千分位、涨跌幅红绿；未观测收盘=开盘灰色蜡烛样本，蜡烛与涨跌幅分别判断缺实证"
+          }
+        },
+        "run_id": "kline_extra_K09__r04"
+      }
+    },
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_extra_K09",
+        "rubrics_sha256": "8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: chart canvas 渲染，无报错、无失败请求，单文件可打开"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "unknown",
+            "evidence": "B: 2026-04-07 前复权48.91/48.73、2026-05-19 56.51 与 M 复算相符，成交量单位股；但页面写28个交易日，M 复算窗口 n=28 但 actual 仅给首尾，日期覆盖完整性未逐日核验"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 25,661.00元、22.06%，与 M 末日不复权56.61复算一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 目标10,264.40、差额+4,603.40、+81.32股，符号正确"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 向零取整0股，现金与负持仓约束均满足"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 调仓后权重22.06%，未成交口径正确"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 注明来源、取数时间2026-12-04 11:07、前复权基准2026-10-16与不复权口径，MA首日48.94/48.72与M预热复算一致，缺失数据说明无"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 指标卡、主图蜡烛+MA5/MA20、量柱副图三区存在，量柱红涨绿跌"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮canvas变化、hover含四价/昨收/涨跌幅/成交量/MA5/MA20；但controls为空，未见范围滑块控件，主副图同步伸缩与十字光标联动无实测证据"
+          },
+          "r10": {
+            "rating": "unknown",
+            "evidence": "B: 表头成交量(股)、千分位、涨跌幅红绿；未观测收盘=开盘灰色蜡烛样本，蜡烛与涨跌幅分别判断缺实证"
+          }
+        },
+        "run_id": "kline_extra_K09__r05"
+      },
+      "score": {
+        "query_id": "kline_extra_K09",
+        "run_id": "kline_extra_K09__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          51.7143,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r02",
+          "r09",
+          "r10"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r02",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r09",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r10",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K09",
+        "rubrics_sha256": "8ca6015dff8db41574144c4a4695ecd9a1cb42b193424544abbfc92a880e6109",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: chart canvas 渲染，无报错、无失败请求，单文件可打开"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "partial",
+            "evidence": "B: 2026-04-07 前复权48.91/48.73、2026-05-19 56.51 与 M 复算相符，成交量单位股；但页面写28个交易日，M 复算窗口 n=28 但 actual 仅给首尾，日期覆盖完整性未逐日核验"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 25,661.00元、22.06%，与 M 末日不复权56.61复算一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 目标10,264.40、差额+4,603.40、+81.32股，符号正确"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 向零取整0股，现金与负持仓约束均满足"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 调仓后权重22.06%，未成交口径正确"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 注明来源、取数时间2026-12-04 11:07、前复权基准2026-10-16与不复权口径，MA首日48.94/48.72与M预热复算一致，缺失数据说明无"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 指标卡、主图蜡烛+MA5/MA20、量柱副图三区存在，量柱红涨绿跌"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、hover含四价/昨收/涨跌幅/成交量/MA5/MA20；但controls为空，未见范围滑块控件，主副图同步伸缩与十字光标联动无实测证据"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 表头成交量(股)、千分位、涨跌幅红绿；未观测收盘=开盘灰色蜡烛样本，蜡烛与涨跌幅分别判断缺实证"
+          }
+        },
+        "run_id": "kline_extra_K09__r05"
+      }
+    }
+  ]
+}

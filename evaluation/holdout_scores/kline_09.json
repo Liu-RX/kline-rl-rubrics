@@ -1,0 +1,614 @@
+{
+  "task_id": "kline_09",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "completion_tokens": 2365,
+        "prompt_tokens": 29133,
+        "total_tokens": 31498,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 19.496
+    }
+  ],
+  "scores": [
+    {
+      "label": "E",
+      "judgement": {
+        "query_id": "kline_09",
+        "rubrics_sha256": "793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，CANVAS 主图渲染，日线/周线按钮可用。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 229 行，首末 2026-01-02/2026-11-30；页面日线显示 229 根。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 15.0，抽查 2026-01-02、2026-06-17、2026-11-30 的 adj OHLC 与 CSV 一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 -5.55618965%，页面 -5.56%，438.07→413.73 一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 33.95177895%，峰 2026-01-05、谷 2026-07-29，页面 -33.95% 一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 日线 CANVAS -1927182383/85 与周线 -287020570/52 不同，周线显示 49 根；两态指标均 -5.56%/-33.95%。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与 OHLCV，但三次悬停为 2026-02-11、2026-06-29、2026-11-10，未覆盖首末边缘；滚轮仅像素变化，未证明可见跨度变化。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称最高/最低价已标注对应交易日，但未观察默认/缩放后标注是否被裁切或与轴标签重叠。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 明细表 230 行（含表头）229 个交易日，抽查 2026-01-02/06-17/11-30 OHLCV 与 M 复算一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 页面与报告标明同花顺 iFinD date_sequence 及前复权公式，M 独立复算数值相符。"
+          }
+        },
+        "run_id": "kline_09__r01"
+      },
+      "score": {
+        "query_id": "kline_09",
+        "run_id": "kline_09__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          85.25,
+          95.25
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_09",
+        "rubrics_sha256": "793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，CANVAS 主图渲染，日线/周线按钮可用。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 229 行，首末 2026-01-02/2026-11-30；页面日线显示 229 根。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 15.0，抽查 2026-01-02、2026-06-17、2026-11-30 的 adj OHLC 与 CSV 一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 -5.55618965%，页面 -5.56%，438.07→413.73 一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 33.95177895%，峰 2026-01-05、谷 2026-07-29，页面 -33.95% 一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 日线 CANVAS -1927182383/85 与周线 -287020570/52 不同，周线显示 49 根；两态指标均 -5.56%/-33.95%。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与 OHLCV，但三次悬停为 2026-02-11、2026-06-29、2026-11-10，未覆盖首末边缘；滚轮仅像素变化，未证明可见跨度变化。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称最高/最低价已标注对应交易日，但未观察默认/缩放后标注是否被裁切或与轴标签重叠。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 明细表 230 行（含表头）229 个交易日，抽查 2026-01-02/06-17/11-30 OHLCV 与 M 复算一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 页面与报告标明同花顺 iFinD date_sequence 及前复权公式，M 独立复算数值相符。"
+          }
+        },
+        "run_id": "kline_09__r01"
+      }
+    },
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_09",
+        "rubrics_sha256": "793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，CANVAS 主图渲染，日线/周线按钮与统计卡片均可见。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算窗口 229 行，实际首末 2026-01-02/2026-11-30，与页面 229 个交易日一致；D 明细 230 物理行含表头。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 15.0，2026-01-02、2026-06-17、2026-11-30 的 adj OHLC 与页面/CSV 一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 -5.55618965%，页面 -5.56%，首末收盘 438.07→413.73 一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算最大回撤 33.95177895%，峰 2026-01-05、谷 2026-07-29，页面 -33.95% 一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 日线 CANVAS 哈希 1365486391/80 与周线 1442791446/53 不同，周线显示 49 根；两态涨跌幅 -5.56%、回撤 -33.95% 不变。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与 OHLCV，但三次悬停落在 2026-02-10、2026-06-29、2026-11-10，未覆盖首日/末日边缘；滚轮仅像素变化，未证明可见跨度变化。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字与统计卡片给出极值日期，但未观察默认/缩放后图上标注是否被裁切或与轴标签重叠。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 页面明细表 230 行（含表头）229 个交易日，抽查 2026-01-02/06-17/11-30 OHLCV 与 M 复算一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 页面与报告标明同花顺 iFinD date_sequence 及前复权公式，M 独立复算两个以上日期数值相符。"
+          }
+        },
+        "run_id": "kline_09__r02"
+      },
+      "score": {
+        "query_id": "kline_09",
+        "run_id": "kline_09__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          85.25,
+          95.25
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_09",
+        "rubrics_sha256": "793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，CANVAS 主图渲染，日线/周线按钮与统计卡片均可见。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算窗口 229 行，实际首末 2026-01-02/2026-11-30，与页面 229 个交易日一致；D 明细 230 物理行含表头。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 15.0，2026-01-02、2026-06-17、2026-11-30 的 adj OHLC 与页面/CSV 一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 -5.55618965%，页面 -5.56%，首末收盘 438.07→413.73 一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算最大回撤 33.95177895%，峰 2026-01-05、谷 2026-07-29，页面 -33.95% 一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 日线 CANVAS 哈希 1365486391/80 与周线 1442791446/53 不同，周线显示 49 根；两态涨跌幅 -5.56%、回撤 -33.95% 不变。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与 OHLCV，但三次悬停落在 2026-02-10、2026-06-29、2026-11-10，未覆盖首日/末日边缘；滚轮仅像素变化，未证明可见跨度变化。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字与统计卡片给出极值日期，但未观察默认/缩放后图上标注是否被裁切或与轴标签重叠。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 页面明细表 230 行（含表头）229 个交易日，抽查 2026-01-02/06-17/11-30 OHLCV 与 M 复算一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 页面与报告标明同花顺 iFinD date_sequence 及前复权公式，M 独立复算两个以上日期数值相符。"
+          }
+        },
+        "run_id": "kline_09__r02"
+      }
+    },
+    {
+      "label": "D",
+      "judgement": {
+        "query_id": "kline_09",
+        "rubrics_sha256": "793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，CANVAS 主图渲染，日线/周线按钮可用。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 229 行，首末 2026-01-02/2026-11-30；页面日线显示 229 根。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 15.0，抽查 2026-01-02、2026-06-17、2026-11-30 的 adj OHLC 与 CSV 一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 -5.55618965%，页面 -5.56%，438.07→413.73 一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 33.95177895%，峰 2026-01-05、谷 2026-07-29，页面 -33.95% 一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 日线 CANVAS -920885268/104 与周线 1528739657/70 不同，周线显示 49 根；两态指标均 -5.56%/-33.95%。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与 OHLCV，但三次悬停为 2026-02-11、2026-06-26、2026-11-06，未覆盖首末边缘；滚轮仅像素变化，未证明可见跨度变化。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称最高/最低标记含对应交易日，但未观察默认/缩放后标注是否被裁切或与轴标签重叠。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 明细表 230 行（含表头）229 个交易日，抽查 2026-01-02/06-17/11-30 OHLCV 与 M 复算一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 页面与报告标明 iFind date_sequence 及前复权公式，M 独立复算数值相符。"
+          }
+        },
+        "run_id": "kline_09__r03"
+      },
+      "score": {
+        "query_id": "kline_09",
+        "run_id": "kline_09__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          85.25,
+          95.25
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_09",
+        "rubrics_sha256": "793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，CANVAS 主图渲染，日线/周线按钮可用。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 229 行，首末 2026-01-02/2026-11-30；页面日线显示 229 根。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 15.0，抽查 2026-01-02、2026-06-17、2026-11-30 的 adj OHLC 与 CSV 一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 -5.55618965%，页面 -5.56%，438.07→413.73 一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 33.95177895%，峰 2026-01-05、谷 2026-07-29，页面 -33.95% 一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 日线 CANVAS -920885268/104 与周线 1528739657/70 不同，周线显示 49 根；两态指标均 -5.56%/-33.95%。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与 OHLCV，但三次悬停为 2026-02-11、2026-06-26、2026-11-06，未覆盖首末边缘；滚轮仅像素变化，未证明可见跨度变化。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称最高/最低标记含对应交易日，但未观察默认/缩放后标注是否被裁切或与轴标签重叠。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 明细表 230 行（含表头）229 个交易日，抽查 2026-01-02/06-17/11-30 OHLCV 与 M 复算一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 页面与报告标明 iFind date_sequence 及前复权公式，M 独立复算数值相符。"
+          }
+        },
+        "run_id": "kline_09__r03"
+      }
+    },
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_09",
+        "rubrics_sha256": "793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，CANVAS 主图渲染，日线/周线按钮可用。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 229 行，首末 2026-01-02/2026-11-30；页面日线显示 0–229/229 根。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 15.0，抽查 2026-01-02、2026-06-17、2026-11-30 的 adj OHLC 与 CSV 一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 -5.55618965%，页面 -5.56%，438.07→413.73 一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 33.95177895%，峰 2026-01-05、谷 2026-07-29，页面 -33.95% 一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 日线 CANVAS 426524012/109 与周线 -759639257/63 不同，周线显示 49/49 根；两态指标均 -5.56%/-33.95%。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与 OHLCV，但三次悬停为 2026-02-10、2026-06-26、2026-11-06，未覆盖首末边缘；滚轮仅像素变化，未证明可见跨度变化。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称最高/最低价标记，但未观察默认/缩放后标注是否被裁切或与轴标签重叠。"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 页面明细表 table_samples 仅返回 230 行空单元格，无法逐行核对页面内明细；D CSV 230 物理行含表头，抽查 OHLCV 与 M 一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 页面与 final_answer 标明同花顺 iFinD 历史行情及前复权公式，M 独立复算数值相符。"
+          }
+        },
+        "run_id": "kline_09__r04"
+      },
+      "score": {
+        "query_id": "kline_09",
+        "run_id": "kline_09__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.5357,
+          91.5357
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_09",
+        "rubrics_sha256": "793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，CANVAS 主图渲染，日线/周线按钮可用。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 229 行，首末 2026-01-02/2026-11-30；页面日线显示 0–229/229 根。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 15.0，抽查 2026-01-02、2026-06-17、2026-11-30 的 adj OHLC 与 CSV 一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 -5.55618965%，页面 -5.56%，438.07→413.73 一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 33.95177895%，峰 2026-01-05、谷 2026-07-29，页面 -33.95% 一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 日线 CANVAS 426524012/109 与周线 -759639257/63 不同，周线显示 49/49 根；两态指标均 -5.56%/-33.95%。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与 OHLCV，但三次悬停为 2026-02-10、2026-06-26、2026-11-06，未覆盖首末边缘；滚轮仅像素变化，未证明可见跨度变化。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称最高/最低价标记，但未观察默认/缩放后标注是否被裁切或与轴标签重叠。"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 页面明细表 table_samples 仅返回 230 行空单元格，无法逐行核对页面内明细；D CSV 230 物理行含表头，抽查 OHLCV 与 M 一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 页面与 final_answer 标明同花顺 iFinD 历史行情及前复权公式，M 独立复算数值相符。"
+          }
+        },
+        "run_id": "kline_09__r04"
+      }
+    },
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_09",
+        "rubrics_sha256": "793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，CANVAS 主图渲染，日线/周线切换按钮可用。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 229 行，首末 2026-01-02/2026-11-30；页面日线显示 229/229 根。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 15.0，抽查 2026-01-02、2026-06-17、2026-11-30 的 adj OHLC 与页面一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 -5.55618965%，页面 -5.56%，438.07→413.73 一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 33.95177895%，峰 2026-01-05、谷 2026-07-29，页面 -33.95% 一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 日线 CANVAS 129748604/82 与周线 311722486/54 不同，周线显示 49/49 根；两态指标均 -5.56%/-33.95%。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与 OHLCV，但三次悬停为 2026-02-10、2026-06-26、2026-11-06，未覆盖首末边缘；滚轮仅像素变化，未证明可见跨度变化。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称三角标记+标签标出极值日期，但未观察默认/缩放后标注是否被裁切或与轴标签重叠。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 明细表 230 行（含表头）229 个交易日，抽查 2026-01-02/06-17/11-30 OHLCV 与 M 复算一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 页面与报告标明同花顺 iFinD 日线接口及前复权公式，M 独立复算数值相符。"
+          }
+        },
+        "run_id": "kline_09__r05"
+      },
+      "score": {
+        "query_id": "kline_09",
+        "run_id": "kline_09__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          85.25,
+          95.25
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_09",
+        "rubrics_sha256": "793d08ffb3f137a6cc948da59e447f5f2ab2c73b0f0c35ed394d3cfc68c1a86f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，CANVAS 主图渲染，日线/周线切换按钮可用。"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 229 行，首末 2026-01-02/2026-11-30；页面日线显示 229/229 根。"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 锚点因子 15.0，抽查 2026-01-02、2026-06-17、2026-11-30 的 adj OHLC 与页面一致。"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 -5.55618965%，页面 -5.56%，438.07→413.73 一致。"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 33.95177895%，峰 2026-01-05、谷 2026-07-29，页面 -33.95% 一致。"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 日线 CANVAS 129748604/82 与周线 311722486/54 不同，周线显示 49/49 根；两态指标均 -5.56%/-33.95%。"
+          },
+          "r07": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与 OHLCV，但三次悬停为 2026-02-10、2026-06-26、2026-11-06，未覆盖首末边缘；滚轮仅像素变化，未证明可见跨度变化。"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称三角标记+标签标出极值日期，但未观察默认/缩放后标注是否被裁切或与轴标签重叠。"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 明细表 230 行（含表头）229 个交易日，抽查 2026-01-02/06-17/11-30 OHLCV 与 M 复算一致。"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B/D: 页面与报告标明同花顺 iFinD 日线接口及前复权公式，M 独立复算数值相符。"
+          }
+        },
+        "run_id": "kline_09__r05"
+      }
+    }
+  ]
+}

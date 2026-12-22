@@ -1,0 +1,779 @@
+{
+  "task_id": "kline_extra_K06",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "completion_tokens": 2335,
+        "prompt_tokens": 20052,
+        "total_tokens": 22387,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 96.816
+    }
+  ],
+  "scores": [
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_extra_K06",
+        "rubrics_sha256": "f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染K线（render chart CANVAS）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 明细首末2026-05-11/2026-06-22，30交易日，M复算n=30一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 明细首日8.1018/8.6770/8.1018/8.4291与M复算adj一致，成交量617,587,048股"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 峰值2026-05-11 8.4291、谷底2026-05-21 6.8226、-19.06%，与M一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 修复率119.14%，M复算一致，未截断"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 文字写明并列与无回撤规则，但无受控微例实测"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首日MA5 7.6774/MA20 6.7839与M复算一致，预热另取"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、拖动像素变化，但无可见范围与副图/十字准星同步实测"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬浮框含OHLC、昨收、涨跌幅、成交量股、MA5/MA20，与明细一致"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 声明红阳绿阴灰平且独立判断，confirmed_checks为空，未实测颜色"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 无价格轴边界与气泡位置实测证据"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 无毛玻璃、卡片、右对齐视觉实测证据"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 注明iFinD来源、取数2026-12-04、前复权基准2026-10-16，数值与M一致"
+          },
+          "r14": {
+            "rating": "pass",
+            "evidence": "B: 字段齐全，无占位假数据"
+          }
+        },
+        "run_id": "kline_extra_K06__r01"
+      },
+      "score": {
+        "query_id": "kline_extra_K06",
+        "run_id": "kline_extra_K06__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          82.5641,
+          88.8141
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r11",
+          "r12"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_extra_K06",
+        "rubrics_sha256": "f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染K线（render chart CANVAS）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 明细首末2026-05-11/2026-06-22，30交易日，M复算n=30一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 明细首日8.1018/8.6770/8.1018/8.4291与M复算adj一致，成交量617,587,048股"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 峰值2026-05-11 8.4291、谷底2026-05-21 6.8226、-19.06%，与M一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 修复率119.14%，M复算一致，未截断"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 文字写明并列与无回撤规则，但无受控微例实测"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首日MA5 7.6774/MA20 6.7839与M复算一致，预热另取"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、拖动像素变化，但无可见范围与副图/十字准星同步实测"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬浮框含OHLC、昨收、涨跌幅、成交量股、MA5/MA20，与明细一致"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 声明红阳绿阴灰平且独立判断，confirmed_checks为空，未实测颜色"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 无价格轴边界与气泡位置实测证据"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 无毛玻璃、卡片、右对齐视觉实测证据"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 注明iFinD来源、取数2026-12-04、前复权基准2026-10-16，数值与M一致"
+          },
+          "r14": {
+            "rating": "pass",
+            "evidence": "B: 字段齐全，无占位假数据"
+          }
+        },
+        "run_id": "kline_extra_K06__r01"
+      }
+    },
+    {
+      "label": "E",
+      "judgement": {
+        "query_id": "kline_extra_K06",
+        "rubrics_sha256": "f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染K线（render cv CANVAS）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 明细首末2026-05-11/2026-06-22，30交易日，M复算n=30一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 明细首日8.10/8.68/8.10/8.43与M复算adj一致，成交量617,587,048股"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 峰值2026-05-11 8.4291、谷底2026-05-21 6.8226、19.06%，与M一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 修复率119.14%，M复算一致"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 文字写明并列与无回撤规则，但无受控微例实测"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首日MA5 7.68/MA20 6.78与M复算一致，预热另取"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、拖动像素变化，但无可见范围与副图/十字准星同步实测"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬浮框含OHLC、昨收、涨跌幅、成交量股、MA5/MA20，与明细一致"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 声明红阳绿阴灰平且独立判断，confirmed_checks为空，未实测颜色"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 无价格轴边界与气泡位置实测证据"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 无毛玻璃、卡片、右对齐视觉实测证据"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 注明iFinD来源、取数2026-12-04、前复权基准2026-10-16，数值与M一致"
+          },
+          "r14": {
+            "rating": "pass",
+            "evidence": "B: 字段齐全，无占位假数据"
+          }
+        },
+        "run_id": "kline_extra_K06__r02"
+      },
+      "score": {
+        "query_id": "kline_extra_K06",
+        "run_id": "kline_extra_K06__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          82.5641,
+          88.8141
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r11",
+          "r12"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_extra_K06",
+        "rubrics_sha256": "f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染K线（render cv CANVAS）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 明细首末2026-05-11/2026-06-22，30交易日，M复算n=30一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 明细首日8.10/8.68/8.10/8.43与M复算adj一致，成交量617,587,048股"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 峰值2026-05-11 8.4291、谷底2026-05-21 6.8226、19.06%，与M一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 修复率119.14%，M复算一致"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 文字写明并列与无回撤规则，但无受控微例实测"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首日MA5 7.68/MA20 6.78与M复算一致，预热另取"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、拖动像素变化，但无可见范围与副图/十字准星同步实测"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬浮框含OHLC、昨收、涨跌幅、成交量股、MA5/MA20，与明细一致"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 声明红阳绿阴灰平且独立判断，confirmed_checks为空，未实测颜色"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 无价格轴边界与气泡位置实测证据"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 无毛玻璃、卡片、右对齐视觉实测证据"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 注明iFinD来源、取数2026-12-04、前复权基准2026-10-16，数值与M一致"
+          },
+          "r14": {
+            "rating": "pass",
+            "evidence": "B: 字段齐全，无占位假数据"
+          }
+        },
+        "run_id": "kline_extra_K06__r02"
+      }
+    },
+    {
+      "label": "D",
+      "judgement": {
+        "query_id": "kline_extra_K06",
+        "rubrics_sha256": "f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染K线（render cv CANVAS）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 明细首末2026-05-11/2026-06-22，30交易日，M复算n=30一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 明细首日8.10/8.68/8.10/8.43与M复算adj一致，成交量617,587,048股"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 峰值2026-05-11 8.43、谷底2026-05-21 6.82、-19.06%，与M一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 修复率119.14%，M复算一致"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 文字写明并列与无回撤规则，但无受控微例实测"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首日MA5 7.68/MA20 6.78与M复算一致，预热另取"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、拖动像素变化，但无可见范围与副图/十字准星同步实测"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬浮框含OHLC、昨收、涨跌幅、成交量股、MA5/MA20，与明细一致"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 声明红阳绿阴灰平且独立判断，confirmed_checks为空，未实测颜色"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 无价格轴边界与气泡位置实测证据"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 无毛玻璃、卡片、右对齐视觉实测证据"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 注明iFinD来源、取数2026-12-04、前复权基准2026-10-16，数值与M一致"
+          },
+          "r14": {
+            "rating": "pass",
+            "evidence": "B: 字段齐全，无占位假数据"
+          }
+        },
+        "run_id": "kline_extra_K06__r03"
+      },
+      "score": {
+        "query_id": "kline_extra_K06",
+        "run_id": "kline_extra_K06__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          82.5641,
+          88.8141
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r11",
+          "r12"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_extra_K06",
+        "rubrics_sha256": "f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染K线（render cv CANVAS）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 明细首末2026-05-11/2026-06-22，30交易日，M复算n=30一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 明细首日8.10/8.68/8.10/8.43与M复算adj一致，成交量617,587,048股"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 峰值2026-05-11 8.43、谷底2026-05-21 6.82、-19.06%，与M一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 修复率119.14%，M复算一致"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 文字写明并列与无回撤规则，但无受控微例实测"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首日MA5 7.68/MA20 6.78与M复算一致，预热另取"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、拖动像素变化，但无可见范围与副图/十字准星同步实测"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬浮框含OHLC、昨收、涨跌幅、成交量股、MA5/MA20，与明细一致"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 声明红阳绿阴灰平且独立判断，confirmed_checks为空，未实测颜色"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 无价格轴边界与气泡位置实测证据"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 无毛玻璃、卡片、右对齐视觉实测证据"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 注明iFinD来源、取数2026-12-04、前复权基准2026-10-16，数值与M一致"
+          },
+          "r14": {
+            "rating": "pass",
+            "evidence": "B: 字段齐全，无占位假数据"
+          }
+        },
+        "run_id": "kline_extra_K06__r03"
+      }
+    },
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_extra_K06",
+        "rubrics_sha256": "f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染K线（render chart CANVAS）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 明细首末2026-05-11/2026-06-22，30交易日，M复算n=30一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 明细首日8.102/8.677/8.102/8.429与M复算adj一致，成交量617,587,048股"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 峰值2026-05-11 8.429、谷底2026-05-21 6.823、-19.06%，与M一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 修复率119.14%，M复算一致"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 文字写明并列与无回撤规则，但无受控微例实测"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首日MA5 7.677/MA20 6.784与M复算一致，预热另取"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、拖动像素变化，但无可见范围与副图/十字准星同步实测"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬浮框含OHLC、昨收、涨跌幅、成交量股、MA5/MA20，与明细一致"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 声明红阳绿阴灰平且独立判断，confirmed_checks为空，未实测颜色"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 无价格轴边界与气泡位置实测证据"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 无毛玻璃、卡片、右对齐视觉实测证据"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 注明iFinD来源、取数2026-12-04、前复权基准2026-10-16，数值与M一致"
+          },
+          "r14": {
+            "rating": "pass",
+            "evidence": "B: 字段齐全，无占位假数据"
+          }
+        },
+        "run_id": "kline_extra_K06__r04"
+      },
+      "score": {
+        "query_id": "kline_extra_K06",
+        "run_id": "kline_extra_K06__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          82.5641,
+          88.8141
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r11",
+          "r12"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_extra_K06",
+        "rubrics_sha256": "f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染K线（render chart CANVAS）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 明细首末2026-05-11/2026-06-22，30交易日，M复算n=30一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 明细首日8.102/8.677/8.102/8.429与M复算adj一致，成交量617,587,048股"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 峰值2026-05-11 8.429、谷底2026-05-21 6.823、-19.06%，与M一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 修复率119.14%，M复算一致"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 文字写明并列与无回撤规则，但无受控微例实测"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首日MA5 7.677/MA20 6.784与M复算一致，预热另取"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、拖动像素变化，但无可见范围与副图/十字准星同步实测"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬浮框含OHLC、昨收、涨跌幅、成交量股、MA5/MA20，与明细一致"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 声明红阳绿阴灰平且独立判断，confirmed_checks为空，未实测颜色"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 无价格轴边界与气泡位置实测证据"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 无毛玻璃、卡片、右对齐视觉实测证据"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 注明iFinD来源、取数2026-12-04、前复权基准2026-10-16，数值与M一致"
+          },
+          "r14": {
+            "rating": "pass",
+            "evidence": "B: 字段齐全，无占位假数据"
+          }
+        },
+        "run_id": "kline_extra_K06__r04"
+      }
+    },
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_extra_K06",
+        "rubrics_sha256": "f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染出K线（render cv CANVAS）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 明细表首末2026-05-11/2026-06-22，30个交易日，M复算n=30且actual一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 明细首日8.10/8.68/8.10/8.43与M复算adj值一致，成交量617,587,048股，基准因子41.9778649412"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 峰值2026-05-11 8.43、谷底2026-05-21 6.82、-19.06%，与M chosen_stats_pct 19.0588%及峰谷日一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 修复率119.14%，M复算(8.7365-6.8226)/(8.4291-6.8226)=119.14%，未截断"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 页面文字写明并列取最早谷底、再取最早峰值及无回撤记0，但无受控微例或并列数据实测验证"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首日MA5 7.68/MA20 6.78与M复算7.6774/6.7839一致，预热自2026-03-02另取"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、拖动像素变化，但无可见首末日期或副图/十字准星同步的实测记录"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬浮框含OHLC、昨收、涨跌幅、成交量股、MA5/MA20，数值与明细行一致"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 页面声明红阳绿阴灰平且涨跌幅独立判断，但confirmed_checks为空，未实测蜡烛颜色"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 无默认/缩放后价格轴边界与气泡位置的实测证据"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 无毛玻璃质感、卡片成排、明细右对齐的视觉实测证据"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 注明iFinD来源、取数2026-12-04、前复权基准2026-10-16，数值与M复算一致"
+          },
+          "r14": {
+            "rating": "pass",
+            "evidence": "B: 字段齐全，无占位假数据，声明无缺失"
+          }
+        },
+        "run_id": "kline_extra_K06__r05"
+      },
+      "score": {
+        "query_id": "kline_extra_K06",
+        "run_id": "kline_extra_K06__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          82.5641,
+          88.8141
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r11",
+          "r12"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_extra_K06",
+        "rubrics_sha256": "f8c64f154a9be680108a41c56bb58d44e91f83f1fac5cf5eaab5e6832323c58f",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染出K线（render cv CANVAS）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 明细表首末2026-05-11/2026-06-22，30个交易日，M复算n=30且actual一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "B: 明细首日8.10/8.68/8.10/8.43与M复算adj值一致，成交量617,587,048股，基准因子41.9778649412"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 峰值2026-05-11 8.43、谷底2026-05-21 6.82、-19.06%，与M chosen_stats_pct 19.0588%及峰谷日一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 修复率119.14%，M复算(8.7365-6.8226)/(8.4291-6.8226)=119.14%，未截断"
+          },
+          "r06": {
+            "rating": "partial",
+            "evidence": "B: 页面文字写明并列取最早谷底、再取最早峰值及无回撤记0，但无受控微例或并列数据实测验证"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 首日MA5 7.68/MA20 6.78与M复算7.6774/6.7839一致，预热自2026-03-02另取"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 滚轮canvas变化、拖动像素变化，但无可见首末日期或副图/十字准星同步的实测记录"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 悬浮框含OHLC、昨收、涨跌幅、成交量股、MA5/MA20，数值与明细行一致"
+          },
+          "r10": {
+            "rating": "partial",
+            "evidence": "B: 页面声明红阳绿阴灰平且涨跌幅独立判断，但confirmed_checks为空，未实测蜡烛颜色"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 无默认/缩放后价格轴边界与气泡位置的实测证据"
+          },
+          "r12": {
+            "rating": "unknown",
+            "evidence": "B: 无毛玻璃质感、卡片成排、明细右对齐的视觉实测证据"
+          },
+          "r13": {
+            "rating": "pass",
+            "evidence": "B: 注明iFinD来源、取数2026-12-04、前复权基准2026-10-16，数值与M复算一致"
+          },
+          "r14": {
+            "rating": "pass",
+            "evidence": "B: 字段齐全，无占位假数据，声明无缺失"
+          }
+        },
+        "run_id": "kline_extra_K06__r05"
+      }
+    }
+  ]
+}

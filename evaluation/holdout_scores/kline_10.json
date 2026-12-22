@@ -1,0 +1,754 @@
+{
+  "task_id": "kline_10",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "completion_tokens": 3201,
+        "prompt_tokens": 35946,
+        "total_tokens": 39147,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 23.32
+    }
+  ],
+  "scores": [
+    {
+      "label": "D",
+      "judgement": {
+        "query_id": "kline_10",
+        "rubrics_sha256": "0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: cv-jpm 与 cv-bac 两个 CANVAS 均渲染，无失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源各 229 行，actual 首末 2026-01-02/2026-11-30，页面标 229 个交易日"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 末端因子 7.129805/9.781115，2026-11-30 复权价=原始价 322.31/48.64，2026-01-02 复权收盘 319.3298/55.0670 与 CSV 一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 +0.9333%/-11.6712%，页面 +0.93%/-11.67% 相符"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 15.4717%（01-06→03-27）/27.0483%（08-12→11-20），页面一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 有归一化走势标签页与 cv-norm CANVAS，页面文字给出 JPM 100.93、BAC 88.33，与收盘比 322.31/319.33、48.64/55.07 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 页面文字结论对比 JPM +0.93%/-15.47% 与 BAC -11.67%/-27.05%，并解释归一化看终点、回撤看路径，与数据一致"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 有近 120/60/20 日按钮与滚轮缩放，但 click_states 为空，未观测到可见日期范围实际收窄；wheel_canvas_changed 像素变化不足以证明范围改变"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: hover_observed 为空，未观测到任何悬停提示；页面虽声称悬停看 OHLCV，但无实测证据"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页面标注区间高/低 364.68（08-13）/275.06（03-12）与 64.89（08-17）/45.64（03-19），与 M 复算一致"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 首屏 head 直接列出两只标的区间收益与最大回撤，与复算一致，narrow_dom 无裁切"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 逐日数据表 230 行与 JPM_BAC_daily_2026.csv 230 行，抽查 2026-01-02/06-17/11-30 的 OHLCV 与 M 复算一致"
+          }
+        },
+        "run_id": "kline_10__r01"
+      },
+      "score": {
+        "query_id": "kline_10",
+        "run_id": "kline_10__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08",
+          "r09"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r09",
+          "from": "fail",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_10",
+        "rubrics_sha256": "0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: cv-jpm 与 cv-bac 两个 CANVAS 均渲染，无失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源各 229 行，actual 首末 2026-01-02/2026-11-30，页面标 229 个交易日"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 末端因子 7.129805/9.781115，2026-11-30 复权价=原始价 322.31/48.64，2026-01-02 复权收盘 319.3298/55.0670 与 CSV 一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 +0.9333%/-11.6712%，页面 +0.93%/-11.67% 相符"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 15.4717%（01-06→03-27）/27.0483%（08-12→11-20），页面一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 有归一化走势标签页与 cv-norm CANVAS，页面文字给出 JPM 100.93、BAC 88.33，与收盘比 322.31/319.33、48.64/55.07 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 页面文字结论对比 JPM +0.93%/-15.47% 与 BAC -11.67%/-27.05%，并解释归一化看终点、回撤看路径，与数据一致"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 有近 120/60/20 日按钮与滚轮缩放，但 click_states 为空，未观测到可见日期范围实际收窄；wheel_canvas_changed 像素变化不足以证明范围改变"
+          },
+          "r09": {
+            "rating": "fail",
+            "evidence": "B: hover_observed 为空，未观测到任何悬停提示；页面虽声称悬停看 OHLCV，但无实测证据"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页面标注区间高/低 364.68（08-13）/275.06（03-12）与 64.89（08-17）/45.64（03-19），与 M 复算一致"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 首屏 head 直接列出两只标的区间收益与最大回撤，与复算一致，narrow_dom 无裁切"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 逐日数据表 230 行与 JPM_BAC_daily_2026.csv 230 行，抽查 2026-01-02/06-17/11-30 的 OHLCV 与 M 复算一致"
+          }
+        },
+        "run_id": "kline_10__r01"
+      }
+    },
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_10",
+        "rubrics_sha256": "0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: main 与 norm 两个 CANVAS 均渲染，无报错、无失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源各 229 行，actual 首末 2026-01-02/2026-11-30，页面标 229 个交易日"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 末端因子 7.129805/9.781115，2026-11-30 复权价=原始价 322.31/48.64，2026-01-02 复权收盘 319.3298/55.0670 与 CSV 一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 +0.9333%/-11.6712%，页面 +0.93%/-11.67% 相符"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 15.4717%（01-06→03-27）/27.0483%（08-12→11-20），页面一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 有归一化对比图 norm CANVAS 与首日=100 说明；CSV 首日收盘 319.3298/55.0670 可作基准，页面文字给出终点 322.31/48.64"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 页面文字结论对比 JPM +0.93%/-15.47% 与 BAC -11.67%/-27.05%，并解释归一化看终点、回撤看路径，与数据一致"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 有近 6/3/1 月按钮与滚轮缩放，但 click_states 为空，未观测到可见日期范围实际收窄；wheel_canvas_changed 像素变化不足以证明范围改变"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 三处悬停均显示日期与 OHLCV，但 0.12 处为 2026-02-11、0.88 处为 2026-11-09，未覆盖首日与末日，边缘可读性未验证"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页面标注区间高/低 364.68（08-13）/275.06（03-12）与 64.89（08-17）/45.64（03-19），与 M 复算一致"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 首屏 head 直接列出两只标的区间收益与最大回撤，与复算一致，narrow_dom 无裁切"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 逐日数据表 230 行与 jpm_bac_daily.csv 459 行（2×229），抽查 2026-01-02/06-17/11-30 的 OHLCV 与 M 复算一致"
+          }
+        },
+        "run_id": "kline_10__r02"
+      },
+      "score": {
+        "query_id": "kline_10",
+        "run_id": "kline_10__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08",
+          "r09"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r09",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_10",
+        "rubrics_sha256": "0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: main 与 norm 两个 CANVAS 均渲染，无报错、无失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源各 229 行，actual 首末 2026-01-02/2026-11-30，页面标 229 个交易日"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 末端因子 7.129805/9.781115，2026-11-30 复权价=原始价 322.31/48.64，2026-01-02 复权收盘 319.3298/55.0670 与 CSV 一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 +0.9333%/-11.6712%，页面 +0.93%/-11.67% 相符"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 15.4717%（01-06→03-27）/27.0483%（08-12→11-20），页面一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 有归一化对比图 norm CANVAS 与首日=100 说明；CSV 首日收盘 319.3298/55.0670 可作基准，页面文字给出终点 322.31/48.64"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 页面文字结论对比 JPM +0.93%/-15.47% 与 BAC -11.67%/-27.05%，并解释归一化看终点、回撤看路径，与数据一致"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 有近 6/3/1 月按钮与滚轮缩放，但 click_states 为空，未观测到可见日期范围实际收窄；wheel_canvas_changed 像素变化不足以证明范围改变"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 三处悬停均显示日期与 OHLCV，但 0.12 处为 2026-02-11、0.88 处为 2026-11-09，未覆盖首日与末日，边缘可读性未验证"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页面标注区间高/低 364.68（08-13）/275.06（03-12）与 64.89（08-17）/45.64（03-19），与 M 复算一致"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 首屏 head 直接列出两只标的区间收益与最大回撤，与复算一致，narrow_dom 无裁切"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 逐日数据表 230 行与 jpm_bac_daily.csv 459 行（2×229），抽查 2026-01-02/06-17/11-30 的 OHLCV 与 M 复算一致"
+          }
+        },
+        "run_id": "kline_10__r02"
+      }
+    },
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_10",
+        "rubrics_sha256": "0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染出 123 个绘制对象，页面无报错、无失败请求，单文件可打开"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源 JPM/BAC 各 229 行，actual 首末为 2026-01-02/2026-11-30，页面与 CSV 均标 229 个交易日且未做补齐"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 复权因子锚定末端 7.129805/9.781115，2026-11-30 复权价等于原始价 322.31/48.64，2026-01-02 复权收盘 319.3298/55.0670 与 CSV 一致，因子在 01-06、04-06、07-06、10-06 等分红日跳变"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算前复权收益 JPM +0.9333%、BAC -11.6712%，页面 +0.93%/-11.67% 相符；原始价 -0.97%/-13.07% 亦与 raw_stats 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算最大回撤 JPM 15.4717%（01-06→03-27）、BAC 27.0483%（08-12→11-20），页面数值与峰谷区间一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 页面有归一化对比图 CANVAS 与首日=100 说明；CSV 首日归一化 100.0000、末日 100.9333/88.3288 与收盘比一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 页面文字结论引用 JPM +0.93%/-15.47% 与 BAC -11.67%/-27.05%，并区分归一化看终点、回撤看路径，与数据一致"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 有近 120/60/20 日按钮与滚轮缩放，但 click_states 为空，未观测到可见日期范围实际收窄；仅 wheel_canvas_changed 像素变化不足以证明范围改变"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 三处悬停均显示日期与 OHLCV，但 0.12 处为 2026-02-11、0.88 处为 2026-11-04，未覆盖首日与末日，边缘可读性未验证"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页面标注区间最高 364.68（08-13）、最低 275.06（03-12），与 M 复算 extremes_H_L 一致"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 首屏 head 直接列出 JPM/BAC 区间涨跌幅 +0.93%/-11.67% 与最大回撤 -15.47%/-27.05%，与复算一致，narrow_dom 无裁切"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 逐日数据表 230 行（含表头）与 CSV 229 行，抽查 2026-01-02/06-17/11-30 的 OHLCV 与 M 复算一致"
+          }
+        },
+        "run_id": "kline_10__r03"
+      },
+      "score": {
+        "query_id": "kline_10",
+        "run_id": "kline_10__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08",
+          "r09"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r09",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_10",
+        "rubrics_sha256": "0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染出 123 个绘制对象，页面无报错、无失败请求，单文件可打开"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源 JPM/BAC 各 229 行，actual 首末为 2026-01-02/2026-11-30，页面与 CSV 均标 229 个交易日且未做补齐"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 复权因子锚定末端 7.129805/9.781115，2026-11-30 复权价等于原始价 322.31/48.64，2026-01-02 复权收盘 319.3298/55.0670 与 CSV 一致，因子在 01-06、04-06、07-06、10-06 等分红日跳变"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算前复权收益 JPM +0.9333%、BAC -11.6712%，页面 +0.93%/-11.67% 相符；原始价 -0.97%/-13.07% 亦与 raw_stats 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算最大回撤 JPM 15.4717%（01-06→03-27）、BAC 27.0483%（08-12→11-20），页面数值与峰谷区间一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 页面有归一化对比图 CANVAS 与首日=100 说明；CSV 首日归一化 100.0000、末日 100.9333/88.3288 与收盘比一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 页面文字结论引用 JPM +0.93%/-15.47% 与 BAC -11.67%/-27.05%，并区分归一化看终点、回撤看路径，与数据一致"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 有近 120/60/20 日按钮与滚轮缩放，但 click_states 为空，未观测到可见日期范围实际收窄；仅 wheel_canvas_changed 像素变化不足以证明范围改变"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 三处悬停均显示日期与 OHLCV，但 0.12 处为 2026-02-11、0.88 处为 2026-11-04，未覆盖首日与末日，边缘可读性未验证"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页面标注区间最高 364.68（08-13）、最低 275.06（03-12），与 M 复算 extremes_H_L 一致"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 首屏 head 直接列出 JPM/BAC 区间涨跌幅 +0.93%/-11.67% 与最大回撤 -15.47%/-27.05%，与复算一致，narrow_dom 无裁切"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 逐日数据表 230 行（含表头）与 CSV 229 行，抽查 2026-01-02/06-17/11-30 的 OHLCV 与 M 复算一致"
+          }
+        },
+        "run_id": "kline_10__r03"
+      }
+    },
+    {
+      "label": "E",
+      "judgement": {
+        "query_id": "kline_10",
+        "rubrics_sha256": "0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: chart CANVAS 渲染，无报错、无失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源各 229 行，actual 首末 2026-01-02/2026-11-30，页面标 229 个交易日"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 末端因子 7.129805/9.781115，2026-11-30 复权价=原始价 322.31/48.64，2026-01-02 复权收盘 319.3298/55.0670 与 CSV 一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 +0.9333%/-11.6712%，页面 +0.93%/-11.67% 相符"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 15.4717%（01-06→03-27）/27.0483%（08-12→11-20），页面一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 有归一化走势说明与 CSV normalized_100 列，首日 100.0000、末日 100.9333/88.3288 与收盘比一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 页面文字结论对比 JPM +0.93%/-15.47% 与 BAC -11.67%/-27.05%，并解释归一化看终点、回撤看路径，与数据一致"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 有 1/3/6 月与全部按钮，click_states 显示 1 月、3 月、全部三种状态 CANVAS 哈希不同，但 header 中“可见区间 2026-01-02 ~ 2026-11-30 交易日 229”在三种状态下均未变化，未观测到可见日期范围实际收窄"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: hover_observed 为空，未观测到任何悬停提示；页面虽声称悬停看 OHLCV，但无实测证据"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页面标注区间高/低 364.68（08-13）/275.06（03-12）与 64.89（08-17）/45.64（03-19），与 M 复算一致"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 首屏 head 直接列出两只标的区间收益与最大回撤，与复算一致，narrow_dom 无裁切"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 逐日数据表 230 行与 jpm_bac_daily.csv 459 行（2×229），抽查 2026-01-02/06-17/11-30 的 OHLCV 与 M 复算一致"
+          }
+        },
+        "run_id": "kline_10__r04"
+      },
+      "score": {
+        "query_id": "kline_10",
+        "run_id": "kline_10__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08",
+          "r09"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r09",
+          "from": "fail",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_10",
+        "rubrics_sha256": "0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: chart CANVAS 渲染，无报错、无失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源各 229 行，actual 首末 2026-01-02/2026-11-30，页面标 229 个交易日"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 末端因子 7.129805/9.781115，2026-11-30 复权价=原始价 322.31/48.64，2026-01-02 复权收盘 319.3298/55.0670 与 CSV 一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 +0.9333%/-11.6712%，页面 +0.93%/-11.67% 相符"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 15.4717%（01-06→03-27）/27.0483%（08-12→11-20），页面一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 有归一化走势说明与 CSV normalized_100 列，首日 100.0000、末日 100.9333/88.3288 与收盘比一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 页面文字结论对比 JPM +0.93%/-15.47% 与 BAC -11.67%/-27.05%，并解释归一化看终点、回撤看路径，与数据一致"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 有 1/3/6 月与全部按钮，click_states 显示 1 月、3 月、全部三种状态 CANVAS 哈希不同，但 header 中“可见区间 2026-01-02 ~ 2026-11-30 交易日 229”在三种状态下均未变化，未观测到可见日期范围实际收窄"
+          },
+          "r09": {
+            "rating": "fail",
+            "evidence": "B: hover_observed 为空，未观测到任何悬停提示；页面虽声称悬停看 OHLCV，但无实测证据"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页面标注区间高/低 364.68（08-13）/275.06（03-12）与 64.89（08-17）/45.64（03-19），与 M 复算一致"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 首屏 head 直接列出两只标的区间收益与最大回撤，与复算一致，narrow_dom 无裁切"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 逐日数据表 230 行与 jpm_bac_daily.csv 459 行（2×229），抽查 2026-01-02/06-17/11-30 的 OHLCV 与 M 复算一致"
+          }
+        },
+        "run_id": "kline_10__r04"
+      }
+    },
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_10",
+        "rubrics_sha256": "0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: priceCv 与 ddCv 两个 CANVAS 均渲染，无报错、无失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源各 229 行，actual 首末 2026-01-02/2026-11-30，页面标 229 个交易日"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 末端因子 7.129805/9.781115，2026-11-30 复权价=原始价 322.31/48.64，2026-01-02 复权收盘 319.3298/55.0670 与 data_daily.csv 一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 +0.9333%/-11.6712%，页面 +0.93%/-11.67% 相符"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 15.4717%（01-06→03-27）/27.0483%（08-12→11-20），页面一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 有归一化对比按钮与 ddCv 图；data_daily 首日收盘 319.3298/55.0670 可作首日=100 基准，页面文字给出 322.31/48.64 终点"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 页面文字结论对比 JPM +0.93%/-15.47% 与 BAC -11.67%/-27.05%，并解释归一化看终点、回撤看路径，与数据一致"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 有近 120/60/20 日按钮与滚轮缩放，但 click_states 为空，未观测到可见日期范围实际收窄；wheel_canvas_changed 像素变化不足以证明范围改变"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 三处悬停均显示日期与 OHLCV，但 0.12 处为 2026-02-10、0.88 处为 2026-11-05，未覆盖首日与末日，边缘可读性未验证"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页面标注区间高/低 364.68（08-13）/275.06（03-12）与 64.89（08-17）/45.64（03-19），与 M 复算一致"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 首屏 head 直接列出两只标的区间收益与最大回撤，与复算一致，narrow_dom 无裁切"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 逐日数据表 459 行与 data_daily.csv 459 行，抽查 2026-01-02/11-30 的 OHLCV 与 M 复算一致"
+          }
+        },
+        "run_id": "kline_10__r05"
+      },
+      "score": {
+        "query_id": "kline_10",
+        "run_id": "kline_10__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08",
+          "r09"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        },
+        {
+          "id": "r09",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_10",
+        "rubrics_sha256": "0c73e6fb81a310edba7616fa4c9dc37f20cecc64057c14851406ec68ebda3c5a",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: priceCv 与 ddCv 两个 CANVAS 均渲染，无报错、无失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源各 229 行，actual 首末 2026-01-02/2026-11-30，页面标 229 个交易日"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 末端因子 7.129805/9.781115，2026-11-30 复权价=原始价 322.31/48.64，2026-01-02 复权收盘 319.3298/55.0670 与 data_daily.csv 一致"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 复算 +0.9333%/-11.6712%，页面 +0.93%/-11.67% 相符"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 复算 15.4717%（01-06→03-27）/27.0483%（08-12→11-20），页面一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 有归一化对比按钮与 ddCv 图；data_daily 首日收盘 319.3298/55.0670 可作首日=100 基准，页面文字给出 322.31/48.64 终点"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 页面文字结论对比 JPM +0.93%/-15.47% 与 BAC -11.67%/-27.05%，并解释归一化看终点、回撤看路径，与数据一致"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 有近 120/60/20 日按钮与滚轮缩放，但 click_states 为空，未观测到可见日期范围实际收窄；wheel_canvas_changed 像素变化不足以证明范围改变"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 三处悬停均显示日期与 OHLCV，但 0.12 处为 2026-02-10、0.88 处为 2026-11-05，未覆盖首日与末日，边缘可读性未验证"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "B: 页面标注区间高/低 364.68（08-13）/275.06（03-12）与 64.89（08-17）/45.64（03-19），与 M 复算一致"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 首屏 head 直接列出两只标的区间收益与最大回撤，与复算一致，narrow_dom 无裁切"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 逐日数据表 459 行与 data_daily.csv 459 行，抽查 2026-01-02/11-30 的 OHLCV 与 M 复算一致"
+          }
+        },
+        "run_id": "kline_10__r05"
+      }
+    }
+  ]
+}

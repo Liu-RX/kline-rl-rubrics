@@ -1,0 +1,698 @@
+{
+  "task_id": "kline_04",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "completion_tokens": 2865,
+        "prompt_tokens": 34202,
+        "total_tokens": 37067,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 54.659
+    }
+  ],
+  "scores": [
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_04",
+        "rubrics_sha256": "84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，canvas 主图渲染（hash -397834833，62 根可见）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 229 个交易日，首末 2026-01-02/2026-11-30，页面 229 个交易日一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 2026-01-02 O189.835/H192.9299/L188.26/C188.85、2026-06-17、2026-11-30 与页面表格一致，OHLC 关系成立"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 前复权 2026-01-02 188.4091、2026-06-17 204.4213、2026-11-30 152.55 与页面一致，因子含三次现金分红"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 原始 -19.2216%、前复权 -19.0326%，页面 -19.22%/-19.03% 相符"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 逐日收盘复算 -47.5297%，峰 2026-10-06 谷 2026-11-20，页面 -47.53% 一致"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: click_states 为空，未观测到切换后蜡烛/统计/明细同步变化，无法确认"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 滚轮/拖动 canvas 变化，悬停首中末显示 2026-01-28/2026-06-18/2026-11-06 的日期与 OHLCV，字段完整"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 页面有差值查询区，但未观测到输入日期后的返回数值，无法核对"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 230 行含双口径 OHLCV 与差值，2026-01-02 原始 188.85/前复权 188.41 与因子一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称标注区间最高/最低，但 canvas 截图未提供可核验的标注位置与指向蜡烛"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头标注数据源同花顺 iFinD 及前复权公式与基准日 2026-11-30"
+          }
+        },
+        "run_id": "kline_04__r01"
+      },
+      "score": {
+        "query_id": "kline_04",
+        "run_id": "kline_04__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          72.0714,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r09",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_04",
+        "rubrics_sha256": "84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，canvas 主图渲染（hash -397834833，62 根可见）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 229 个交易日，首末 2026-01-02/2026-11-30，页面 229 个交易日一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 2026-01-02 O189.835/H192.9299/L188.26/C188.85、2026-06-17、2026-11-30 与页面表格一致，OHLC 关系成立"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 前复权 2026-01-02 188.4091、2026-06-17 204.4213、2026-11-30 152.55 与页面一致，因子含三次现金分红"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 原始 -19.2216%、前复权 -19.0326%，页面 -19.22%/-19.03% 相符"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 逐日收盘复算 -47.5297%，峰 2026-10-06 谷 2026-11-20，页面 -47.53% 一致"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: click_states 为空，未观测到切换后蜡烛/统计/明细同步变化，无法确认"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 滚轮/拖动 canvas 变化，悬停首中末显示 2026-01-28/2026-06-18/2026-11-06 的日期与 OHLCV，字段完整"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 页面有差值查询区，但未观测到输入日期后的返回数值，无法核对"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 230 行含双口径 OHLCV 与差值，2026-01-02 原始 188.85/前复权 188.41 与因子一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称标注区间最高/最低，但 canvas 截图未提供可核验的标注位置与指向蜡烛"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头标注数据源同花顺 iFinD 及前复权公式与基准日 2026-11-30"
+          }
+        },
+        "run_id": "kline_04__r01"
+      }
+    },
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_04",
+        "rubrics_sha256": "84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，canvas 主图渲染（hash 1587206001，83 根可见），标题与统计齐全"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算窗口 229 个交易日，首末 2026-01-02/2026-11-30，与页面 229/229 根一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 2026-01-02 O189.835/H192.9299/L188.26/C188.85/V148240462、2026-06-17、2026-11-30 与页面表格逐字段一致，且 low≤min(o,c)、high≥max(o,c)"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 前复权=原始×因子/524.742473554，2026-01-02 adj_c 188.4091、2026-06-17 204.4213、2026-11-30 152.55 与页面一致；因子在 03-11/06-04/09-10 三次变动含现金分红"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 原始 -19.2216%、前复权 -19.0326%，页面 -19.22%/-19.03%，首末收盘 188.85→152.55 与 188.41→152.55 相符"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 逐日收盘运行峰值法复算 -47.5297%，峰 2026-10-06 谷 2026-11-20，页面 -47.53% 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 点击前复权后 canvas hash 变化、涨跌幅 -19.22%→-19.03%、明细表首行 189.84→189.39，切回恢复"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 滚轮/拖动 canvas 变化，悬停首中末分别显示 2026-02-11/2026-06-29/2026-11-10 的日期与 OHLCV，字段完整"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 查询面板显示 2026-06-04 原始 O/H/L/C 213.91/221.60/210.97/218.66 与前复权 213.67/221.35/210.73/218.42，差值 +0.24"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 230 行（229 交易日+表头），含日期与双口径 OHLCV，2026-01-02 原始 188.85/前复权 188.41 与因子一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称标注区间最高/最低，但 canvas 截图未提供可核验的标注位置与指向蜡烛，无法确认未被遮挡"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头标注数据源同花顺 iFinD 及前复权公式与基准日 2026-11-30，可定位复算"
+          }
+        },
+        "run_id": "kline_04__r02"
+      },
+      "score": {
+        "query_id": "kline_04",
+        "run_id": "kline_04__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          90.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_04",
+        "rubrics_sha256": "84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，canvas 主图渲染（hash 1587206001，83 根可见），标题与统计齐全"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算窗口 229 个交易日，首末 2026-01-02/2026-11-30，与页面 229/229 根一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 2026-01-02 O189.835/H192.9299/L188.26/C188.85/V148240462、2026-06-17、2026-11-30 与页面表格逐字段一致，且 low≤min(o,c)、high≥max(o,c)"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 前复权=原始×因子/524.742473554，2026-01-02 adj_c 188.4091、2026-06-17 204.4213、2026-11-30 152.55 与页面一致；因子在 03-11/06-04/09-10 三次变动含现金分红"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 原始 -19.2216%、前复权 -19.0326%，页面 -19.22%/-19.03%，首末收盘 188.85→152.55 与 188.41→152.55 相符"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 逐日收盘运行峰值法复算 -47.5297%，峰 2026-10-06 谷 2026-11-20，页面 -47.53% 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 点击前复权后 canvas hash 变化、涨跌幅 -19.22%→-19.03%、明细表首行 189.84→189.39，切回恢复"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 滚轮/拖动 canvas 变化，悬停首中末分别显示 2026-02-11/2026-06-29/2026-11-10 的日期与 OHLCV，字段完整"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 查询面板显示 2026-06-04 原始 O/H/L/C 213.91/221.60/210.97/218.66 与前复权 213.67/221.35/210.73/218.42，差值 +0.24"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 230 行（229 交易日+表头），含日期与双口径 OHLCV，2026-01-02 原始 188.85/前复权 188.41 与因子一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称标注区间最高/最低，但 canvas 截图未提供可核验的标注位置与指向蜡烛，无法确认未被遮挡"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头标注数据源同花顺 iFinD 及前复权公式与基准日 2026-11-30，可定位复算"
+          }
+        },
+        "run_id": "kline_04__r02"
+      }
+    },
+    {
+      "label": "E",
+      "judgement": {
+        "query_id": "kline_04",
+        "rubrics_sha256": "84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，canvas 主图渲染（hash 1960010218，78 根可见）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 229 个交易日，首末 2026-01-02/2026-11-30，页面 229 个交易日一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 2026-01-02 O189.835/H192.9299/L188.26/C188.85、2026-06-17、2026-11-30 与页面表格一致，OHLC 关系成立"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 前复权 2026-01-02 188.4091、2026-06-17 204.4213、2026-11-30 152.55 与页面一致，因子含三次现金分红"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 原始 -19.2216%、前复权 -19.0326%，页面 -19.22%/-19.03% 相符"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 逐日收盘复算 -47.5297%，峰 2026-10-06 谷 2026-11-20，页面 -47.53% 一致"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 仅观测到原始报价态，未观测到切换前复权后蜡烛/统计/明细同步变化，无法确认"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 滚轮/拖动 canvas 变化，悬停首中末显示 2026-02-11/2026-06-26/2026-11-05 的日期与 OHLCV，字段完整"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 查询面板显示 2026-01-02 原始 189.84/前复权 189.39/差值 -0.44，两口径数值与差值齐全"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 230 行含双口径 OHLCV 与差值，2026-01-02 原始 188.85/前复权 188.41 与因子一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称标注区间最高/最低，但 canvas 截图未提供可核验的标注位置与指向蜡烛"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头标注数据源同花顺 iFinD 及前复权公式与基准日 2026-11-30"
+          }
+        },
+        "run_id": "kline_04__r03"
+      },
+      "score": {
+        "query_id": "kline_04",
+        "run_id": "kline_04__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          79.1429,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r07",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_04",
+        "rubrics_sha256": "84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，canvas 主图渲染（hash 1960010218，78 根可见）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 229 个交易日，首末 2026-01-02/2026-11-30，页面 229 个交易日一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 2026-01-02 O189.835/H192.9299/L188.26/C188.85、2026-06-17、2026-11-30 与页面表格一致，OHLC 关系成立"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 前复权 2026-01-02 188.4091、2026-06-17 204.4213、2026-11-30 152.55 与页面一致，因子含三次现金分红"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 原始 -19.2216%、前复权 -19.0326%，页面 -19.22%/-19.03% 相符"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 逐日收盘复算 -47.5297%，峰 2026-10-06 谷 2026-11-20，页面 -47.53% 一致"
+          },
+          "r07": {
+            "rating": "unknown",
+            "evidence": "B: 仅观测到原始报价态，未观测到切换前复权后蜡烛/统计/明细同步变化，无法确认"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 滚轮/拖动 canvas 变化，悬停首中末显示 2026-02-11/2026-06-26/2026-11-05 的日期与 OHLCV，字段完整"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 查询面板显示 2026-01-02 原始 189.84/前复权 189.39/差值 -0.44，两口径数值与差值齐全"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 230 行含双口径 OHLCV 与差值，2026-01-02 原始 188.85/前复权 188.41 与因子一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称标注区间最高/最低，但 canvas 截图未提供可核验的标注位置与指向蜡烛"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头标注数据源同花顺 iFinD 及前复权公式与基准日 2026-11-30"
+          }
+        },
+        "run_id": "kline_04__r03"
+      }
+    },
+    {
+      "label": "D",
+      "judgement": {
+        "query_id": "kline_04",
+        "rubrics_sha256": "84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，canvas 主图渲染（hash 935006760，7 根可见）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 229 个交易日，首末 2026-01-02/2026-11-30，页面 229 个交易日一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 2026-01-02 O189.835/H192.9299/L188.26/C188.85、2026-06-17、2026-11-30 与页面表格一致，OHLC 关系成立"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 前复权 2026-01-02 188.4091、2026-06-17 204.4213、2026-11-30 152.55 与页面一致，因子含三次现金分红"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 原始 -19.2216%、前复权 -19.0326%，页面 -19.22%/-19.03% 相符"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 逐日收盘复算 -47.5297%，峰 2026-10-06 谷 2026-11-20，页面 -47.53% 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 点击前复权后涨跌幅 -19.22%→-19.03%、明细表首行 189.84→189.39，切回恢复"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 滚轮/拖动 canvas 变化，悬停首中末显示 2026-02-11/2026-06-26/2026-11-05 的日期与 OHLCV，字段完整"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 查询面板显示 2026-01-02 原始 189.84/前复权 189.39/差值 -0.44，两口径数值与差值齐全"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 230 行含双口径 OHLCV 与差值，2026-01-02 原始 188.85/前复权 188.41 与因子一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称标注区间最高/最低，但 canvas 截图未提供可核验的标注位置与指向蜡烛"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头标注数据源同花顺 iFinD 及前复权公式与基准日 2026-11-30"
+          }
+        },
+        "run_id": "kline_04__r04"
+      },
+      "score": {
+        "query_id": "kline_04",
+        "run_id": "kline_04__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          90.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_04",
+        "rubrics_sha256": "84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，canvas 主图渲染（hash 935006760，7 根可见）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 229 个交易日，首末 2026-01-02/2026-11-30，页面 229 个交易日一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 2026-01-02 O189.835/H192.9299/L188.26/C188.85、2026-06-17、2026-11-30 与页面表格一致，OHLC 关系成立"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 前复权 2026-01-02 188.4091、2026-06-17 204.4213、2026-11-30 152.55 与页面一致，因子含三次现金分红"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 原始 -19.2216%、前复权 -19.0326%，页面 -19.22%/-19.03% 相符"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 逐日收盘复算 -47.5297%，峰 2026-10-06 谷 2026-11-20，页面 -47.53% 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 点击前复权后涨跌幅 -19.22%→-19.03%、明细表首行 189.84→189.39，切回恢复"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "B: 滚轮/拖动 canvas 变化，悬停首中末显示 2026-02-11/2026-06-26/2026-11-05 的日期与 OHLCV，字段完整"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 查询面板显示 2026-01-02 原始 189.84/前复权 189.39/差值 -0.44，两口径数值与差值齐全"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 230 行含双口径 OHLCV 与差值，2026-01-02 原始 188.85/前复权 188.41 与因子一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称标注区间最高/最低，但 canvas 截图未提供可核验的标注位置与指向蜡烛"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头标注数据源同花顺 iFinD 及前复权公式与基准日 2026-11-30"
+          }
+        },
+        "run_id": "kline_04__r04"
+      }
+    },
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_04",
+        "rubrics_sha256": "84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，canvas 主图渲染（hash 1955917959，103 根可见）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 229 个交易日，首末 2026-01-02/2026-11-30，页面 229/229 根一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 2026-01-02 O189.835/H192.9299/L188.26/C188.85、2026-06-17、2026-11-30 与页面表格一致，OHLC 关系成立"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 前复权 2026-01-02 188.4091、2026-06-17 204.4213、2026-11-30 152.55 与页面一致，因子含三次现金分红"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 原始 -19.2216%、前复权 -19.0326%，页面 -19.22%/-19.03% 相符"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 逐日收盘复算 -47.5297%，峰 2026-10-06 谷 2026-11-20，页面 -47.53% 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 点击前复权后 canvas hash 变化、涨跌幅 -19.22%→-19.03%、明细表首行 189.84→189.39，切回恢复"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮/拖动 canvas 变化，但 hover_observed 为空，未观测到悬停提示内容，无法核对日期与 OHLCV"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 日期下拉选择 2026-06-17 后表格显示原始 204.65/前复权 204.42/差值 -0.2287，两口径数值与差值齐全"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 230 行含双口径 OHLCV 与差值，2026-01-02 原始 188.85/前复权 188.41 与因子一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称标注区间最高/最低，但 canvas 截图未提供可核验的标注位置与指向蜡烛"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头标注数据源同花顺 iFinD 及前复权公式与基准日 2026-11-30"
+          }
+        },
+        "run_id": "kline_04__r05"
+      },
+      "score": {
+        "query_id": "kline_04",
+        "run_id": "kline_04__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.8571,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [],
+      "model_judgement": {
+        "query_id": "kline_04",
+        "rubrics_sha256": "84742eddb334e6e3575e91e7d0897cdc0febe4abfa4f4e0729984ea22098ff12",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 页面可打开，canvas 主图渲染（hash 1955917959，103 根可见）"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 独立复算 229 个交易日，首末 2026-01-02/2026-11-30，页面 229/229 根一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 抽查 2026-01-02 O189.835/H192.9299/L188.26/C188.85、2026-06-17、2026-11-30 与页面表格一致，OHLC 关系成立"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 前复权 2026-01-02 188.4091、2026-06-17 204.4213、2026-11-30 152.55 与页面一致，因子含三次现金分红"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 原始 -19.2216%、前复权 -19.0326%，页面 -19.22%/-19.03% 相符"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 逐日收盘复算 -47.5297%，峰 2026-10-06 谷 2026-11-20，页面 -47.53% 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 点击前复权后 canvas hash 变化、涨跌幅 -19.22%→-19.03%、明细表首行 189.84→189.39，切回恢复"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 滚轮/拖动 canvas 变化，但 hover_observed 为空，未观测到悬停提示内容，无法核对日期与 OHLCV"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 日期下拉选择 2026-06-17 后表格显示原始 204.65/前复权 204.42/差值 -0.2287，两口径数值与差值齐全"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: CSV 230 行含双口径 OHLCV 与差值，2026-01-02 原始 188.85/前复权 188.41 与因子一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 页面文字称标注区间最高/最低，但 canvas 截图未提供可核验的标注位置与指向蜡烛"
+          },
+          "r12": {
+            "rating": "pass",
+            "evidence": "B: 页头标注数据源同花顺 iFinD 及前复权公式与基准日 2026-11-30"
+          }
+        },
+        "run_id": "kline_04__r05"
+      }
+    }
+  ]
+}

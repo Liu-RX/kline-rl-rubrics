@@ -1,0 +1,690 @@
+{
+  "task_id": "kline_08",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "ea1ca6b079990b9b281281963c2244082ba7732a106e87dd3d30d5ad62dcb94b",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 32620,
+        "total_tokens": 34929,
+        "completion_tokens": 2309,
+        "prompt_tokens_details": {
+          "cached_tokens": 32512,
+          "image_tokens": 0,
+          "text_tokens": 32620
+        },
+        "completion_tokens_details": {
+          "text_tokens": 2309
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 42.617
+    }
+  ],
+  "scores": [
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_08",
+        "rubrics_sha256": "ea1ca6b079990b9b281281963c2244082ba7732a106e87dd3d30d5ad62dcb94b",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染成功，控件与月度切换可用，无加载错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 全区间 229 个交易日，首 2026-01-02、末 2026-11-30，与 M 复算一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 复权因子恒 240.0，前复权价与原始价一致，抽查三点相符"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 标注 +14.23%（226.50→258.74），与 M 复算一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 标注 -19.64%，峰 01-09→谷 02-13，与 M 复算一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 区间最高 287.20（08-03）、最低 196.00（02-17），与 M extremes 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 切 04 月显示 +25.88%/-1.63%/273.88/204.90，切 11 月显示 +5.34%/-9.76%/275.34/235.96，切回全区间恢复 +14.23%/-19.64%，与 M 月度复算一致"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 悬停显示日期与开高低收量且与明细一致，滚轮/拖动像素有变化，但未观测到可见时间跨度或蜡烛数量变化，缩放效果证据不足"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 逐日明细 230 行，抽查 01-02/06-17/11-30 与图表悬停及 M 复算一致"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: final_answer 明确 2 月回撤最深、4 月反弹最猛，并对比整段与单月差异，与月度指标一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 未提供标注遮挡/裁切的实测证据，无法判定图上标注清晰可读"
+          }
+        },
+        "run_id": "kline_08__r01"
+      },
+      "score": {
+        "query_id": "kline_08",
+        "run_id": "kline_08__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.5556,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_08",
+        "rubrics_sha256": "ea1ca6b079990b9b281281963c2244082ba7732a106e87dd3d30d5ad62dcb94b",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染成功，控件与月度切换可用，无加载错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 全区间 229 个交易日，首 2026-01-02、末 2026-11-30，与 M 复算一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 复权因子恒 240.0，前复权价与原始价一致，抽查三点相符"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 标注 +14.23%（226.50→258.74），与 M 复算一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 标注 -19.64%，峰 01-09→谷 02-13，与 M 复算一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 区间最高 287.20（08-03）、最低 196.00（02-17），与 M extremes 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 切 04 月显示 +25.88%/-1.63%/273.88/204.90，切 11 月显示 +5.34%/-9.76%/275.34/235.96，切回全区间恢复 +14.23%/-19.64%，与 M 月度复算一致"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与开高低收量且与明细一致，滚轮/拖动像素有变化，但未观测到可见时间跨度或蜡烛数量变化，缩放效果证据不足"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 逐日明细 230 行，抽查 01-02/06-17/11-30 与图表悬停及 M 复算一致"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: final_answer 明确 2 月回撤最深、4 月反弹最猛，并对比整段与单月差异，与月度指标一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 未提供标注遮挡/裁切的实测证据，无法判定图上标注清晰可读"
+          }
+        },
+        "run_id": "kline_08__r01"
+      }
+    },
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_08",
+        "rubrics_sha256": "ea1ca6b079990b9b281281963c2244082ba7732a106e87dd3d30d5ad62dcb94b",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染成功，控件与月度切换可用，无加载错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 全区间 229 个交易日，首 2026-01-02、末 2026-11-30，与 M 复算日期集合一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 复权因子恒 240.0，前复权价与原始价一致，抽查 01-02/06-17/11-30 均相符"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 标注 +14.23%（226.50→258.74），与 M 复算 14.234% 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 标注 -19.64%，峰 01-09→谷 02-13，与 M 复算 19.642% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 区间最高 287.20（08-03）、最低 196.00（02-17），与 M extremes 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 切 2026-02 显示 -13.57%/-18.18%/246.35/196.00，切 2026-06 显示 -8.77%/-13.11%，切回全区间恢复 +14.23%/-19.64%，与 M 月度复算一致"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 悬停显示日期与开高低收量且与明细一致，滚轮/拖动像素有变化，但未观测到可见时间跨度或蜡烛数量变化，缩放效果证据不足"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 逐日明细 230 行，抽查 01-02/06-17/11-30 与图表悬停及 M 复算一致"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: final_answer 明确 2 月回撤最深、4 月反弹最猛（+25.88%），并对比整段与单月差异，与月度指标一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 未提供标注遮挡/裁切的实测证据，无法判定图上标注清晰可读"
+          }
+        },
+        "run_id": "kline_08__r02"
+      },
+      "score": {
+        "query_id": "kline_08",
+        "run_id": "kline_08__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.5556,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_08",
+        "rubrics_sha256": "ea1ca6b079990b9b281281963c2244082ba7732a106e87dd3d30d5ad62dcb94b",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染成功，控件与月度切换可用，无加载错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 全区间 229 个交易日，首 2026-01-02、末 2026-11-30，与 M 复算日期集合一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 复权因子恒 240.0，前复权价与原始价一致，抽查 01-02/06-17/11-30 均相符"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 标注 +14.23%（226.50→258.74），与 M 复算 14.234% 一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 标注 -19.64%，峰 01-09→谷 02-13，与 M 复算 19.642% 一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 区间最高 287.20（08-03）、最低 196.00（02-17），与 M extremes 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 切 2026-02 显示 -13.57%/-18.18%/246.35/196.00，切 2026-06 显示 -8.77%/-13.11%，切回全区间恢复 +14.23%/-19.64%，与 M 月度复算一致"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与开高低收量且与明细一致，滚轮/拖动像素有变化，但未观测到可见时间跨度或蜡烛数量变化，缩放效果证据不足"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 逐日明细 230 行，抽查 01-02/06-17/11-30 与图表悬停及 M 复算一致"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: final_answer 明确 2 月回撤最深、4 月反弹最猛（+25.88%），并对比整段与单月差异，与月度指标一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 未提供标注遮挡/裁切的实测证据，无法判定图上标注清晰可读"
+          }
+        },
+        "run_id": "kline_08__r02"
+      }
+    },
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_08",
+        "rubrics_sha256": "ea1ca6b079990b9b281281963c2244082ba7732a106e87dd3d30d5ad62dcb94b",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染成功，控件与月度切换可用，无加载错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 全区间 229 个交易日，首 2026-01-02、末 2026-11-30，与 M 复算一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 复权因子恒 240.0，前复权价与原始价一致，抽查三点相符"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 标注 +14.23%（226.50→258.74），与 M 复算一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 标注 -19.64%，峰 01-09→谷 02-13，与 M 复算一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 区间最高 287.20（08-03）、最低 196.00（02-17），与 M extremes 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 切 2026-02 显示 -13.57%/-18.18%/246.35/196.00，切 2026-06 显示 -8.77%/-13.11%，切回整段恢复 +14.23%/-19.64%，与 M 月度复算一致"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 悬停显示日期与开高低收量且与明细一致，滚轮像素有变化但拖动像素未变，未观测到可见时间跨度变化，缩放/平移效果证据不足"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 逐日明细 230 行，抽查 01-02/06-17/11-30 与图表悬停及 M 复算一致"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: final_answer 明确 2 月回撤最深、4 月反弹最猛，并对比整段与单月差异，与月度指标一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 未提供标注遮挡/裁切的实测证据，无法判定图上标注清晰可读"
+          }
+        },
+        "run_id": "kline_08__r03"
+      },
+      "score": {
+        "query_id": "kline_08",
+        "run_id": "kline_08__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.5556,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_08",
+        "rubrics_sha256": "ea1ca6b079990b9b281281963c2244082ba7732a106e87dd3d30d5ad62dcb94b",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染成功，控件与月度切换可用，无加载错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 全区间 229 个交易日，首 2026-01-02、末 2026-11-30，与 M 复算一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 复权因子恒 240.0，前复权价与原始价一致，抽查三点相符"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 标注 +14.23%（226.50→258.74），与 M 复算一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 标注 -19.64%，峰 01-09→谷 02-13，与 M 复算一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 区间最高 287.20（08-03）、最低 196.00（02-17），与 M extremes 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 切 2026-02 显示 -13.57%/-18.18%/246.35/196.00，切 2026-06 显示 -8.77%/-13.11%，切回整段恢复 +14.23%/-19.64%，与 M 月度复算一致"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与开高低收量且与明细一致，滚轮像素有变化但拖动像素未变，未观测到可见时间跨度变化，缩放/平移效果证据不足"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 逐日明细 230 行，抽查 01-02/06-17/11-30 与图表悬停及 M 复算一致"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: final_answer 明确 2 月回撤最深、4 月反弹最猛，并对比整段与单月差异，与月度指标一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 未提供标注遮挡/裁切的实测证据，无法判定图上标注清晰可读"
+          }
+        },
+        "run_id": "kline_08__r03"
+      }
+    },
+    {
+      "label": "D",
+      "judgement": {
+        "query_id": "kline_08",
+        "rubrics_sha256": "ea1ca6b079990b9b281281963c2244082ba7732a106e87dd3d30d5ad62dcb94b",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染成功，控件与月度切换可用，无加载错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 全区间 229 个交易日，首 2026-01-02、末 2026-11-30，与 M 复算一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 复权因子恒 240.0，前复权价与原始价一致，抽查三点相符"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 标注 +14.23%（226.50→258.74），与 M 复算一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 标注 -19.64%，峰 01-09→谷 02-13，与 M 复算一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 区间最高 287.20（08-03）、最低 196.00（02-17），与 M extremes 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 切 04 月显示 +25.88%/-1.63%/273.88/204.90，切 11 月显示 +5.34%/-9.76%/275.34/235.96，切回全区间恢复 +14.23%/-19.64%，与 M 月度复算一致"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 悬停显示日期与开高低收量且与明细一致，滚轮/拖动像素有变化，但未观测到可见时间跨度或蜡烛数量变化，缩放效果证据不足"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 逐日明细 230 行，抽查 01-02/06-17/11-30 与图表悬停及 M 复算一致"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: final_answer 明确 2 月回撤最深、4 月反弹最猛，并对比整段与单月差异，与月度指标一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 未提供标注遮挡/裁切的实测证据，无法判定图上标注清晰可读"
+          }
+        },
+        "run_id": "kline_08__r04"
+      },
+      "score": {
+        "query_id": "kline_08",
+        "run_id": "kline_08__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.5556,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08",
+          "r11"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_08",
+        "rubrics_sha256": "ea1ca6b079990b9b281281963c2244082ba7732a106e87dd3d30d5ad62dcb94b",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染成功，控件与月度切换可用，无加载错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 全区间 229 个交易日，首 2026-01-02、末 2026-11-30，与 M 复算一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 复权因子恒 240.0，前复权价与原始价一致，抽查三点相符"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 标注 +14.23%（226.50→258.74），与 M 复算一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 标注 -19.64%，峰 01-09→谷 02-13，与 M 复算一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 区间最高 287.20（08-03）、最低 196.00（02-17），与 M extremes 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 切 04 月显示 +25.88%/-1.63%/273.88/204.90，切 11 月显示 +5.34%/-9.76%/275.34/235.96，切回全区间恢复 +14.23%/-19.64%，与 M 月度复算一致"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与开高低收量且与明细一致，滚轮/拖动像素有变化，但未观测到可见时间跨度或蜡烛数量变化，缩放效果证据不足"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 逐日明细 230 行，抽查 01-02/06-17/11-30 与图表悬停及 M 复算一致"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: final_answer 明确 2 月回撤最深、4 月反弹最猛，并对比整段与单月差异，与月度指标一致"
+          },
+          "r11": {
+            "rating": "unknown",
+            "evidence": "B: 未提供标注遮挡/裁切的实测证据，无法判定图上标注清晰可读"
+          }
+        },
+        "run_id": "kline_08__r04"
+      }
+    },
+    {
+      "label": "E",
+      "judgement": {
+        "query_id": "kline_08",
+        "rubrics_sha256": "ea1ca6b079990b9b281281963c2244082ba7732a106e87dd3d30d5ad62dcb94b",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染成功，控件与月度切换可用，无加载错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 全区间 229 个交易日，首 2026-01-02、末 2026-11-30，与 M 复算一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 复权因子恒 240.0，前复权价与原始价一致，抽查三点相符"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 标注 +14.23%（226.50→258.74），与 M 复算一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 标注 -19.64%，峰 01-09→谷 02-13，与 M 复算一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 区间最高 287.20（08-03）、最低 196.00（02-17），与 M extremes 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 切 4 月显示 +25.88%/-1.63%/273.88/204.90，切 11 月显示 +5.34%/-9.76%/275.34/235.96，切回整段恢复 +14.23%/-19.64%，与 M 月度复算一致"
+          },
+          "r08": {
+            "rating": "unknown",
+            "evidence": "B: 悬停显示日期与开高低收量且与明细一致，滚轮像素有变化但拖动像素未变，未观测到可见时间跨度变化，缩放/平移效果证据不足"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 逐日明细 230 行，抽查 01-02/06-17/11-30 与图表悬停及 M 复算一致"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: final_answer 明确 2 月回撤最深、4 月反弹最猛，并对比整段与单月差异，与月度指标一致"
+          },
+          "r11": {
+            "rating": "partial",
+            "evidence": "B: 极值标签文字与框底同色（最高 287.20 等），存在可读性缺陷；其余标注遮挡未观测"
+          }
+        },
+        "run_id": "kline_08__r05"
+      },
+      "score": {
+        "query_id": "kline_08",
+        "run_id": "kline_08__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          86.5556,
+          95.0
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r08"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r08",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_08",
+        "rubrics_sha256": "ea1ca6b079990b9b281281963c2244082ba7732a106e87dd3d30d5ad62dcb94b",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 主图 CANVAS 渲染成功，控件与月度切换可用，无加载错误"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "B: 全区间 229 个交易日，首 2026-01-02、末 2026-11-30，与 M 复算一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 复权因子恒 240.0，前复权价与原始价一致，抽查三点相符"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "B: 标注 +14.23%（226.50→258.74），与 M 复算一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "B: 标注 -19.64%，峰 01-09→谷 02-13，与 M 复算一致"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "B: 区间最高 287.20（08-03）、最低 196.00（02-17），与 M extremes 一致"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "B: 切 4 月显示 +25.88%/-1.63%/273.88/204.90，切 11 月显示 +5.34%/-9.76%/275.34/235.96，切回整段恢复 +14.23%/-19.64%，与 M 月度复算一致"
+          },
+          "r08": {
+            "rating": "partial",
+            "evidence": "B: 悬停显示日期与开高低收量且与明细一致，滚轮像素有变化但拖动像素未变，未观测到可见时间跨度变化，缩放/平移效果证据不足"
+          },
+          "r09": {
+            "rating": "pass",
+            "evidence": "B: 逐日明细 230 行，抽查 01-02/06-17/11-30 与图表悬停及 M 复算一致"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: final_answer 明确 2 月回撤最深、4 月反弹最猛，并对比整段与单月差异，与月度指标一致"
+          },
+          "r11": {
+            "rating": "partial",
+            "evidence": "B: 极值标签文字与框底同色（最高 287.20 等），存在可读性缺陷；其余标注遮挡未观测"
+          }
+        },
+        "run_id": "kline_08__r05"
+      }
+    }
+  ]
+}

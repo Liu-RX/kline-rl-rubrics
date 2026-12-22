@@ -1,0 +1,684 @@
+{
+  "task_id": "kline_extra_K10",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_version": "judge-6-audited-roots",
+  "rubrics_sha256": "f020e9ebeffea4fad2aafb6f454b985b9b6fdeb7fc4992285ca3bcc863a824c4",
+  "calls": [
+    {
+      "stage": "judge",
+      "attempt": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "completion_tokens": 2086,
+        "prompt_tokens": 23910,
+        "total_tokens": 25996,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "response_model": "deepseek-v4.1-flash-1017",
+      "status": "ok",
+      "seconds": 20.963
+    }
+  ],
+  "scores": [
+    {
+      "label": "A",
+      "judgement": {
+        "query_id": "kline_extra_K10",
+        "rubrics_sha256": "f020e9ebeffea4fad2aafb6f454b985b9b6fdeb7fc4992285ca3bcc863a824c4",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染出K线，无报错/失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源窗口2026-07-17~2026-10-16共60个实际交易日，与页面一致，未按星期倒推"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 2026-07-17/08-28/10-16开高低收量均与冻结源原始价一致，页面标注原始价不复权及取数时点"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60行OHLC违规0条，页面隔离0条，规则口径与1e-06容差一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 冻结源负量0、零量0，页面如实写0且未称停牌"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60个日期唯一、无完全重复、无同日冲突，页面如实写0"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 异常0、有效60→60、区间最高204.52(2026-09-22)/最低122.00(2026-10-16)与复算一致，清洗前极值注明仅机械对照"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "M: 观察窗首日MA20=194.711、2026-08-28=159.1945、末日=165.8065与独立复算一致，19日预热未计入窗口"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 悬浮三根均含日期/开高低收/量及单位，滚轮与拖动像素有变化；但仅滚轮/拖动像素变化，未观测到可区分视图状态切换后返回"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: 原始JSON、隔离CSV、最终CSV与说明齐备，来源与取数时点具体，隔离表仅表头对应0异常"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 蜡烛与日期轴对应，MA20线可辨，悬浮提示未遮挡关键价格"
+          }
+        },
+        "run_id": "kline_extra_K10__r01"
+      },
+      "score": {
+        "query_id": "kline_extra_K10",
+        "run_id": "kline_extra_K10__r01",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r09"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r09",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K10",
+        "rubrics_sha256": "f020e9ebeffea4fad2aafb6f454b985b9b6fdeb7fc4992285ca3bcc863a824c4",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染出K线，无报错/失败请求"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源窗口2026-07-17~2026-10-16共60个实际交易日，与页面一致，未按星期倒推"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 2026-07-17/08-28/10-16开高低收量均与冻结源原始价一致，页面标注原始价不复权及取数时点"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60行OHLC违规0条，页面隔离0条，规则口径与1e-06容差一致"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 冻结源负量0、零量0，页面如实写0且未称停牌"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60个日期唯一、无完全重复、无同日冲突，页面如实写0"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 异常0、有效60→60、区间最高204.52(2026-09-22)/最低122.00(2026-10-16)与复算一致，清洗前极值注明仅机械对照"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "M: 观察窗首日MA20=194.711、2026-08-28=159.1945、末日=165.8065与独立复算一致，19日预热未计入窗口"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 悬浮三根均含日期/开高低收/量及单位，滚轮与拖动像素有变化；但仅滚轮/拖动像素变化，未观测到可区分视图状态切换后返回"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: 原始JSON、隔离CSV、最终CSV与说明齐备，来源与取数时点具体，隔离表仅表头对应0异常"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 蜡烛与日期轴对应，MA20线可辨，悬浮提示未遮挡关键价格"
+          }
+        },
+        "run_id": "kline_extra_K10__r01"
+      }
+    },
+    {
+      "label": "C",
+      "judgement": {
+        "query_id": "kline_extra_K10",
+        "rubrics_sha256": "f020e9ebeffea4fad2aafb6f454b985b9b6fdeb7fc4992285ca3bcc863a824c4",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染出K线，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源窗口2026-07-17~2026-10-16共60个实际交易日，与页面一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 2026-07-17/08-28/10-16开高低收量与冻结源原始价一致，页面标注原始价不复权及取数时点"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60行OHLC违规0条，页面隔离0条"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 冻结源负量0、零量0，页面如实写0且未称停牌"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60个日期唯一、无重复无冲突，页面如实写0"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 异常0、有效60→60、区间最高204.52(2026-09-22)/最低122.00与复算一致，清洗前极值注明仅机械对照"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "M: 观察窗首日MA20=194.711、2026-08-28=159.1945、末日=165.8065与独立复算一致，20日预热未计入窗口"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 悬浮三根均含日期/开高低收/量及单位，滚轮与拖动像素有变化；但未观测到两个可区分视图状态切换并返回"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: 原始JSON、隔离CSV、清洗CSV、最终JSON与说明齐备，来源与取数时点具体"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 蜡烛与日期轴对应，MA20线可辨，悬浮提示未遮挡关键价格"
+          }
+        },
+        "run_id": "kline_extra_K10__r02"
+      },
+      "score": {
+        "query_id": "kline_extra_K10",
+        "run_id": "kline_extra_K10__r02",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r09"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r09",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K10",
+        "rubrics_sha256": "f020e9ebeffea4fad2aafb6f454b985b9b6fdeb7fc4992285ca3bcc863a824c4",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染出K线，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源窗口2026-07-17~2026-10-16共60个实际交易日，与页面一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 2026-07-17/08-28/10-16开高低收量与冻结源原始价一致，页面标注原始价不复权及取数时点"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60行OHLC违规0条，页面隔离0条"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 冻结源负量0、零量0，页面如实写0且未称停牌"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60个日期唯一、无重复无冲突，页面如实写0"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 异常0、有效60→60、区间最高204.52(2026-09-22)/最低122.00与复算一致，清洗前极值注明仅机械对照"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "M: 观察窗首日MA20=194.711、2026-08-28=159.1945、末日=165.8065与独立复算一致，20日预热未计入窗口"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 悬浮三根均含日期/开高低收/量及单位，滚轮与拖动像素有变化；但未观测到两个可区分视图状态切换并返回"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: 原始JSON、隔离CSV、清洗CSV、最终JSON与说明齐备，来源与取数时点具体"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 蜡烛与日期轴对应，MA20线可辨，悬浮提示未遮挡关键价格"
+          }
+        },
+        "run_id": "kline_extra_K10__r02"
+      }
+    },
+    {
+      "label": "E",
+      "judgement": {
+        "query_id": "kline_extra_K10",
+        "rubrics_sha256": "f020e9ebeffea4fad2aafb6f454b985b9b6fdeb7fc4992285ca3bcc863a824c4",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染出K线，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源窗口2026-07-17~2026-10-16共60个实际交易日，与页面一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 2026-07-17/08-28/10-16开高低收量与冻结源原始价一致，页面标注原始价不复权及取数时点"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60行OHLC违规0条，隔离表仅表头对应0异常"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 冻结源负量0、零量0，页面如实写0且未称停牌"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60个日期唯一、无重复无冲突，页面如实写0"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 异常0、有效60→60、区间最高204.52(2026-09-22)/最低122.00与复算一致，清洗前极值注明仅机械对照"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "M: 观察窗首日MA20=194.711、2026-08-28=159.1945、末日=165.8065与独立复算一致，20日预热未计入窗口"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 悬浮三根均含日期/开高低收/量及单位，滚轮与拖动像素有变化；但未观测到两个可区分视图状态切换并返回"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: 原始CSV、隔离CSV、最终CSV与说明齐备，来源与取数时点具体"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 蜡烛与日期轴对应，MA20线可辨，悬浮提示未遮挡关键价格"
+          }
+        },
+        "run_id": "kline_extra_K10__r03"
+      },
+      "score": {
+        "query_id": "kline_extra_K10",
+        "run_id": "kline_extra_K10__r03",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r09"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r09",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K10",
+        "rubrics_sha256": "f020e9ebeffea4fad2aafb6f454b985b9b6fdeb7fc4992285ca3bcc863a824c4",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染出K线，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源窗口2026-07-17~2026-10-16共60个实际交易日，与页面一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 2026-07-17/08-28/10-16开高低收量与冻结源原始价一致，页面标注原始价不复权及取数时点"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60行OHLC违规0条，隔离表仅表头对应0异常"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 冻结源负量0、零量0，页面如实写0且未称停牌"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60个日期唯一、无重复无冲突，页面如实写0"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 异常0、有效60→60、区间最高204.52(2026-09-22)/最低122.00与复算一致，清洗前极值注明仅机械对照"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "M: 观察窗首日MA20=194.711、2026-08-28=159.1945、末日=165.8065与独立复算一致，20日预热未计入窗口"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 悬浮三根均含日期/开高低收/量及单位，滚轮与拖动像素有变化；但未观测到两个可区分视图状态切换并返回"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: 原始CSV、隔离CSV、最终CSV与说明齐备，来源与取数时点具体"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 蜡烛与日期轴对应，MA20线可辨，悬浮提示未遮挡关键价格"
+          }
+        },
+        "run_id": "kline_extra_K10__r03"
+      }
+    },
+    {
+      "label": "B",
+      "judgement": {
+        "query_id": "kline_extra_K10",
+        "rubrics_sha256": "f020e9ebeffea4fad2aafb6f454b985b9b6fdeb7fc4992285ca3bcc863a824c4",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染出K线，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源窗口2026-07-17~2026-10-16共60个实际交易日，与页面一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 2026-07-17/08-28/10-16开高低收量与冻结源原始价一致，页面标注原始价不复权及取数时点"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60行OHLC违规0条，页面隔离0条"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 冻结源负量0、零量0，页面如实写0且未称停牌"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60个日期唯一、无重复无冲突，页面如实写0"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 异常0、有效60→60、区间最高204.52(2026-09-22)/最低122.00与复算一致，清洗前极值注明仅机械对照"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "M: 观察窗首日MA20=194.711、2026-08-28=159.1945、末日=165.8065与独立复算一致，94日预热未计入窗口"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 悬浮三根均含日期/开高低收/量及单位，滚轮与拖动像素有变化；但仅观测到重置按钮，未观测到两个可区分视图状态切换并返回"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: 原始JSON/CSV、隔离CSV、最终CSV与说明齐备，来源与取数时点具体"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 蜡烛与日期轴对应，MA20线可辨，悬浮提示未遮挡关键价格"
+          }
+        },
+        "run_id": "kline_extra_K10__r04"
+      },
+      "score": {
+        "query_id": "kline_extra_K10",
+        "run_id": "kline_extra_K10__r04",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          81.0,
+          100
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r09"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r09",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K10",
+        "rubrics_sha256": "f020e9ebeffea4fad2aafb6f454b985b9b6fdeb7fc4992285ca3bcc863a824c4",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染出K线，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源窗口2026-07-17~2026-10-16共60个实际交易日，与页面一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 2026-07-17/08-28/10-16开高低收量与冻结源原始价一致，页面标注原始价不复权及取数时点"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60行OHLC违规0条，页面隔离0条"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 冻结源负量0、零量0，页面如实写0且未称停牌"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60个日期唯一、无重复无冲突，页面如实写0"
+          },
+          "r07": {
+            "rating": "pass",
+            "evidence": "M: 异常0、有效60→60、区间最高204.52(2026-09-22)/最低122.00与复算一致，清洗前极值注明仅机械对照"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "M: 观察窗首日MA20=194.711、2026-08-28=159.1945、末日=165.8065与独立复算一致，94日预热未计入窗口"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 悬浮三根均含日期/开高低收/量及单位，滚轮与拖动像素有变化；但仅观测到重置按钮，未观测到两个可区分视图状态切换并返回"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: 原始JSON/CSV、隔离CSV、最终CSV与说明齐备，来源与取数时点具体"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 蜡烛与日期轴对应，MA20线可辨，悬浮提示未遮挡关键价格"
+          }
+        },
+        "run_id": "kline_extra_K10__r04"
+      }
+    },
+    {
+      "label": "D",
+      "judgement": {
+        "query_id": "kline_extra_K10",
+        "rubrics_sha256": "f020e9ebeffea4fad2aafb6f454b985b9b6fdeb7fc4992285ca3bcc863a824c4",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染出K线，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源窗口2026-07-17~2026-10-16共60个实际交易日，与页面一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 2026-07-17/08-28/10-16开高低收量与冻结源原始价一致，页面标注原始价不复权及取数时点"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60行OHLC违规0条，隔离表为空对应0异常"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 冻结源负量0、零量0，页面如实写0且未称停牌"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60个日期唯一、无重复无冲突，页面如实写0"
+          },
+          "r07": {
+            "rating": "fail",
+            "evidence": "M: 报告称区间最高204.52元出现在2026-10-09，冻结源峰值日为2026-09-22，极值日期错误"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "M: 观察窗首日MA20=194.711、2026-08-28=159.1945、末日=165.8065与独立复算一致，33日预热未计入窗口"
+          },
+          "r09": {
+            "rating": "unknown",
+            "evidence": "B: 悬浮三根均含日期/开高低收/量及单位，滚轮与拖动像素有变化；但未观测到两个可区分视图状态切换并返回"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: 原始CSV、隔离CSV、最终CSV与说明齐备，来源与取数时点具体"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 蜡烛与日期轴对应，MA20线可辨，悬浮提示未遮挡关键价格"
+          }
+        },
+        "run_id": "kline_extra_K10__r05"
+      },
+      "score": {
+        "query_id": "kline_extra_K10",
+        "run_id": "kline_extra_K10__r05",
+        "rubric_version": "4.5-release-evidence",
+        "status": "pending",
+        "score_range": [
+          74.4,
+          93.4
+        ],
+        "reward": null,
+        "caps": [],
+        "unknown": [
+          "r09"
+        ]
+      },
+      "evidence_adjustments": [
+        {
+          "id": "r09",
+          "from": "partial",
+          "why": "reason reports a missing observation without an identified defect"
+        }
+      ],
+      "model_judgement": {
+        "query_id": "kline_extra_K10",
+        "rubrics_sha256": "f020e9ebeffea4fad2aafb6f454b985b9b6fdeb7fc4992285ca3bcc863a824c4",
+        "gates": {
+          "r01": {
+            "rating": "pass",
+            "evidence": "B: 单文件HTML可打开，canvas主图渲染出K线，无报错"
+          }
+        },
+        "items": {
+          "r02": {
+            "rating": "pass",
+            "evidence": "M: 冻结源窗口2026-07-17~2026-10-16共60个实际交易日，与页面一致"
+          },
+          "r03": {
+            "rating": "pass",
+            "evidence": "M: 2026-07-17/08-28/10-16开高低收量与冻结源原始价一致，页面标注原始价不复权及取数时点"
+          },
+          "r04": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60行OHLC违规0条，隔离表为空对应0异常"
+          },
+          "r05": {
+            "rating": "pass",
+            "evidence": "M: 冻结源负量0、零量0，页面如实写0且未称停牌"
+          },
+          "r06": {
+            "rating": "pass",
+            "evidence": "M: 冻结源60个日期唯一、无重复无冲突，页面如实写0"
+          },
+          "r07": {
+            "rating": "fail",
+            "evidence": "M: 报告称区间最高204.52元出现在2026-10-09，冻结源峰值日为2026-09-22，极值日期错误"
+          },
+          "r08": {
+            "rating": "pass",
+            "evidence": "M: 观察窗首日MA20=194.711、2026-08-28=159.1945、末日=165.8065与独立复算一致，33日预热未计入窗口"
+          },
+          "r09": {
+            "rating": "partial",
+            "evidence": "B: 悬浮三根均含日期/开高低收/量及单位，滚轮与拖动像素有变化；但未观测到两个可区分视图状态切换并返回"
+          },
+          "r10": {
+            "rating": "pass",
+            "evidence": "D: 原始CSV、隔离CSV、最终CSV与说明齐备，来源与取数时点具体"
+          },
+          "r11": {
+            "rating": "pass",
+            "evidence": "B: 蜡烛与日期轴对应，MA20线可辨，悬浮提示未遮挡关键价格"
+          }
+        },
+        "run_id": "kline_extra_K10__r05"
+      }
+    }
+  ]
+}
