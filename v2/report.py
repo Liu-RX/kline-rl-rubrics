@@ -23,7 +23,7 @@ def build(base):
         chunks.append('</table></details>')
     chunks.append('<h2>调试集生成规则</h2><p>历史分为旧版独立评测，仅作对照。新版未对原交付重判。</p>')
     for f in sorted((base/'final').glob('*.json')):
-        if f.name.endswith('.review.json'):
+        if f.name.count('.')!=1:
             continue
         a=json.loads(f.read_text())
         chunks.append(f"<details><summary>{h(f.stem)} · {len(a['items'])} 项</summary><p>{h(a['query'])}</p>")
