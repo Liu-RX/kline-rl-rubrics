@@ -37,9 +37,8 @@ def project(q,folder,out):
             raise ValueError('historical score mismatch')
         rows=[dict(new=new[int(i)-1],old=terms[j-1],dimension=items[int(i)-1]['dimension'],
                    historical=a['rows'][j-1][:2]) for i,j in pairs.items()]
-        total=sum(x['historical'][0] for x in rows)
         scores.append(dict(run=r['run_id'],baseline=baseline,matched=len(rows),count=len(new),
-                           projected_range=[total/len(new),(total+len(new)-len(rows))/len(new)],rows=rows))
+                           status="unverified_alignment",rows=rows))
     save(out/(q['id']+'.json'),dict(version=spec['version'],scores=scores))
     print(q['id'],len(pairs),len(new),flush=True)
 
