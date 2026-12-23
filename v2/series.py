@@ -68,8 +68,24 @@ def calculate(sources,c):
             r['volume']=str(D(r['volume'])*{'shares':1,'lots100':100}[unit])
     facts=compute(rows)
     changes=[(D(b['close'])/D(a['close'])-1)*100 for a,b in zip(rows,rows[1:])]
-    mu=sum(changes)/len(changes)
-    if len(changes)>1:
-        sigma=stdev(changes)
-        facts.update(mean_pct=str(mu),sample_sd_pct=str(sigma),outside_2sd=sum(abs(v-mu)>2*sigma for v in changes))
+    def stats(values,dates):
+        result=dict(n_returns=len(values),first_return_date=dates[0])
+        mu=sum(values)/len(values)
+        if len(values)>1:
+            sigma=stdev(values)
+            outliers=[d for d,v in zip(dates,values) if abs(v-mu)>2*sigma]
+            result.update(mean_pct=str(mu),sample_sd_pct=str(sigma),ddof=1,
+                          annualized_pct={str(n):str(sigma*D(n).sqrt()) for n in (250,252)},
+                          outside_2sd=len(outliers),outlier_dates=outliers)
+        return result
+    dates=[r['date'] for r in rows]
+    facts.update(n_prices=len(rows),without_previous=stats(changes,dates[1:]),with_previous=None)
+    prev=next((r for r in reversed(data) if r['date']<dates[0]),None)
+    if prev and (mode=='as_saved' or D(prev.get('factor','0'))>0):
+        price=D(prev['close'])
+        if mode=='factor_end':
+            price=price*D(prev['factor'])/D(rows[-1]['factor'])
+        first=(D(rows[0]['close'])/price-1)*100
+        facts['with_previous']=dict(prev_date=prev['date'],prev_close=str(price),first_pct=str(first),
+                                     **stats([first]+changes,dates))
     return dict(origin='actor_workspace',source=meta,basis=mode,volume_unit=unit,**facts)

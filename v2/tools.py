@@ -141,7 +141,7 @@ class Tools:
             i=max(0,int(c.get('offset',0)))
             if c.get('find'):
                 i=max(0,s.index(c['find'],i)-100)
-            return dict(offset=i,text=s[i:i+3000])
+            return dict(offset=i,text=s[i:i+3000],length=len(s),truncated=i>0 or len(s)>i+3000)
         if t=='math':
             if 'series' in c:
                 from .series import calculate
@@ -151,6 +151,17 @@ class Tools:
         if not self.pw:
             self.launch()
         p=self.p
+        if t=='table':
+            index=max(0,int(c.get('index',0)))
+            offset=max(0,int(c.get('offset',0)))
+            return p.locator('table').evaluate_all("""(nodes,[index,start])=>{
+                const data=nodes.slice(0,30).map((t,i)=>({index:i,total:t.rows.length,
+                  visible:t.getClientRects().length>0,head:t.rows[0]?.innerText.slice(0,220),
+                  last:t.rows[t.rows.length-1]?.innerText.slice(0,220)}))
+                const rows=nodes[index]?.rows||[]
+                return {tables:data,offset:start,rows:Array.from(rows).slice(start,start+10)
+                  .map(r=>r.innerText.slice(0,480)),more:rows.length>start+10}
+            }""",[index,offset])
         start_errors=0 if not any('image' in e.get('result',{}) for e in self.log) else len(self.errors)
         before=p.locator('body').inner_text()[:1800]
         if 'width' in c:
@@ -210,6 +221,7 @@ class Tools:
           const {x,y,width,height}=e.getBoundingClientRect();
           return {tag:e.tagName,x,y,width,height}
         }).filter(r=>r.width>100 && r.height>60).slice(0,12)''')
-        return dict(before=before,after=p.locator('body').inner_text()[:3000],image=image,
+        body=p.locator('body').inner_text()
+        return dict(before=before,after=body[:3000],length=len(body),truncated=len(body)>3000,image=image,
                     charts=bounds,page=self.current,errors=self.errors[start_errors:][:4],
                     viewport=p.viewport_size,overflow=p.evaluate('document.documentElement.scrollWidth-innerWidth'),**extra)

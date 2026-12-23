@@ -11,7 +11,7 @@ core最多选三个规则，优先用户研究目的的关键计算、清洗对�
 
 def duplicate(a,b):
     # Only accept a proposed merge when the same scope and substantial text overlap.
-    scopes=['当月|指定月份|月度','框选|选区','切换','差值|价差','周线|周K','全区间|整段']
+    scopes=['当月|指定月份|月度','框选|选区','切换','差值|价差','周线|周K','季度|当季','窗前|前一交易日','自选|局部区间']
     if any(bool(re.search(p,a))!=bool(re.search(p,b)) for p in scopes):
         return False
     def pairs(s):
@@ -100,6 +100,7 @@ def finalize(path,out,model='gemini-3.8-flash'):
 
 
 if __name__=='__main__':
-    folder,out=map(Path,sys.argv[1:])
+    folder,out=map(Path,sys.argv[1:3])
+    model=sys.argv[3] if len(sys.argv)>3 else 'gemini-3.8-flash'
     with ThreadPoolExecutor(5) as pool:
-        list(pool.map(lambda p:finalize(p,out),[p for p in folder.glob('*.json') if p.name.count('.')==1]))
+        list(pool.map(lambda p:finalize(p,out,model),[p for p in folder.glob('*.json') if p.name.count('.')==1]))

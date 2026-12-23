@@ -21,10 +21,15 @@ def seed(t,r,query):
             result.pop('before',None)
             if e['call']['tool']!='center_chart':
                 result['after']=result['after'][:800]
+            result['truncated']=True
             t.log.append(e)
     t.log.append(dict(id=len(t.log)+1,call=dict(tool='session'),
                       result=dict(info='上面为独立预采样。当前是新桌面会话，主页面初始状态，按需补查。')))
+    t.call(dict(tool='table'))
     dates=list(dict.fromkeys(re.findall(r'\d{4}-\d\d-\d\d',query)))
+    windows=re.findall(r'(\d{4}-\d\d-\d\d)\s*(?:至|到|~|—)\s*(\d{4}-\d\d-\d\d)',query)
+    if len(set(windows))==1:
+        dates=windows[0]
     if len(dates)==2 and dates[0]<dates[1]:
         for k,(meta,rows) in t.sources.items():
             if meta['count']<3 or meta['end']<dates[0] or meta['start']>dates[1]:
@@ -37,12 +42,14 @@ def run(r,trial,budget):
     home=DATA/'tasks'/r['id']/'workspace'
     out=OUT/trial/r['id']
     path=OUT/'rules'/(r['query_id']+'.json')
-    if not path.exists() or (out/'decision.json').exists():
-        return
     spec=json.loads(path.read_text())
     version=spec.pop('version')
     if digest(spec)!=version or spec['questions'] or spec['catalog']!=digest(CAT):
         raise ValueError('invalid rubric')
+    if (out/'decision.json').exists():
+        if json.loads((out/'decision.json').read_text())['version']!=version:
+            raise ValueError('stale decision, choose a new trial')
+        return
     out.mkdir(parents=True,exist_ok=True)
     t=Tools(home/r['pages'][0],None,out,home)
     try:
@@ -71,5 +78,7 @@ if __name__=='__main__':
                 run(r,a.trial,a.budget)
         except Exception as e:
             print(r['id'],type(e).__name__,str(e)[:120],flush=True)
+            return False
+        return True
     with ThreadPoolExecutor(a.workers) as pool:
-        list(pool.map(job,sorted(json.loads((OUT/'cases.json').read_text()),key=lambda r:not r['primary'])))
+        raise SystemExit(int(not all(list(pool.map(job,sorted(json.loads((OUT/'cases.json').read_text()),key=lambda r:not r['primary']))))))
