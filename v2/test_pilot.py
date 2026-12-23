@@ -47,3 +47,9 @@ class RealInput(unittest.TestCase):
         self.assertEqual(row['score'],1)
         check([row],log,'窗前 -3%')
         self.assertIsNone(row['score'])
+
+    def test_outside(self):
+        from .consistency import check
+        row=dict(ref='V3',score=0,evidence=[1],why='no change')
+        check([row],[dict(id=1,call={'tool':'drag','y':900},result={})],None)
+        self.assertIsNone(row['score'])

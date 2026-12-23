@@ -128,7 +128,19 @@ class Tools:
         if 'width' in c:
             p.set_viewport_size(dict(width=max(320,min(1920,int(c['width']))),height=900))
         extra={}
-        if t in ACTIONS:
+        if t in ('hover','zoom','click_xy','drag'):
+            points=[('x','y')]+([('x2','y2')] if t=='drag' else [])
+            for x,y in points:
+                if not (0<=c[x]<p.viewport_size['width'] and 0<=c[y]<p.viewport_size['height']):
+                    raise ValueError('point outside viewport, use center_chart or scroll, then recalculate coordinates')
+        if t=='center_chart':
+            p.locator('canvas,svg').evaluate_all('''nodes=>{
+              const [main]=nodes.filter(e=>e.getBoundingClientRect().width>100)
+               .sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight);
+              if (!main) throw Error("no chart");
+              main.scrollIntoView({block:"center",behavior:"instant"});
+            }''')
+        elif t in ACTIONS:
             extra=self.cli.run(c,n)
             if t not in ('click_ref','hover_ref'):
                 return extra

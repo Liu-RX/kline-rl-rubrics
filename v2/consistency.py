@@ -19,6 +19,16 @@ def check(rows,log,answer):
     """Only enforce the explicit closing-price endpoint rule on cited text evidence."""
     evidence={e['id']:e for e in log if 'result' in e}
     for row in rows:
+        if row['ref'] in ('V2','V3') and row['score']==0:
+            actions=[evidence[n]['call'] for n in row['evidence']]
+            points=[a for a in actions if a['tool'] in {'hover','zoom','drag','click_xy'}]
+            if any(not 0<=a.get('y',0)<900 or not 0<=a.get('y2',0)<900 for a in points):
+                row.update(original_score=0,original_reason=row['why'],score=None,
+                           why='交互坐标超出视口，必须居中后重新取证')
+            elif (len(points)==1 and re.search('未发生|未触发|无反应|未改变|未更新|未响应',row['why'])
+                  and not any(a['tool'] in ('click_ref','click') for a in actions)):
+                row.update(original_score=0,original_reason=row['why'],score=None,
+                           why='仅一次坐标操作未见响应，需排除未命中或控件未激活')
         if row['ref']!='M1' or row['score']!=1 or not re.search('首末|首日收盘|第1日收盘|首个交易日收盘',row['statement']):
             continue
         refs=[evidence[n] for n in row['evidence']]

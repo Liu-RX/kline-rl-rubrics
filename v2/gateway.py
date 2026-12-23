@@ -19,7 +19,7 @@ def structured_reply(choice,allow_actions=False):
         for call in message['tool_calls']:
             fn=call['function']
             name=fn['name']
-            if name not in {'snapshot','click_ref','hover_ref','locate_ref','diff_snapshot','click_xy',
+            if name not in {'center_chart','snapshot','click_ref','hover_ref','locate_ref','diff_snapshot','click_xy',
                             'click','hover','zoom','drag','view','reset','scroll','read','math','trace','export'}:
                 raise ValueError('unexpected action type')
             args=fn['arguments']
