@@ -9,10 +9,10 @@ from .consistency import check
 
 def seed(t,r,query):
     for j,page in enumerate(r['pages']):
-        src=OUT/'probe'/r['id']/str(j)
+        src=OUT/'panels'/r['id']/str(j)
         for e in json.loads((src/'log.json').read_text()):
             result=e.get('result',{})
-            if result.get('page')!=page or (not j and e['id'] in (1,7)):
+            if result.get('page')!=page or (not j and (e['id']==1 or e['call']['tool']=='reset')):
                 continue
             e.update(id=len(t.log)+1,session='offline probe '+str(j))
             image='probe'+str(e['id'])+'.png'
@@ -36,7 +36,7 @@ def seed(t,r,query):
 def run(r,trial,budget):
     home=DATA/'tasks'/r['id']/'workspace'
     out=OUT/trial/r['id']
-    path=OUT/'final'/(r['query_id']+'.json')
+    path=OUT/'polished'/(r['query_id']+'.json')
     if not path.exists() or (out/'decision.json').exists():
         return
     spec=json.loads(path.read_text())
@@ -48,7 +48,7 @@ def run(r,trial,budget):
     try:
         seed(t,r,spec['query'])
         answer=home/'final_answer.md'
-        report=investigate(spec,t,'gemini-3.8-flash',budget,answer)
+        report=investigate(spec,t,'qwen4-max',budget,answer)
         check(report['rows'],t.log,answer.read_text())
         report.update(aggregate(report['rows']))
         save(out/'decision.json',dict(version=version,**report))

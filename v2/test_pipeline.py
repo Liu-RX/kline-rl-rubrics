@@ -66,7 +66,7 @@ class Pipeline(unittest.TestCase):
         row=['V2',[1],'悬停','action','实测',0]
         spec=compile_spec(self.q+'周线',dict(self.d,items=self.d['items']+[row]))
         result=refine(spec,dict(core=[1],actions=[]))
-        self.assertIn('首末交易日',result['items'][1]['statement'])
+        self.assertNotIn('首末交易日',result['items'][1]['statement'])
 
     def test_same_rule_different_action(self):
         from .finalize import refine

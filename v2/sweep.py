@@ -19,6 +19,14 @@ def probe(t):
     if b:
         for u in (.28,.85):
             call('hover',**point(b,u))
+        # Sample distinct visible panels, ignoring stacked canvases at the same position.
+        tested=[point(b,.5)]
+        for other in t.log[1]['result']['charts']:
+            xy=point(other,.5)
+            if (len(tested)<4 and other['width']>300 and 0<=xy['y']<900 and
+                    all(abs(xy['y']-v['y'])>65 or abs(xy['x']-v['x'])>150 for v in tested)):
+                tested.append(xy)
+                call('hover',**xy)
         call('zoom',dy=-240,**point(b,.55))
         dst=point(b,.62)
         call('drag',**point(b,.38),x2=dst['x'],y2=dst['y'])
@@ -29,7 +37,7 @@ def probe(t):
 def run(r):
     home=DATA/'tasks'/r['id']/'workspace'
     for j,page in enumerate(r['pages']):
-        folder=OUT/'probe'/r['id']/str(j)
+        folder=OUT/'panels'/r['id']/str(j)
         folder.mkdir(parents=True,exist_ok=True)
         if (folder/'log.json').exists():
             continue

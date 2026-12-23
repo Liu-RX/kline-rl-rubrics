@@ -79,6 +79,8 @@ class Tools:
             self.profile.name,args=['--remote-debugging-port=0','--remote-debugging-address=127.0.0.1'],
             service_workers='block',viewport={'width':1440,'height':900})
         self.p=self.browser.pages[0]
+        self.errors=[]
+        self.p.on('pageerror',lambda e:self.errors.append(str(e)[:180]))
         self.cli=BrowserCLI(self.profile.name)
         self.p.set_default_timeout(3000)
         url=self.ws.url(self.current) if self.ws else ORIGIN
@@ -140,6 +142,7 @@ class Tools:
             data=[r for r in self.market if c.get('start','')<=r['date']<=c.get('end','9999')]
             return dict(origin=self.origin,**compute(data))
         p=self.p
+        start_errors=0 if not any('image' in e.get('result',{}) for e in self.log) else len(self.errors)
         before=p.locator('body').inner_text()[:1800]
         if 'width' in c:
             p.set_viewport_size(dict(width=max(320,min(1920,int(c['width']))),height=900))
@@ -149,6 +152,10 @@ class Tools:
             for x,y in points:
                 if not (0<=c[x]<p.viewport_size['width'] and 0<=c[y]<p.viewport_size['height']):
                     raise ValueError('point outside viewport, use center_chart or scroll, then recalculate coordinates')
+            extra['hit']=p.evaluate('''([x,y])=>{
+                const e=document.elementFromPoint(x,y);
+                return e && [e.tagName,e.id,e.className?.baseVal||String(e.className)].join(' ').slice(0,140)
+            }''',[c['x'],c['y']])
         if t=='open_page' and self.ws:
             p.goto(self.ws.url(c['path']))
             self.current=c['path']
@@ -195,4 +202,5 @@ class Tools:
           return {tag:e.tagName,x,y,width,height}
         }).filter(r=>r.width>100 && r.height>60).slice(0,12)''')
         return dict(before=before,after=p.locator('body').inner_text()[:3000],image=image,
-                    charts=bounds,page=self.current,**extra)
+                    charts=bounds,page=self.current,errors=self.errors[start_errors:][:4],
+                    viewport=p.viewport_size,overflow=p.evaluate('document.documentElement.scrollWidth-innerWidth'),**extra)
