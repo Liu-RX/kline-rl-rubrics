@@ -134,6 +134,16 @@ class Tools:
         t=c['tool']
         if t=='list_files' and self.ws:
             return dict(files=self.ws.index(),delivered=self.ws.delivered)
+        if t=='image_file' and self.ws:
+            path=self.ws.path(c['path'])
+            if path.suffix.lower()!='.png' or path.stat().st_size>6000000:
+                raise ValueError('expected PNG under 6MB')
+            data=path.read_bytes()
+            if not data.startswith(b'\x89PNG\r\n\x1a\n'):
+                raise ValueError('invalid PNG')
+            image=f'asset{n}.png'
+            (self.folder/image).write_bytes(data)
+            return dict(image=image,path=c['path'],origin='workspace attachment, not live browser')
         if t=='read':
             if c.get('path') and not self.ws:
                 raise ValueError('no workspace')

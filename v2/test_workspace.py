@@ -87,3 +87,16 @@ class Delivery(unittest.TestCase):
         self.assertEqual(row['evidence'],[1])
         with self.assertRaises(ValueError):
             evaluate([item],{'1':[1,'invalid',[True]]},log,set())
+
+    def test_attachment_is_not_live_evidence(self):
+        from .judge import evaluate
+        import base64
+        (self.home/'chart.png').write_bytes(base64.b64decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/w8AAgMBApWl9ZsAAAAASUVORK5CYII='))
+        t=Tools(self.page,None,self.folder,self.home)
+        t.call(dict(tool='image_file',path='chart.png'))
+        self.assertEqual((self.folder/t.log[0]['result']['image']).read_bytes(),
+                         (self.home/'chart.png').read_bytes())
+        item=dict(ref='V7',kind='visual',dimension='viz',gate=False,id='r')
+        with self.assertRaises(ValueError):
+            evaluate([item],{'1':[1,'no live image',[1]]},t.log,{1})

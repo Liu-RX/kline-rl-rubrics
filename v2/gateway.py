@@ -20,7 +20,7 @@ def structured_reply(choice,allow_actions=False):
             fn=call['function']
             name=fn['name']
             if name not in {'center_chart','snapshot','click_ref','hover_ref','locate_ref','diff_snapshot','click_xy',
-                            'click','hover','zoom','drag','view','reset','scroll','read','math','table','list_files','open_page','export'}:
+                            'click','hover','zoom','drag','view','reset','scroll','read','image_file','math','table','list_files','open_page','export'}:
                 raise ValueError('unexpected action type')
             args=fn['arguments']
             calls.append(dict(json.loads(args) if isinstance(args,str) else args,tool=name))

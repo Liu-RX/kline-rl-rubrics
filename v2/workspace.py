@@ -14,9 +14,9 @@ class Workspace:
         self.files={}
         for p in sorted(self.root.rglob('*')):
             rel=p.relative_to(self.root)
-            if any(s.startswith('.') for s in rel.parts) or not p.is_file() or p.is_symlink():
+            if any(s.startswith('.') or s.lower() in {'sessions','trajectories','trajectory','traces','.ssh'} for s in rel.parts) or not p.is_file() or p.is_symlink():
                 continue
-            if p.resolve()!=p or p.name in {'user_profile.json','model_config','serper_config','trajectory.jsonl'}:
+            if p.resolve()!=p or p.name.lower() in {'user_profile.json','model_config','serper_config','trajectory.jsonl','trajectory.json','trace.json','session.json','session.jsonl','trace.jsonl'}:
                 continue
             self.files[rel.as_posix()]=p
         self.delivered=[]
@@ -41,6 +41,6 @@ class Workspace:
 
     def text(self,name):
         p=self.path(name)
-        if p.stat().st_size>12000000 or p.suffix.lower() not in STATIC|{'.md','.txt','.py','.ts','.tsv'}:
+        if p.stat().st_size>12000000 or p.suffix.lower() not in (STATIC-{'.png','.jpg','.jpeg','.gif','.woff','.woff2','.ttf','.webp'})|{'.md','.txt','.py','.ts','.tsv'}:
             raise ValueError('unsupported text file')
         return SECRET.sub('[redacted]',p.read_text(encoding='utf-8-sig'))
