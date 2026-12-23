@@ -49,7 +49,7 @@ def freeze(arm):
     print('frozen',arm,flush=True)
 
 
-def batch(arm,workers,keys):
+def batch(arm,workers,keys,*,retry=False):
     jobs=sorted((OUT/arm).glob('*/spec.json'),key=lambda p:(p.parent.name[-2:],p.parent.name))
     def one(path):
         k=path.parent.name
@@ -61,7 +61,7 @@ def batch(arm,workers,keys):
                 return
             launch(path,k)
     def launch(path,k):
-        if (path.parent/'done').exists() and not keys:return
+        if (path.parent/'done').exists() and not retry:return
         print('start',arm,k,time.ctime(),flush=True)
         try:
             run(HOST,'five/'+arm+'/'+k,MODEL,True)
