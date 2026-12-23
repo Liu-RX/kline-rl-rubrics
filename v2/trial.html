@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K 线交付评测 · 三题复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#193143;font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102d3d;color:white}main,.wrap{width:min(1460px,95%);margin:auto;padding:22px 0}h1,h2,h3,p{margin:0 0 9px}h1{letter-spacing:1px;font-size:25px}h2{font-size:18px}h3{font-size:15px}small,.muted{color:#617486;font-size:12px}header small{color:#9accc9;letter-spacing:2px}
+.stats,nav,.toolbar,.cards{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.stats{margin-top:17px;gap:4px}.stat{flex:1;min-width:155px;border-left:2px solid #4e8790;padding-left:14px;color:#c1d8df}.stat b{display:block;color:#fff;font-size:23px}
+button,select,input,.link{border:1px solid #dbe4e9;background:white;padding:8px 13px;border-radius:7px;color:inherit;font:inherit}
+button,select,summary{cursor:pointer}button.active,button:hover,.link:hover{background:#12495b;color:white}a{color:#086779;text-decoration:none}
+.box,details,.card{background:white;border:1px solid #dee7ec;border-radius:10px;padding:16px;margin:12px 0}details p{margin:12px 0 0;white-space:pre-wrap}summary{font-weight:600}
+.card{flex:1;min-width:155px;margin:0;padding:12px}.card b{font-size:16px}.card div{margin:7px 0}
+.bar{display:flex;height:7px;border-radius:5px;overflow:hidden;background:#dedde7}.bar i{display:block}
+.pass{background:#e0f2ec;color:#086351}.fail{background:#ffdfda;color:#a12b24}.half{background:#ffedc0;color:#855508}.wait{background:#e9e7f5;color:#60547e}
+.tag{border-radius:5px;padding:3px 7px;font-size:12px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:10px;border-bottom:1px solid #e7edf0;vertical-align:middle}th{background:#f6f9fb;color:#496071;font-size:12px;position:sticky;top:0;z-index:1}th:nth-child(n+3),td:nth-child(n+3){text-align:center}td:first-child{width:92px}td:nth-child(n+3){width:70px;padding:6px}tr:hover{background:#f8fafb}
+td button{width:100%;padding:10px 0;font-weight:650;border-color:transparent}td button:hover{box-shadow:0 0 0 2px #054c62}td button.selected{border-color:#082f49;box-shadow:0 0 0 1px #082f49}
+.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(340px,1fr);gap:15px;align-items:start}.table{overflow:auto;max-height:82vh;padding:0}#side{position:sticky;top:12px;max-height:88vh;overflow:auto;overflow-wrap:anywhere}
+.toolbar{margin:18px 0 0}.toolbar input{width:180px}hr{border:0;border-top:1px solid #e1e9ee;margin:15px 0}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:8px}.shots img{display:block;width:100%;height:120px;object-fit:contain;background:#eef3f5}.shots a{font-size:12px}
+#side article{padding:11px;background:#f4f8fa;border-radius:6px;margin:10px 0}.result{font-size:16px;font-weight:600}.list{font-size:13px}
+@media(max-width:980px){.layout{display:block}.table{max-height:65vh}#side{position:static;max-height:none}table{min-width:740px}.stat{min-width:125px}}
+</style>
+<header><div class="wrap"><small>金融 RL　 /　P0　 /　离线调试</small><h1>同题交付 · 规则与取证复核</h1><div class="stats" id="stats"></div></div></header>
+<main>
+<details><summary>新旧版区分度对照　·　同题已决交集，点击查看统计口径</summary><div id="compare"></div>
+<p class="muted">每道题取全部候选均已判定的规则，比较等权得分，分别统计客观项与全部项。不同组别可用的共同规则可能不同。不同分只表示有差异，不说明排序正确。旧版仅有 12 份重合。初轮为初评加基础复算，复核轮增加反例调查、逐日对账及专项视觉检查。样本没有人工金标。</p></details>
+<nav id="tabs"></nav><details><summary id="question"></summary><p id="query"></p><p id="links"></p></details>
+<section class="cards" id="cards"></section>
+<div class="toolbar"><select id="filter"><option value="all">全部规则</option><option value="minus">有扣分</option><option value="zero">有零分</option><option value="wait">有待核</option><option value="vary">已决分数不同</option><option value="change">复核后改变</option><option value="obj">仅客观项</option></select><select id="dim"></select><input id="search" placeholder="检索规则或理由"><span class="tag pass">1 通过</span><span class="tag half">0.5 部分</span><span class="tag fail">0 未通过</span><span class="tag wait">待核</span><small id="count"></small></div>
+<div class="layout"><section class="box table"><table><thead id="heads"></thead><tbody id="matrix"></tbody></table></section><aside id="side" class="box"></aside></div>
+<p class="muted">★ 核心项。点击评分查看判据、原文、调查意见与截图。待核不计作通过或零分。只有全部已决的交付才显示正式总分。当前结果仅用于调试。</p>
+</main>
+<script>
+const {data,stats}=/*DATA*/;
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const dim={fetch:'数据',basis:'口径',knowledge:'金融理解',math:'计算',viz:'可视交付'},kind={read:'内容',action:'交互',math:'复算',export:'下载',visual:'视觉'};
+let active=0;
+const cls=v=>v===null?'wait':v===1?'pass':v===0?'fail':'half',val=v=>v===null?'待核':v;
+const tag=v=>'<span class="tag '+cls(v)+'">'+val(v)+'</span>';
+const pct=(a,b)=>(100*a/b).toFixed(1)+'%';
+const metric=(t,v)=>'<div class="stat">'+t+'<b>'+v+'</b></div>';
+let f=stats.final.all;
+$('stats').innerHTML=metric('题目 / 交付','3 / 15')+metric('原子判据',data.reduce((a,d)=>a+d.spec.items.length,0))+metric('已决 / 总项',f.resolved+' / '+f.items)+metric('零分 / 半分',f.zero+' / '+f.half)+metric('待复核',f.items-f.resolved)+metric('客观可区分对',stats.final.obj.different+' / '+stats.final.obj.pairs);
+$('compare').innerHTML='<table><tr><th>批次</th><th>已决比例</th><th>客观可区分对</th><th>含视觉可区分对</th><th>产生分差的共同客观项</th></tr>'+Object.entries({before:'旧版 · 重合 12 份',paired:'新版 · 重合 12 份',round1:'初轮 · 15 份',final:'复核 · 15 份'}).map(([id,t])=>{let {all:a,obj:o}=stats[id];return '<tr><td>'+t+'</td><td>'+pct(a.resolved,a.items)+'</td><td>'+o.different+' / '+o.pairs+'</td><td>'+a.different+' / '+a.pairs+'</td><td>'+o.varying+' / '+o.common+'</td></tr>'}).join('')+'</table>';
+$('dim').innerHTML='<option value="">五维全部</option>'+Object.entries(dim).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+function tab(n){
+ active=n;const d=data[n];$('tabs').innerHTML=data.map((g,i)=>'<button class="'+(n===i?'active':'')+'" onclick="tab('+i+')">'+esc(g.spec.slots['标的'])+' · '+g.spec.items.length+' 项</button>').join('');
+ $('question').textContent='查看题面与规则文件　·　'+d.q+'　旧版 '+d.old.items.length+' 项 → 新版 '+d.spec.items.length+' 项';
+ $('query').textContent=d.spec.query;
+ $('links').innerHTML='<a class="link" href="rubrics/'+d.q+'.json" target="_blank">新版 JSON</a>　<a href="../pangu/rules/'+d.q+'.json" target="_blank">旧版 JSON</a>';
+ $('cards').innerHTML=d.runs.map((r,j)=>{let scores=r.report.rows.map(i=>i.score),cnt=v=>scores.filter(s=>s===v).length,mean=r.report.mean;
+ return '<div class="card"><b>'+r.key.slice(-3).toUpperCase()+'</b>　'+(mean===null?'总分待核':pct(mean,1))+'<div class="bar">'+[1,.5,0,null].map((s,i)=>'<i style="width:'+pct(cnt(s),scores.length)+';background:'+['#36a189','#edb043','#db6056','#aea4c9'][i]+'"></i>').join('')+'</div><small>零分 '+cnt(0)+'　半分 '+cnt(.5)+'　待核 '+cnt(null)+'</small></div>'}).join('');
+ $('heads').innerHTML='<tr><th>规则</th><th>验收要求</th>'+d.runs.map(r=>'<th>'+r.key.slice(-3).toUpperCase()+'</th>').join('')+'</tr>';
+ $('filter').value='all';$('dim').value='';$('search').value='';draw()
+}
+function draw(){
+ const d=data[active];let out='',first=null,number=0;
+ d.spec.items.forEach((i,n)=>{
+ let rows=d.runs.map(r=>r.report.rows[n]),s=rows.map(x=>x.score);
+ if($('dim').value&&$('dim').value!==i.dimension)return;
+ if(![i.ref,i.statement,...rows.map(x=>x.why)].join(' ').toLowerCase().includes($('search').value.toLowerCase()))return;
+ if(!({all:true,minus:s.some(x=>x===0||x===.5),zero:s.includes(0),wait:s.includes(null),obj:i.kind!=='visual',vary:new Set(s.filter(x=>x!==null)).size>1,change:s.some((x,j)=>x!==d.runs[j].first[n].score)})[$('filter').value])return;
+ if(!first||(!first[2]&&s.includes(0)))first=[n,Math.max(0,s.indexOf(0)),s.includes(0)];
+ number++;out+='<tr><td><b>'+esc(i.ref)+(i.gate?' ★':'')+'</b><br><small>'+dim[i.dimension]+' · '+kind[i.kind]+'</small></td><td>'+esc(i.statement)+'</td>'+s.map((v,j)=>'<td><button id="s'+n+'_'+j+'" class="'+cls(v)+'" onclick="show('+n+','+j+')">'+val(v)+'</button></td>').join('')+'</tr>'
+ });$('matrix').innerHTML=out;$('count').textContent=number+' 条';$('side').innerHTML='没有符合筛选条件的判据';if(first)show(...first)
+}
+function show(n,j){
+ const d=data[active],run=d.runs[j],i=d.spec.items[n],r=run.report.rows[n],k=run.key;
+ document.querySelectorAll('.selected').forEach(b=>b.classList.remove('selected'));$('s'+n+'_'+j).classList.add('selected');
+ let pics=new Map(),link=(url,label)=>'<a target="_blank" href="'+url+'">'+label+'</a>';
+ let details=run.reviews.map((a,h)=>{
+ let item=a.rows[r.id];if(!item)return '';
+ let refs=item.evidence.map(e=>{let c=a.calls[e-1];if(c.image)pics.set((h?'challenge':'initial')+'/'+k+'/'+c.image,(h?'复核':'初评')+' #'+e+' '+c.tool);return '#'+e+' '+c.tool}).join(' · ');
+ return '<article>'+(h?'反例复核':'模型初评')+'　'+tag(item.score)+'<p>'+esc(item.why)+'</p><small>'+esc(refs)+'</small></article>'
+ }).join('');
+ if(r.shot)pics.set('../pangu/panels/'+k+'/0/'+r.shot+'.png','桌面专项');
+ if(r.origin==='表格专项')[1,2].forEach(a=>pics.set('style/'+k+'/'+a+'.png','表格专项 '+a));
+ if(r.origin==='交互抽查')pics.set('states/'+k+'/'+run.report.panel.shot,'专项操作');
+ if(!pics.size)pics.set('states/'+k+'/1.png','默认页面');
+ $('side').innerHTML='<small>'+k+'　/　'+esc(i.ref)+'</small><h2>'+esc(i.statement)+'</h2><p>初轮 '+tag(run.first[n].score)+'　→　终判 '+tag(r.score)+'</p><b>'+esc(r.origin)+'</b><p class="result">'+esc(r.why)+'</p><details><summary>题面依据与取证要求</summary><p>'+esc(i.source_quote.join('\n'))+'</p><p>'+esc(i.observable)+'</p></details>'+details+
+ '<h3>取证截图</h3><div class="shots">'+[...pics].map(([url,t])=>link(url,'<img src="'+url+'">'+esc(t))).join('')+'</div><hr><div class="list">'+[link('final/'+k+'.json','终判明细'),link('initial/'+k+'/ledger.json','复算原值'),link('tables/'+k+'/facts.json','表格审计'),link('initial/'+k+'/trace.json','初评日志'),link('challenge/'+k+'/trace.json','复核日志'),run.prior?link('../pangu/checked/'+k+'.json','旧版结果'):''].join('　')+'</div>'
+}
+for(let id of ['search','filter','dim'])$(id).oninput=draw;tab(0);
+</script></html>
