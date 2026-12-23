@@ -36,7 +36,7 @@ def seed(t,r,query):
 def run(r,trial,budget):
     home=DATA/'tasks'/r['id']/'workspace'
     out=OUT/trial/r['id']
-    path=OUT/'polished'/(r['query_id']+'.json')
+    path=OUT/'rules'/(r['query_id']+'.json')
     if not path.exists() or (out/'decision.json').exists():
         return
     spec=json.loads(path.read_text())
