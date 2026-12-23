@@ -64,7 +64,7 @@ def batch(arm,workers,keys,*,retry=False):
         if (path.parent/'done').exists() and not retry:return
         print('start',arm,k,time.ctime(),flush=True)
         try:
-            run(HOST,'five/'+arm+'/'+k,MODEL,True)
+            run(HOST,'five/'+arm+'/'+k,MODEL,True,retry=retry)
             (path.parent/'done').touch()
             print('finished',arm,k,time.ctime(),flush=True)
         except Exception as e:print('failed',arm,k,type(e).__name__,flush=True)

@@ -15,8 +15,7 @@ def retry(a,k):
     spec['prompt']+=REMINDER
     path=folder/'retry.json'
     write(path,spec)
-    subprocess.run(['rsync','-az',str(path),f'{HOST}:{BASE}/{a}/{k}/spec.json'],check=True)
-    try:batch(a,1,[k],retry=True)
-    finally:subprocess.run(['rsync','-az',str(original),f'{HOST}:{BASE}/{a}/{k}/spec.json'],check=True)
+    subprocess.run(['rsync','-az',str(path),f'{HOST}:{BASE}/{a}/{k}/retry.json'],check=True)
+    batch(a,1,[k],retry=True)
 
 if __name__=='__main__':retry(*sys.argv[1:])
