@@ -163,6 +163,35 @@ def run(args,spec,version,folder,model):
         tools.close()
 
 
+def publish(args,spec,primary,second=None):
+    """Retain both investigations, require a separate decision on any dispute."""
+    from .verdict import vote_on
+    from .workspace import SECRET
+    rows=[dict(r) for r in primary['rows']]
+    conflicts=set(adjudicate(primary,second)['conflicts']) if second else set()
+    pending=[r for r in rows if r['score'] is None or r['id'] in conflicts]
+    if pending:
+        data={}
+        if args.answer:data['答复']=SECRET.sub('[redacted]',args.answer.read_text())
+        images={}
+        folders=[args.out,args.out/'review'] if second else [args.out]
+        for j,folder in enumerate(folders,1):
+            log=json.loads((folder/'trace.json').read_text())['log']
+            for e in log:
+                if 'result' not in e:continue
+                key=f"调查{j}记录{e['id']}"
+                data[key]=e
+                if e['result'].get('image'):images[key+'图']=(folder/e['result']['image']).read_bytes()
+        images=dict(list(images.items())[-10:])
+        items=[(r['statement'],r['kind']=='visual') for r in pending]
+        result=vote_on(spec['query'],items,data,images,args.reviewer or args.model)
+        for j,r in enumerate(pending):
+            r.update(result[j],origin='终审',prior_evidence=r.pop('evidence',[]))
+    report=aggregate(rows)
+    if report['mean'] is None:raise ValueError('no complete final score')
+    return report
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     for k in ('spec','page','out'):
@@ -188,7 +217,12 @@ if __name__=='__main__':
     if any(i['kind']=='trace' for i in spec['items']):
         raise ValueError('regenerate obsolete process rules')
     primary=run(args,spec,version,args.out,args.model)
+    second=None
     if args.reviewer and (args.audit_all or primary['failed_gates'] or primary['unresolved']
                           or any(r['score']==.5 for r in primary['rows'])):
         second=run(args,spec,version,args.out/'review',args.reviewer)
         save(args.out/'adjudication.json',adjudicate(primary,second))
+
+    final=publish(args,spec,primary,second)
+    save(args.out/'final.json',dict(version=version,**final))
+    print('final',final['mean'])

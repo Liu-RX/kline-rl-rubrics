@@ -68,10 +68,15 @@ def evidence(c,spec,report):
 def votes(c,spec,report,items,guide=''):
     if not items:return {}
     data,images=evidence(c,spec,report)
+    return vote_on(spec['query'],items,data,images,'qwen4-max',guide)
+
+
+def vote_on(query,items,data,images,model,guide=''):
     todo={str(i):[s,v] for i,(s,v) in enumerate(items,1)}
     out={}
     for _ in range(3):
-        result,_=ask('qwen4-max',PROMPT+guide,dict(query=spec['query'],rules=todo,evidence=data,pictures=list(images)),images.values())
+        result,_=ask(model,PROMPT+guide,dict(query=query,rules=todo,evidence=data,pictures=list(images)),images.values())
+        if not isinstance(result.get('rows'),dict):continue
         for n,(_,visual) in list(todo.items()):
             row=result.get('rows',{}).get(n)
             if not isinstance(row,list) or len(row)!=4:continue
@@ -82,7 +87,7 @@ def votes(c,spec,report,items,guide=''):
             out[int(n)-1]=dict(score=score,why=why,evidence_key=ref,confidence=confidence)
             del todo[n]
         if not todo:return out
-    raise ValueError((c['id'],list(todo)))
+    raise ValueError(('invalid final votes',list(todo)))
 
 
 def finalize(c,spec,report):

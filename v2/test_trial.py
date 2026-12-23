@@ -34,3 +34,25 @@ class Trial(unittest.TestCase):
         self.assertEqual(metrics(records,True)['different'],0)
         self.assertEqual(metrics(records,False)['different'],2)
         self.assertEqual(metrics(records,True)['common'],1)
+
+    def test_lot_scaling(self):
+        from .lot_check import lots
+        self.assertEqual(lots('123456789','123.46','万手'),1)
+        self.assertEqual(lots('123456789','1,234,568','手'),1)
+        self.assertEqual(lots('123456789','123.46','手'),0)
+
+    def test_no_cross_anchor_comparison(self):
+        from .verdict import rebased
+        values=dict(close0=D('30'),bias_pct=D('5'))
+        self.assertEqual(rebased(values,dict(base='2'),''),dict(bias_pct=D('5')))
+        self.assertEqual(rebased(values,dict(base='2'),'基准日因子 3')['close0'],D('20'))
+
+    def test_mandatory_vote(self):
+        from .verdict import vote_on
+        from unittest.mock import patch
+        def response(score,key):
+            return dict(rows={'1':[score,key,'检查字段','低']}),{}
+        with patch('v2.verdict.ask',side_effect=[response(None,'a'),response(.5,'a'),response(0,'a')]):
+            self.assertEqual(vote_on('query',[('rule',False)],{'a':'text'},{},'model')[0]['score'],0)
+        with patch('v2.verdict.ask',return_value=response(1,'a')):
+            with self.assertRaises(ValueError):vote_on('query',[('rule',True)],{'a':'text'},{},'model')
