@@ -1,5 +1,6 @@
 """Read only explicit inputs. Offline browser served from a synthetic origin."""
-import csv, io
+import csv, io, hashlib, json, mimetypes
+from urllib.parse import urlsplit,unquote
 from tempfile import TemporaryDirectory
 from .browser_cli import ACTIONS, BrowserCLI
 from decimal import Decimal as D
@@ -55,6 +56,19 @@ class Tools:
         self.trace=trace
         self.folder=folder
         self.log=[]
+        assets={}
+        manifest=page.parent/'assets.json'
+        if manifest.is_file():
+            root=(page.parent/'assets').resolve()
+            for name,checksum in json.loads(manifest.read_text()).items():
+                f=(root/name).resolve()
+                if f.parent!=root or f.name!=name or f.is_symlink() or root.parent!=page.parent.resolve():
+                    raise ValueError('asset path')
+                data=f.read_bytes()
+                if hashlib.sha256(data).hexdigest()!=checksum:
+                    raise ValueError('stale asset')
+                assets['/'+name]=data
+        self.assets=list(assets)
         self.pw=sync_playwright().start()
         self.profile=TemporaryDirectory(prefix='kline-cdp-')
         self.browser=self.pw.chromium.launch_persistent_context(
@@ -64,8 +78,16 @@ class Tools:
         self.cli=BrowserCLI(self.profile.name)
         self.p.set_default_timeout(3000)
         url='https://artifact.invalid/'
-        self.p.context.route('**/*',lambda r:r.fulfill(content_type='text/html',body=self.html)
-                             if r.request.url==url else r.abort())
+        def serve(route):
+            req=route.request.url
+            if req==url:
+                return route.fulfill(content_type='text/html',body=self.html)
+            path=unquote(urlsplit(req).path)
+            if req.startswith(url) and path in assets:
+                return route.fulfill(content_type=mimetypes.guess_type(path)[0] or 'application/octet-stream',
+                                     body=assets[path])
+            return route.abort()
+        self.p.context.route('**/*',serve)
         self.p.context.route_web_socket('**/*',lambda ws:ws.close())
         self.p.goto(url)
 

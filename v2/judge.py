@@ -69,7 +69,7 @@ def investigate(spec,tools,model,budget):
     items=spec['items']
     rules={n:[i['statement'],i['kind'],i['observable'],i['ref']] for n,i in enumerate(items,1)}
     payload=dict(query=spec['query'],rules=rules,log=tools.log)
-    payload.update(market=dict(rows=len(tools.market),origin=tools.origin),trace_available=bool(tools.trace),
+    payload.update(market=dict(rows=len(tools.market),origin=tools.origin),trace_available=bool(tools.trace),localAssets=tools.assets,
                    requiredActions={n:sorted(required_action(i)) for n,i in enumerate(items,1) if required_action(i)})
     seen=set()
     history=[]
