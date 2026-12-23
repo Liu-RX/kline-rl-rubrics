@@ -1,0 +1,39 @@
+# V1 规则与 Rollcraft 单份验收
+
+## 代码取舍
+
+V1 的生成入口 [generate_kline_rubrics_llm.py](../generate_kline_rubrics_llm.py) 已经做需求分解、参考卡选择、适用项补齐、范围检查和精度要求校验。V1 的 [agent_run.py](../agent_run.py) 和 [agent_harness.py](../agent_harness.py) 支持自主多轮取证、浏览器操作、逐项证据与三档视觉评分。旧调试实现还依赖冻结结果与历史质检记录。面向单份交付时只用题面、冻结判据、最终交付和答复，不使用其他候选、历史分数和 actor 轨迹。上一轮试验结论见 [三题对照](../v2/trial3.md)。
+
+| 能力 | 保留内容 | 边界 |
+|---|---|---|
+| 五维专家体系 | 用 F 数据、B 口径、K 金融理解、M 计算、V 视觉交付做生成覆盖审计与结果分类 | 同题冻结规则，一项一个主维度。不能为凑齐维度添加题外要求。当前首测直接加载 V1 规则，由评审标维度，用于调试。生产应提前冻结映射 |
+| 行情复算和逐日对账 | 从同一工作区提取行情，按日期、标的、单位和复权基准对齐。复用 [series](../v2/series.py)、[ledger](../v2/ledger.py)、[panel_checks](../v2/panel_checks.py) 中可移植的计算 | V1 的 p0_market.prepare 使用同题投票补值，不能直接用于独立 rollout。缺基准时只能证明内部自洽，根因相同不重复扣。当前首测提供标准化表，由 Pi 写程序复算，尚未接入全部专项 |
+| 浏览器 | 原生 browser_inspect 检查页面文本、错误、全页截图。需要保持状态时在镜像内使用 Playwright。agent-browser 复用 CDP 会话看语义快照、元素引用和差异 | 原生工具按次新开 Chromium，页面须在 /app，截图写在页面旁。无法跨调用保留焦点或缩放。Canvas 实际读数以像素和状态为准。无需用每种工具重复走同一路径 |
+| 独立多轮取证 | 允许评审自己选择动作、写复算代码、追加或重试 | 不启动固定的多角色接力，不让最终判分弃权。证据不足标低信心。无产物、网关报错或输出不合法属于评测失败 |
+| 交互覆盖 | 题面要求、实际暴露的控件和图表手势共同形成入口清单。切换状态再发现控件。每条入口记录动作与前后证据，包含失败 | 同一功能多入口分别测，只按既有规则计分。避免把操作成功视作业务成功。当前由模型清点并登记，宿主做结构校验，仍需对照可见入口和执行记录检查遗漏 |
+
+不迁移 V2 中固定初稿、审查、定稿和多轮专项串行调用的整套流程，暂不引入新权重、门控或跨候选归一。原脚本保留作对照。证据引用、无空分、只读原件和版本记录属于验收约束。
+
+## 单份任务
+
+在 kline-rl-rubrics 根目录运行。使用单独目录，不能在原产物目录内生成任务。prepare 过滤隐藏文件、会话和用户档案，原始工具文件只提取行情表。提交前检查可发送的内容，敏感数据不得传至模型网关。
+
+```sh
+P=.venv/bin/python
+D=../pangu_stage2_kline_delivery_20261208
+$P -m rollout.prepare "$D/tasks/kline_05__r01/workspace" "$D/queries/kline_05.txt" evaluation/p0/spec/kline_05.json evaluation/v2/rc1
+rsync -az evaluation/v2/rc1 ali-codex:lrx/finance/
+ssh ali-codex 'cd ~/lrx/finance && host/bin/rollcraft validate rc1/spec.json'
+$P -m rollout.remote rc1
+```
+
+远端目录位于 ~/lrx/finance，使用 host/bin/rollcraft、rollcraft 源码、build 离线预取依赖、runs 试验目录。入口 remote.py 在本机只转发一个模型的 Chat Completions，经 SSH 回环地址临时授权，远端 job.log 为当前调试输出。主模型实际凭据不复制。评审无外网，启用 native_vision 以直接读取截图。该配置用于评测，不作为纯文本训练轨迹。
+
+用 Python -m rollout.check 指定原 case 目录及运行产生的 workspace，核对原始文件摘要、判据数量、合法分值、截图和操作记录格式。不会自动证明引用和判词一致。结果仅可用于单份联调，不能用于估计全量准确度。
+
+## 本次环境
+
+- Rollcraft main 快照 0988aefc86fa4bd7b5760e5030ccf0a12579ef99。服务端为 Git archive 导出的代码，无 GitHub 登录信息。host 使用 Python 3.12、Harbor 0.26.0，按 uv.lock 导出依赖并校验哈希安装。Docker 29.1.3、Compose 2.40.3。
+- 官方 Playwright 镜像锁定的 linux/amd64 清单为 sha256:f48dffadeef431c469ddb4d3325abaa084a855cc2ef7c89c9c44537acca23a2b。实际 Pi 镜像 ID 为 sha256:84c210e8aca8e379086cb8d5178c3d1b7ae0dbadd552e7480c77e40678cbf137。服务器 pin.json 保留记录。为适应下载速度，分段下载校验 OCI 层后本地导入，构建时复用预取依赖。使用本目录 Dockerfile.pi，保留原生 actor.py、Pi 0.85.1、pi-mcp-adapter 2.34.0、Node 24.22.1 和 Playwright 1.55.0，增加 Noto CJK 与 agent-browser 0.45.1。不是上游原封不动的镜像。
+- Rollcraft 原生 MCP 在 components.browser 开启后提供 browser_inspect。smoke.py 在无网容器中通过 stdio 调用原生工具，再用 Playwright 持续会话执行悬停和缩放，agent-browser 连接同一 CDP 获取交互快照。调试截图在远端 smoke-aoUTMQ。原生工具和交互会话的截图不能混作连续动作。
+- Pi 的模型适配在本地 remote.py 完成。合并两种输出上限，Qwen 的 developer 消息按 system 发送，关闭 thinking 并移除有冲突的 reasoning_effort。Rollcraft 中 wire 记录的是兼容转换前的请求。此路径验证调试用途，不能将这些请求直接作为训练验收样本。

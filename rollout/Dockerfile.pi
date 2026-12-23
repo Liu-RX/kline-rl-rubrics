@@ -1,7 +1,7 @@
 # Offline dependency staging for the pinned Rollcraft Pi harness on amd64.
 FROM rc-base:locked
 LABEL io.rollcraft.harness.name=pi io.rollcraft.harness.version=0.85.1
-RUN sed -i -E "s|https?://(archive|security).ubuntu.com/ubuntu/?|http://mirrors.cloud.aliyuncs.com/ubuntu/|g" /etc/apt/sources.list.d/ubuntu.sources && apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ripgrep xz-utils fonts-noto-cjk && rm -rf /var/lib/apt/lists/*
+RUN sed -i -E "s#https?://(archive|security).ubuntu.com/ubuntu/?#http://mirrors.cloud.aliyuncs.com/ubuntu/#g" /etc/apt/sources.list.d/ubuntu.sources && apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ripgrep xz-utils fonts-noto-cjk && rm -rf /var/lib/apt/lists/*
 COPY node-v24.22.1-linux-x64/ /usr/local/
 COPY adapter/ /tmp/harbor-pi-mcp-adapter/
 COPY ab/ /opt/browser/

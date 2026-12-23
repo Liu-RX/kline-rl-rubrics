@@ -20,13 +20,24 @@ def run(host,case,model):
             n=int(self.headers.get('Content-Length','0'))
             if not 0<n<=64000000:return self.send_error(413)
             data=self.rfile.read(n)
-            if json.loads(data).get('model')!=model:return self.send_error(403)
+            body=json.loads(data)
+            if body.get('model')!=model:return self.send_error(403)
+            if 'max_completion_tokens' in body and 'max_tokens' in body:
+                body['max_tokens']=min(body['max_tokens'],body.pop('max_completion_tokens'))
+            if model.startswith('qwen'):
+                for message in body['messages']:
+                    if message.get('role')=='developer':message['role']='system'
+                body.pop('reasoning_effort',None)
+                body['enable_thinking']=False
+            data=json.dumps(body,ensure_ascii=False).encode()
             req=Request(url,data,headers={'Content-Type':'application/json'})
             req.add_unredirected_header('Authorization','Bearer '+config['model_key'].strip())
             try:
                 reply=build_opener(NoRedirect).open(req,timeout=180)
             except HTTPError as e:
-                print('upstream status',e.code,flush=True)
+                error=e.read(4096).decode(errors='replace')
+                names=[n for n in ('max_tokens','max_completion_tokens','store','reasoning','tool_calls','messages','image_url','exception','schema','thinking','stream_options') if n in error]
+                print('upstream status',e.code,names,flush=True)
                 return self.send_error(e.code)
             except OSError:
                 return self.send_error(502)
