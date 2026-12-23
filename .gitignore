@@ -26,3 +26,4 @@ evaluation/combined/published/*__r*.json
 /.venv/
 !v2/catalog.json
 /.browser-cli/
+/evaluation/v2/
