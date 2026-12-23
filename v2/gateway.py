@@ -11,7 +11,29 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def ask(model, prompt, payload, images=()):
+def structured_reply(choice,allow_actions=False):
+    message=choice['message']
+    answer=message.get('content') or ''
+    if allow_actions and message.get('tool_calls'):
+        calls=[]
+        for call in message['tool_calls']:
+            fn=call['function']
+            name=fn['name']
+            if name not in {'snapshot','click_ref','hover_ref','locate_ref','diff_snapshot','click_xy',
+                            'click','hover','zoom','drag','view','reset','scroll','read','math','trace','export'}:
+                raise ValueError('unexpected action type')
+            args=fn['arguments']
+            calls.append(dict(json.loads(args) if isinstance(args,str) else args,tool=name))
+        return dict(calls=calls)
+    if '{' not in answer or '}' not in answer:
+        raise ValueError('no JSON, finish_reason='+str(choice.get('finish_reason')))
+    obj=json.loads(answer[answer.index('{'):answer.rindex('}')+1])
+    if not isinstance(obj,dict):
+        raise ValueError('expected object')
+    return obj
+
+
+def ask(model, prompt, payload, images=(),allow_actions=False):
     config = {}
     for line in (ROOT.parent/'model_config').read_text(encoding='utf-8-sig').splitlines():
         if line.strip() and not line.strip().startswith('#'):
@@ -42,10 +64,7 @@ def ask(model, prompt, payload, images=()):
                 data = json.load(response)
             if data['model'] != model and (model,data['model']) != ('deepseek-v4.1-flash','deepseek-flash'):
                 raise ValueError('unexpected model '+data['model'])
-            answer = data['choices'][0]['message']['content'] or ''
-            if '{' not in answer or '}' not in answer:
-                raise ValueError('no complete JSON, finish_reason='+str(data['choices'][0].get('finish_reason')))
-            obj = json.loads(answer[answer.index('{'):answer.rindex('}')+1])
+            obj=structured_reply(data['choices'][0],allow_actions)
             return obj, dict(model=data['model'], usage=data.get('usage'))
         except (OSError,ValueError,KeyError) as e:
             if attempt==2:
