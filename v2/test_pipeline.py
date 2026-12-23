@@ -64,7 +64,7 @@ class Pipeline(unittest.TestCase):
     def test_aggregate_scope(self):
         from .finalize import refine
         row=['V2',[1],'悬停','action','实测',0]
-        spec=compile_spec(self.q,dict(self.d,items=self.d['items']+[row]))
+        spec=compile_spec(self.q+'周线',dict(self.d,items=self.d['items']+[row]))
         result=refine(spec,dict(core=[1],actions=[]))
         self.assertIn('首末交易日',result['items'][1]['statement'])
 

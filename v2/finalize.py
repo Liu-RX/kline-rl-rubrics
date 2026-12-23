@@ -34,7 +34,9 @@ def refine(spec,edit):
             continue
         term=i['statement']
         if i['ref']=='V2':
-            term+='；在适用的各视图中核对与明细同日同口径，聚合周期浮窗按实际首末交易日显示范围。'
+            term+='；在适用的各视图中核对同日同口径数值。'
+            if re.search('周线|周K|月线|月K|聚合',spec['query']):
+                term+='聚合周期浮窗按实际首末交易日显示范围。'
         rows.append([i['ref'],[src[v] for v in i['source_quote']],term,i['kind'],i['observable'],int(n in core)])
     for index,term,need in actions:
         indices=index if isinstance(index,list) else [index]
