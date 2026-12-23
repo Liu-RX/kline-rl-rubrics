@@ -73,6 +73,11 @@ class Tools:
                     raise ValueError('stale asset')
                 assets['/'+name]=data
         self.assets=list(assets)
+        self.pw=None
+        self._assets=assets
+
+    def launch(self):
+        assets=self._assets
         self.pw=sync_playwright().start()
         self.profile=TemporaryDirectory(prefix='kline-cdp-')
         self.browser=self.pw.chromium.launch_persistent_context(
@@ -103,6 +108,8 @@ class Tools:
         self.p.goto(url)
 
     def close(self):
+        if not self.pw:
+            return
         try:
             self.cli.close()
         finally:
@@ -141,6 +148,8 @@ class Tools:
                 return calculate(self.sources,c)
             data=[r for r in self.market if c.get('start','')<=r['date']<=c.get('end','9999')]
             return dict(origin=self.origin,**compute(data))
+        if not self.pw:
+            self.launch()
         p=self.p
         start_errors=0 if not any('image' in e.get('result',{}) for e in self.log) else len(self.errors)
         before=p.locator('body').inner_text()[:1800]

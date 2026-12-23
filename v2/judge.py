@@ -90,7 +90,11 @@ def investigate(spec,tools,model,budget,answer=None):
         ids=[e['id'] for e in images]
         seen.update(ids)
         payload.update(imageIds=ids,remaining=left,submit_now=left==0)
-        msg,meta=ask(model,GUIDE,payload,[(tools.folder/e['result']['image']).read_bytes() for e in images],allow_actions=True)
+        prompt=GUIDE
+        if not left:
+            prompt=GUIDE.replace('只返回JSON {"calls":[{"tool":"view"},...]} 或','只返回JSON ')
+            prompt+='\n工具已关闭，必须立即逐条给出 rows，严禁再发 calls。未实测或无法复算的条目给null。每条理由不超过70字。'
+        msg,meta=ask(model,prompt,payload,[(tools.folder/e['result']['image']).read_bytes() for e in images],allow_actions=bool(left))
         history.append(dict(answer=msg,**meta))
         save(tools.folder/'trace.json',dict(history=history,log=tools.log))
         if msg.get('calls') and left:

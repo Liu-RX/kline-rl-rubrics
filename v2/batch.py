@@ -62,11 +62,12 @@ if __name__=='__main__':
     p.add_argument('--workers',type=int,default=5)
     p.add_argument('--budget',type=int,default=2)
     p.add_argument('--trial',default='judge')
+    p.add_argument('--replicas',action='store_true')
     p.add_argument('--primary',action='store_true')
     a=p.parse_args()
     def job(r):
         try:
-            if r['primary'] or not a.primary:
+            if (r['primary'] or not a.primary) and not (r['primary'] and a.replicas):
                 run(r,a.trial,a.budget)
         except Exception as e:
             print(r['id'],type(e).__name__,str(e)[:120],flush=True)
