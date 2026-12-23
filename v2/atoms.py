@@ -21,7 +21,12 @@ PROMPT="""根据原题和待改进的规则重新编制原子验收表。仅返�
 
 def compile_atoms(parent,plan):
     query=parent['query']
-    rows=list(plan['rows'])
+    rows=[[ref,[int(i) for i in ids],*tail] for ref,ids,*tail in plan['rows']]
+    for r in rows:
+        if re.fullmatch(r'[FBKMV]\d+\+[FBKMV]\d+',r[0]):
+            r[0]=r[0].split('+')[0]
+        if r[0]=='+A' and r[3]=='action':
+            r[0]='+V'
     metrics=plan['metrics']
     if not metrics.keys()<=TEMPLATES.keys():
         raise ValueError('invalid metric')
@@ -34,7 +39,7 @@ def compile_atoms(parent,plan):
         raise ValueError('missing adjustment test')
     for name,ids in metrics.items():
         ref,text=TEMPLATES[name]
-        rows.append([ref,ids,text,'math','核对工作区行情与页面或明细同日原值，注明精度',1])
+        rows.append([ref,[int(i) for i in ids],text,'math','核对工作区行情与页面或明细同日原值，注明精度',1])
     if '手数' in query and not any('手数' in r[2] and '股/手' not in r[2] and '浮' in r[2] for r in rows):
         raise ValueError('保留浮窗手数')
     spec=compile_spec(query,dict(items=rows,questions=[],slots=parent['slots']))

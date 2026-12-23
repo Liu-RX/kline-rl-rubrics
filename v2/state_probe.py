@@ -24,6 +24,9 @@ def states(c):
         for pattern,action in [('周线|周K','week'),('框选|区间选择','select'),('滑块|缩略条','slider')]:
             if not re.search(pattern,query):continue
             candidates=[s.strip() for s in labels+result['after'].splitlines() if re.search(pattern,s) and len(s.strip())<14]
+            candidates=[x for x in candidates if not re.search('清除|取消|重置',x)]
+            if action=='select' and not candidates:
+                candidates=[x for x in labels if re.search('模式.*平移',x)]
             if candidates and action!='slider':
                 call('click',text=min(candidates,key=len))
             b=main()
@@ -37,7 +40,16 @@ def states(c):
                 call('zoom',x=x,y=y,dy=-360)
                 box=t.p.evaluate("""()=>Array.from(document.querySelectorAll('canvas,svg,[class*=slider],[class*=brush],[class*=navigator]'))
                 .map(x=>x.getBoundingClientRect()).filter(b=>b.width>300&&b.height>=10&&b.height<110).sort((a,b)=>b.y-a.y)[0]""")
-                if box:
+                native=t.p.locator('input[type=range]:visible')
+                if native.count():
+                    element=native.first
+                    element.scroll_into_view_if_needed()
+                    box=element.bounding_box()
+                    ratio=element.evaluate('e=>(+e.value-Number(e.min))/(Number(e.max||100)-Number(e.min)||1)')
+                    x=int(box['x']+8+(box['width']-16)*ratio)
+                    y=int(box['y']+box['height']/2)
+                    call('drag',x=x,y=y,x2=x+int(box['width']*(.2 if ratio<.5 else -.2)),y2=y)
+                elif box:
                     x,y=int(box['x']+.5*box['width']),int(box['y']+.5*box['height'])
                     call('drag',x=x,y=y,x2=x+115,y2=y)
         save(folder/'log.json',t.log)
