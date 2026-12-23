@@ -55,7 +55,7 @@ def market(sources,plan):
 
 def ledger(t,key,plan):
     claims=load(BASE/'extract'/(key+'.json'))['claims']
-    if 'short_ma' in claims:claims['close0']=claims['short_ma']
+
     try:
         expected,meta=market(t.sources,plan)
     except (ValueError,KeyError,ArithmeticError) as e:

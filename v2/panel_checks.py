@@ -78,3 +78,37 @@ def check_panel(c):
                 add(k,v,val)
             volume('week_volume',re.search(r'(?:成交)?量 ([\d.,]+)\s*(百万|亿|万|M)?',snippet),sum(r['volume'] for r in part))
     return out
+
+
+def adjustment(c,plan,ledger):
+    """Match all dated closes at the precision recorded in the delivery."""
+    from .series import series
+    from .tools import compute
+    ws=Workspace(DATA/'tasks'/c['id']/'workspace')
+    name,rows=daily(ws)
+    src=ledger.get('source')
+    if not rows:
+        tables=load(BASE/'tables'/c['id']/'facts.json')
+        if src and tables and tables[0].get('first_close'):
+            value=tables[0]['first_close']
+            if tables[0]['first']==src['first']:
+                expect=ledger['tests']['close0']['expected']
+                return dict(file='DOM',checked=1,errors=[],first=dict(actual=value,expected=expect,score=comparison('',D(expect),value)))
+        return {}
+    selected=[r for r in rows if plan['start']<=r['date']<=plan['end']]
+    if not selected:return {}
+    stats=compute([{'date':r['date'],'close':str(r['close'])} for r in selected])
+    out=dict(file=name,local={k:stats[k] for k in ['return_pct','drawdown_pct']},errors=[],checked=0)
+    if not src:return out
+    daily_values={r['date']:D(r['close'])*D(r.get('factor',1))/D(src['base'])
+                  for meta,data in series(ws).values() if meta['path'] in src['files'] and meta['symbol'].split('.')[0]==plan['symbol'].split('.')[0]
+                  for r in data if 'factor' in r}
+    for row in selected:
+        d=row['date']
+        if d not in daily_values:continue
+        v=daily_values[d]
+        observed=str(row['close'])
+        if comparison('',v,observed)==0:
+            out['errors'].append(dict(date=d,observed=observed,expected=str(v)))
+        out['checked']+=1
+    return out

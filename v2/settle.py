@@ -2,7 +2,8 @@
 import re
 from .trial import BASE,DATA,load,save,digest
 from .judge import aggregate
-from .panel_checks import check_panel,DATE
+from .panel_checks import check_panel,DATE,adjustment
+from .ledger import comparison,D
 
 
 def timeline(c,ledger):
@@ -31,6 +32,8 @@ def decide(c,stage='challenge'):
     panel=check_panel(c)
     tests=ledger.get('tests',{})
     checks=panel.get('checks',{})
+    audit=adjustment(c,spec['market'],ledger) if stage=='challenge' else {}
+    tables=load(BASE/'tables'/key/'facts.json') if stage=='challenge' else []
     rows=[]
     for item in spec['items']:
         ref=item['ref']
@@ -38,8 +41,36 @@ def decide(c,stage='challenge'):
         name=item.get('metric')
         def emit(score,why,origin):
             rows.append(dict(item,score=score,why=why,origin=origin))
+        if stage=='challenge' and ref=='F6' and re.search('成交量单位[为是： ]*股',spec['query']):
+            for t in tables:
+                headers=[v for v in t['header'] if '成交量' in v]
+                if headers and all('手' in v and '股' not in v for v in headers):
+                    emit(0,f"明细 {t['count']} 行，量列表头为{'、'.join(headers)}，题面要求股。此项不判断浮窗手数",'单位对账')
+                    break
+            if len(rows) and rows[-1]['id']==item['id']:continue
+        if ref=='M3' and tables and tables[0].get('errors'):
+            bad=tables[0]['errors']
+            e=bad[0]
+            emit(0,f"{tables[0]['verified']} 个可解析收益中 {len(bad)} 个不符。例如 {e['day']} 显示 {e['display']}，按 {e['close']} / {e['previous']} − 1 得 {float(e['expected']):.5f}%",'逐日对账')
+            continue
+        if name=='close0' and stage=='challenge':
+            if audit.get('errors'):
+                e=audit['errors'][0]
+                emit(0,f"抽查及逐日核对 {audit['checked']} 行，{len(audit['errors'])} 行不符。{e['date']} 显示 {e['observed']}，复算 {float(e['expected']):.6f}",'复权对账')
+            elif audit.get('first'):
+                e=audit['first']
+                emit(e['score'],f"首日明细 {e['actual']}，复算 {float(e['expected']):.6f}",'复权对账')
+            elif audit.get('checked') and audit['checked']==ledger['source']['count']:
+                emit(1,f"{audit['checked']} 行前复权收盘按明细精度逐日匹配",'复权对账')
+            else:emit(None,'缺同标的行情、基准日因子或独立明细读数','数值待核')
+            continue
         if name:
             test=tests.get(name,{})
+            if name in audit.get('local',{}) and audit.get('errors') and test.get('score')==0:
+                local=D(audit['local'][name])
+                if comparison(name,local,test['reading'])==1:
+                    emit(1,f"显示 {test['reading']}，按交付收盘复算 {float(local):.6f}%，公式一致。复权错误单计",'根因归属')
+                    continue
             if test.get('score') is None:
                 emit(None,ledger.get('error','缺失可验证的原文数值或复算输入'),'数值待核')
             else:
@@ -88,7 +119,7 @@ def decide(c,stage='challenge'):
             emit(None,'除息日和因子生效日未必相同，需进一步核实','口径待核')
         else:
             emit(score,why,'一致' if len(groups)>1 and a==b else ('复核补证' if b is not None and len(groups)>1 else '初评'))
-    return dict(aggregate(rows),version=version,panel=panel)
+    return dict(aggregate(rows),version=version,panel=panel,adjustment=audit)
 
 
 if __name__=='__main__':

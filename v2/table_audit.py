@@ -18,6 +18,8 @@ def audit(t,plan):
         days={r[i][:10]:r for r in table[1:] if len(r)==len(head) and re.match(r'\d{4}-\d\d-\d\d',r[i])}
         if not days:continue
         result.append(dict(header=head,count=len(days),first=min(days),last=max(days)))
+        if '收盘' in head:
+            result[-1]['first_close']=days[min(days)][head.index('收盘')]
         if '涨跌幅' not in head:continue
         idx=head.index('涨跌幅')
         for meta,data in t.sources.values():
