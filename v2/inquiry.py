@@ -30,6 +30,10 @@ def prepare(t,c,spec):
             result.update(image=dest)
             result.pop('before',None)
         t.log.append(e)
+    from .panel_checks import check_panel
+    crosscheck=check_panel(c)
+    if crosscheck:
+        append(t,'math',dict(origin='交付CSV与独立专项操作对照',**crosscheck))
     info=ledger(t,key,spec['market'])
     save(t.folder/'ledger.json',info)
     if 'source' in info:
