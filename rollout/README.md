@@ -52,3 +52,17 @@ $P -m rollout.remote rc1
 .venv/bin/python -m rollout.check evaluation/v2/rc2 evaluation/v2/rc2/actual
 .venv/bin/python -m rollout.report evaluation/v2/rc2 evaluation/v2/rc2/actual
 ```
+
+## 五题配对试验
+
+固定五题、每题前五份交付。在本地仓库根目录使用项目虚拟环境。试验目录是忽略提交的 evaluation/v2/five。历史 A 取 evaluation/agent/standalone，核对条款与 evaluation/p0/spec 逐字相同。没有把旧分数传入评审。B 换成 Rollcraft，C 增加同一交付的预计算，D 追加交互路径要求，E 保留前三项变动且使用五维目录和核验说明。只有相邻的 B/C、C/D、D/E 是单条件对照。首次冻结依次执行以下命令。
+
+```bash
+python -m rollout.expert
+python -m rollout.scope
+for a in B C D E; do python -m rollout.experiment "$a" --freeze; done
+```
+
+只同步冻结的各组目录及 expert 目录到远端 ~/lrx/finance/five，并同步 rollout 模块到 ~/lrx/finance/rollout。不得同步网关配置。确保远端已按上节搭建并锁定相同镜像。启动各组用 python -m rollout.experiment B --workers 4，其他组替换组名。R 另复制 C 的各题 R01 冻结输入，不复制 runs、done 或结果，在独立目录用 rollout.experiment.batch('R',1,None) 重复评测。模型授权仅由本地临时转发器提供。远端在 ~/lrx/finance 下执行 host/bin/python -m rollout.collect，将 five/verified 同步回本地试验目录。失败的判卷保留原记录。python -m rollout.retry 组名 交付编号 可补充通用格式与截图保护说明重试，同一交付不可并发重试。采用按时间顺序首个合法结果。
+
+本地 audit_us.json、audit_cn.json、audit_visual.json 为独立复核记录数组，每条含 key、id、score、why，补测另存 supp_*.json。不可将这些文件交给评审。python -m rollout.controls 在评测后用模型匿名匹配按钮与操作记录，python -m rollout.anchor_audit 离线检查单独因子表。最后执行 python -m rollout.verify_five 构建并用离线 Chromium 核验看板与所有截图链接。日常仅重新生成页面可执行 python -m rollout.dashboard。原始评分和材料留在本地或受控主机。
