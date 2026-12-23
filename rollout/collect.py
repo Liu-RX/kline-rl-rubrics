@@ -63,5 +63,5 @@ def harvest(case,run,dest):
 
 
 if __name__=='__main__':
-    for run in sorted(Path('five').glob('[BCDE]/*/runs/*')):
+    for run in sorted(Path('five').glob('[BCDER]/*/runs/*')):
         if (run/'state.json').is_file():harvest(run.parents[1],run,Path('five/verified'))
