@@ -2,6 +2,8 @@
 
 本目录与旧版入口独立。保留旧奖励，V2 的核心标记和五维结果用于诊断。命令从仓库根运行。配置沿用上级 AGENTS.md 中的 model_config，网关为明文 HTTP，仅用可信网络和允许发送的样本。浏览器页面断网，所选文件片段和截图仍会发送给评测模型。不要传含密钥、个人资料或未脱敏轨迹的文件。
 
+当前调试入口见 [60 份交付实测](pangu.md)。
+
 ## 生成和审查
 
 输入是含 id、query 的 JSON 数组。id 使用可信且唯一的文件名。每轮使用新输出路径保留旧版本。内置 catalog.json 仅取专家共性表，如需更新可运行 python3 -m v2.catalog ../K线Rubrics管线金融建议.md。规则摘要和评测目录摘要纳入版本校验。
@@ -22,12 +24,12 @@ generate 输出逐句引用、主维度、观察要求与缺口。review 独立�
 ## 新 Judge
 
 ```sh
-.venv/bin/python -m v2.judge SPEC.json PAGE.html NEW_OUTPUT_DIR --market MARKET.csv --trace REDACTED.txt --reviewer gemini-3.8-flash
+.venv/bin/python -m v2.judge SPEC.json PAGE.html NEW_OUTPUT_DIR --workspace WORKSPACE_DIR --reviewer gemini-3.8-flash
 ```
 
-页面输入为单文件。market 是单一标的、同一口径、按日期升序的 CSV，date 为 YYYY-MM-DD，close 必填，volume 以股计，amount 是相同币种实际成交额。trace 是可选的脱敏文本。未接入交易所日历、外部来源可信度判定或 28182 自动选文件。math 目前支持区间收益、收盘最大回撤、末日 MA20 与乖离、VWAP。复杂专项复算仍需增加工具。验证器检查引用和工具类型，不能证明证据语义完全对应。关键公式缺工具时应留未决，未经复核禁止直接用作训练奖励。
+传入工作区后页面须位于其中，自动加载 final_answer.md。支持多页和本地依赖。可选 --market 是单一标的、同一口径、按日期升序的 CSV，date 为 YYYY-MM-DD，close 必填，volume 以股计，amount 是相同币种实际成交额。拒绝旧过程规则。未接入交易所日历、外部来源可信度判定或 28182 自动选文件。math 目前支持区间收益、收盘最大回撤、末日 MA20 与乖离、VWAP。复杂专项复算仍需增加工具。验证器检查引用和工具类型，不能证明证据语义完全对应。关键公式缺工具时应留未决，未经复核禁止直接用作训练奖励。
 
-Judge 自选工具、顺序和轮次，预算默认 8 轮。可选 reviewer 在核心失败、半分或未决时另起浏览器盲判，--audit-all 可全量复核。冲突暂不发布共识分。未启用 reviewer 时仅有初判。来源单列，均分不含 trace。未决项令均分为空。看板不展示密钥或模型请求日志。
+Judge 自选工具、顺序和轮次，预算默认 8 轮。可选 reviewer 在核心失败、半分或未决时另起浏览器盲判，--audit-all 可全量复核。冲突暂不发布共识分。未启用 reviewer 时仅有初判。未决项令均分为空。看板不展示密钥或模型请求日志。
 
 ## 回放和实测
 
