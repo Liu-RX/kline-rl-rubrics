@@ -78,6 +78,9 @@ class Tools:
             self.profile.cleanup()
 
     def call(self,c):
+        if isinstance(c.get('args'),dict):
+            c={**c['args'],**c}
+            c.pop('args')
         if c.get('tool')=='agent-browser' and c.get('action') in ACTIONS:
             c=dict(c,tool=c['action'])
         entry=dict(id=len(self.log)+1,call=c)
