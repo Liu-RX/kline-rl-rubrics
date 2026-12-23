@@ -71,3 +71,19 @@ class Delivery(unittest.TestCase):
         self.assertFalse(r['more'])
         t.call(dict(tool='read',path='../one.html'))
         self.assertIn('error',t.log[-1])
+
+    def test_unsupported_penalties(self):
+        rows=[dict(ref=ref,kind='action',why=reason,score=0,evidence=[]) for ref,reason in [
+            ('V3','未实测指定滑块'),('F9','主图未渲染'),('V7','无蜡烛轴线'),
+            ('F6','未除100'),('M2','底稿另口径')]]
+        verify_scope(rows,[],'','')
+        self.assertEqual([r['score'] for r in rows],[None,0,None,None,None])
+
+    def test_numeric_refs(self):
+        from .judge import evaluate
+        item=dict(ref='F1',kind='read',dimension='fetch',gate=False,id='r')
+        log=[dict(id=1,call=dict(tool='answer'),result={})]
+        row=evaluate([item],{'1':[1,'valid',['1']]},log,set())['rows'][0]
+        self.assertEqual(row['evidence'],[1])
+        with self.assertRaises(ValueError):
+            evaluate([item],{'1':[1,'invalid',[True]]},log,set())

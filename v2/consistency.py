@@ -31,7 +31,7 @@ def check(rows,log,answer):
                            why='仅一次坐标操作未见响应，需排除未命中或控件未激活')
         if row['score']!=1:
             continue
-        if row['ref']=='M1' and re.search('首末|首日收盘|第1日收盘|首个交易日收盘',row['statement']):
+        if row['ref']=='M1' and re.search('首末|首日收盘|第1日收盘|首.{0,16}收盘',row['statement']):
             field='return_pct'
         elif row['ref']=='M2' and '回撤' in row['statement'] and '收盘' in row['statement']:
             field='drawdown_pct'
@@ -49,8 +49,8 @@ def check(rows,log,answer):
                 observed.append(answer)
             elif tool!='math' and not ref['call'].get('path','').endswith(('.csv','.json')):
                 observed.extend(str(ref['result'].get(k,'')) for k in ['after','text','snapshot'])
-        if any(contains_pct(s,D(m[field])*sign) for m in math for s in observed
-               for sign in ((1,-1) if field=='drawdown_pct' else (1,))):
+        if all(any(contains_pct(s,D(m[field])*sign) for s in observed
+                   for sign in ((1,-1) if field=='drawdown_pct' else (1,))) for m in math):
             continue
         row['original_score']=row['score']
         row['original_reason']=row['why']
@@ -62,12 +62,30 @@ def verify_scope(rows,log,query,answer):
     """Abstain when the cited operation or return window conflicts with the claim."""
     records={e['id']:e for e in log if 'result' in e}
     windows=set(re.findall(r'(\d{4}-\d\d-\d\d)\s*(?:至|到|~|—)\s*(\d{4}-\d\d-\d\d)',query))
+    blank='空白|无蜡烛|未渲染|不渲染|渲染失败|无法渲染|未绘制'
+    missing_chart=any(r['ref']=='F9' and r['score']==0 and re.search(blank,r['why']) for r in rows)
+    broken_action=any(r['ref']=='V3' and r['score']==0 and re.search(blank,r['why']) for r in rows)
     for row in rows:
         if row['score'] is None:
             continue
         def hold(reason):
             row.update(original_score=row['score'],original_reason=row['why'],score=None,why=reason)
         cites=[records[n] for n in row['evidence']]
+        if row['score']==0:
+            if ((missing_chart and row['ref'] in ('V6','V7','V8')) or
+                (broken_action and row['ref']=='V10')) and re.search(blank,row['why']):
+                hold('主图渲染失败已单列，依赖该画面的次级视觉要求缺证')
+                continue
+            if row['kind']=='action' and re.search('未实测|未实际|没有实测|未操作|未验证|未测试',row['why']):
+                hold('未实测指定操作，不能据此判失败')
+                continue
+            if row['ref'] in ('M1','M2') and re.search('另口径|其他口径|不同口径|口径不同',row['why']):
+                hold('交付明细与复算底稿存在口径分歧，不能据此判算术错误')
+                continue
+            if row['ref'] in ('F6','V2','B2') and re.search('百倍|100倍|未除100|少除100|未换算',row['why']):
+                if not any(e['call']['tool']=='math' and e['result'].get('volume_unit') for e in cites):
+                    hold('股手换算缺少同日、同字段、明确单位的复算证据')
+                    continue
         if row['score'] and row['ref'] in ('V2','V3','V8'):
             actions={'hover','hover_ref','click_xy','click_ref'} if row['ref']!='V3' else {'zoom','drag','click','click_ref','click_xy'}
             probes={(e['result'].get('page'),e['call']['tool']) for e in cites if e['call']['tool'] in actions}
