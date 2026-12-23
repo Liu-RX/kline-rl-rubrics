@@ -59,3 +59,7 @@ python3 -m v2.report
 
 - agent-browser 的 snapshot 取可访问性树，locate_ref、click_ref、hover_ref 接受快照里的 ref，例如 @e2。diff_snapshot 对比前一次 snapshot 与当前状态。比较后重新拍快照，页面大幅变化时也应刷新引用。文本过长会截断。
 - Playwright 的 view 提供画面与 canvas/svg 的视口坐标。hover、zoom、drag 可进入图内；export 捕获并解析下载。Canvas 内绘制的浮窗和遮挡可能不改变可访问性树，需要核对截图。两套工具共享同一页，允许先取快照、用坐标操作、再比较差异。不可把快照无变化直接判为失败。
+
+## 真实交付试验
+
+见 [jinrong 数据准备、盲评和复核说明](jinrong.md)。主评支持 --answer 传入脱敏最终答复，center_chart 将主图居中，click_xy 按坐标点击。仅有一次点击未响应或视口外操作不足以证明交付存在缺陷。

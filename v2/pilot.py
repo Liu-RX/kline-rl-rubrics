@@ -33,7 +33,7 @@ if __name__=='__main__':
     a=parser.parse_args()
     keys=[q['id'] for q in json.loads((BASE/(a.split+'.json')).read_text())]
     if a.failed_only:
-        keys=[k for k in keys if not (BASE/a.stage/'runs'/k/'decision.json').exists()]
+        keys=[k for k in keys if not (BASE/a.stage/a.attempt.removesuffix('_retry')/k/'decision.json').exists()]
     if not keys:
         raise SystemExit(0)
     with ThreadPoolExecutor(a.workers) as pool:

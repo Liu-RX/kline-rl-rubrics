@@ -48,7 +48,7 @@ def render():
     table{border-collapse:collapse;width:100%}td,th{padding:7px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
     th{background:#f3f6fb}tr.flag{background:#fff2e1}small{color:#436579}a{color:#06606a}
     </style><h1>真实交付复核 · K 线 V2</h1>
-    <p>人工标签只用于事后对照。主评均分按非来源项计算，有未决项则暂缓。底稿来自交付工作目录，无法证明外部行情真实。视觉专项按八个字段另行盲判，未写入奖励。点击展开证据。</p>''']
+    <p>人工标签只用于事后对照。主评均分按非来源项计算，有未决项则暂缓。底稿来自交付工作目录，无法证明外部行情真实。视觉专项按八个字段另行盲判，未写入奖励。单次操作未命中或坐标越界的扣分保留为未决，重测结果单列，等待裁决。点击展开证据。</p>''']
     totals={}
     for split,title in [('dev','开发组'),('holdout','预留组')]:
         parts=[]
@@ -60,6 +60,18 @@ def render():
             from .consistency import check
             from .judge import aggregate
             check(report['rows'],read(file.with_name('trace.json'))['log'],(BASE/'blind'/key/'answer.txt').read_text())
+            rerun=BASE/'next/interaction_review'/key/'decision.json'
+            if rerun.exists():
+                second=read(rerun)
+                if second['version']!=report['version']:
+                    raise ValueError('different review rules')
+                candidates={i['id']:i for i in second['rows']}
+                for row in report['rows']:
+                    if row['ref'] not in ('V2','V3') or row.get('original_score')!=0:
+                        continue
+                    fresh=candidates[row['id']]
+                    row.update(recheck_score=fresh['score'],recheck_reason=fresh['why'])
+                    row['why']+='。独立重测 '+str(fresh['score'])+'，'+fresh['why']
             report.update(aggregate(report['rows']))
             save(BASE/'checked'/(key+'.json'),dict(source=str(file.relative_to(BASE)),**report))
             spec=read(BASE/'next/final'/(key+'.json'))
@@ -79,6 +91,16 @@ def render():
             <p>{h(q['query'])}</p><small>主评记录 {file.parent.parent.name} · {len(report['failed_gates'])} 个核心项为零</small>''')
             if any(i['ref']=='M1' for i in active):
                 parts.append('<p>首末收盘检查 · '+h(returns(key))+'</p>')
+            parts.append(f'<a href="checked/{key}.json">已校验判分</a>　<a href="next/final/{key}.json">规则</a>　')
+            for i in read(file.with_name('trace.json'))['log']:
+                if 'image' in i.get('result',{}):
+                    link=file.parent.relative_to(BASE)/i['result']['image']
+                    parts.append(f'<a href="{link}">主评图 {i["id"]}</a>　')
+            if rerun.exists():
+                for e in read(rerun.with_name('trace.json'))['log']:
+                    if 'image' in e.get('result',{}):
+                        link=rerun.parent.relative_to(BASE)/e['result']['image']
+                        parts.append(f'<a href="{link}">复核图 {e["id"]}</a>　')
             parts.append('<h3>五张专项截图</h3>')
             for pos,n in enumerate(obs['ids'],1):
                 name=obs['log'][n-1]['result']['image']
@@ -92,6 +114,8 @@ def render():
                     counts['matched_flags']+=int(s=='fail')
                 counts['visual_flags']+=int(s=='fail')
                 style='flag' if s!=actual else ''
+                if d=='edge_clipping' and s=='fail':
+                    why+='【候选】请区分滚动视口边缘与元素自身截断，未滚动复验前不扣分。'
                 parts.append(f'<tr class="{style}"><td>{d}</td><td>{h(human[d])}</td><td>{s}</td><td>{h(why)} {ids}</td></tr>')
             parts.append('</table><h3>主评明细</h3><table><tr><th>维度</th><th>条目</th><th>得分</th><th>判据和理由</th></tr>')
             for i in report['rows']:

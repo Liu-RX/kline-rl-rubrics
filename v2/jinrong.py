@@ -97,6 +97,7 @@ def main():
     for split,qs in groups.items():
         save(BASE/(split+'.json'),sorted(qs,key=lambda x:x['id']))
         print(split,len(qs))
+    save(BASE/'queries.json',sorted(groups['dev'],key=lambda x:x['id'])+sorted(groups['holdout'],key=lambda x:x['id']))
     save(BASE/'private/labels.json',labels)
 
 
