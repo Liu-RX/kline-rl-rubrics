@@ -1,7 +1,7 @@
 """Project only explicitly identified daily bars from tool returns, never raw prompts or agent QC."""
 import json,re
 from decimal import Decimal,InvalidOperation
-from .jinrong import BASE,save
+from .jinrong import BASE,save,sha
 
 # The common qfqday response uses O,C,H,L order. A truncated tail is not a full series.
 HEADER=re.compile(r'"(?:sh|sz)(\d{6})"\s*:\s*\{\s*"qfqday"\s*:\s*\[')
@@ -35,14 +35,24 @@ def project(events):
     return matches
 
 
+def answer_text(events):
+    text=[e['payload']['content'] for e in events if e['type']=='final_answer'][-1]
+    text=re.sub(r'https?://[^\s)）>]+','[链接]',text)
+    text=re.sub(r'/(?:home|Users|data|mnt)/[^\s`）)]+','[文件]',text)
+    if re.search(r'(?i)bearer |api[_-]?key|password|secret|[\w.+-]+@[\w.-]+\.[a-z]+|(?<!\d)1[3-9]\d{9}(?!\d)',text):
+        raise ValueError('manual redaction needed')
+    return text
+
+
 def extract():
     for path in (BASE/'private').glob('*/trajectory.jsonl'):
-        from .jinrong import sha
         key='q'+sha((path.parent/'query.txt').read_text().strip().encode())[:12]
         dest=BASE/'blind'/key
         if not (dest/'trace.json').exists():
             continue
-        anchors=project(json.loads(line) for line in path.open())
+        events=[json.loads(line) for line in path.read_text().splitlines()]
+        anchors=project(events)
+        (dest/'answer.txt').write_text(answer_text(events))
         meta=json.loads((dest/'trace.json').read_text())
         save(dest/'evidence.json',dict(scope='仅工具回显片段，不能独立证明行情真伪或覆盖全部日期',
                                        records=anchors,**meta))
