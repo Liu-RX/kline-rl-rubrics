@@ -56,6 +56,10 @@ def evaluate(items,rows,log,seen):
             if (k=='visual' or i['ref']=='F9') and not seen.intersection(refs):
                 raise ValueError(f'{n} needs observed screenshot')
         checked.append(dict(**i,score=score,why=why,evidence=refs))
+    return aggregate(checked)
+
+
+def aggregate(checked):
     active=[i for i in checked if i['kind']!='trace']
     def avg(group):
         return mean(i['score'] for i in group) if group and all(i['score'] is not None for i in group) else None
@@ -134,6 +138,9 @@ def run(args,spec,version,folder,model):
     tools=Tools(args.page,args.market,args.trace,folder)
     try:
         report=investigate(spec,tools,model,args.budget,args.answer)
+        from .consistency import check
+        check(report['rows'],tools.log,args.answer.read_text() if args.answer else None)
+        report.update(aggregate(report['rows']))
         save(folder/'decision.json',dict(version=version,**report))
         print(report['mean'],report['dimensions'],report['unresolved'])
         return report

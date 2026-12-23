@@ -57,6 +57,11 @@ def render():
             key=q['id']
             file=decision(key)
             report=read(file)
+            from .consistency import check
+            from .judge import aggregate
+            check(report['rows'],read(file.with_name('trace.json'))['log'],(BASE/'blind'/key/'answer.txt').read_text())
+            report.update(aggregate(report['rows']))
+            save(BASE/'checked'/(key+'.json'),dict(source=str(file.relative_to(BASE)),**report))
             spec=read(BASE/'next/final'/(key+'.json'))
             if spec['version']!=report['version']:
                 raise ValueError('stale results')

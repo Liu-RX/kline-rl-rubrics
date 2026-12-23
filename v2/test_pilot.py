@@ -37,3 +37,13 @@ class RealInput(unittest.TestCase):
             self.assertEqual(compute(rows)['max_volume_shares']['volume'],'3000')
             self.assertEqual(compute(rows)['up_days_vs_declared_prev'],1)
             self.assertEqual(parse(dict(query='000001近3个交易日'),path),[])
+
+    def test_window_endpoint(self):
+        from .consistency import check
+        row=dict(ref='M1',statement='按首末收盘价',score=1,evidence=[1,2],why='test')
+        log=[dict(id=1,call={'tool':'answer'},result={}),
+             dict(id=2,call={'tool':'math'},result={'return_pct':'-2.314'})]
+        check([row],log,'窗前 -3%，首末 −2.31%')
+        self.assertEqual(row['score'],1)
+        check([row],log,'窗前 -3%')
+        self.assertIsNone(row['score'])
