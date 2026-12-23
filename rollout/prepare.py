@@ -25,10 +25,22 @@ def prepare(workspace,query,rules,dest,model,image=None):
     out=dest/'submission'
     for name,p in ws.files.items():
         if name.startswith('tool_evidence/'):continue
+        if p.suffix.lower()=='.rgba' and name not in ws.delivered:continue
         if p.suffix.lower() not in ('.md','.txt','.json','.css','.js','.mjs','.html','.htm','.csv','.tsv','.py','.png','.svg','.jpg','.jpeg','.woff','.woff2','.webp','.gif'):
             raise ValueError('inspect unsupported attachment '+name)
         data=p.read_bytes()
-        if SECRET.search(data.decode('utf-8',errors='ignore')):raise ValueError('review possible sensitive input '+name)
+        scan=data
+        if data.startswith(b'\x89PNG\r\n\x1a\n'):
+            # Skip compressed pixels; keep textual metadata under the same check.
+            pos=8
+            scan=b''
+            while pos+12<=len(data):
+                end=pos+12+int.from_bytes(data[pos:pos+4],'big')
+                if end>len(data):raise ValueError('invalid PNG')
+                if data[pos+4:pos+8]!=b'IDAT':scan+=data[pos:end]
+                pos=end
+            scan+=data[pos:]
+        if SECRET.search(scan.decode('utf-8',errors='ignore')):raise ValueError('review possible sensitive input '+name)
         (out/name).parent.mkdir(exist_ok=True,parents=True)
         (out/name).write_bytes(data)
     tables=[dict(symbol=m['symbol'],rows=rows) for m,rows in series(ws).values()]

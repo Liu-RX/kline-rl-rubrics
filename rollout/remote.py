@@ -7,7 +7,7 @@ from urllib.request import Request,build_opener
 from v2.gateway import NoRedirect,ROOT
 
 
-def run(host,case,model):
+def run(host,case,model,batch=False):
     config=dict(s.strip().split('=',1) for s in (ROOT.parent/'model_config').read_text(encoding='utf-8-sig').splitlines()
                 if s.strip() and not s.lstrip().startswith('#'))
     url=config['model_url'].strip().rstrip('/').removesuffix('/v1')+'/v1/chat/completions'
@@ -58,11 +58,13 @@ def run(host,case,model):
         threading.Thread(target=server.serve_forever,daemon=True).start()
         port=server.server_port
         # Use stdin for the disposable authorization value. No key in arguments or specs.
+        destination=shlex.quote(case+'/runs') if batch else 'runs'
+        logfile=shlex.quote(case+'/job.log') if batch else 'job.log'
         cmd=f"""cd ~/lrx/finance && sudo -n -u agent -g docker bash -c {shlex.quote(
             'umask 077; read -r ROLLCRAFT_MODEL_KEY; export ROLLCRAFT_MODEL_KEY; export ROLLCRAFT_MODEL_URL=http://127.0.0.1:'+str(port)+
-            '; export PATH=$HOME/lrx/finance/host/bin:$PATH; exec rollcraft run '+shlex.quote(case+'/spec.json')+' --runs-dir runs >job.log 2>&1')}"""
+            '; export PATH=$HOME/lrx/finance/host/bin:$PATH; exec rollcraft run '+shlex.quote(case+'/spec.json')+' --runs-dir '+destination+' >'+logfile+' 2>&1')}"""
         try:
-            subprocess.run(['ssh','-T','-o','ExitOnForwardFailure=yes','-o','ServerAliveInterval=20',
+            subprocess.run(['ssh','-C','-T','-o','ExitOnForwardFailure=yes','-o','ServerAliveInterval=20',
                          '-R',f'127.0.0.1:{port}:127.0.0.1:{port}',host,cmd],input=(token+'\n').encode(),check=True)
         finally:server.shutdown()
 
