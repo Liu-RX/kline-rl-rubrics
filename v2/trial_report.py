@@ -25,19 +25,19 @@ def metrics(reports,objective):
     return dict(counts)
 
 
-def build():
+def build(release=False):
     cases=load(BASE/'cases.json')
     data=[]
     groups=defaultdict(list)
     for q in SAMPLE:
-        spec=load(BASE/'rubrics'/(q+'.json'))
+        spec=load(BASE/('extended/rules' if release else 'rubrics')/(q+'.json'))
         parent=load(OUT/'rules'/(q+'.json'))
         assert spec['parent']==parent['version']
         runs=[]
         for c in cases:
             if c['query_id']!=q:continue
             key=c['id']
-            report=load(BASE/'final'/(key+'.json'))
+            report=load(BASE/('scored' if release else 'final')/(key+'.json'))
             assert report['version']==spec['version']
             for stage in ['round1','final']:
                 value=load(BASE/stage/(key+'.json'))
@@ -53,16 +53,20 @@ def build():
                    calls=[dict(tool=e['call']['tool'],image=e.get('result',{}).get('image')) for e in trace['log']],
                    turns=len(trace['history'])))
             runs.append(dict(key=key,report=report,reviews=reviews,prior=c['baseline'],
-                             first=load(BASE/'round1'/(key+'.json'))['rows']))
+                             first=(load(BASE/'final'/(key+'.json'))['rows']+[dict(score=None)] if release else load(BASE/'round1'/(key+'.json'))['rows'])))
         data.append(dict(q=q,spec=spec,old=parent,runs=runs))
     summary={k:{'obj':metrics(v,True),'all':metrics(v,False)} for k,v in groups.items()}
-    save(BASE/'metrics.json',summary)
-    print(summary)
+    if release:
+        from .compare_trial import compare
+        summary=compare(cases)
+    else:save(BASE/'metrics.json',summary)
+
     import json
-    payload=json.dumps(dict(data=data,stats=summary),ensure_ascii=False).replace('<','\\u003c')
+    payload=json.dumps(dict(data=data,stats=summary,release=release),ensure_ascii=False).replace('<','\\u003c')
     template=Path(__file__).with_name('trial.html').read_text()
-    (BASE/'index.html').write_text(template.replace('/*DATA*/',payload))
+    (BASE/('results.html' if release else 'index.html')).write_text(template.replace('/*DATA*/',payload))
 
 
 if __name__=='__main__':
-    build()
+    import sys
+    build("--release" in sys.argv)

@@ -5,7 +5,7 @@ from .trial_report import metrics
 from itertools import combinations
 from statistics import mean
 
-STAGES=dict(standalone='V1 独立',published='V1 复审',final='V2 原共同项',forced='仅强制终审',calibrated='再校准证据',extended='再加窄屏',v1='盲测 V1 规则',v2='盲测 V2 规则')
+STAGES=dict(standalone='V1 独立',published='V1 复审',final='V2 原共同项',forced='仅强制终审',matched='校准取证与精度',scored='再加窄屏 · 终版',v1='盲测 V1 规则',v2='盲测 V2 规则')
 
 
 def read(c,stage):

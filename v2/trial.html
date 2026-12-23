@@ -30,7 +30,7 @@ td button{width:100%;padding:10px 0;font-weight:650;border-color:transparent}td 
 <p class="muted">★ 核心项。点击评分查看判据、原文、调查意见与截图。待核不计作通过或零分。只有全部已决的交付才显示正式总分。当前结果仅用于调试。</p>
 </main>
 <script>
-const {data,stats}=/*DATA*/;
+const {data,stats,release}=/*DATA*/;
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const dim={fetch:'数据',basis:'口径',knowledge:'金融理解',math:'计算',viz:'可视交付'},kind={read:'内容',action:'交互',math:'复算',export:'下载',visual:'视觉'};
 let active=0;
@@ -38,17 +38,32 @@ const cls=v=>v===null?'wait':v===1?'pass':v===0?'fail':'half',val=v=>v===null?'�
 const tag=v=>'<span class="tag '+cls(v)+'">'+val(v)+'</span>';
 const pct=(a,b)=>(100*a/b).toFixed(1)+'%';
 const metric=(t,v)=>'<div class="stat">'+t+'<b>'+v+'</b></div>';
-let f=stats.final.all;
-$('stats').innerHTML=metric('题目 / 交付','3 / 15')+metric('原子判据',data.reduce((a,d)=>a+d.spec.items.length,0))+metric('已决 / 总项',f.resolved+' / '+f.items)+metric('零分 / 半分',f.zero+' / '+f.half)+metric('待复核',f.items-f.resolved)+metric('客观可区分对',stats.final.obj.different+' / '+stats.final.obj.pairs);
-$('compare').innerHTML='<table><tr><th>批次</th><th>已决比例</th><th>客观可区分对</th><th>含视觉可区分对</th><th>产生分差的共同客观项</th></tr>'+Object.entries({before:'旧版 · 重合 12 份',paired:'新版 · 重合 12 份',round1:'初轮 · 15 份',final:'复核 · 15 份'}).map(([id,t])=>{let {all:a,obj:o}=stats[id];return '<tr><td>'+t+'</td><td>'+pct(a.resolved,a.items)+'</td><td>'+o.different+' / '+o.pairs+'</td><td>'+a.different+' / '+a.pairs+'</td><td>'+o.varying+' / '+o.common+'</td></tr>'}).join('')+'</table>';
+const current=release?stats.scored:stats.final;
+let f=current.all;
+const low=rows=>rows.filter(x=>x.confidence==='低').length;
+if(release){
+ document.querySelector('h1').textContent='同题交付 · V1 与 V2 终审对照';
+ document.querySelector('main summary').textContent='逐步对照 · 15 份产物，每题 10 对';
+ document.querySelector('main details p').textContent='前两行为历史记录。V2 原共同项只保留每题五份都已决的规则。仅强制终审包含已发现的误判，随后校准操作截图、布局、浮窗和数值精度。终版只再加窄屏。末两行是另一次同证据混排盲测，不能视为准确率。平均分差取同题所有配对的绝对差。';
+ document.querySelector('main > p.muted').textContent='★ 核心项。点选分数查看证据。低信心仍参与计分，仅对本次新增或重审项标注信心。历史未决与新增项在对照中显示为待核。';
+ document.querySelector('option[value=wait]').textContent='有低信心';
+ document.querySelector('.toolbar .wait').textContent='* 低信心';
+}
+$('stats').innerHTML=metric('题目 / 交付','3 / 15')+metric('原子判据',data.reduce((a,d)=>a+d.spec.items.length,0))+metric('已决 / 总项',f.resolved+' / '+f.items)+metric('零分 / 半分',f.zero+' / '+f.half)+(release?metric('低信心',data.flatMap(d=>d.runs).reduce((a,r)=>a+low(r.report.rows),0)):metric('待复核',f.items-f.resolved))+metric('客观可区分对',current.obj.different+' / '+current.obj.pairs);
+if(release)$('compare').innerHTML='<table><tr><th>批次</th><th>参与规则</th><th>客观异分对</th><th>总分异分对</th><th>平均分差</th></tr>'+Object.values(stats).map(v=>'<tr><td>'+v.name+'</td><td>'+v.all.common+'</td><td>'+v.obj.different+'/30</td><td>'+v.all.different+'/30</td><td>'+(100*v.gap).toFixed(2)+' 个百分点</td></tr>').join('')+'</table>';
+else $('compare').innerHTML='<table><tr><th>批次</th><th>已决比例</th><th>客观可区分对</th><th>含视觉可区分对</th><th>产生分差的共同客观项</th></tr>'+Object.entries({before:'旧版 · 重合 12 份',paired:'新版 · 重合 12 份',round1:'初轮 · 15 份',final:'复核 · 15 份'}).map(([id,t])=>{let {all:a,obj:o}=stats[id];return '<tr><td>'+t+'</td><td>'+pct(a.resolved,a.items)+'</td><td>'+o.different+' / '+o.pairs+'</td><td>'+a.different+' / '+a.pairs+'</td><td>'+o.varying+' / '+o.common+'</td></tr>'}).join('')+'</table>';
 $('dim').innerHTML='<option value="">五维全部</option>'+Object.entries(dim).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
 function tab(n){
  active=n;const d=data[n];$('tabs').innerHTML=data.map((g,i)=>'<button class="'+(n===i?'active':'')+'" onclick="tab('+i+')">'+esc(g.spec.slots['标的'])+' · '+g.spec.items.length+' 项</button>').join('');
  $('question').textContent='查看题面与规则文件　·　'+d.q+'　旧版 '+d.old.items.length+' 项 → 新版 '+d.spec.items.length+' 项';
  $('query').textContent=d.spec.query;
  $('links').innerHTML='<a class="link" href="rubrics/'+d.q+'.json" target="_blank">新版 JSON</a>　<a href="../pangu/rules/'+d.q+'.json" target="_blank">旧版 JSON</a>';
+ if(release){
+ $('question').textContent='题面与规则　'+d.q+'　V1 '+stats.published.queries[d.q].all.common+' 项 → V2 终审 '+d.spec.items.length+' 项';
+ $('links').innerHTML='<a class="link" href="extended/rules/'+d.q+'.json">终版规则</a>　<a class="link" href="../../p0/spec/'+d.q+'.json">V1 规则</a>　<a class="link" href="comparison.json">对照数据</a>';
+ }
  $('cards').innerHTML=d.runs.map((r,j)=>{let scores=r.report.rows.map(i=>i.score),cnt=v=>scores.filter(s=>s===v).length,mean=r.report.mean;
- return '<div class="card"><b>'+r.key.slice(-3).toUpperCase()+'</b>　'+(mean===null?'总分待核':pct(mean,1))+'<div class="bar">'+[1,.5,0,null].map((s,i)=>'<i style="width:'+pct(cnt(s),scores.length)+';background:'+['#36a189','#edb043','#db6056','#aea4c9'][i]+'"></i>').join('')+'</div><small>零分 '+cnt(0)+'　半分 '+cnt(.5)+'　待核 '+cnt(null)+'</small></div>'}).join('');
+ return '<div class="card"><b>'+r.key.slice(-3).toUpperCase()+'</b>　'+(mean===null?'总分待核':pct(mean,1))+'<div class="bar">'+[1,.5,0,null].map((s,i)=>'<i style="width:'+pct(cnt(s),scores.length)+';background:'+['#36a189','#edb043','#db6056','#aea4c9'][i]+'"></i>').join('')+'</div><small>零分 '+cnt(0)+'　半分 '+cnt(.5)+(release?'　低信心 '+low(r.report.rows)+'<br>V1 复审 '+pct(stats.published.queries[d.q].scores[j],1):'　待核 '+cnt(null))+'</small></div>'}).join('');
  $('heads').innerHTML='<tr><th>规则</th><th>验收要求</th>'+d.runs.map(r=>'<th>'+r.key.slice(-3).toUpperCase()+'</th>').join('')+'</tr>';
  $('filter').value='all';$('dim').value='';$('search').value='';draw()
 }
@@ -58,9 +73,9 @@ function draw(){
  let rows=d.runs.map(r=>r.report.rows[n]),s=rows.map(x=>x.score);
  if($('dim').value&&$('dim').value!==i.dimension)return;
  if(![i.ref,i.statement,...rows.map(x=>x.why)].join(' ').toLowerCase().includes($('search').value.toLowerCase()))return;
- if(!({all:true,minus:s.some(x=>x===0||x===.5),zero:s.includes(0),wait:s.includes(null),obj:i.kind!=='visual',vary:new Set(s.filter(x=>x!==null)).size>1,change:s.some((x,j)=>x!==d.runs[j].first[n].score)})[$('filter').value])return;
+ if(!({all:true,minus:s.some(x=>x===0||x===.5),zero:s.includes(0),wait:release?low(rows)>0:s.includes(null),obj:i.kind!=='visual',vary:new Set(s.filter(x=>x!==null)).size>1,change:s.some((x,j)=>x!==d.runs[j].first[n].score)})[$('filter').value])return;
  if(!first||(!first[2]&&s.includes(0)))first=[n,Math.max(0,s.indexOf(0)),s.includes(0)];
- number++;out+='<tr><td><b>'+esc(i.ref)+(i.gate?' ★':'')+'</b><br><small>'+dim[i.dimension]+' · '+kind[i.kind]+'</small></td><td>'+esc(i.statement)+'</td>'+s.map((v,j)=>'<td><button id="s'+n+'_'+j+'" class="'+cls(v)+'" onclick="show('+n+','+j+')">'+val(v)+'</button></td>').join('')+'</tr>'
+ number++;out+='<tr><td><b>'+esc(i.ref)+(i.gate?' ★':'')+'</b><br><small>'+dim[i.dimension]+' · '+kind[i.kind]+'</small></td><td>'+esc(i.statement)+'</td>'+s.map((v,j)=>'<td><button id="s'+n+'_'+j+'" class="'+cls(v)+'" onclick="show('+n+','+j+')">'+val(v)+(rows[j].confidence==='低'?' *':'')+'</button></td>').join('')+'</tr>'
  });$('matrix').innerHTML=out;$('count').textContent=number+' 条';$('side').innerHTML='没有符合筛选条件的判据';if(first)show(...first)
 }
 function show(n,j){
@@ -75,9 +90,11 @@ function show(n,j){
  if(r.shot)pics.set('../pangu/panels/'+k+'/0/'+r.shot+'.png','桌面专项');
  if(r.origin==='表格专项')[1,2].forEach(a=>pics.set('style/'+k+'/'+a+'.png','表格专项 '+a));
  if(r.origin==='交互抽查')pics.set('states/'+k+'/'+run.report.panel.shot,'专项操作');
+ const frame=/^(专项|常规)([0-9]+)/.exec(r.evidence_key||'');
+ if(frame)pics.set((frame[1]==='专项'?'states/'+k+'/':'../pangu/panels/'+k+'/0/')+frame[2]+'.png','终审引用');
  if(!pics.size)pics.set('states/'+k+'/1.png','默认页面');
- $('side').innerHTML='<small>'+k+'　/　'+esc(i.ref)+'</small><h2>'+esc(i.statement)+'</h2><p>初轮 '+tag(run.first[n].score)+'　→　终判 '+tag(r.score)+'</p><b>'+esc(r.origin)+'</b><p class="result">'+esc(r.why)+'</p><details><summary>题面依据与取证要求</summary><p>'+esc(i.source_quote.join('\n'))+'</p><p>'+esc(i.observable)+'</p></details>'+details+
- '<h3>取证截图</h3><div class="shots">'+[...pics].map(([url,t])=>link(url,'<img src="'+url+'">'+esc(t))).join('')+'</div><hr><div class="list">'+[link('final/'+k+'.json','终判明细'),link('initial/'+k+'/ledger.json','复算原值'),link('tables/'+k+'/facts.json','表格审计'),link('initial/'+k+'/trace.json','初评日志'),link('challenge/'+k+'/trace.json','复核日志'),run.prior?link('../pangu/checked/'+k+'.json','旧版结果'):''].join('　')+'</div>'
+ $('side').innerHTML='<small>'+k+'　/　'+esc(i.ref)+'</small><h2>'+esc(i.statement)+'</h2><p>'+(release?'调整前 ':'初轮 ')+tag(run.first[n].score)+'　→　终判 '+tag(r.score)+'</p><b>'+esc(r.origin)+'</b><p class="result">'+esc(r.why)+'</p><details><summary>题面依据与取证要求</summary><p>'+esc(i.source_quote.join('\n'))+'</p><p>'+esc(i.observable)+'</p></details>'+details+
+ '<h3>取证截图</h3><div class="shots">'+[...pics].map(([url,t])=>link(url,'<img src="'+url+'">'+esc(t))).join('')+'</div><hr><div class="list">'+[link((release?'scored/':'final/')+k+'.json','终判明细'),link('initial/'+k+'/ledger.json','复算原值'),link('tables/'+k+'/facts.json','表格审计'),link('initial/'+k+'/trace.json','初评日志'),link('challenge/'+k+'/trace.json','复核日志'),run.prior?link('../pangu/checked/'+k+'.json','旧版结果'):''].join('　')+'</div>'
 }
 for(let id of ['search','filter','dim'])$(id).oninput=draw;tab(0);
 </script></html>
