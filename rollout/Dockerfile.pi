@@ -1,0 +1,12 @@
+# Offline dependency staging for the pinned Rollcraft Pi harness on amd64.
+FROM rc-base:locked
+LABEL io.rollcraft.harness.name=pi io.rollcraft.harness.version=0.85.1
+COPY node-v24.22.1-linux-x64/ /usr/local/
+COPY adapter/ /tmp/harbor-pi-mcp-adapter/
+COPY ab/ /opt/browser/
+COPY actor.py dsh_driver.py browser-requirements.txt /opt/rollcraft/
+RUN --mount=type=bind,source=wheels,target=/wheels python -m pip install --break-system-packages --require-hashes --no-index --find-links=/wheels -r /opt/rollcraft/browser-requirements.txt
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright PYTHONUNBUFFERED=1 DISABLE_AUTOUPDATER=1 UV_LINK_MODE=copy PATH="/opt/browser/node_modules/.bin:$PATH"
+RUN mkdir -p /root/.nvm /opt/rollcraft/installed && printf 'nvm() { test "$1" = use && node --version; }\n' > /root/.nvm/nvm.sh && npm list -g --json > /opt/rollcraft/installed/npm.json && pi --version && agent-browser --version
+WORKDIR /app
+CMD ["sleep", "infinity"]
