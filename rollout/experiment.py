@@ -1,6 +1,6 @@
 """One independent Rollcraft judge per delivery and arm; no previous scores."""
 from pathlib import Path
-import argparse,json,subprocess,time
+import argparse,fcntl,json,subprocess,time
 from concurrent.futures import ThreadPoolExecutor
 from .prepare import prepare,write,ROOT
 from .remote import run
@@ -54,6 +54,13 @@ def batch(arm,workers,keys):
     def one(path):
         k=path.parent.name
         if keys and k not in keys:return
+        with (path.parent/'batch.lock').open('a') as lock:
+            try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            except BlockingIOError:
+                print('busy',arm,k,flush=True)
+                return
+            launch(path,k)
+    def launch(path,k):
         if (path.parent/'done').exists() and not keys:return
         print('start',arm,k,time.ctime(),flush=True)
         try:
