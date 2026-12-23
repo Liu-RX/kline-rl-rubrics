@@ -13,6 +13,8 @@ def retry(a,k):
     original=folder/'spec.json'
     spec=load(original)
     spec['prompt']+=REMINDER
+    if len(audits)>=2 and all(load(p)['state']=='failed' for p in audits):
+        spec['prompt']='硬性预算提醒。请合并所有交互到一个 Playwright 脚本，禁止打印整页源码或大量逐日数据。第 8 轮前完成取证，最迟第 10 轮直接 write 全部判分 JSON，先交卷再结束。\n'+spec['prompt']
     path=folder/'retry.json'
     write(path,spec)
     subprocess.run(['rsync','-az',str(path),f'{HOST}:{BASE}/{a}/{k}/retry.json'],check=True)
