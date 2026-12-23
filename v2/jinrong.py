@@ -24,7 +24,7 @@ def fetch(rows):
         page,=json.loads(r['html_paths'])
         if not page.startswith(home+'artifacts/') or '..' in Path(page).parts:
             raise ValueError('invalid page')
-        for name,src in [('query.txt',home+'query.txt'),('trajectory.jsonl',home+'trajectory.jsonl'),
+        for name,src in [('query.txt',home+'query.txt'),
                          ('manifest.json',home+'artifacts/manifest.json'),('page.html',page)]:
             paths[src]=BASE/'private'/r['id']/name
     stream(paths)
@@ -58,15 +58,8 @@ def prepare(r):
     body=(home/'page.html').read_bytes()
     if sha(body)!=meta['sha256'] or sha(q.encode())!=r['query_hash']:
         raise ValueError('hash mismatch')
-    events=[json.loads(s) for s in (home/'trajectory.jsonl').read_text().splitlines()]
-    answers=[e['payload'].get('content','') for e in events if e['type']=='final_answer']
-    if not answers or Path(page).name not in answers[-1]:
-        return None
-    # Never pass raw trace, API outputs, historical QC, user identity or answer text to the model.
-    trace=[dict(seq=e['seq'],type=e['type'],bytes=len(str(e['payload'].get('content','')).encode()))
-           for e in events if e['type'] in ('tool_call','tool_result','file_generated','final_answer')]
     key='q'+r['query_hash'][:12]
-    save(BASE/'blind'/key/'trace.json',dict(events=trace,final_filename_matches=True,sha256=sha(body)))
+    (BASE/'blind'/key).mkdir(parents=True,exist_ok=True)
     (BASE/'blind'/key/'page.html').write_bytes(body)
     return dict(id=key,query=q)
 

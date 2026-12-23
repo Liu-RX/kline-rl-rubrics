@@ -11,8 +11,8 @@ def run(stage,split,key,budget,attempt):
     spec=trial/'final'/(key+'.json')
     args=[sys.executable,'-m','v2.judge',str(spec),str(artifact/'page.html'),str(out),
           '--budget',str(budget)]
-    if (artifact/'answer.txt').exists():
-        args+=['--answer',str(artifact/'answer.txt')]
+    if (artifact/'final_answer.md').exists():
+        args+=['--answer',str(artifact/'final_answer.md')]
     market=artifact/'market.csv'
     if market.exists():
         args+=['--market',str(market)]
