@@ -55,6 +55,8 @@ class Tools:
             if market.with_suffix('.meta.json').exists():
                 self.origin='actor_workspace'
         self.ws=Workspace(workspace) if workspace else None
+        from .series import series
+        self.sources=series(self.ws)
         self.current=page.resolve().relative_to(self.ws.root).as_posix() if workspace else None
         self.folder=folder
         self.log=[]
@@ -132,6 +134,9 @@ class Tools:
                 i=max(0,s.index(c['find'],i)-100)
             return dict(offset=i,text=s[i:i+3000])
         if t=='math':
+            if 'series' in c:
+                from .series import calculate
+                return calculate(self.sources,c)
             data=[r for r in self.market if c.get('start','')<=r['date']<=c.get('end','9999')]
             return dict(origin=self.origin,**compute(data))
         p=self.p
