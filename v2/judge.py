@@ -76,12 +76,14 @@ def aggregate(checked):
                 unresolved=[i['id'] for i in active if i['score'] is None],mean=avg(active))
 
 
-def investigate(spec,tools,model,budget,answer=None):
+def investigate(spec,tools,model,budget,answer=None,*,instruction="",challenge=None):
     items=spec['items']
     rules={n:[i['statement'],i['kind'],i['observable'],i['ref']] for n,i in enumerate(items,1)}
     payload=dict(query=spec['query'],rules=rules,log=tools.log)
     payload.update(marketSeries={k:v[0] for k,v in tools.sources.items()},market=dict(rows=len(tools.market),origin=tools.origin),workspace=tools.ws.index() if tools.ws else {},delivered=tools.ws.delivered if tools.ws else [],localAssets=tools.assets,
                    requiredActions={n:sorted(required_action(i)) for n,i in enumerate(items,1) if required_action(i)})
+    if challenge:
+        payload['provisional']=challenge
     if answer:
         from .workspace import SECRET
         payload['actorFinalAnswer']=SECRET.sub('[redacted]',answer.read_text())
@@ -98,7 +100,7 @@ def investigate(spec,tools,model,budget,answer=None):
         if not left:
             prompt=GUIDE.replace('只返回JSON {"calls":[{"tool":"view"},...]} 或','只返回JSON ')
             prompt+='\n工具已关闭，必须立即逐条给出 rows，严禁再发 calls。未实测或无法复算的条目给null。每条理由不超过70字。'
-        msg,meta=ask(model,prompt,payload,[(tools.folder/e['result']['image']).read_bytes() for e in images],allow_actions=bool(left))
+        msg,meta=ask(model,prompt+instruction,payload,[(tools.folder/e['result']['image']).read_bytes() for e in images],allow_actions=bool(left))
         history.append(dict(answer=msg,imageIds=ids,**meta))
         save(tools.folder/'trace.json',dict(history=history,log=tools.log))
         if msg.get('calls') and left:
