@@ -37,3 +37,18 @@ $P -m rollout.remote rc1
 - 官方 Playwright 镜像锁定的 linux/amd64 清单为 sha256:f48dffadeef431c469ddb4d3325abaa084a855cc2ef7c89c9c44537acca23a2b。实际 Pi 镜像 ID 为 sha256:84c210e8aca8e379086cb8d5178c3d1b7ae0dbadd552e7480c77e40678cbf137。服务器 pin.json 保留记录。为适应下载速度，分段下载校验 OCI 层后本地导入，构建时复用预取依赖。使用本目录 Dockerfile.pi，保留原生 actor.py、Pi 0.85.1、pi-mcp-adapter 2.34.0、Node 24.22.1 和 Playwright 1.55.0，增加 Noto CJK 与 agent-browser 0.45.1。不是上游原封不动的镜像。
 - Rollcraft 原生 MCP 在 components.browser 开启后提供 browser_inspect。smoke.py 在无网容器中通过 stdio 调用原生工具，再用 Playwright 持续会话执行悬停和缩放，agent-browser 连接同一 CDP 获取交互快照。调试截图在远端 smoke-aoUTMQ。原生工具和交互会话的截图不能混作连续动作。
 - Pi 的模型适配在本地 remote.py 完成。合并两种输出上限，Qwen 的 developer 消息按 system 发送，关闭 thinking 并移除有冲突的 reasoning_effort。Rollcraft 中 wire 记录的是兼容转换前的请求。此路径验证调试用途，不能将这些请求直接作为训练验收样本。
+
+## 实测回执
+
+远端 ~/lrx/finance/runs/20261223-230559-finance-judge-3df556，任务包 rc2。本地 evaluation/v2/rc2/actual/report.html。采用 Pi + qwen4-max 对已有的沃尔玛 R01 交付独立验收，不让 actor 重做题，未启动金融批次。下次准备任务时可显式传 --image 加上述完整 sha256 ID 以固定镜像。上述 rc1 为初始任务名，最终试验 rc2 在准备时用了固定镜像 ID。运行前需在远端目录下有相应任务包并具备 Docker 访问权限。
+
+前几次请求出现协议错误，修复后第一次长取证耗尽 36 次预算，保留所有 attempt。最后一次在初始提示中要求优先写出完整判分，并在本地转发时从第 10 次请求开始提醒、第 16 次要求交卷。这个提醒在 Rollcraft 原始请求记录之外。评测成功运行使用 17 次模型请求，均返回 HTTP 200。工具记录有 13 次 bash、6 次 read、1 次原生 MCP、1 次 write。agent-browser 在独立的镜像预检中通过，实际打分时评审使用原生工具和 Playwright。
+
+31 项得 30 分。26 项客观均通过，视觉依次 0.5、1、0.5、1、1，与独立复核初轮截图的意见相符。对 12 条登记记录拆分，包含打开页面、窄屏加载和非 UI 数据复算，不能当成 12 个独立功能。第 31 项引用的右缘截图存在，模型 read 记录里看过普通悬停截图，未发现专门读取该右缘文件的记录，另由 Codex 看图确认右缘浮窗完整。所有原始输入摘要通过。单样本无法验证测评准确率或同题区分度。
+
+本地查看或重建：
+
+```sh
+.venv/bin/python -m rollout.check evaluation/v2/rc2 evaluation/v2/rc2/actual
+.venv/bin/python -m rollout.report evaluation/v2/rc2 evaluation/v2/rc2/actual
+```
