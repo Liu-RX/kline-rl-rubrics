@@ -31,3 +31,21 @@ class Contract(unittest.TestCase):
             rows[0]['score']=1
             (case/'submission'/'a.html').write_text('modified')
             with self.assertRaises(ValueError):run()
+
+    def test_ties(self):
+        from .metrics import pair_stats
+        runs=[dict(rows=[dict(score=x),dict(score=y)]) for x,y in [(1,0),(0,1),(1,.5)]]
+        self.assertEqual(pair_stats(runs,2)['different'],2)
+        self.assertEqual(pair_stats(runs,1)['different'],2)
+        self.assertAlmostEqual(pair_stats(runs,2)['gap'],1/6)
+
+    def test_factor_only(self):
+        from .anchor_audit import factor_at
+        from v2.workspace import Workspace
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'data.json'
+            table=dict(time=['2020-01-02'],thscode='X',table=dict(ths_af_stock=[2]))
+            write(p,dict(tables=[table]))
+            self.assertEqual(factor_at(Workspace(p.parent),'X','2020-01-02'),'2')
+            write(p,dict(tables=[table,dict(table,table=dict(ths_af_stock=[3]))]))
+            self.assertIsNone(factor_at(Workspace(p.parent),'X','2020-01-02'))

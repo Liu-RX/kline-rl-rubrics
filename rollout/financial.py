@@ -59,7 +59,7 @@ def calculate(case,query):
     data={}
     for table in tables:
         for r in table['rows']:
-            if len(r)<3:continue
+            if len(r)<3 and not (r.get("factor") and r["date"]==anchor and anchor>end):continue
             prev=data.setdefault(r['date'],{})
             for k,v in r.items():
                 if k in prev and k!='date' and D(prev[k])!=D(v):return dict(note='同日行情冲突，须检查原表口径')
