@@ -1,0 +1,58 @@
+"""Run one remote job. Only a disposable relay token leaves this machine."""
+import argparse, hmac, json, secrets, shlex, subprocess, threading
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import Request,build_opener
+from v2.gateway import NoRedirect,ROOT
+
+
+def run(host,case,model):
+    config=dict(s.strip().split('=',1) for s in (ROOT.parent/'model_config').read_text(encoding='utf-8-sig').splitlines()
+                if s.strip() and not s.lstrip().startswith('#'))
+    url=config['model_url'].strip().rstrip('/').removesuffix('/v1')+'/v1/chat/completions'
+    token=secrets.token_hex(32)
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self,*args):pass
+        def do_POST(self):
+            if self.path!='/v1/chat/completions' or not hmac.compare_digest(self.headers.get('Authorization',''),'Bearer '+token):
+                return self.send_error(403)
+            n=int(self.headers.get('Content-Length','0'))
+            if not 0<n<=64000000:return self.send_error(413)
+            data=self.rfile.read(n)
+            if json.loads(data).get('model')!=model:return self.send_error(403)
+            req=Request(url,data,headers={'Content-Type':'application/json'})
+            req.add_unredirected_header('Authorization','Bearer '+config['model_key'].strip())
+            try:
+                reply=build_opener(NoRedirect).open(req,timeout=180)
+            except HTTPError as e:
+                print('upstream status',e.code,flush=True)
+                return self.send_error(e.code)
+            except OSError:
+                return self.send_error(502)
+            with reply:
+                self.send_response(reply.status)
+                self.send_header('Content-Type',reply.headers.get('Content-Type','application/json'))
+                self.end_headers()
+                while chunk:=reply.read1(65536):
+                    self.wfile.write(chunk)
+    with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        port=server.server_port
+        # Use stdin for the disposable authorization value. No key in arguments or specs.
+        cmd=f"""cd ~/lrx/finance && sudo -n -u agent -g docker bash -c {shlex.quote(
+            'umask 077; read -r ROLLCRAFT_MODEL_KEY; export ROLLCRAFT_MODEL_KEY; export ROLLCRAFT_MODEL_URL=http://127.0.0.1:'+str(port)+
+            '; export PATH=$HOME/lrx/finance/host/bin:$PATH; exec rollcraft run '+shlex.quote(case+'/spec.json')+' --runs-dir runs >job.log 2>&1')}"""
+        try:
+            subprocess.run(['ssh','-T','-o','ExitOnForwardFailure=yes','-o','ServerAliveInterval=20',
+                         '-R',f'127.0.0.1:{port}:127.0.0.1:{port}',host,cmd],input=(token+'\n').encode(),check=True)
+        finally:server.shutdown()
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('case')
+    p.add_argument('--model',default='qwen4-max')
+    p.add_argument('--host',default='ali-codex')
+    a=p.parse_args()
+    run(a.host,a.case,a.model)
