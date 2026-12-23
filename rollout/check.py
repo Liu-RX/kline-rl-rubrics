@@ -5,11 +5,14 @@ from statistics import mean
 
 
 def check(case,workspace):
-    def read(path):return json.loads(path.read_text())
+    workspace=workspace.resolve(strict=True)
+    def read(path):
+        if path.is_symlink():raise ValueError('symlinked report')
+        return json.loads(path.read_text())
     original=read(case/'hashes.json')
     for name,sha in original.items():
         p=workspace/'submission'/name
-        if p.resolve()!=p.absolute() or hashlib.sha256(p.read_bytes()).hexdigest()!=sha:
+        if workspace not in p.resolve().parents or p.resolve()!=p.absolute() or hashlib.sha256(p.read_bytes()).hexdigest()!=sha:
             raise ValueError('modified input '+name)
     items=read(case/'criteria.json')['items']
     report=read(workspace/'result.json')
