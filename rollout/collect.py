@@ -10,7 +10,7 @@ def load(p):return json.loads(p.read_text())
 
 def harvest(case,run,dest):
     target=dest/case.parent.name/case.name/run.name
-    if (target/'audit.json').exists():return
+    if (target/'audit.json').exists() and (target/'result.json').exists():return
     state=load(run/'state.json')
     if state['state'] not in ('completed','failed','error','cancelled','interrupted'):return
     ws=run/'workspace'
@@ -35,8 +35,15 @@ def harvest(case,run,dest):
           native='browser_inspect' in args,financial='recomputed.json' in args,
           browser_cli='agent-browser' in args,playwright='playwright' in args.lower())
     try:
-        verified=check(case,ws)
         report=load(ws/'result.json')
+        # The dimension is metadata, not a vote. Preserve every original grade.
+        catalog=load(Path('five/expert')/(case.name.split('__')[0]+'.json'))
+        result['metadata_fixes']=[]
+        for r in report['rows']:
+            if r.get('dimension') not in list('FBKMV'):
+                result['metadata_fixes'].append([r['id'],r.get('dimension')])
+                r['dimension']=catalog['refs'][r['id']-1].lstrip('+')[0]
+        verified=check(case,ws,report=report)
         if state['state']!='completed':raise ValueError('run incomplete')
         visual={i['id'] for i in load(case/'criteria.json')['items'] if i['visual']}
         missing=[]

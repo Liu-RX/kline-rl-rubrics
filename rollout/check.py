@@ -4,7 +4,7 @@ from pathlib import Path
 from statistics import mean
 
 
-def check(case,workspace):
+def check(case,workspace,*,report=None):
     workspace=workspace.resolve(strict=True)
     def read(path):
         if path.is_symlink():raise ValueError('symlinked report')
@@ -15,7 +15,7 @@ def check(case,workspace):
         if workspace not in p.resolve().parents or p.resolve()!=p.absolute() or hashlib.sha256(p.read_bytes()).hexdigest()!=sha:
             raise ValueError('modified input '+name)
     items=read(case/'criteria.json')['items']
-    report=read(workspace/'result.json')
+    if report is None:report=read(workspace/'result.json')
     rows=report['rows']
     if len(rows)!=len(items) or sorted(r['id'] for r in rows)!=[i['id'] for i in items]:
         raise ValueError('rule coverage')
