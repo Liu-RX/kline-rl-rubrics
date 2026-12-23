@@ -2,6 +2,7 @@
 import csv, io, hashlib, json, mimetypes
 from urllib.parse import urlsplit,unquote
 from tempfile import TemporaryDirectory
+from .workspace import Workspace,STATIC,ORIGIN
 from .browser_cli import ACTIONS, BrowserCLI
 from decimal import Decimal as D
 from pathlib import Path
@@ -44,7 +45,7 @@ def compute(rows):
 
 
 class Tools:
-    def __init__(self,page,market,trace,folder):
+    def __init__(self,page,market,folder,workspace=None):
         self.html=page.read_text(encoding='utf-8-sig')
         self.market=[]
         self.origin='supplied_csv'
@@ -53,12 +54,13 @@ class Tools:
                 self.market=list(csv.DictReader(f))
             if market.with_suffix('.meta.json').exists():
                 self.origin='actor_workspace'
-        self.trace=trace
+        self.ws=Workspace(workspace) if workspace else None
+        self.current=page.resolve().relative_to(self.ws.root).as_posix() if workspace else None
         self.folder=folder
         self.log=[]
         assets={}
         manifest=page.parent/'assets.json'
-        if manifest.is_file():
+        if not self.ws and manifest.is_file():
             root=(page.parent/'assets').resolve()
             for name,checksum in json.loads(manifest.read_text()).items():
                 f=(root/name).resolve()
@@ -77,9 +79,14 @@ class Tools:
         self.p=self.browser.pages[0]
         self.cli=BrowserCLI(self.profile.name)
         self.p.set_default_timeout(3000)
-        url='https://artifact.invalid/'
+        url=self.ws.url(self.current) if self.ws else ORIGIN
         def serve(route):
             req=route.request.url
+            if self.ws:
+                key=unquote(urlsplit(req).path[1:])
+                if req.startswith(ORIGIN) and key in self.ws.files and Path(key).suffix.lower() in STATIC:
+                    return route.fulfill(path=str(self.ws.path(key)))
+                return route.abort()
             if req==url:
                 return route.fulfill(content_type='text/html',body=self.html)
             path=unquote(urlsplit(req).path)
@@ -114,8 +121,12 @@ class Tools:
 
     def execute(self,c,n):
         t=c['tool']
-        if t in ('read','trace'):
-            s=self.html if t=='read' else self.trace.read_text()
+        if t=='list_files' and self.ws:
+            return dict(files=self.ws.index(),delivered=self.ws.delivered)
+        if t=='read':
+            if c.get('path') and not self.ws:
+                raise ValueError('no workspace')
+            s=self.ws.text(c.get('path') or self.current) if self.ws else self.html
             i=max(0,int(c.get('offset',0)))
             if c.get('find'):
                 i=max(0,s.index(c['find'],i)-100)
@@ -133,7 +144,11 @@ class Tools:
             for x,y in points:
                 if not (0<=c[x]<p.viewport_size['width'] and 0<=c[y]<p.viewport_size['height']):
                     raise ValueError('point outside viewport, use center_chart or scroll, then recalculate coordinates')
-        if t=='center_chart':
+        if t=='open_page' and self.ws:
+            p.goto(self.ws.url(c['path']))
+            self.current=c['path']
+            self.cli.baseline=None
+        elif t=='center_chart':
             p.locator('canvas,svg').evaluate_all('''nodes=>{
               const [main]=nodes.filter(e=>e.getBoundingClientRect().width>100)
                .sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight);
@@ -175,4 +190,4 @@ class Tools:
           return {tag:e.tagName,x,y,width,height}
         }).filter(r=>r.width>100 && r.height>60).slice(0,12)''')
         return dict(before=before,after=p.locator('body').inner_text()[:3000],image=image,
-                    charts=bounds,**extra)
+                    charts=bounds,page=self.current,**extra)

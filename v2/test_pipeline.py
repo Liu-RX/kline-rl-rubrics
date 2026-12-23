@@ -50,8 +50,8 @@ class Pipeline(unittest.TestCase):
         with self.assertRaises(ValueError):
             compute(rows[::-1])
 
-    def test_trace_scope(self):
-        rows=normalize([['F8',[1],'预热','trace','窗外行情',0],['V2',[1],'浮窗','visual','悬停',0]])
+    def test_read_scope(self):
+        rows=normalize([['F8',[1],'预热','read','窗外行情',0],['V2',[1],'浮窗','visual','悬停',0]])
         self.assertEqual([r[3] for r in rows],['read','action','visual'])
 
     def test_disagreement(self):

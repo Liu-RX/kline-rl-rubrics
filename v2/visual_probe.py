@@ -37,7 +37,7 @@ def audit(q,out,model):
     dest.mkdir(exist_ok=True,parents=True)
     try:
         if not (dest/'observations.json').exists():
-            t=Tools(BASE/'blind'/key/'page.html',None,None,dest)
+            t=Tools(BASE/'blind'/key/'page.html',None,dest)
             try:
                 click=bool(re.search(r'点(?:击)?某',q['query']))
                 ids=observe(t,1440,[.22,.83],click)

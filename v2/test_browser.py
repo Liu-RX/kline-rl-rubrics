@@ -12,7 +12,7 @@ class SharedSession(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             page=Path(d)/'test.html'
             page.write_text('<button onclick="this.innerText=123">open</button>')
-            t=Tools(page,None,None,Path(d))
+            t=Tools(page,None,Path(d))
             try:
                 def call(tool,**args):
                     t.call(dict(tool=tool,**args))
