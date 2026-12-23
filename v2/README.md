@@ -52,3 +52,10 @@ python3 -m v2.report
 - Gemini、Qwen、DeepSeek 在前三道题分别有 3、3、2 份通过结构校验。后两者长请求初次未能取得完整 JSON，改用关闭思考参数后重试，网关是否实际禁用未知。Gemini 配独立审查暂作默认。独立复核发现 Qwen 额外增加控件或离线要求，DeepSeek 曾写错均线端点。小样本不能判定全局最优。
 - 13 题从 204 条初稿，经两轮审查试验及动作拆分，最终 251 条含 8 条诊断。三轮归档加最终回放均用同一组 65 份旧独立结果，逐项核对 2325 个旧分，旧均分 97.86%，满分 23 份。没有原始交付，不能据此估计新版效果。
 - 初次控制实验因回执缺截图引用被拒绝。明确证据要求后两页都检出 SVG 黑三角，独立复核认为遮挡严重度可能高估。修复对照页后，完整页 1.0，收益率误写页 0.9（仅 M1），整图遮挡页 0.9（仅 V7）。控制题是合成样本，不能外推真实表现。最后仅用已验证回执重算门控。可选模型盲判分支做了冲突单测，未进行大规模双模型实测。
+
+## 浏览器工具
+
+从仓库根运行 `npm install --prefix .browser-cli agent-browser@0.45.1 --no-audit --no-fund`，再用 `.venv/bin/python -m unittest v2.test_browser` 验证。每份产物使用临时 Chromium profile 和独立 CLI 会话，CLI 只连接 Playwright 启动的本地调试端口。页面本身仍由 Playwright 加载和限制网络。未安装 CLI 时对应调用报错，原 Playwright 操作仍可用。
+
+- agent-browser 的 snapshot 取可访问性树，locate_ref、click_ref、hover_ref 接受快照里的 ref，例如 @e2。diff_snapshot 对比前一次 snapshot 与当前状态。比较后重新拍快照，页面大幅变化时也应刷新引用。文本过长会截断。
+- Playwright 的 view 提供画面与 canvas/svg 的视口坐标。hover、zoom、drag 可进入图内；export 捕获并解析下载。Canvas 内绘制的浮窗和遮挡可能不改变可访问性树，需要核对截图。两套工具共享同一页，允许先取快照、用坐标操作、再比较差异。不可把快照无变化直接判为失败。
