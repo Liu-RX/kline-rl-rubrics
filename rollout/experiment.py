@@ -16,12 +16,18 @@ def load(p):return json.loads(p.read_text())
 
 def freeze(arm):
     for q in QUESTIONS:
-        rules=load(OUT/'rules'/f'{q}.json' if arm=='E' else ROOT/'evaluation/p0/spec'/f'{q}.json')
+        rules=load(OUT/'expert'/f'{q}.json' if arm=='E' else ROOT/'evaluation/p0/spec'/f'{q}.json')
         query=(DATA/'queries'/f'{q}.txt').read_text().strip()
         for n in range(1,6):
             k=f'{q}__r{n:02d}'
             case=OUT/arm/k
             prepare(DATA/'tasks'/k/'workspace',query,rules,case,MODEL,IMAGE)
+            if arm=='E':
+                criteria=load(case/'criteria.json')
+                assert len(criteria['items'])==len(rules['refs'])
+                for item,ref in zip(criteria['items'],rules['refs']):
+                    item['dimension']=ref.lstrip('+')[0]
+                write(case/'criteria.json',criteria)
             spec=load(case/'spec.json')
             spec['name']='judge-'+arm.lower()+'-'+k
             lines=spec['prompt'].splitlines()
