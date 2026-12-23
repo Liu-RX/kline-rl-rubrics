@@ -12,6 +12,7 @@ def run(host,case,model):
                 if s.strip() and not s.lstrip().startswith('#'))
     url=config['model_url'].strip().rstrip('/').removesuffix('/v1')+'/v1/chat/completions'
     token=secrets.token_hex(32)
+    calls=0
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):pass
         def do_POST(self):
@@ -22,6 +23,12 @@ def run(host,case,model):
             data=self.rfile.read(n)
             body=json.loads(data)
             if body.get('model')!=model:return self.send_error(403)
+            nonlocal calls
+            calls+=1
+            if calls>=10:
+                note=('已用 '+str(calls)+' 次模型请求。现有证据请立即用于提交全部评分。使用 write 写 /app/result.json，严禁再补查，证据不足给最可能分数标低。若文件已写出直接结束。' if calls>=16 else
+                      '已用 '+str(calls)+' 次模型请求。请合并必要操作，最迟第 16 次调用 write 写出 /app/result.json。')
+                body['messages'].insert(0,dict(role='system',content=note))
             if 'max_completion_tokens' in body and 'max_tokens' in body:
                 body['max_tokens']=min(body['max_tokens'],body.pop('max_completion_tokens'))
             if model.startswith('qwen'):
