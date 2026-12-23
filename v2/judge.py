@@ -150,8 +150,9 @@ def run(args,spec,version,folder,model):
     tools=Tools(args.page,args.market,folder,args.workspace)
     try:
         report=investigate(spec,tools,model,args.budget,args.answer)
-        from .consistency import check
+        from .consistency import check,verify_scope
         check(report['rows'],tools.log,args.answer.read_text() if args.answer else None)
+        verify_scope(report['rows'],tools.log,spec['query'],args.answer.read_text() if args.answer else None)
         report.update(aggregate(report['rows']))
         save(folder/'decision.json',dict(version=version,**report))
         print(report['mean'],report['dimensions'],report['unresolved'])

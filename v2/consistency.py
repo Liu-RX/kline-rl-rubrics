@@ -56,3 +56,64 @@ def check(rows,log,answer):
         row['original_reason']=row['why']
         row['score']=None
         row['why']='引用的交付文本未匹配对应复算值，需核对基准、精度或仅截图显示的数值。'
+
+
+def verify_scope(rows,log,query,answer):
+    """Abstain when the cited operation or return window conflicts with the claim."""
+    records={e['id']:e for e in log if 'result' in e}
+    windows=set(re.findall(r'(\d{4}-\d\d-\d\d)\s*(?:至|到|~|—)\s*(\d{4}-\d\d-\d\d)',query))
+    for row in rows:
+        if row['score'] is None:
+            continue
+        def hold(reason):
+            row.update(original_score=row['score'],original_reason=row['why'],score=None,why=reason)
+        cites=[records[n] for n in row['evidence']]
+        if row['score'] and row['ref'] in ('V2','V3','V8'):
+            actions={'hover','hover_ref','click_xy','click_ref'} if row['ref']!='V3' else {'zoom','drag','click','click_ref','click_xy'}
+            probes={(e['result'].get('page'),e['call']['tool']) for e in cites if e['call']['tool'] in actions}
+            if any(e['result'].get('errors') and (e['result'].get('page'),e['call']['tool']) in probes
+                   for e in records.values()):
+                hold('同页同类交互出现运行异常，需复核不同面板或位置是否均有效')
+            continue
+        if row['kind']!='math':
+            continue
+        text=row['statement']
+        facts=[e['result'] for e in cites if e['call']['tool']=='math']
+        if row['ref']=='M7' and 'VWAP' in text.upper() and not any(m.get('vwap') for m in facts):
+            hold('无明确股数与实际成交额的配对复算')
+            continue
+        if row['ref'] in ('M1','M2') and re.search('当月|指定月份|切换到.+月',text):
+            if not any(m.get('first',{}).get('date','')[:7]==m.get('last',{}).get('date','?')[:7]
+                       and m.get('n',0)>1 for m in facts):
+                hold('月度结论未引用对应单月复算')
+            continue
+        if not (re.search('标准差|波动率|日收益.*均值|日收益.*平均',text) and
+                re.search('首日.{0,16}(补|另取|基准|前一)',query)):
+            continue
+        stats=[]
+        for m in facts:
+            st=m.get('with_previous')
+            if not st or st['n_returns']!=m['n_prices']:
+                continue
+            if len(windows)==1:
+                start,end=next(iter(windows))
+                if not (st['prev_date']<start<=m['first']['date']<=m['last']['date']<=end):
+                    continue
+                if m['source']['end']>end and m['last']['date']<end:
+                    # The last calendar date may be a holiday. Check the requested end, not a guess.
+                    if not any(e['result'] is m and e['call'].get('end')==end for e in cites):
+                        continue
+            stats.append(st)
+        if not stats:
+            hold('首日收益需要窗前基准，未引用与观察窗一致的含首日样本')
+            continue
+        if '年化' in text and '异常' not in text:
+            scale=re.search(r'250|252',text)
+            if not scale:
+                continue
+            expected={st.get('annualized_pct',{}).get(scale[0]) for st in stats}
+            expected.discard(None)
+            observed=' '.join((answer or '') if e['call']['tool']=='answer' else
+                              str(e['result'].get('after','')) for e in cites)
+            if len(expected)!=1 or bool(row['score'])!=any(contains_pct(observed,D(v)) for v in expected):
+                hold('年化结论与含首日样本复算或可见百分数不一致，核对精度与展示位置')

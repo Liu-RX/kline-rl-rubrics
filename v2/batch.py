@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from .pangu import DATA,OUT,save
 from .judge import investigate,aggregate,digest,CAT
 from .tools import Tools
-from .consistency import check
+from .consistency import check,verify_scope
 
 
 def seed(t,r,query):
@@ -57,6 +57,7 @@ def run(r,trial,budget):
         answer=home/'final_answer.md'
         report=investigate(spec,t,'qwen4-max',budget,answer)
         check(report['rows'],t.log,answer.read_text())
+        verify_scope(report['rows'],t.log,spec['query'],answer.read_text())
         report.update(aggregate(report['rows']))
         save(out/'decision.json',dict(version=version,**report))
         print(r['id'],round(report['coverage'],2),flush=True)
