@@ -8,8 +8,10 @@ from playwright.sync_api import sync_playwright
 
 
 def compute(rows):
-    if not rows or any(a['date']>=b['date'] for a,b in zip(rows,rows[1:])):
-        raise ValueError('missing/unsorted observations')
+    if not rows:
+        raise ValueError('no market data for requested range')
+    if any(a['date']>=b['date'] for a,b in zip(rows,rows[1:])):
+        raise ValueError('duplicate/unsorted observations')
     prices=[D(r['close']) for r in rows]
     if min(prices)<=0:
         raise ValueError('nonpositive price')
@@ -24,6 +26,12 @@ def compute(rows):
     facts=dict(first=rows[0],last=rows[-1],n=len(rows),
                return_pct=str((prices[-1]/prices[0]-1)*100),
                drawdown_pct=str(draw*100),peak=rows[top],trough=rows[bottom])
+    if all(r.get('high') and r.get('low') for r in rows):
+        facts.update(highest=max(rows,key=lambda r:D(r['high'])),lowest=min(rows,key=lambda r:D(r['low'])))
+    if all(r.get('volume') for r in rows):
+        facts['max_volume_shares']=max(rows,key=lambda r:D(r['volume']))
+    if all(r.get('prev_close') and D(r['prev_close'])>0 for r in rows):
+        facts['up_days_vs_declared_prev']=sum(D(r['close'])>D(r['prev_close']) for r in rows)
     if len(rows)>=20:
         ma=sum(prices[-20:])/20
         facts.update(ma20=str(ma),bias_pct=str((prices[-1]/ma-1)*100))
@@ -37,7 +45,13 @@ def compute(rows):
 class Tools:
     def __init__(self,page,market,trace,folder):
         self.html=page.read_text(encoding='utf-8-sig')
-        self.market=list(csv.DictReader(market.open(encoding='utf-8-sig'))) if market else []
+        self.market=[]
+        self.origin='supplied_csv'
+        if market:
+            with market.open(encoding='utf-8-sig') as f:
+                self.market=list(csv.DictReader(f))
+            if market.with_suffix('.meta.json').exists():
+                self.origin='actor_workspace'
         self.trace=trace
         self.folder=folder
         self.log=[]
@@ -64,6 +78,8 @@ class Tools:
             self.profile.cleanup()
 
     def call(self,c):
+        if c.get('tool')=='agent-browser' and c.get('action') in ACTIONS:
+            c=dict(c,tool=c['action'])
         entry=dict(id=len(self.log)+1,call=c)
         self.log.append(entry)
         try:
@@ -81,7 +97,7 @@ class Tools:
             return dict(offset=i,text=s[i:i+3000])
         if t=='math':
             data=[r for r in self.market if c.get('start','')<=r['date']<=c.get('end','9999')]
-            return compute(data)
+            return dict(origin=self.origin,**compute(data))
         p=self.p
         before=p.locator('body').inner_text()[:1800]
         if 'width' in c:
@@ -91,6 +107,8 @@ class Tools:
             extra=self.cli.run(c,n)
             if t not in ('click_ref','hover_ref'):
                 return extra
+        elif t=='click_xy':
+            p.mouse.click(c['x'],c['y'])
         elif t=='click':
             p.get_by_text(c['text'],exact=True).first.click()
         elif t=='export':

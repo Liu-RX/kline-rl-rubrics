@@ -27,6 +27,10 @@ def fetch(rows):
         for name,src in [('query.txt',home+'query.txt'),('trajectory.jsonl',home+'trajectory.jsonl'),
                          ('manifest.json',home+'artifacts/manifest.json'),('page.html',page)]:
             paths[src]=BASE/'private'/r['id']/name
+    stream(paths)
+
+
+def stream(paths):
     cmd=['ssh','-T','-o','BatchMode=yes','jinrong','cd '+REMOTE+' && tar -czf - --null -T -']
     with subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE) as proc:
         proc.stdin.write(b''.join(s.encode()+b'\0' for s in paths))
@@ -82,11 +86,11 @@ def main():
         if r['query_hash'] in seen:
             continue
         seen.add(r['query_hash'])
-        obj=prepare(r)
-        if not obj:
-            continue
         n=sum(x['result']==r['result'] for x in labels.values())
         if n>=6:
+            continue
+        obj=prepare(r)
+        if not obj:
             continue
         groups['dev' if n<3 else 'holdout'].append(obj)
         labels[obj['id']]={k:r[k] for k in ['id','result',*DIMS]}
