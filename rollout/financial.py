@@ -28,9 +28,11 @@ def reconcile(folder,raw,adj):
         if not dc:continue
         errors=[]
         checked=0
+        scale=[]
         for r in table:
             d=r[dc]
             if d not in raw:continue
+            ratios=[]
             for key,cn in zip(('open','high','low','close','volume'),('开盘','最高','最低','收盘','成交量')):
                 for mode,data in [('raw',raw),('adj',adj)]:
                     if d not in data or key not in data[d]:continue
@@ -45,16 +47,22 @@ def reconcile(folder,raw,adj):
                     correct=comparison(key,D(data[d][key]),seen)
                     if correct is None:continue
                     checked+=1
+                    if mode=='adj' and key!='volume' and D(data[d][key])>0 and not correct:
+                        ratios.append(D(seen)/D(data[d][key]))
+                        if key=='close':closing=(seen,data[d][key])
                     if not correct:errors.append([d,col,seen,data[d][key]])
+            if len(ratios)==4 and max(ratios)-min(ratios)<D('0.0002') and abs(sum(ratios)/4-1)>D('0.0005'):
+                scale.append(dict(date=d,actual=closing[0],expected=closing[1]))
         reports.append(dict(file=path.name,rows=len(table),checked_fields=checked,errors=len(errors),
-                            examples=errors[:4],unique_sorted=[r[dc] for r in table]==sorted(set(r[dc] for r in table))))
+                            scale_errors=scale[:3],examples=errors[:4],unique_sorted=[r[dc] for r in table]==sorted(set(r[dc] for r in table))))
     return reports
 
 
-def calculate(case,query):
+def calculate(case,query,extra=()):
     root=case/'submission'
     begin,end,anchor=window(query)
     tables=json.loads((root/'market.json').read_text()) if (root/'market.json').exists() else []
+    tables.extend(extra)
     tables=[t for t in tables if re.search(r'(?<![A-Z0-9])'+re.escape(t['symbol'].split('.')[0])+r'(?![A-Z0-9])',query,re.I)]
     data={}
     for table in tables:
