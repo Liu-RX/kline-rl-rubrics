@@ -2,6 +2,7 @@
 import hashlib,csv,io
 from urllib.parse import urlsplit,unquote
 from pathlib import Path
+from urllib.request import url2pathname
 from p0_agent import Workspace,DATA,OUT,ROOT,read,save
 from p0_market import stats
 from playwright.sync_api import sync_playwright
@@ -55,7 +56,7 @@ class Harness:
             p=self.engine.new_page(offline=True,service_workers='block',viewport=dict(width=1440,height=900))
             def route(a):
                 u=urlsplit(a.request.url)
-                if u.scheme=='file' and not u.netloc and Path(unquote(u.path).lstrip('/')).resolve() in self.w.paths.values():
+                if u.scheme=='file' and not u.netloc and Path(url2pathname(u.path)).resolve() in self.w.paths.values():
                     return a.continue_()
                 return a.abort()
             p.context.route('**/*',route)
