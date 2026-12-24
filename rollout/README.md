@@ -83,3 +83,23 @@ for a in B C D E; do python -m rollout.experiment "$a" --freeze; done
 首次 F 中 20 个模型候选经二次复核保留 13 个。更新金融输入后，部分候选重新生成，共 18 个，确认 12 个。初版 I 的 20/20 在部分重审后降为 19/20，新增零彩色像素且操作后有彩色图元时的首屏专项复查后恢复。最终 F 和 G 命中相同，G 提供程序证据，暂未观察到净召回收益。颜色缺乏逐根绘图实测时只保留线索。G 使用 Decimal，按前复权口径检查同日四价，四价相对系数的极差小于 0.0002 且平均偏离 1 超过 0.0005 才作为同尺度异常。此阈值是实验启发式，不能覆盖所有价格或独立证明根因。MA 指标要求字段归属和页面数值匹配。单独因子底稿仅用于补同份交付缺少的窗外基准。H 重放按钮、滚轮和平移操作，浮窗从 DOM 扫查，纯画布浮窗可能读不到。红绿像素消失是边界异常的代理信号，不适用于任意配色。视觉候选另存 ui.json，当前只让有程序证据的交互问题进入评分。I 仅对明确要求页面表述的规则检查可见原文，负数本身不能代替明确的方向结论。
 
 这是对已知五题的配对调试。阶段字母以本节为准。F 至 I 沿用 B 的视觉评分和未被新证据覆盖的客观项。先计算评分，再读取独立抽查和补测作对照。I 是观察 H 漏检后的追加试验。20 项均命中不能推断未知样本的召回率。未在新题上验证，也没有重跑交付 actor 或测试多次复评。页面回放使用本地离线 Chromium，仅提供主 HTML，外部资源依赖和多页交付存在局限。
+
+## 单份交付正式评测入口
+
+在仓库根目录用项目虚拟环境运行。远端需要上文的 Rollcraft 环境、镜像及对应 Unix 用户，浏览器复查使用本机离线 Chromium。首次调用会提交一份经过滤的工作区到指定评测服务器，调用模型网关，并产生本地与远端证据。输出目录必须单独新建，调用时传入尚不存在的路径。
+
+```bash
+python -m rollout.evaluate --workspace "$workspace" --query "$query_file" \
+  --rules "$rules_file" --output "$new_output" --host ali-codex
+```
+
+规则文件沿用 objective、subjective 两组字符串。输入需包含 final_answer.md、delivery.json（files 数组列出交付 HTML）及其文件。入口只读输入，远端浏览器使用 preview 副本；摘要校验遇到被修改的提交、缺项、无效分值或缺失截图时拒收并重跑。云端主判使用不联网容器与临时凭据。终版见 result.json，初判和失败尝试见 verified，分阶段证据与 F/G/H/I 见 recovery。保留 inputs 中到原工作区的链接供同一交付的因子核验，不能用不同数据复用同一目录。已完成主判后可以用同一命令追加 --resume 继续本地处理。传 --visual-audit 额外检查全套交互截图，产生候选，不改变视觉分。默认略过该纯诊断调用。旧入口保持可用。
+
+## 八题留出实验
+
+留出定义仅相对上一轮五题。B 是主判首轮，R、S 各跑每题前两份独立副本。三轮均独立创建浏览器、主评测和盲复核缓存。保留实验完整的视觉候选检查。首轮与复评共 72 个有效判卷，额外的单份入口联调不并入指标。规则与提交按本地冻结输入匹配，远端仅拒收重跑时增加浏览器副本并澄清路径。B、R、S 三轮指标均取每份首个有效判卷。评测不读取 blind_*.json。
+
+1. python -m rollout.holdout --freeze 仅构建冻结交付。将 evaluation/v2/holdout 下的 B、R、S 三目录和 rollout 校验代码同步到远端 ~/lrx/finance 对应 holdout、rollout 目录。不要同步项目配置、历史或盲审资料。
+2. python -m rollout.holdout 运行远端主判，python -m rollout.hold_collect --watch 汇集有效结果和截图。python -m rollout.retry_preview 在拒收后隔离截图副本。仅在独立实验目录运行。
+3. 依次用 python -m rollout.hold_review B、R、S 三个独立进程采集复查证据。主判和复查均完成后逐组执行 python -m rollout.hold_review B merge（替换 B 为 R、S）。
+4. python -m rollout.hold_dashboard 生成同题对照看板。blind_*.json 是独立复核的评分格数组，每行有 key、id、score、why，未抽查项不参与命中或误扣统计。每题固定五份交付，共 80 对。相同产物三次取三对绝对分差，按 16 份等权平均。变分项按任一轮不同计一次。
