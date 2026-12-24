@@ -1,5 +1,5 @@
 """Score comparison only. Independent checks never enter a judge."""
-from step_trial import D,QS,read,save
+from .step_trial import D,QS,read,save
 from statistics import mean
 from itertools import combinations
 

@@ -1,7 +1,7 @@
 """Isolated V1 replay with local Chromium and the project gateway."""
 import sys
 from playwright.sync_api import BrowserType
-from step_trial import D,F,QS,ROOT,read,save,ThreadPoolExecutor,ask,atomic
+from .step_trial import D,F,QS,ROOT,read,save,ThreadPoolExecutor,ask,atomic
 from rollout.experiment import DATA
 import p0_market,p0_browser,p0_check,p0_indicators,agent_harness,agent_run,agent_selfcheck
 P=D/'evidence'

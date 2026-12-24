@@ -1,6 +1,6 @@
 """Swap only subjective rows using frozen autonomous judgments, then open blind labels."""
-from step_trial import D,F,QS,read,save
-from step_report import paired
+from .step_trial import D,F,QS,read,save
+from .step_report import paired
 from rollout.metrics import read as primary
 from statistics import mean
 

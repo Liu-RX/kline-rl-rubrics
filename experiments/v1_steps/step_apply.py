@@ -1,6 +1,6 @@
 """Replay one optional evidence source on V1 standalone. Never overwrite V1."""
-from step_trial import D,F,QS,ROOT,read,save
-from step_report import paired
+from .step_trial import D,F,QS,ROOT,read,save
+from .step_report import paired
 from statistics import mean
 from rollout.rulings import judge
 from rollout.metrics import anchors

@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright,Error
 from rollout.challenge import start
 from rollout.interaction_replay import state
-from step_trial import D,F,QS,save,ThreadPoolExecutor
+from .step_trial import D,F,QS,save,ThreadPoolExecutor
 
 def test_case(case):
     dest=D/'controls'/case.name

@@ -1,7 +1,7 @@
 """Only independently reproduced incremental visual deductions are eligible."""
-from step_trial import D,F,QS,read,save,ask,ThreadPoolExecutor
+from .step_trial import D,F,QS,read,save,ask,ThreadPoolExecutor
 from statistics import mean
-from step_report import paired
+from .step_report import paired
 
 import sys
 DEST=D/(sys.argv[1] if __name__=='__main__' and len(sys.argv)>1 and sys.argv[1] in ('confirm2','confirm3') else 'confirm')
