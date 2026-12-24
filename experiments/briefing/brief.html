@@ -1,0 +1,172 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K 线 Rubrics｜两日实验复盘</title>
+<style>
+*{box-sizing:border-box}body{overflow:hidden;margin:0;background:#0c2227;color:#122f34;font:23px/1.55 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{width:1440px;height:810px;position:absolute;transform-origin:top left}section{display:none;position:relative;width:1440px;height:810px;padding:56px 82px 64px;background:#f5f5ed;overflow:hidden}section.on{display:block}.dark{color:#f2f6ef;background:#102f34}.dark:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#ffffff06 1px,transparent 1px),linear-gradient(#ffffff06 1px,transparent 1px);background-size:54px 54px}header,footer,.row{display:flex;align-items:center;justify-content:space-between}header,footer,.tag{font-weight:600;letter-spacing:1.2px;font-size:18px}header{color:#39726c}header b:before{content:"▮ ▎▌";margin-right:16px}footer{position:absolute;bottom:32px;left:82px;right:82px;border-top:1px solid #94a9a377;padding-top:16px;color:#546b6b;letter-spacing:0;font-weight:400}.dark header,.dark .tag,.dark em{color:#89ecc4}.dark footer,.dark p{color:#c2d5d0}h1,h2,h3,p{margin:0}h1{font-size:88px;line-height:1.19;letter-spacing:-3px}h2{font-size:50px;line-height:1.25;margin:38px 0 12px;letter-spacing:-1.4px}h3{font-size:29px;line-height:1.36;margin:10px 0}p{color:#50696a}em{font-style:normal;color:#007964}strong{font-weight:700}.red{color:#b84629}.dark .red{color:#ff9f7e}.tag{color:#16756a}.split{display:grid;grid-template-columns:1.1fr 1fr;gap:52px;margin-top:49px}.box{padding:30px 34px;background:#e3ece5;border-radius:5px}.dark .box,.ink{background:#1c4247;color:white}.ink p{color:#d1e8e0}.ink em,.ink .tag{color:#89ecc4}.num{font:600 65px/1.2 Arial,sans-serif;letter-spacing:-2px}.note{border-left:5px solid #13997a;padding-left:20px;font-size:22px;line-height:1.5;margin-top:30px}.dark .note{border-color:#89ecc4}table{border-collapse:collapse;width:100%;margin:34px 0 0}td,th{text-align:right;padding:13px 19px;border-bottom:1px solid #91aaa65e}th{color:#536e6b;font-size:19px;font-weight:500}td:first-child,th:first-child{text-align:left}tr.high{background:#d9eee3;color:#006550;font-weight:600}.dark th{color:#abc9c5}.dark tr.high{background:#22494b;color:#90efca}.split table{margin:0}.hero{display:flex;gap:42px;align-items:center;margin:41px 0 0}.hero>div{flex:1;border-top:1px solid #90aaa68a;padding:24px 0}.hero p{margin-top:6px}.row{padding:20px 0;border-bottom:1px solid #819c9666;gap:18px}.row b{min-width:110px}.row span{flex:1}.row strong{text-align:right}.large{font-size:28px}.small{font-size:19px}.chart{margin:32px 0}.bar{display:grid;grid-template-columns:154px 1fr 89px;align-items:center;gap:18px;margin:21px 0}.bar i{height:21px;background:#cddcd5;display:block}.bar i:after{content:"";background:#007b69;width:var(--v);height:100%;display:block}.bad i:after{background:#d66c49}.bar b{text-align:right}.dark .bar i{background:#305459}.dark .bar i:after{background:#88eac2}.dark .bad i:after{background:#ff9f7e}blockquote{margin:18px 0;font-weight:600;font-size:29px}nav{position:fixed;bottom:0;left:0;right:0;height:56px;background:#0c2227;display:flex;justify-content:center;align-items:center;gap:11px;color:white;font-size:15px}button{cursor:pointer;background:transparent;color:inherit;border:1px solid #55706f;border-radius:6px;padding:7px 13px;font:inherit}button:hover,button:focus{background:#275d58}button:disabled{opacity:.35}#counter{width:76px;text-align:center}#progress{position:absolute;left:0;top:0;height:3px;background:#7fe3bb}dialog{color:#123338;background:#f7f7ef;width:min(92vw,720px);padding:24px;border:0;border-radius:10px;font-size:17px}dialog::backdrop{background:#061c20cb}dialog button{display:block;text-align:left;border:0;width:100%;padding:8px}dialog button:hover,dialog button:focus{color:white}img{max-width:100%;display:block}#full{position:absolute;right:22px}.close{width:auto}#help{position:absolute;left:22px;color:#b0c5c1}@media(max-width:800px){#full,#help{display:none}nav{gap:6px}button{padding:7px 10px}}
+section:not(.dark){padding-top:48px}section:not(.dark) h2{margin-top:30px}
+.split{margin-top:38px}td,th{padding:11px 18px}.row{padding:17px 0}
+section:nth-child(10) .chart{margin:17px 0}
+section:nth-child(10) .bar{margin:14px 0}
+section:nth-child(10) .split{margin-top:24px!important}
+section:nth-child(10) td{padding:9px 19px}
+section:nth-child(5) .note{margin-top:19px}
+@page{size:1440px 810px;margin:0}@media print{body{overflow:visible;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}nav,dialog{display:none!important}main{position:static;transform:none!important;height:auto}section{display:block!important;break-after:page}section:last-child{break-after:auto}}
+</style><main>
+<section class="dark" data-title="两日结论">
+<header><b>金融 RL　 /　 评测研发</b><span>2026.12.24 — 12.25</span></header>
+<div style="margin-top:77px" class="tag">K 线任务　 /　 RUBRICS 生成与评测</div>
+<h1 style="margin:21px 0 27px">保留 V1 评分基线，<br><em>只加一项可验证的金融核验</em></h1>
+<p class="large">自主评测拉开了部分分差，但在留出题上漏判更多客观缺陷，重复评测还会改变排名。</p>
+<div class="hero"><div><div class="tag">01　验证整套方案</div><h3>5 题调试 → 8 题留出</h3><p>检验缺陷命中与排名稳定性</p></div><div><div class="tag">02　回到 V1 做单项实验</div><h3>3 道代表题 × 5 份交付</h3><p>逐项检查新增能力的实际收益</p></div><div><div class="tag">03　当前决策</div><h3>复权因子变化日核验可选</h3><p>视觉方案继续观察，默认评分不变</p></div></div>
+</section>
+<section data-title="评测环境与实验设计">
+<h2>用同一批真实交付，分两步验证评分质量</h2>
+<p>13 道题共 65 份原始交付。第二天的 3 题从前 5 题中选取，复用 15 份交付。</p>
+<div class="split">
+<div><div class="tag">12.24　 /　 验证整套评测方案</div>
+<div class="row"><b>5 题</b><span>冻结 V1 规则，比较自主取证、复算、交互和五维说明。</span></div>
+<div class="row"><b>8 题</b><span>在另外 40 份交付上验证泛化，抽取 16 份做三轮独立评测。</span></div>
+<div class="row"><b>验收指标</b><span>缺陷命中、正常项误扣、同题分差、重复评测排名。</span></div></div>
+<div class="box ink"><div class="tag">工程进展　 /　 ROLLCRAFT</div><h3>接通真实评测入口</h3><p>给评测模型提供题目、规则、最终工作区和最终回复，不依赖生成模型轨迹。</p><br><p>使用原生浏览器与 Playwright 取证，保存截图、操作和逐项理由。隔离预览副本，输入被改写或结果不合格时拒收重跑。</p><div class="note">交付对照看板支持查看原件、逐项分数和复评差异。</div></div>
+</div>
+</section>
+<section data-title="五题对照与客观缺陷修复">
+<h2>五题调试中，自主取证漏掉了更多客观错误</h2>
+<p>每组 25 份交付，固定 162 条 V1 规则。下表使用补查后的 20 个缺陷和 143 个正常项。</p>
+<table><tr><th>评测版本</th><th>命中 / 20</th><th>误扣 / 143</th><th>客观异分对 / 50</th><th>总分异分对 / 50</th></tr>
+<tr class="high"><td>A　历史 V1</td><td>17</td><td>0</td><td>30</td><td>35</td></tr>
+<tr><td>B　自主取证</td><td class="red">10</td><td>0</td><td>21</td><td>41</td></tr>
+<tr><td>C　增加行情复算</td><td>13</td><td>2</td><td>28</td><td>44</td></tr>
+<tr><td>D　再增加交互覆盖要求</td><td>13</td><td>1</td><td>28</td><td>41</td></tr>
+<tr><td>E　再增加五维核验说明</td><td>11</td><td>4</td><td>22</td><td>43</td></tr></table>
+<div class="note"><strong>后续修复在这五题上达到 20 / 20。</strong> 从自主初判重新出发，加入反例复核、金融裁决、交互回放及页面证据核验。修复参考过这些题的漏判，需用新题验证。</div>
+</section>
+<section class="dark" data-title="八题留出验证">
+<h2>换到另外八题，客观缺陷命中落后于 V1</h2>
+<p>40 份交付，303 条冻结规则。独立抽查 477 个客观评分项，其中 16 项有缺陷。</p>
+<div class="split">
+<div><h3>客观缺陷命中　<span class="small">越多越好</span></h3>
+<div class="chart" data-bars="历史 V1,12;自主初判,9;完整版,9" data-max="16"></div>
+<div class="note">完整版漏掉 7 个缺陷，在 461 个正常项中误扣 1 项。V1 漏掉 4 个，误扣 0 项。</div></div>
+<div><h3>同题客观分不同的产物对</h3>
+<div class="chart" data-bars="历史 V1,33;自主初判,32;完整版,39" data-max="80"></div>
+<div class="note">完整版比 V1 多区分 6 对，但少识别 3 个缺陷。单看分差会高估改进。</div></div></div>
+<p class="small" style="margin-top:42px">首轮复核改动 4 个客观评分项，之后的金融、交互和页面核验均未进一步改分。满分交付从历史 V1 的 17 份降至 6 份。</p>
+</section>
+<section data-title="三轮复评与排名稳定性">
+<h2>同一份产物重复评分，也会改变组内排名</h2><p>每题取前两份交付，各跑三次。首轮 40 份加上两轮复评 32 份，共 72 份有效评测。</p>
+<div class="split" style="grid-template-columns:1.23fr 1fr">
+<div><table><tr><th>复评指标</th><th>自主初判</th><th>完整版</th></tr>
+<tr><td>三轮总分完全相同</td><td>5 / 16</td><td>3 / 16</td></tr><tr><td>同一产物平均绝对分差</td><td>1.06 分</td><td>1.55 分</td></tr><tr><td>客观项三轮一致率</td><td>98.85%</td><td>97.13%</td></tr><tr><td>视觉项三轮一致率</td><td>78.57%</td><td>78.57%</td></tr><tr><td>出现排名反转的题目</td><td>1 / 8</td><td class="red">2 / 8</td></tr></table></div>
+<div class="box"><div class="tag">同一交付　 /　 NextEra Energy · R02</div>
+<svg viewBox="0 0 480 202" style="width:100%;margin:15px 0"><path d="M50 55L240 155L430 130" fill="none" stroke="#007964" stroke-width="5"/><g fill="#007964"><circle cx="50" cy="55" r="7"/><circle cx="240" cy="155" r="7"/><circle cx="430" cy="130" r="7"/></g><g text-anchor="middle" font-weight="600" font-size="25" fill="#123438"><text x="50" y="34">98.28</text><text x="240" y="132">91.38</text><text x="430" y="108">93.10</text></g><g text-anchor="middle" font-size="17" fill="#50696a"><text x="50" y="192">第一轮</text><text x="240" y="192">第二轮</text><text x="430" y="192">第三轮</text></g></svg>
+<p>最大分差 <strong class="red">6.90 分</strong>。完整版在亚马逊和儒意电影两题均出现过排名反转。</p></div></div>
+<div class="note">因此以 V1 为基线，每次只加一项能力。只有找到可复核的新缺陷，才考虑影响训练分数。</div>
+</section>
+<section data-title="三题增量实验总览">
+<h2>回到 V1，逐项测试四个改动</h2>
+<p>英伟达、沃尔玛、南山铝业各 5 份交付。每次只改一项，发现简单问题先修正，再看是否保留。</p>
+<div style="margin-top:44px">
+<div class="row large"><b>01</b><span><strong>生成时加入五维知识库</strong><p class="small">规则更多，但把附件要求改成了页面表格，产生连带误扣。</p></span><strong class="red">回退</strong></div>
+<div class="row large"><b>02</b><span><strong>行情复算与逐日对账</strong><p class="small">复核两份答复中错误的因子变化日，只扣说明项。</p></span><strong><em>部分保留 · 可选</em></strong></div>
+<div class="row large"><b>03</b><span><strong>扩大交互入口覆盖</strong><p class="small">复现两个已知缺陷，没有新增可确认的扣分。</p></span><strong class="red">回退自动计分</strong></div>
+<div class="row large"><b>04</b><span><strong>自主视觉评测</strong><p class="small">发现更多问题，截图复核缓解了误扣风险，整体一致项只增加一项。</p></span><strong>继续观察</strong></div>
+</div></section>
+<section data-title="生成实验与附件误扣">
+<h2>01　规则多了，错误的要求也被拆成了多项</h2>
+<p>三组都重新生成原子规则并运行 V1 初评和自查。每组 15 份，生成模型均为 Gemini 3.8 Flash。</p>
+<div class="split" style="grid-template-columns:1fr 1fr">
+<div><table><tr><th>生成策略</th><th>客观条数</th><th>扣分项</th><th>平均分差</th></tr>
+<tr><td>V1 原子生成</td><td>106</td><td>8</td><td>2.52</td></tr>
+<tr><td>加五维知识</td><td>129</td><td class="red">18</td><td>4.50</td></tr>
+<tr><td>限制额外要求</td><td>128</td><td>9</td><td>2.29</td></tr></table>
+<div class="note">修正后，仍有规则把浮窗字段强加给明细表。放量滞涨分析也被遗漏，决定回退。</div></div>
+<div class="box"><div class="tag">沃尔玛　 /　 R04</div><blockquote>“逐日开高低收和成交量另附一份，方便我回头核对。”</blockquote>
+<p>CSV 已附。61 天日期与成交量全部一致，244 个价格的最大差异为 0.00005，符合四位小数精度。</p><br>
+<strong class="red large">1 项 → 8 项 → 1 项误扣</strong><p style="margin-top:8px">专家版额外要求页内表格，一个载体问题造成 8 项误扣，损失 20.51 分客观分。</p></div>
+</div></section>
+<section data-title="金融复算与因子变化日">
+<h2>02　同一个日期，可能是基准日，也可能是变化日</h2>
+<p>南山铝业 R01、R02 均声称 10 月 16 日复权因子变化。各自工作区的底稿给出了相同反证。</p>
+<div class="split">
+<div class="box ink"><div class="tag">原始因子序列　 /　 2026 年 10 月</div>
+<div class="row"><b>10 月 14 日</b><span></span><strong>8.8028918645</strong></div>
+<div class="row"><b>10 月 15 日</b><span style="text-align:center"><em>变化日</em></span><strong>9.3067579289</strong></div>
+<div class="row"><b>10 月 16 日</b><span style="text-align:center">基准日</span><strong>9.3067579289</strong></div>
+<p style="margin-top:22px">只纠正因子说明项，避免对价格、收益率等下游指标重复扣分。</p></div>
+<div><div class="tag">原抽查集　 /　 缺陷命中</div><div class="num" style="margin:16px 0">15 / 16 → <em>16 / 16</em></div>
+<p>72 个正常项均未误扣。两份新增纠错中，一份在原抽查内，另一份来自事后补查。</p>
+<div class="note">同题客观异分对从 22 降到 19。纠正漏判后，部分交付同分。优先保留能够核实的判断。</div></div></div>
+</section>
+<section data-title="交互覆盖的边际收益">
+<h2>03　更多入口得到检查，三题中没有新增扣分</h2>
+<p>先看五题实验中工具能否覆盖交互，再看把这项能力加回 V1 能否多发现错误。</p>
+<div class="split">
+<div><div class="tag">五题对照　 /　 初始按钮尝试数</div><div class="chart" data-bars="自主初判,36;要求全面覆盖,102" data-max="104"></div>
+<p>中国通号 R01 在平移到边界、回到全景后继续缩小时图表清空，悬停失效。补测复现了这个缺陷。</p><div class="note">覆盖提示增加了取证量。每份交付平均请求从 16.20 次增至 20.84 次，期间还加入了复算。</div></div>
+<div class="box"><div class="tag">三题增量　 /　 复用 132 条动作，补测 10 个控件</div>
+<h3 style="margin-top:22px">两项确定缺陷，V1 已经扣分</h3>
+<div class="row"><span>英伟达 R01</span><strong>CSV 行列数异常</strong></div><div class="row"><span>南山铝业 R01</span><strong>浮窗涨跌幅错误</strong></div>
+<p style="margin-top:28px">保留排查工具，回退新增自动计分。自绘控件和组合路径尚未穷尽。</p></div>
+</div></section>
+<section data-title="自主视觉与独立截图复核">
+<h2>04　视觉 Agent 找出更多缺陷，也带来更多争议</h2>
+<p>独立代理盲审 80 个视觉项，其中 19 项有缺陷。客观评分保持不变，只替换视觉项。</p>
+<div class="split" style="margin-top:36px">
+<div><h3>命中盲审缺陷</h3><div class="chart" data-bars="V1,5;自主视觉,9;截图复核后,8" data-max="19"></div></div>
+<div><h3>盲审给满分、评测却扣分</h3><div class="chart bad" data-bars="V1,2;自主视觉,5;截图复核后,3" data-max="61"></div></div>
+</div>
+<table style="margin-top:0"><tr><th>指标</th><th>V1</th><th>自主视觉</th><th>截图复核后</th></tr>
+<tr><td>与盲审完全一致</td><td>63 / 80</td><td>64 / 80</td><td>64 / 80</td></tr>
+<tr><td>视觉异分对</td><td>11 / 30</td><td>22 / 30</td><td>18 / 30</td></tr>
+<tr><td>总分异分对</td><td>21 / 30</td><td>25 / 30</td><td>25 / 30</td></tr></table>
+</section>
+<section class="dark" data-title="案例：同一浮窗，不同位置">
+<h2>同一张图，悬停位置会改变视觉判断</h2>
+<p>南山铝业 R05　 /　 原始交互截图</p>
+<div class="split" style="margin-top:32px;grid-template-columns:1.26fr 1fr">
+<div><img style="width:642px;border:1px solid #527076" alt="深色行情图上方的浮窗向上超出可视区域，首行内容被截断" src="data:image/png;base64,{{SHOT}}"></div>
+<div><div class="tag">左图　 /　 悬停状态</div><h3>上方浮窗有一部分超出了视口</h3><p>盲审在另一个位置悬停，浮窗显示完整。两次看到的页面状态不同，分歧不能直接算作误扣。</p>
+<div class="note">只复核自主 Agent 新增的 9 个扣分候选。固定截图重复三次，命中分别为 8、7、8 项，有一项发生变化。</div>
+<p style="margin-top:24px">先保留取证记录。等相同操作状态下的复核更稳定，再决定是否改变默认视觉评分。</p></div></div>
+</section>
+<section data-title="决策与下一步">
+<h2>下一轮，只测规则是否忠实于题面</h2><p>保持 V1 生成和评分流程。增加一次独立检查，验证能否减少误扣，同时保住用户明确要求。</p>
+<div class="split">
+<div><div class="tag">生成后逐条检查</div>
+<div class="row"><b>01</b><span><strong>题面有依据吗？</strong><p>用户只要求计算时，不强制披露算法。</p></span></div>
+<div class="row"><b>02</b><span><strong>交付形式被改变了吗？</strong><p>允许附件时，不再要求页内表格。</p></span></div>
+<div class="row"><b>03</b><span><strong>字段属于哪个控件？</strong><p>浮窗要求只约束浮窗，避免跨控件扣分。</p></span></div></div>
+<div class="box ink"><div class="tag">当前决策</div><h3>维持 V1 默认评分</h3><p>仅提供可选的因子变化日核验。整段五维提示词和额外交互自动评分回退，视觉复核暂不合入。</p><br><div class="tag">下一轮验收</div><h3>先减少误扣，再看能否分出高下</h3><p>固定三题、交付与评测器，对照新增和遗漏要求、缺陷命中、重复扣分及同题排名。通过后另取未调试样本验证。</p></div></div>
+</section>
+<section data-title="附录：口径与成本">
+<h2>附录　实验边界与成本</h2>
+<div class="split" style="margin-top:32px">
+<div><h3>哪些数字可以直接比较？</h3>
+<p class="small">每题 5 份交付，两两组成 10 对。异分对只说明评分有差异，不能证明排序正确。分差均以百分制表示，平均绝对评分误差使用 0–1 量表。</p>
+<h3 style="margin-top:25px">抽查与复评</h3><p class="small">参考判定来自独立模型盲审及补测，未取得完整人工金标。五题补查有选择偏差。八题仅相对首轮五题留出，复核后发现的裁决动作问题已修复，未回写实验分数。历史 V1 环境未做逐字节复现。</p>
+<h3 style="margin-top:25px">生成与评测分开看</h3><p class="small">三题生成每组各跑一次，仅用 V1 初评和自查，缺少历史风险缓存。其余三项沿用历史 V1 分数和同规则取证记录，避免横向比较两套基线的绝对分数。</p></div>
+<div><div class="box"><div class="tag">八题主判　 /　 含重试</div><h3>101 次尝试 → 72 份有效结果</h3><p class="small">26 次改动输入副本，3 次无有效结果。主判共 1,827 次请求，约 4,568 万 token。另有 249 次成功复查调用，约 205 万 token。</p></div>
+<table><tr><th>三题生成与评测</th><th>成功调用</th><th>万 token</th></tr><tr><td>V1 原子生成</td><td>86</td><td>81.6</td></tr><tr><td>加入五维知识</td><td>91</td><td>94.3</td></tr><tr><td>限制额外要求</td><td>85</td><td>84.6</td></tr></table>
+</div></div>
+</section></main>
+<nav><div id="progress"></div><span id="help">← → 翻页　·　F 全屏</span><button id="menu">目录</button><button id="prev">上一页</button><span id="counter"></span><button id="next">下一页</button><button id="full">全屏</button></nav>
+<dialog><div class="row" style="padding:0 0 8px"><strong>汇报目录</strong><button class="close">关闭</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s),slides=[...document.querySelectorAll('section')],main=$('main'),dlg=$('dialog'),pad=n=>String(n).padStart(2,'0');
+const notes=['金融 RL　 /　 K 线 Rubrics 生成与评测','三题复用五题调试集中的样本，样本数量不重复累加。','每道题 5 份交付构成 10 对。异分对越多，表示不同分数的组合越多。','八题只相对首轮五题留出。完整版采用修复前冻结成绩。','排名反转指同一对交付在不同轮次出现严格相反的先后顺序。未对历史 V1 做同条件复评。','第 1 项重跑生成与评分，第 2–4 项在冻结的 V1 结果上逐项验证。','三组各生成一次。平均分差按同题客观得分两两比较，无法排除生成随机性。','只核验明确的因子变化日声明。相邻自然日缺数、数据冲突或扣分归属不清时跳过。','五题的按钮尝试数按文本匹配估算。三题补测使用另一套计数口径。','复核组保留 V1 视觉结果，只补入得到独立截图复核支持的新增扣分。','盲审每份只测一处悬浮。三次复核沿用相同截图，没有重新执行自主探索。','下一轮建议　 /　 尚未执行','数据依据　 /　 五题对照报告、八题留出报告、三题增量实验及独立盲审记录'];
+slides.forEach((s,i)=>{
+if(i)s.insertAdjacentHTML('afterbegin','<header><b>K 线 Rubrics　 /　 '+(i<5?'12.24　整体验证':i<11?'12.25　单项实验':'决策与口径')+'</b><span>金融 RL　 ·　 研发复盘</span></header>');
+s.insertAdjacentHTML('beforeend','<footer><span>'+notes[i]+'</span><b>'+pad(i+1)+'　/　'+slides.length+'</b></footer>');
+const b=document.createElement('button');b.textContent=pad(i+1)+'　'+s.dataset.title;b.onclick=()=>{dlg.close();go(i)};dlg.append(b)
+});
+document.querySelectorAll('[data-bars]').forEach(e=>{const m=+e.dataset.max;e.dataset.bars.split(';').forEach(p=>{let [name,n]=p.split(',');e.insertAdjacentHTML('beforeend','<div class="bar"><span>'+name+'</span><i style="--v:'+100*n/m+'%"></i><b>'+n+' / '+m+'</b></div>')})});
+let current=0;
+function go(n){current=Math.min(slides.length-1,Math.max(0,n));slides.forEach((s,i)=>s.classList.toggle('on',i===current));$('#counter').textContent=pad(current+1)+' / '+slides.length;$('#prev').disabled=!current;$('#next').disabled=current===slides.length-1;$('#progress').style.width=100*(current+1)/slides.length+'%';location.hash=current+1}
+function fit(){let r=Math.min(innerWidth/1440,(innerHeight-56)/810);main.style.transform='scale('+r+')';main.style.left=(innerWidth-1440*r)/2+'px';main.style.top=(innerHeight-56-810*r)/2+'px'}
+function readHash(){go((Number(location.hash.slice(1))||1)-1)}
+window.onhashchange=readHash;window.onresize=fit;fit();readHash();
+$('#prev').onclick=()=>go(current-1);$('#next').onclick=()=>go(current+1);$('#menu').onclick=()=>dlg.showModal();$('.close').onclick=()=>dlg.close();
+$('#full').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{$('#full').textContent='请用浏览器全屏'}};
+document.onfullscreenchange=()=>$('#full').textContent=document.fullscreenElement?'退出全屏':'全屏';
+window.onkeydown=e=>{if(dlg.open||e.ctrlKey||e.metaKey||e.altKey)return;let k=e.key;if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(current+1)}if(['ArrowLeft','PageUp'].includes(k))go(current-1);if(k==='Home')go(0);if(k==='End')go(slides.length-1);if(k==='f'||k==='F')$('#full').click();if(k==='m'||k==='M')dlg.showModal()};
+let x;main.ontouchstart=e=>x=e.touches[0].clientX;main.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>50)go(current-Math.sign(dx))}
+</script></html>
