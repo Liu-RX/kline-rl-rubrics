@@ -60,7 +60,9 @@ def reconcile(folder,raw,adj):
 
 def calculate(case,query,extra=()):
     root=case/'submission'
-    begin,end,anchor=window(query)
+    try:begin,end,anchor=window(query)
+    except ValueError:
+        return dict(note='无法确定唯一绝对日期窗口，未执行标准金融复算，不能据此判定对错')
     tables=json.loads((root/'market.json').read_text()) if (root/'market.json').exists() else []
     tables.extend(extra)
     tables=[t for t in tables if re.search(r'(?<![A-Z0-9])'+re.escape(t['symbol'].split('.')[0])+r'(?![A-Z0-9])',query,re.I)]

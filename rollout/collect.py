@@ -37,10 +37,10 @@ def harvest(case,run,dest):
     try:
         report=load(ws/'result.json')
         # The dimension is metadata, not a vote. Preserve every original grade.
-        catalog=load(Path('five/expert')/(case.name.split('__')[0]+'.json'))
+        catalog=load(Path('five/expert')/(case.name.split('__')[0]+'.json')) if case.parents[1].name=='five' else None
         result['metadata_fixes']=[]
         for r in report['rows']:
-            if r.get('dimension') not in list('FBKMV'):
+            if catalog and r.get('dimension') not in list('FBKMV'):
                 result['metadata_fixes'].append([r['id'],r.get('dimension')])
                 r['dimension']=catalog['refs'][r['id']-1].lstrip('+')[0]
         verified=check(case,ws,report=report)
@@ -63,5 +63,7 @@ def harvest(case,run,dest):
 
 
 if __name__=='__main__':
-    for run in sorted(Path('five').glob('[BCDER]/*/runs/*')):
-        if (run/'state.json').is_file():harvest(run.parents[1],run,Path('five/verified'))
+    import sys
+    root=Path(sys.argv[1] if len(sys.argv)>1 else 'five')
+    for run in sorted(root.glob('[BCDESR]/k*/runs/*')):
+        if (run/'state.json').is_file():harvest(run.parents[1],run,root/'verified')
