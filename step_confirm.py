@@ -3,6 +3,8 @@ from step_trial import D,F,QS,read,save,ask,ThreadPoolExecutor
 from statistics import mean
 from step_report import paired
 
+import sys
+DEST=D/(sys.argv[1] if __name__=='__main__' and len(sys.argv)>1 and sys.argv[1] in ('confirm2','confirm3') else 'confirm')
 def check(case):
     key=case.name
     orig=read(D/'guard'/f'{key}.json')
@@ -12,7 +14,7 @@ def check(case):
     for t,row,other in zip(spec['items'],orig['rows'],candidate['rows']):
         if not t['visual'] or other[0]>=row[0]:continue
         i=t['id']
-        dest=D/'confirm'/key/f'{i}.json'
+        dest=DEST/key/f'{i}.json'
         if not dest.exists():
             folder=next(f.parent for f in sorted((F/'verified'/'B'/key).glob('*/audit.json')) if 'invalid' not in read(f))
             img=(folder/f'{i}.png').read_bytes()
@@ -25,7 +27,7 @@ def check(case):
         if obj['score']<row[0]:
             orig['rows'][i-1]=[max(other[0],obj['score']),obj['why'],'confirmed',i]
     orig['receipts']=receipts
-    save(D/'confirm'/f'{key}.json',orig)
+    save(DEST/f'{key}.json',orig)
     return key,orig
 
 if __name__=='__main__':
