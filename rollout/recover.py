@@ -76,7 +76,16 @@ def stages(case):
     second=apply('G',rulings)
     actions=interactions(case,terms)
     write(folder/'verified-actions.json',list(actions.values()))
-    return first,second,apply('H',actions)
+    third=apply('H',actions)
+    scope={}
+    page=load(folder/'initial.json')['page']
+    for x in load(folder/'surface.json')['items']:
+        i=x['id']
+        if (x['status']=='implicit' and re.search('页面|图上',terms[i])
+            and re.search('明确(?:判定|判断|指出|说明|写出|给出)',terms[i])
+            and len(page)<=4000 and x.get('quote') and x['quote'].replace('−','-') in page.replace('−','-')):
+            scope[i]=dict(id=i,score=0,source='surface.json',why=x['reason']+' 原文 '+x['quote'])
+    return first,second,third,apply('I',scope)
 
 if __name__=='__main__':
     for case in sorted((OUT/'B').glob('k*')):stages(case)
