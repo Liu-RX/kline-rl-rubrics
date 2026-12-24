@@ -32,3 +32,12 @@ class Holdout(unittest.TestCase):
         s=measures(data|{QS[0]+'__r02':data[k]},
               {k:{'1':dict(visual=False,score=0),'2':dict(visual=True,score=.5)}})
         self.assertEqual([s['bad'],s['hit'],s['agree'],s['avg']],[1,0,1,.75])
+
+    def test_structured_review(self):
+        from .referee import decisions
+        rejected=dict(id=1,decision='reject',why='counts agree')
+        confirmed=dict(id=2,decision='confirm',why='missing',required='5 rows',observed='3 rows')
+        self.assertEqual(decisions(dict(decisions=[rejected,confirmed]),{1,2}),[confirmed])
+        self.assertIsNone(decisions(dict(confirmed=[rejected]),{1}))
+        self.assertIsNone(decisions(dict(decisions=[rejected,rejected]),{1,2}))
+        self.assertIsNone(decisions(dict(decisions=[dict(confirmed,observed='')]),{2}))

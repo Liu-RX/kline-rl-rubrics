@@ -62,7 +62,7 @@ def evaluate(args):
     if not primary:raise ValueError('No valid primary result. See verified audit files.')
     challenge.capture()
     challenge.review(case)
-    referee.referee(case)
+    referee.referee(case,strict=True)
     surface.extract(case)
     with sync_playwright() as pw:
         b=pw.chromium.launch()
