@@ -1,0 +1,63 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><title>交付对照 · K 线评测</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#182e3a;font:14px/1.6 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1520px;margin:auto;padding:0 28px 80px}header{background:#102f3a;color:white;padding:22px max(28px,calc((100% - 1464px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}header small{letter-spacing:2px;color:#8ddace}h1,h2,h3,p{margin:4px 0 10px}h1{font-size:26px;font-weight:650}h2{font-size:19px}small,.muted{color:#5b707b}a{color:#076762;text-decoration:underline;text-underline-offset:3px}button,select,input{font:inherit;color:inherit;border:1px solid #d6e0e4;border-radius:7px;padding:7px 12px;background:white}button,select,summary{cursor:pointer}button:hover,button:focus-visible{border-color:#138480;box-shadow:0 0 0 1px #138480}.active{background:#0c6865;border-color:#0c6865;color:white}header button{background:#ffffff18;color:white;border-color:#ffffff45}.metrics,#cases,.grid{display:grid;gap:12px;grid-template-columns:repeat(5,minmax(0,1fr));margin:18px 0}.metrics div,.card,section,details{border:1px solid #dde5e9;background:white;border-radius:12px;min-width:0;overflow:hidden}.metrics div{padding:14px 18px}.metrics b{display:block;font-size:26px}.metrics span{font-size:12px;color:#47616b}section,details{padding:17px 21px;margin:16px 0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}nav button{flex:auto;text-align:left}nav button small{display:block;font-size:11px}nav button.active small{color:#dbf6f2}#query p{white-space:pre-wrap;max-height:178px;overflow:auto}#query summary{font-weight:600}.flex{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.card{padding:12px;display:flex;flex-direction:column;gap:9px}.card img{width:100%;display:block;aspect-ratio:1.6;object-fit:cover;object-position:top;border-radius:6px;border:1px solid #dce3e9}.card b{font-size:24px}.card.selected{border-color:#007770;box-shadow:0 0 0 1px #007770}.tag{border-radius:4px;font-size:12px;background:#ecf1f2;padding:3px 7px;color:#2e515c}.bar{display:flex;height:5px;background:#e7edf1;border-radius:4px;overflow:hidden}.bar i{background:#239583}.links{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.bad{color:#a33725;background:#fbe5dc}.half{color:#8c5704;background:#ffefc8}.good{color:#146762;background:#e6f4f1}.warn{color:#a4321b}.scroll{overflow:auto;max-height:74vh;margin-top:12px}table{border-spacing:0;width:100%;text-align:center}td,th{padding:9px 7px;border-bottom:1px solid #e1e8ec}th{position:sticky;top:0;background:#f0f4f6;z-index:1;white-space:nowrap}td:first-child,th:first-child{text-align:left}td:first-child{min-width:290px}tr:hover td{background:#f6f9fa}.cell{min-width:72px;width:100%;font-weight:650;border:1px solid transparent}.diff{border:2px solid #b43c2f}.cell i{font-style:normal;font-size:11px;margin-left:4px}.rule{display:flex;gap:8px;align-items:baseline}.rule small{min-width:49px}#filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+dialog{width:min(1070px,96%);max-height:90vh;border:0;border-radius:16px;padding:0;color:inherit}dialog::backdrop{background:#12293185}dialog>div:first-child{position:sticky;top:0;background:#fff;padding:12px 20px;border-bottom:1px solid #d6dfe2;z-index:3}#body{padding:18px 22px;overflow-wrap:anywhere}.evidence{margin:14px 0;border-radius:10px;border:1px solid #d9e4e5;padding:14px}.evidence img{max-width:100%;max-height:370px;display:block;margin-top:10px}.num{font-weight:700;font-size:17px;border-radius:5px;padding:3px 8px}.mono{font-family:ui-monospace,monospace}details p{max-width:96ch}summary{color:#145b5a}#report td:first-child{min-width:160px}.fixed{white-space:nowrap}.note{font-size:13px;color:#536975}
+@media(max-width:1020px){.metrics,#cases,.grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding:0 14px 40px}}@media(max-width:650px){.metrics,#cases,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:12px}nav button{width:42%}.metrics b{font-size:22px}}
+</style>
+<header><div><small>FINANCE RL　 /　ROLLCRAFT</small><h1>同题交付对照</h1>8 道留出题　·　40 份交付　·　72 次独立评分</div><button onclick="overview()">实验结果与稳定性 ↗</button></header>
+<main><div class=metrics id=kpi></div><nav id=nav></nav><details id=query open></details><div id=cases></div>
+<section><div class=flex><h2>逐条 Rubrics</h2><div class=links><select id=mode onchange="matrix()"><option>新版首轮</option><option>自主初判</option><option>历史 V1</option></select><input id=search oninput="matrix()" placeholder="搜索规则…" type=search></div></div>
+<div class=note>点击分数查看理由和证据。红框代表与独立抽查不符，↕ 代表三轮给分不一致。每项等权，得分折算至 100 分。</div>
+<div id=filters></div><div class=scroll id=matrix></div></section><section id=stability></section>
+<p class=note>评分只使用最终工作区和最终回复。新版复用首轮的视觉分，客观项经过反例复查、程序核验和页面证据定位。历史 V1 运行环境不同。抽查样本不等同于完整人工金标。</p></main>
+<dialog id=modal><div class=flex><h2 id=title></h2><button onclick="$('modal').close()">关闭　×</button></div><div id=body></div></dialog>
+<script>
+const {data,m}=/*DATA*/, $=x=>document.getElementById(x), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),pct=x=>(x*100).toFixed(2),grade=x=>x===1?'good':x===.5?'half':'bad',link=(url,label)=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(label)+'</a>', names=['微软','耐克','亚马逊','儒意电影','NextEra Energy','君正集团','烽火通信','广合科技'],labels=['全部','任一扣分','客观项','视觉项','组内有分差','三轮波动','抽查分歧','复查改判'], runs={A:'历史 V1',B:'自主初判',F:'反例复核',G:'金融裁决',H:'交互实测',I:'页面限定'}, num=x=>'<span class="num '+grade(x)+'">'+x+'</span>', tab=(h,rows)=>'<table><thead><tr>'+h.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>', run=i=>'R0'+(i+1)
+let qi=0,f=0,sel=-1
+const group=()=>data[qi], chosen=()=>['I','B','A'][$('mode').selectedIndex], cur=(c,i)=>c.history[chosen()][i], varied=(c,i)=>new Set(c.rounds.map(x=>x.rows[i].score)).size>1, mismatch=(c,i)=>c.refs[i+1]&&c.refs[i+1].score!==cur(c,i)
+function show(title,html){$('title').textContent=title;$('body').innerHTML=html;$('modal').showModal();$('modal').scrollTop=0}
+function stats(){
+let s=m.stages.I,r=m.final
+$('kpi').innerHTML=[['客观缺陷命中',s.hit+' / '+s.bad,'独立抽查'],['抽查误扣',s.fp+' / '+s.good,'已确认通过的客观项'],['客观异分对',s.objective+' / 80','同题内两两比较'],['三轮客观一致',pct(r.equal[0]/r.total[0])+'%','同一条目三次均相同'],['重复平均分差',pct(r.mean_gap),'同一交付，三轮两两比较']].map(([x,y,z])=>'<div>'+x+'<b>'+y+'</b><span>'+z+'</span></div>').join('')
+}
+function pick(j){qi=j;sel=-1;f=0;$('mode').selectedIndex=0;$('search').value='';render()}
+function render(){
+let g=group()
+$('nav').innerHTML=data.map((v,i)=>'<button class="'+(qi===i?'active':'')+'" onclick="pick('+i+')"><small>'+v.id.replace('kline_extra_','').replace('kline_','Q')+' · '+v.items.length+' 条</small>'+names[i]+'</button>').join('')
+$('query').innerHTML='<summary>'+names[qi]+'　原始 Query　·　'+g.items.filter(x=>!x.visual).length+' 客观 / '+g.items.filter(x=>x.visual).length+' 视觉</summary><p>'+esc(g.query)+'</p>'
+cards();matrix()
+$('stability').innerHTML='<h2>重复评测 · '+names[qi]+'</h2>'+tab(['产物','第一轮','第二轮','第三轮','极差','变分条目'],g.cases.slice(0,2).map((c,j)=>{let v=m.final.rows[c.key];return [run(j),...v.scores.map(pct),pct(v.span),v.changed.map(i=>'<button onclick="detail('+j+','+(i-1)+')">#'+i+'</button>').join(' ')||'无']}))+'<p class=note>每题预选 R01、R02 各跑三次。下方条目数和极差均基于新版判分。首轮计入三次，未取最佳结果。</p>'
+}
+function cards(){
+$('cases').innerHTML=group().cases.map((c,j)=>{
+let rows=c.rounds[0].rows,zero=rows.filter(x=>x.score===0).length,half=rows.filter(x=>x.score===.5).length
+return '<div class="card '+(sel===j?'selected':'')+'"><div class=flex><span class=tag>'+run(j)+'</span><b>'+pct(c.scores.I)+'</b></div><div class=bar><i style="width:'+pct(c.scores.I)+'%"></i></div><a href="'+c.html+'" target=_blank rel=noopener><img alt="打开实际 HTML" src="'+c.first+'"></a><div class=links>'+link(c.html,'打开 HTML ↗')+link(c.answer,'最终答复')+'</div><small>新版首轮　'+zero+' 项零分 · '+half+' 项半分</small><button onclick="deduct('+j+')">查看扣分项与证据</button></div>'}).join('')
+}
+function matrix(){
+let g=group(), items=[]
+g.items.forEach((t,i)=>{
+ let v=g.cases.map(c=>cur(c,i))
+ if(![true,v.some(x=>x<1),!t.visual,t.visual,new Set(v).size>1,g.cases.some(c=>varied(c,i)),g.cases.some(c=>mismatch(c,i)),g.cases.some(c=>c.history.B[i]!==c.history.I[i])][f]||!t.statement.toLowerCase().includes($('search').value.trim().toLowerCase()))return
+ items.push(['<div class=rule><small>#'+(i+1)+'<br>'+(t.visual?'视觉':'客观')+'</small><span>'+esc(t.statement)+'</span></div>',...g.cases.map((c,j)=>'<button title="查看判分依据" onclick="detail('+j+','+i+')" class="cell '+grade(v[j])+(mismatch(c,i)?' diff':'')+'">'+v[j]+(varied(c,i)?'<i>↕</i>':'')+'</button>')])
+})
+$('filters').innerHTML=labels.map((x,i)=>'<button class="'+(i===f?'active':'')+'" onclick="f='+i+';matrix()">'+x+'</button>').join('')
+$('matrix').innerHTML=tab([items.length+' / '+g.items.length+' 条',...g.cases.map((c,j)=>run(j)+' · '+pct(c.scores[chosen()]))],items);$('matrix').scrollTop=0
+}
+function evidence(c,i,j=0){
+let x=c.rounds[j].rows[i],ref=c.refs[i+1]
+return '<div class=evidence><b>第 '+(j+1)+' 轮　</b>'+num(x.score)+'　'+runs[x.stage]+'<p>'+esc(x.why)+'</p>'+(x.base!==x.score?'<p>初判 '+num(x.base)+' '+esc(x.reason)+'</p>':'')+(x.source?link(x.source,'打开判分证据'):'')+(x.image?'<a target=_blank href="'+x.image+'"><img src="'+x.image+'"></a>'+(x.unread?'<small>未发现直接读取此截图的记录。</small>':''):'')+'</div>'
+}
+function detail(j,i){
+let c=group().cases[j],ref=c.refs[i+1]
+show(names[qi]+' · '+run(j)+' · #'+(i+1),'<h3>'+esc(group().items[i].statement)+'</h3><div class=links>'+link(c.html,'打开实际交付')+link(c.first,'初始画面')+'</div><p>'+Object.keys(runs).map(a=>runs[a]+' '+num(c.history[a][i])).join('　')+'</p><p>历史 V1　'+esc(c.old[i].why)+'</p><p>自主初判　'+esc(c.rounds[0].rows[i].reason)+'</p>'+(ref?'<h3>独立抽查 '+num(ref.score)+'</h3><p>'+esc(ref.why)+'</p>':'')+c.rounds.map((r,k)=>evidence(c,i,k)).join('')+'<div class=links>'+c.proof.map(([l,u])=>link(u,l)).join('')+'</div>')
+}
+function deduct(j){
+sel=j;cards()
+let c=group().cases[j],rows=c.rounds[0].rows
+show(names[qi]+' · '+run(j)+' · '+pct(c.scores.I)+' 分','<div class=links>'+link(c.html,'打开 HTML ↗')+link(c.answer,'最终答复')+c.extra.map(([l,u])=>link(u,l)).join('')+'</div><h3>新版首轮扣分</h3>'+(rows.map((r,i)=>r.score===1?'':'<button onclick="detail('+j+','+i+')">#'+(i+1)+' '+esc(group().items[i].statement)+'</button>'+evidence(c,i)).join('')||'本份交付未扣分')+'<h3>核验材料</h3><div class=links>'+c.proof.map(([l,u])=>link(u,l)).join('')+'</div><h3>动作后截图</h3><div class=links>'+c.actions.map(([l,u],i)=>u?link(u,(i+1)+' '+l):esc(l)+' 未完成').join('')+'</div>')
+}
+function overview(){
+show('实验对照与稳定性','<h3>同批 40 份交付</h3>'+tab(['阶段','缺陷命中','误扣','视觉一致','客观异分对','总分异分对','平均分差','满分份数'],Object.entries(m.stages).map(([a,s])=>[runs[a],s.hit+'/'+s.bad,s.fp+'/'+s.good,s.agree+'/'+s.visual,s.objective+'/80',s.different+'/80',pct(s.gap),s.perfect]))+'<h3>三轮一致性 · 16 份</h3>'+tab(['阶段','客观全同','视觉全同','平均绝对分差','最大极差','同题排序反转'],[m.primary,m.final].map((s,i)=>[i?'新版':'自主初判',...s.equal.map((v,j)=>v+'/'+s.total[j]),pct(s.mean_gap),pct(s.max_gap),s.flips+'/8']))+'<p>每份三轮得到 3 对分差。排序反转指同题 R01、R02 在三轮中先后出现相反的严格排序。由同分变成异分不算反转。</p><p>独立抽查由其他代理在看不到分数时取证。命中率仅覆盖已抽查的缺陷。新版主评测运行 '+m.attempts+' 次，含拒收和重试。仅采用启动顺序首个通过校验的结果。</p>'+link('metrics.json','全部实验指标'))
+}
+stats();render()
+</script></html>
