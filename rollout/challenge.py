@@ -48,9 +48,11 @@ def review(case):
     digest=hashlib.sha256((PROMPT+str(payload)+MODEL).encode()+image).hexdigest()
     path=dest/'review.json'
     if path.exists() and load(path)['digest']==digest:return
-    for _ in range(3):
-        obj,meta=ask(MODEL,PROMPT,payload,[image])
+    for _ in range(4):
+        obj,meta=ask(MODEL,PROMPT,dict(payload,format_note='source只能填写initial、first、answer、market之一。id使用整数。无均线指标卡时claims为空数组。'),[image])
         try:
+            for row in obj['findings']+obj['claims']:
+                row['id']=int(row['id'])
             if not all(r['id'] in rules and r['source'] in evidence and r['why'].strip() for r in obj['findings']):continue
             if not all(r['id'] in rules and isinstance(r['reading'],str) and r['field'] for r in obj['claims']):continue
         except (TypeError,KeyError,AttributeError):continue
