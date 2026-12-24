@@ -38,9 +38,10 @@ def ask(prompt, payload, images=()):
     return object_text(content)
 
 
-def generate(query):
-    rules = ask(GENERATE, query["query"])["rules"]
-    rules = ask(GENERATE + """
+def generate(query, *, ask_fn=None):
+    invoke = ask_fn or ask
+    rules = invoke(GENERATE, query["query"])["rules"]
+    rules = invoke(GENERATE + """
 逐项复审草稿并输出完整修订列表。拆分起止日期、复权方式和基准日、每种交互结果。
 限定词只作用于原题所属要求，区分框选和全区间。覆盖分析意图，检查排名首日及跨窗边界，禁止擅自放宽前后天数要求。
 即使题面要求标注来源或取数时间也跳过这些项。""", {"query": query["query"], "draft": rules})["rules"]
