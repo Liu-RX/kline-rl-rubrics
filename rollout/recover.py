@@ -70,6 +70,9 @@ def stages(case):
     # A candle's direction needs measured OHLC and its corresponding rendered color.
     f={r['id']:dict(r,score=0,source='confirmed.json') for r in confirmed['confirmed']
        if not re.search('着色|颜色|阳线红',terms[r['id']])}
+    if (folder/'paint.json').exists():
+        for r in load(folder/'paint.json')['findings']:
+            f[r['id']]=dict(r,score=0,source='paint.json')
     first=apply('F',f)
     rulings=judge(case,spec,review)
     write(folder/'ledger.json',list(rulings.values()))

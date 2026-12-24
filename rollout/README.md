@@ -66,3 +66,20 @@ for a in B C D E; do python -m rollout.experiment "$a" --freeze; done
 只同步冻结的各组目录及 expert 目录到远端 ~/lrx/finance/five，并同步 rollout 模块到 ~/lrx/finance/rollout。不得同步网关配置。确保远端已按上节搭建并锁定相同镜像。启动各组用 python -m rollout.experiment B --workers 4，其他组替换组名。R 另复制 C 的各题 R01 冻结输入，不复制 runs、done 或结果，在独立目录用 rollout.experiment.batch('R',1,None) 重复评测。模型授权仅由本地临时转发器提供。远端在 ~/lrx/finance 下执行 host/bin/python -m rollout.collect，将 five/verified 同步回本地试验目录。失败的判卷保留原记录。python -m rollout.retry 组名 交付编号 可补充通用格式与截图保护说明重试，同一交付不可并发重试。采用按时间顺序首个合法结果。
 
 本地 audit_us.json、audit_cn.json、audit_visual.json 为独立复核记录数组，每条含 key、id、score、why，补测另存 supp_*.json。不可将这些文件交给评审。python -m rollout.controls 在评测后用模型匿名匹配按钮与操作记录，python -m rollout.anchor_audit 离线检查单独因子表。最后执行 python -m rollout.verify_five 构建并用离线 Chromium 核验看板与所有截图链接。日常仅重新生成页面可执行 python -m rollout.dashboard。原始评分和材料留在本地或受控主机。
+
+## V1 客观反例能力回放
+
+执行 `python -m rollout.replay_objective`。使用五题 B 组的冻结输入与有效初判，离线 Chromium 重采证据。首次运行及无缓存时会调用项目模型网关。只重算冻结证据的各阶段评分可执行 `python -m rollout.recover && python -m rollout.recovery_report`。更换批次、模型或代码后请另存旧 recovery 目录以免复用旧样本的页面和模型缓存。看板在 evaluation/v2/five/recovery/index.html。未改线上默认评测入口。
+
+|阶段|累加能力|初查命中 / 16|补测后命中 / 20|补测后误扣 / 143|客观异分对 / 50|
+|---|---|---:|---:|---:|---:|
+|A|历史 V1 独立自查|15|17|0|30|
+|B|Rollcraft 冻结初判|8|10|0|21|
+|F|首屏、复算、独立反例和二次确认及首屏专项|12|15|0|22|
+|G|按条目核对金融读数和单位|12|15|0|22|
+|H|真实下载、悬停扫查、周线范围和越界后恢复|14|18|0|30|
+|I|追加页面证据与最终回复隔离|16|20|0|33|
+
+首次 F 中 20 个模型候选经二次复核保留 13 个。更新金融输入后，部分候选重新生成，共 18 个，确认 12 个。初版 I 的 20/20 在部分重审后降为 19/20，新增零彩色像素且操作后有彩色图元时的首屏专项复查后恢复。最终 F 和 G 命中相同，G 提供程序证据，暂未观察到净召回收益。颜色缺乏逐根绘图实测时只保留线索。G 使用 Decimal，按前复权口径检查同日四价，四价相对系数的极差小于 0.0002 且平均偏离 1 超过 0.0005 才作为同尺度异常。此阈值是实验启发式，不能覆盖所有价格或独立证明根因。MA 指标要求字段归属和页面数值匹配。单独因子底稿仅用于补同份交付缺少的窗外基准。H 重放按钮、滚轮和平移操作，浮窗从 DOM 扫查，纯画布浮窗可能读不到。红绿像素消失是边界异常的代理信号，不适用于任意配色。视觉候选另存 ui.json，当前只让有程序证据的交互问题进入评分。I 仅对明确要求页面表述的规则检查可见原文，负数本身不能代替明确的方向结论。
+
+这是对已知五题的配对调试。阶段字母以本节为准。F 至 I 沿用 B 的视觉评分和未被新证据覆盖的客观项。先计算评分，再读取独立抽查和补测作对照。I 是观察 H 漏检后的追加试验。20 项均命中不能推断未知样本的召回率。未在新题上验证，也没有重跑交付 actor 或测试多次复评。页面回放使用本地离线 Chromium，仅提供主 HTML，外部资源依赖和多页交付存在局限。
