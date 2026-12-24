@@ -7,9 +7,9 @@ dialog{width:min(1070px,96%);max-height:90vh;border:0;border-radius:16px;padding
 <header><div><small>FINANCE RL　 /　ROLLCRAFT</small><h1>同题交付对照</h1>8 道留出题　·　40 份交付　·　72 次独立评分</div><button onclick="overview()">实验结果与稳定性 ↗</button></header>
 <main><div class=metrics id=kpi></div><nav id=nav></nav><details id=query open></details><div id=cases></div>
 <section><div class=flex><h2>逐条 Rubrics</h2><div class=links><select id=mode onchange="matrix()"><option>新版首轮</option><option>自主初判</option><option>历史 V1</option></select><input id=search oninput="matrix()" placeholder="搜索规则…" type=search></div></div>
-<div class=note>点击分数查看理由和证据。红框代表与独立抽查不符，↕ 代表三轮给分不一致。每项等权，得分折算至 100 分。</div>
+<div class=note>点击分数查看理由和证据。红框代表与独立抽查不符，↕ 代表三轮给分不一致。每项等权，得分折算至 100 分。切换版本只影响矩阵，交付卡片始终显示新版首轮。</div>
 <div id=filters></div><div class=scroll id=matrix></div></section><section id=stability></section>
-<p class=note>评分只使用最终工作区和最终回复。新版复用首轮的视觉分，客观项经过反例复查、程序核验和页面证据定位。历史 V1 运行环境不同。抽查样本不等同于完整人工金标。</p></main>
+<p class=note><a href="post_market.md" target="_blank">美股事后复核</a>　<a href="post_cn.md" target="_blank">A 股事后复核</a>　<a href="metrics.json" target="_blank">实验数据</a><br>评分只使用最终工作区和最终回复。新版保留同次自主初判的视觉分，客观项经过反例复查、程序核验和页面证据定位。历史 V1 运行环境不同。抽查样本不等同于完整人工金标。</p></main>
 <dialog id=modal><div class=flex><h2 id=title></h2><button onclick="$('modal').close()">关闭　×</button></div><div id=body></div></dialog>
 <script>
 const {data,m}=/*DATA*/, $=x=>document.getElementById(x), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),pct=x=>(x*100).toFixed(2),grade=x=>x===1?'good':x===.5?'half':'bad',link=(url,label)=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(label)+'</a>', names=['微软','耐克','亚马逊','儒意电影','NextEra Energy','君正集团','烽火通信','广合科技'],labels=['全部','任一扣分','客观项','视觉项','组内有分差','三轮波动','抽查分歧','复查改判'], runs={A:'历史 V1',B:'自主初判',F:'反例复核',G:'金融裁决',H:'交互实测',I:'页面限定'}, num=x=>'<span class="num '+grade(x)+'">'+x+'</span>', tab=(h,rows)=>'<table><thead><tr>'+h.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>', run=i=>'R0'+(i+1)
@@ -26,7 +26,7 @@ let g=group()
 $('nav').innerHTML=data.map((v,i)=>'<button class="'+(qi===i?'active':'')+'" onclick="pick('+i+')"><small>'+v.id.replace('kline_extra_','').replace('kline_','Q')+' · '+v.items.length+' 条</small>'+names[i]+'</button>').join('')
 $('query').innerHTML='<summary>'+names[qi]+'　原始 Query　·　'+g.items.filter(x=>!x.visual).length+' 客观 / '+g.items.filter(x=>x.visual).length+' 视觉</summary><p>'+esc(g.query)+'</p>'
 cards();matrix()
-$('stability').innerHTML='<h2>重复评测 · '+names[qi]+'</h2>'+tab(['产物','第一轮','第二轮','第三轮','极差','变分条目'],g.cases.slice(0,2).map((c,j)=>{let v=m.final.rows[c.key];return [run(j),...v.scores.map(pct),pct(v.span),v.changed.map(i=>'<button onclick="detail('+j+','+(i-1)+')">#'+i+'</button>').join(' ')||'无']}))+'<p class=note>每题预选 R01、R02 各跑三次。下方条目数和极差均基于新版判分。首轮计入三次，未取最佳结果。</p>'
+$('stability').innerHTML='<h2>重复评测 · '+names[qi]+'</h2>'+tab(['产物','第一轮','第二轮','第三轮','极差','变分条目'],g.cases.slice(0,2).map((c,j)=>{let v=m.final.rows[c.key];return [run(j),...v.scores.map(pct),pct(v.span),v.changed.map(i=>'<button onclick="detail('+j+','+(i-1)+')">#'+i+'</button>').join(' ')||'无']}))+'<p class=note>每题预选 R01、R02 各跑三次。表中条目数和极差均基于新版判分。首轮计入三次，未取最佳结果。</p>'
 }
 function cards(){
 $('cases').innerHTML=group().cases.map((c,j)=>{
@@ -57,7 +57,7 @@ let c=group().cases[j],rows=c.rounds[0].rows
 show(names[qi]+' · '+run(j)+' · '+pct(c.scores.I)+' 分','<div class=links>'+link(c.html,'打开 HTML ↗')+link(c.answer,'最终答复')+c.extra.map(([l,u])=>link(u,l)).join('')+'</div><h3>新版首轮扣分</h3>'+(rows.map((r,i)=>r.score===1?'':'<button onclick="detail('+j+','+i+')">#'+(i+1)+' '+esc(group().items[i].statement)+'</button>'+evidence(c,i)).join('')||'本份交付未扣分')+'<h3>核验材料</h3><div class=links>'+c.proof.map(([l,u])=>link(u,l)).join('')+'</div><h3>动作后截图</h3><div class=links>'+c.actions.map(([l,u],i)=>u?link(u,(i+1)+' '+l):esc(l)+' 未完成').join('')+'</div>')
 }
 function overview(){
-show('实验对照与稳定性','<h3>同批 40 份交付</h3>'+tab(['阶段','缺陷命中','误扣','视觉一致','客观异分对','总分异分对','平均分差','满分份数'],Object.entries(m.stages).map(([a,s])=>[runs[a],s.hit+'/'+s.bad,s.fp+'/'+s.good,s.agree+'/'+s.visual,s.objective+'/80',s.different+'/80',pct(s.gap),s.perfect]))+'<h3>三轮一致性 · 16 份</h3>'+tab(['阶段','客观全同','视觉全同','平均绝对分差','最大极差','同题排序反转'],[m.primary,m.final].map((s,i)=>[i?'新版':'自主初判',...s.equal.map((v,j)=>v+'/'+s.total[j]),pct(s.mean_gap),pct(s.max_gap),s.flips+'/8']))+'<p>每份三轮得到 3 对分差。排序反转指同题 R01、R02 在三轮中先后出现相反的严格排序。由同分变成异分不算反转。</p><p>独立抽查由其他代理在看不到分数时取证。命中率仅覆盖已抽查的缺陷。新版主评测运行 '+m.attempts+' 次，含拒收和重试。仅采用启动顺序首个通过校验的结果。</p>'+link('metrics.json','全部实验指标'))
+show('实验对照与稳定性','<h3>同批 40 份交付</h3>'+tab(['阶段','缺陷命中','误扣','视觉一致','客观异分对','总分异分对','平均分差','满分份数'],Object.entries(m.stages).map(([a,s])=>[runs[a],s.hit+'/'+s.bad,s.fp+'/'+s.good,s.agree+'/'+s.visual,s.objective+'/80',s.different+'/80',pct(s.gap),s.perfect]))+'<h3>三轮一致性 · 16 份</h3>'+tab(['阶段','客观全同','视觉全同','平均绝对分差','最大极差','同题排序反转'],[m.primary,m.final].map((s,i)=>[i?'新版':'自主初判',...s.equal.map((v,j)=>v+'/'+s.total[j]),pct(s.mean_gap),pct(s.max_gap),s.flips+'/8']))+'<p>反例复核 F、金融裁决 G、交互实测 H 和页面限定 I 依次累加，I 是新版结果。每份三轮得到 3 对分差。排序反转指同题 R01、R02 在三轮中先后出现相反的严格排序。由同分变成异分不算反转。</p><p>独立抽查由其他代理在看不到分数时取证。命中率仅覆盖已抽查的缺陷。新版主评测运行 '+m.attempts+' 次，含拒收和重试。仅采用启动顺序首个通过校验的结果。</p>'+link('metrics.json','全部实验指标'))
 }
 stats();render()
 </script></html>
