@@ -19,6 +19,11 @@ def apply(stage,prev):
             rows=read(D/prev/(key+'.json'))['rows'] if prev else v1['rows']
             evidence={}
             changes=[]
+            if stage=='guard':
+                from v1_finance import verify
+                from rollout.experiment import DATA
+                symbol=read(D/'evidence/market'/f'{key}.json')['symbol']
+                evidence=verify(DATA/'tasks'/key/'workspace',symbol,terms)
             if stage=='finance':
                 # Blind extraction supplies literal displayed values, never previous verdicts.
                 claims=read(F/'recovery'/key/'review.json')['claims']

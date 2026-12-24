@@ -3,7 +3,7 @@ import argparse,subprocess,sys
 from agent_harness import ROOT,HOME,read,save
 from agent_run import tasks,rules_for
 
-def standalone(held):
+def standalone(held,finance=False):
     """Output a no-teacher candidate score and keep the three independent logs."""
     for q in tasks(held):
         for r in q['runs']:
@@ -25,14 +25,23 @@ def standalone(held):
             if (folder/'focus.json').exists():
                 f=read(folder/'focus.json')
                 if f['score']<=rows[n][0]:rows[n]=[f['score'],f['reason'],'focus',f['image']]
-            save(HOME/'standalone'/(t+'.json'),dict(rows=rows,terms=d['terms'],score=sum(x[0] for x in rows)/len(rows)))
+            if finance and not held:
+                from agent_harness import OUT,DATA
+                from v1_finance import verify
+                symbol=read(OUT/'market'/(t+'.json'))['symbol']
+                for i,event in verify(DATA/'tasks'/t/'workspace',symbol,dict(enumerate(d['terms'][:n],1))).items():
+                    if rows[i-1][0]:rows[i-1]=[0,event['why'],'factor',i]
+            save(HOME/('standalone_finance' if finance else 'standalone')/(t+'.json'),dict(rows=rows,terms=d['terms'],score=sum(x[0] for x in rows)/len(rows)))
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--held',action='store_true',help='also judge 25 held products')
     parser.add_argument('--standalone',action='store_true',help='no historical verdicts or blind feedback')
     parser.add_argument('--refresh',action='store_true',help='rebuild frozen debug evidence before judging')
+    parser.add_argument('--factor-check',action='store_true',help='also check factor change claims on the P0 workspace')
     args=parser.parse_args()
+    if args.factor_check and (args.held or not args.standalone):
+        parser.error('--factor-check requires --standalone without --held')
     def stage(name,*flags):
         subprocess.run([sys.executable,'-X','utf8',name+'.py',*flags],cwd=ROOT,check=True)
     if args.refresh:
@@ -46,7 +55,7 @@ def main():
         if not held:
             stage('agent_export')
             stage('agent_conflicts')
-        standalone(held)
+        standalone(held,args.factor_check)
         if not args.standalone:
             stage('agent_review',*flags)
             if not held:stage('agent_resolve')
