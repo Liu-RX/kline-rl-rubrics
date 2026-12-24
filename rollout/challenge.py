@@ -31,7 +31,7 @@ def capture():
             page=start(browser,case/'submission')
             page.screenshot(path=dest/'first.png')
             text=page.locator('body').inner_text()
-            write(dest/'initial.json',dict(page=text[:3000]+'\n'+text[3000:][-1000:],
+            write(dest/'initial.json',dict(page=text if len(text)<=4000 else text[:3000]+'\n[中间省略，不可判缺日]\n'+text[-1000:],
                 dimensions=page.locator('canvas').evaluate_all('xs=>xs.map(e=>[e.width,e.height,e.clientWidth,e.clientHeight])')))
             page.context.close()
         browser.close()

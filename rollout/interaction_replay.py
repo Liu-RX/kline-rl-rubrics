@@ -71,7 +71,7 @@ def hover(p,folder,record,mode):
         p.mouse.up()
     record('pan',pan)
     record('zoom out boundary',lambda:zoom(180))
-    record('recover',lambda:p.mouse.wheel(0,-180))
+    record('zoom in again',lambda:p.mouse.wheel(0,-180))
 
 if __name__=='__main__':
     with sync_playwright() as pw:

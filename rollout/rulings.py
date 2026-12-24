@@ -11,7 +11,9 @@ from v2.ledger import comparison
 FIELDS={'delta':'首日偏差','bias_pct':'乖离率','first_ma20':'首日完整','ma20':'末日MA20','truncated':'首日截断'}
 
 def assess(field,term,page,reading,expected):
-    if field not in FIELDS or FIELDS[field] not in term.replace(' ',''):return
+    compact=re.sub(r'（[^）]*）|\s','',term)
+    if field not in FIELDS or FIELDS[field] not in compact:return
+    reading=reading.removesuffix('元')
     if not re.fullmatch(r'[+−-]?\d+(?:\.\d{1,10})?%?',reading):return
     if not re.search(r'(?<![\d.])'+re.escape(reading)+r'(?![\d.])',page):return
     if expected is None:return
@@ -56,7 +58,7 @@ def judge(case,spec,review):
             for day in re.findall(r'(20\d\d-\d\d-\d\d)\s*(?:为除权除息日|除权除息|起因子由|由\s*\d+\.\d+\s*变为)',text):
                 if dates and day in dates and day>min(dates) and day not in changes:
                     put(i,0,f'披露因子变化日 {day} 未发生跳变，同份底稿变更日 {changes}')
-        if '前复权' in t and '基准' in t and '说明' not in t and '图表采用' in t:
+        if '前复权' in t and '基准' in t and '说明' not in t and re.search('图表采用|当日因子除以|以.*为基准日',t):
             for report in ref.get('csv',[]):
                 # A material scale discrepancy across an entire OHLC row. Never
                 # penalize a last-digit double rounding or a missing observation.
