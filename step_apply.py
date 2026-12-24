@@ -19,6 +19,13 @@ def apply(stage,prev):
             rows=read(D/prev/(key+'.json'))['rows'] if prev else v1['rows']
             evidence={}
             changes=[]
+            if stage=='controls':
+                from rollout.recover import interactions
+                evidence=interactions(case,terms)
+                # Additional probes expose coverage only. A pixel change is not a failure.
+                actions=read(F/'recovery'/key/'actions.json')
+                controls=read(D/stage/key/'controls.json')
+                print(key,len(actions),len(controls),sum('error' in a for a in actions+controls))
             if stage=='guard':
                 from v1_finance import verify
                 from rollout.experiment import DATA
