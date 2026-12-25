@@ -41,6 +41,26 @@ def grade(ask, query, rules, events, folder, objective, original_count, target):
                      objective=objective,shots=payload['shots']))
 
 
+def focus(rules, frames, history):
+    """Give the judge instrumented coordinates together with their exact screenshot."""
+    hints={}
+    for e in history:
+        if e['call'].get('tool')!='verify':continue
+        for obs in e['result'].get('observations',[]):
+            if obs.get('risk') and obs.get('id') in ('A','E'):
+                hints.setdefault(obs.get('shot'),[]).append(obs['evidence'])
+    rules=rules.copy()
+    for k in rules:
+        rules[k]+=' 本项如有对应的 hints，必须先逐一说明该图具体读数是否被挡。优先引用确认有缺陷的风险图。无可指出的缺陷必须给1。正常光标临时替换刻度、浮窗遮住非目标内容不扣。'
+    out=[]
+    for e in frames:
+        c=e['call']
+        if c.get('tool')=='frame' and c.get('shot') in hints:
+            e=dict(e,result=dict(e['result'],review_only=hints[c['shot']]))
+        out.append(e)
+    return rules, out
+
+
 def coverage(events, rules, slider=False, observations=()):
     """Map required operations to the successful image IDs which actually reached the judge."""
     need={'default','narrow'}

@@ -1,7 +1,7 @@
 """Re-score only the visual block against frozen tool logs; preserve final objective decisions."""
 from . import full_agent as runner
 from .full_specs import OUT, ROOT, read
-from visual_pass import compile_visual, grade, complete
+from visual_pass import compile_visual, grade, complete, focus
 from concurrent.futures import ThreadPoolExecutor
 from generate_kline_rubrics_llm import Services
 import argparse
@@ -25,19 +25,23 @@ def run(key, mode='coverage'):
     frames=[refs[0]]+[e for e in refs[-4:] if e!=refs[0]]
     rules=compile_visual(spec['query'],original,any(e['result'].get('sliders') for e in refs))
     if mode=='original':rules={str(i):t for i,t in enumerate(original,1)}
-    if mode=='coverage':
+    if mode in ('coverage','focus','compact'):
         h=runner.Live(dict(run_id=key),DEST/mode/key)
         h.log=decision['log'].copy()
         try:
             frames=complete(h,rules,frames,folder)
             folder=h.folder
         finally:h.close()
+    if mode=='compact':
+        rules={str(i):t for i,t in enumerate(original,1)}
+    if mode in ('focus','compact'):
+        rules,frames=focus(rules,frames,decision['log'])
     grade(runner.ask,spec['query'],rules,frames,folder,result['rows'][:n],len(original),out)
     print('done',key,flush=True)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=['original','split','coverage'])
+    parser.add_argument('mode',choices=['original','split','coverage','focus','compact'])
     parser.add_argument('keys',nargs='+',choices=list(runner.jobs))
     parser.add_argument('--flash',action='store_true',help='Use Flash for visual replay only')
     args=parser.parse_args()
@@ -47,8 +51,8 @@ if __name__=='__main__':
     cfg=dict(x.strip().split('=',1) for x in (ROOT.parent/('model_config' if args.flash else 'gemini_model_config')).read_text().splitlines() if x.startswith('model_'))
     runner.client=Services(cfg['model_url'].rstrip('/'),cfg['model_key'],'','')
     runner.archive.D=BASE
-    if args.mode=='coverage':runner.ui.submit(runner.start).result()
+    if args.mode in ('coverage','focus','compact'):runner.ui.submit(runner.start).result()
     try:
         with ThreadPoolExecutor(3) as p:list(p.map(partial(run,mode=args.mode),dict.fromkeys(args.keys)))
     finally:
-        if args.mode=='coverage':runner.ui.submit(runner.stop).result()
+        if args.mode in ('coverage','focus','compact'):runner.ui.submit(runner.stop).result()
