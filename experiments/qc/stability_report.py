@@ -27,6 +27,11 @@ def run():
     for m,title in [('enhanced','初判'),('reviewed','复核')]:
         s=data[m]['issues']
         out.append(f'<p>{title}　只出现一次 {s["once"]}　两次 {s["twice"]}　三次 {s["always"]}　两轮交并比（合并统计）{s["pair_jaccard"]:.1%}</p>')
+    out.append('<h2>按起始综合分差检查下一次结果</h2>探索性切分。每轮分别作为起点，比较另两轮，排除起始并列。双向统计包含重复观测，不是独立样本。')
+    for mode,title in [('enhanced','初判'),('reviewed','复核')]:
+        for band,label in [('small','不超过 2 个百分点'),('large','超过 2 个百分点')]:
+            m=data[mode]['margin'][band]
+            out.append(f'<p>{title}　{label}　同向 {m["same"]}　翻转 {m["flip"]}　打平 {m["tie"]}</p>')
     out.append('<h2>严重缺陷模拟</h2>按一次独立审核固定等级。2 级视觉上限为零或综合分减 10 分，1 级视觉上限为 50% 或综合分减 4 分。两方案分开计算。下列均为三轮综合分均值。')
     for k,(level,why,img) in sev.items():
         if not level:continue

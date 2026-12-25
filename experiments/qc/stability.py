@@ -4,7 +4,7 @@ from .root_review import aggregate
 from . import full_agent as api
 from concurrent.futures import ThreadPoolExecutor
 from generate_kline_rubrics_llm import Services
-from itertools import combinations
+from itertools import combinations,permutations
 from statistics import mean,pstdev
 import random,sys
 
@@ -67,6 +67,17 @@ if __name__=='__main__':
     with ThreadPoolExecutor(5) as pool:list(pool.map(match,KEYS))
 
 
+def by_margin(values,cutoff=.02):
+    out={k:dict(same=0,flip=0,tie=0) for k in ('small','large')}
+    for a,b in combinations(values,2):
+        if a.split('__')[0]!=b.split('__')[0]:continue
+        gaps=[round(x-y,10) for x,y in zip(values[a],values[b])]
+        for x,y in permutations(gaps,2):
+            if not x:continue
+            band='small' if abs(x)<=cutoff else 'large'
+            out[band]['tie' if not y else 'flip' if x*y<0 else 'same']+=1
+    return out
+
 def stats(values):
     gaps=[]; flips=distinct=tied=both=0
     for a,b in combinations(values,2):
@@ -99,6 +110,7 @@ def analyze():
     for mode in ('enhanced','reviewed'):
         metrics[mode]={f:stats({k:[r[mode][f] for r in rs] for k,rs in runs.items()}) for f in ('score','visual')}
         metrics[mode]['issues']=repeatability(KEYS,mode)
+        metrics[mode]['margin']=by_margin({k:[r[mode]['score'] for r in rs] for k,rs in runs.items()})
     penalties={}
     for k,rs in runs.items():
         level=severity_labels[k][0]
