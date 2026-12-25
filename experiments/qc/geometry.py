@@ -65,3 +65,23 @@ def candidates(folder):
                 if kind not in best or rank>best[kind][0]:
                     best[kind]=(rank,dict(item,shot=path.stem))
     return [v for rank,v in best.values()]
+
+
+def attach(source,folder,frames,rules,*,filtered=False):
+    """Only hints and their exact source frames are given to the visual judge."""
+    from shutil import copyfile
+    additions={}
+    for item in candidates(source):
+        shot=item['shot']
+        if shot not in additions:
+            eid=max(e['id'] for e in frames)+1
+            name=f'E{eid}.jpg'
+            copyfile(source/(shot+'.jpg'),folder/name)
+            additions[shot]=dict(id=eid,call=dict(tool='frame',shot=shot),
+                                 result=dict(image=name,review_only=[]))
+            frames.append(additions[shot])
+        additions[shot]['result']['review_only'].append(item)
+    rules['mark']+=' 也检查折线被后绘制的蜡烛遮断。只有影响辨认走势才扣。'
+    for k in rules:
+        rules[k]+=' region 是截图像素交集 [左,上,右,下]，可能因裁剪或透明而不可见。候选只是线索，必须看图验证。'
+    return rules,frames
