@@ -598,6 +598,11 @@ def build_outputs(task_id, query, result):
     )
 
 
+def financial_checks(query, cards):
+    return [check for card in cards.values() for check in card.get("checks", [])
+            if re.search(check["when"], query, re.I)]
+
+
 def generate(path, client, args, cards, prompts):
     trace = {"task_id": path.stem, "calls": [], "serper": []}
     try:
@@ -609,6 +614,8 @@ def generate(path, client, args, cards, prompts):
         if not has_cleaning_request(query):
             excluded.add("F08")
         cards={key:card for key,card in cards.items() if key not in excluded}
+        checks = financial_checks(query, cards)
+        cards = {k: {f: v for f, v in card.items() if f != "checks"} for k, card in cards.items()}
         catalog = [{"id": c["id"], "title": c["title"]} for c in cards.values()]
         breakdown = model_json(client, args, "decompose", prompts["decompose"],
                                {"query": query, "catalog": catalog},
@@ -650,6 +657,10 @@ def generate(path, client, args, cards, prompts):
                     verify_no_contextual_opinion(query, criterion["item"])
 
         qc_prompt=" 将 applicable_product_qc 的检查落实到验收锚点和分级。可合并同一质量结果。reference_ids 只能填 references 中的真实 id，可以留空。不要把复权报价扩大成题面未要求的含息收益比较。"
+        trace["financial_checks"] = [c["id"] for c in checks]
+        if checks:
+            context["financial_checks"] = [c["rule"] for c in checks]
+            qc_prompt += " financial_checks 仅用来细化题面已有验收项的 anchors。无适用证据则略过，禁止据此新增需求、评分项或限定交付载体。"
         static_scope = "" if has_interaction_request(query) else " 本题未要求操作。不要生成 interaction 维度；可读取的静态图表属于 visual。"
         if any(check.id=="extreme_markers" for check in applicable):
             qc_prompt+=" 图内峰谷标记单列视觉项，浮窗字段归交互项。题目要求的数值按同标的同日同口径检查。"
