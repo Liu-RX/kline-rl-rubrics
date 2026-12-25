@@ -53,7 +53,7 @@ def detect(ops,width=1440,height=900):
                 if h-l>=3 and b<min(v,w) and max(v,w)<e:
                     yield hit('line_under_body','折线后绘制柱体',(l,round(min(v,w)),h,round(max(v,w))))
 
-def candidates(folder):
+def candidates(folder,filtered=False):
     best={}
     for path in sorted(Path(folder).glob('*.json')):
         if not re.fullmatch(r'rest|wheel\d+|zoom(?:_\d+_\d+)?|panRest|drag',path.stem):continue
@@ -61,6 +61,11 @@ def candidates(folder):
             for item in detect(ops):
                 kind=item['kind']
                 x,y,r,d=item['region']
+                if filtered:
+                    if kind=='date_overlap':
+                        a,b=item['label'].split(' / ')
+                        if a.endswith(b) or b.endswith(a):continue
+                    if kind in ('volume_text','candle_text') and (d-y<2 or r-x<2):continue
                 rank=((r-x)*max(1,d-y),path.stem.startswith(('wheel','zoom')))
                 if kind not in best or rank>best[kind][0]:
                     best[kind]=(rank,dict(item,shot=path.stem))
@@ -71,7 +76,7 @@ def attach(source,folder,frames,rules,*,filtered=False):
     """Only hints and their exact source frames are given to the visual judge."""
     from shutil import copyfile
     additions={}
-    for item in candidates(source):
+    for item in candidates(source,filtered):
         shot=item['shot']
         if shot not in additions:
             eid=max(e['id'] for e in frames)+1
@@ -85,3 +90,43 @@ def attach(source,folder,frames,rules,*,filtered=False):
     for k in rules:
         rules[k]+=' region 是截图像素交集 [左,上,右,下]，可能因裁剪或透明而不可见。候选只是线索，必须看图验证。'
     return rules,frames
+
+
+TARGET={'axis_collision':'axis','date_clip':'edge','date_overlap':'axis',
+        'marker_text':'mark','candle_text':'mark','line_under_body':'mark','volume_text':'volume'}
+
+
+def adjudicate(ask,query,rules,frames,folder,objective,weight,out):
+    """Grade named probes separately, then cap their total effect within each visual item."""
+    from visual_pass import grade
+    from atomic import save,read
+    probes=[]
+    for e in frames:
+        for hint in e['result'].get('review_only',[]):
+            if not isinstance(hint,dict):continue
+            target=TARGET.get(hint.get('kind'))
+            if target in rules:
+                probes.append((target,e['id'],hint))
+    expanded={k:v+' 下列独立核验的对象只在其对应核验项计分。本项只评其余缺陷。' for k,v in rules.items()}
+    for i,(target,ref,hint) in enumerate(probes):
+        expanded[f'probe{i}']=f'仅核验 E{ref} 的 {hint}，必须引用 E{ref}。只看该处是否真实遮挡，完整盖住常驻读数也算。正常光标、纯接触不扣。折线须影响走势辨认才扣。'
+    def checked(prompt,payload,imgs):
+        ans=ask(prompt,payload,imgs)
+        for j,(_,ref,_) in enumerate(probes,len(rules)+1):
+            if int(str(ans['rows'][str(j)][2]).lstrip('E'))!=ref:raise ValueError(f'R{j}须引用 E{ref}')
+        return ans
+    path=folder/'expanded.json'
+    grade(checked,query,expanded,frames,folder,objective,weight,path)
+    d=read(path)
+    rows=d['rows'][:len(rules)]
+    checks=[]
+    for (k,ref,hint),row in zip(probes,d['rows'][len(rules):]):
+        index=list(rules).index(k)
+        checks.append(dict(target=k,hint=hint,row=row))
+        if row[0]<1:
+            prior=rows[index]
+            why=row[1]+(f'；另见 E{prior[2]} '+prior[1] if prior[0]<1 else '')
+            rows[index]=[min(prior[0],row[0]),why,ref]
+    mean=sum(r[0] for r in rows)/len(rows)
+    score=(sum(r[0] for r in objective)+weight*mean)/(len(objective)+weight)
+    save(out,dict(d,rules=rules,rows=rows,visual=mean,score=score,checks=checks))
