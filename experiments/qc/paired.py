@@ -10,6 +10,8 @@ from generate_kline_rubrics_llm import Services
 from visual_pass import grade
 import sys,time,traceback
 
+SOURCE=HOME
+
 def six(key,out):
     dest=api.OUT/'sprint-flash'/'supplement'
     folder=dest/key
@@ -42,10 +44,14 @@ def paired(k,out):
     v=read(V1/'standalone'/(k+'.json'))
     visual=rules['subjective']
     assert rules['objective']+visual==v['terms']
-    folder=HOME/'geometry'/k
+    folder=SOURCE/'geometry'/k
     dest=HOME/'enhanced'/(k+'.json')
     if not dest.exists():
-        events=evidence(folder)
+        if HOME==SOURCE:
+            events=evidence(folder)
+        else:
+            shots=read(SOURCE/'enhanced'/(k+'.json'))['shots']
+            events=[dict(id=s['id'],call=s['action'],result=dict(image=s['action']['shot']+'.jpg',review_only=s['hints'])) for s in shots]
         extras=[]
         def judge(prompt,payload,imgs):
             ans=api.ask(prompt+' 若同一条规则发现多个独立缺陷，rows中写最严重的一项，其余独立缺陷在顶层extra数组追加，每个格式为 {"rule":1,"ref":2,"why":"具体损失","value":0.5}。无则置空数组。逐图核实hints提示的相交、压字和裁切，位置为视口像素，可能误判。只按题面与原规则判定。narrow为480像素，wheel和zoom为缩放，panRest为拖动，priceL/R为悬停。',payload,imgs)
@@ -81,6 +87,12 @@ def run(k):
             time.sleep(3)
 
 if __name__=='__main__':
+    if sys.argv[1]=='--repeat':
+        num=int(sys.argv[2])
+        assert num in (2,3)
+        HOME=SOURCE/f'repeat{num}'
+        sys.argv[1:]=sys.argv[3:] or KEYS
+        if not set(sys.argv[1:])<=set(KEYS):raise ValueError('unknown delivery')
     api.model='gemini-3.8-flash'
     api.home=HOME
     cfg=dict(x.strip().split('=',1) for x in (ROOT.parent/'model_config').read_text().splitlines() if x.startswith('model_'))
