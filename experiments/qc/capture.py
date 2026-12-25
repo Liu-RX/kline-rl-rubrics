@@ -6,24 +6,27 @@ from pathlib import Path
 from collect_kline_evidence import CANVAS_AUDIT
 from kline_qc_evidence import CHART_TEXT, DOM_DATES
 
-def capture(key, evidence=False, sliders=False):
-    f=(D/read(D/'inputs.json')[key]).resolve()
-    out=D/('instrumented' if evidence else 'shots')/key
+def capture(key, evidence=False, sliders=False, *, geometry=False, base=None, sweep=False):
+    base=base or D
+    if geometry:evidence=True
+    f=(base/read(base/'inputs.json')[key]).resolve()
+    out=base/('geometry' if geometry else 'instrumented' if evidence else 'shots')/key
     out.mkdir(parents=True,exist_ok=True)
     with sync_playwright() as pw:
         b=pw.chromium.launch()
         p=b.new_page(offline=True,viewport={'width':1440,'height':900},service_workers='block')
         def route(r):
-            if r.request.url=='https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js' and (D/'echarts.min.js').exists():
-                return r.fulfill(path=D/'echarts.min.js',content_type='application/javascript')
-            if evidence and r.request.url=='https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js' and (D/'echarts-5.5.1.min.js').exists():
-                return r.fulfill(path=D/'echarts-5.5.1.min.js',content_type='application/javascript')
+            if r.request.url=='https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js' and (base/'echarts.min.js').exists():
+                return r.fulfill(path=base/'echarts.min.js',content_type='application/javascript')
+            if evidence and r.request.url=='https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js' and (base/'echarts-5.5.1.min.js').exists():
+                return r.fulfill(path=base/'echarts-5.5.1.min.js',content_type='application/javascript')
             u=urlsplit(r.request.url)
             path=Path(unquote(u.path)).resolve()
             if u.scheme=='file' and (path==f or path.is_relative_to(f.parent) and path.suffix.lower() in ('.js','.css','.png','.jpg','.woff2','.svg')):return r.continue_()
             r.abort()
         p.route('**/*',route)
         if evidence:p.add_init_script('('+CANVAS_AUDIT+')()')
+        if geometry:p.add_init_script(path=Path(__file__).with_name('paint.js'))
         p.goto(f.as_uri(),timeout=15000)
         p.wait_for_timeout(700)
         log={}
@@ -32,6 +35,7 @@ def capture(key, evidence=False, sliders=False):
         def snap(name,point=None):
             p.wait_for_timeout(340)
             p.screenshot(path=out/(name+'.jpg'),quality=92)
+            if geometry:save(out/(name+'.json'),p.evaluate('()=>window.__qcGeometry()'))
             log[name]=point
             if evidence:
                 frames[name]=p.evaluate(CHART_TEXT)
@@ -56,7 +60,7 @@ def capture(key, evidence=False, sliders=False):
             b.close()
             print(key,len(log),flush=True)
             return
-        snap('initial')
+        if not sweep:snap('initial')
         boxes=p.evaluate("""()=>[...document.querySelectorAll('canvas,svg,img')].map(e=>{let r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}).filter(r=>r[0]>=-200&&r[1]>=0&&r[2]>250&&r[3]>110).sort((a,b)=>b[2]*b[3]-a[2]*a[3])""")
         if not boxes:
             boxes=p.evaluate("""()=>[...document.querySelectorAll('[class*=chart i],[id*=chart i],[class*=kline i]')].map(e=>{let r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}).filter(r=>r[0]>=0&&r[2]>250&&r[3]>110)""")
@@ -66,6 +70,19 @@ def capture(key, evidence=False, sliders=False):
             p.wait_for_timeout(400)
             y-=p.evaluate('window.scrollY')
             def point(a,c):return [max(3,min(1436,int(x+a*w))),max(3,min(895,int(y+c*min(h,850))))]
+            if sweep:
+                for anchor in (.15,.50,.85):
+                    p.reload()
+                    p.wait_for_timeout(750)
+                    for step in range(1,7):
+                        p.mouse.move(*point(anchor,.42))
+                        p.mouse.wheel(0,-340)
+                        p.wait_for_timeout(300)
+                        p.mouse.move(2,2)
+                        snap(f'zoom_{int(anchor*100)}_{step}')
+                save(out/'sweep.json',frames)
+                b.close()
+                return
             if evidence:
                 p.mouse.move(2,2)
                 snap('rest')
