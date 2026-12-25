@@ -150,3 +150,25 @@ def stage(mode):
         if pending:raise ValueError(pending)
 
 if __name__=='__main__' and sys.argv[1] in ('visual','final'):stage(sys.argv[1])
+
+def fixed():
+    """Secondary paired control with the archived visual evidence held constant."""
+    from .mandatory import finish
+    import shutil
+    configure()
+    archive=HOME/'restored/old'
+    api.home=OUT/'fixed'
+    def run(f):
+        key=f.stem
+        dest=api.home/'results'/f.name
+        if dest.exists():return
+        api.worker.key,api.worker.seq=key,0
+        task=read(api.OUT/'rules'/f.name)
+        checks=read(OUT/'rules'/f.name)['reward']['human_review']
+        shutil.copytree(archive/'supplement'/key,api.home/'supplement'/key,dirs_exist_ok=True)
+        r=finish(api.ask,api.home,key,task['query'],checks,task['agentSpec']['objective'],read(f))
+        save(dest,r)
+        print('done fixed',key)
+    with ThreadPoolExecutor(3) as pool:list(pool.map(run,sorted((archive/'results').glob('*.json'))))
+
+if __name__=='__main__' and sys.argv[1]=='fixed':fixed()
