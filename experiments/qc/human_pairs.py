@@ -82,20 +82,36 @@ def retry(job):
 def report():
     paths=read(HOME/'inputs.json')
     summary={m:[0,0,0] for m in ('enhanced','reviewed')}
-    lines=[]
+    lines=[];done=0
     for p in pairs():
         ids=[p[k] for k in ('pass_id','fail_id')]
-        results=[HOME/'results'/(k+'.json') for k in ids]
-        if not all(f.exists() for f in results):continue
-        a,b=map(read,results)
+        results=[]
+        links=[]
+        for k,label in zip(ids,['通过','未通过']):
+            file=HOME/'results'/(k+'.json')
+            d=read(file) if file.exists() else None
+            results.append(d)
+            if d is not None:
+                done+=1
+                links.append(f'<a target="_blank" rel="noopener" href="{escape(os.path.relpath(paths[k],HOME))}">{label}</a>')
+            else:links.append(label+'（等待）')
+        a,b=results
         cols=''
         for m in summary:
-            summary[m][0 if a[m]>b[m] else 1 if a[m]==b[m] else 2]+=1
-            cols+=f'<td>{a[m]:.1%} / {b[m]:.1%}</td>'
-        links=' '.join(f'<a href="{escape(os.path.relpath(paths[k],HOME))}">{label}</a>' for k,label in zip(ids,['通过','未通过']))
-        lines.append(f'<tr><td>{escape(p["题面预览"])}</td><td>{links}</td>{cols}</tr>')
+            if a and b:summary[m][0 if a[m]>b[m] else 1 if a[m]==b[m] else 2]+=1
+            vals=' / '.join(f'{x[m]:.1%}' if x else '—' for x in results)
+            cols+=f'<td>{vals}</td>'
+        lines.append(f'<tr><td>{escape(p["题面预览"])}</td><td>{"　".join(links)}</td>{cols}</tr>')
     save(HOME/'metrics.json',summary)
-    (HOME/'index.html').write_text('<meta charset="utf-8"><style>body{font:16px system-ui;margin:5%}td{padding:12px;border-bottom:1px solid #ddd}</style><h1>人工同题对照</h1>仅比较视觉，分数为通过页 / 未通过页。统计按正向、并列、逆向排列。'+escape(str(summary))+'<table><tr><th>题面</th><th>产物</th><th>增强</th><th>复核</th></tr>'+''.join(lines)+'</table>')
+    totals=''.join(f'<p>{title}　通过页更高 {s[0]}　并列 {s[1]}　未通过页更高 {s[2]}</p>' for title,s in zip(('增强','复核'),summary.values()))
+    stamp=time.strftime('%Y-%m-%d %H:%M:%S')
+    text=f"""<!doctype html><meta charset="utf-8"><title>人工同题对照</title><style>body{{font:16px system-ui;margin:5%;color:#163350}}td{{padding:12px;border-bottom:1px solid #ddd}}td:not(:first-child){{white-space:nowrap}}h2{{color:#036e76}}</style>
+    <h1>人工同题对照 · 通用视觉质量</h1><h2>已评 {done} / {len(paths)} 份　已配对 {sum(summary['reviewed'])} / {len(lines)} 组</h2>
+    最近汇总 {stamp}。重新打开页面可查看更新。未配齐的两侧不进入统计。每组按人工通过页、未通过页顺序显示分数。{totals}
+    <table><tr><th>题面预览</th><th>产物</th><th>增强</th><th>复核</th></tr>{"".join(lines)}</table>"""
+    tmp=HOME/f'index-{os.getpid()}.tmp'
+    tmp.write_text(text)
+    tmp.replace(HOME/'index.html')
 
 if __name__=='__main__':
     api.model='gemini-3.8-flash'
