@@ -128,7 +128,17 @@ if __name__=='__main__':
     sc.DECIDE+=note
     ui.submit(start).result()
     try:
-        keys=[k for k in jobs if not (home/'results'/f'{k}.json').exists() and (OUT/'rules'/f'{k}.json').exists()]
-        with ThreadPoolExecutor(int(sys.argv[2])) as pool:list(pool.map(score,keys))
+        keys=[k for k in jobs if (len(sys.argv)<4 or k.startswith(sys.argv[3])) and not (home/'results'/f'{k}.json').exists() and (OUT/'rules'/f'{k}.json').exists()]
+        with ThreadPoolExecutor(int(sys.argv[2])) as pool:
+            scheduled=set()
+            while True:
+                for k in keys:
+                    if k not in scheduled:
+                        pool.submit(score,k)
+                        scheduled.add(k)
+                if len(sys.argv)<5 or not (OUT/'generating').exists():break
+                time.sleep(20)
+                keys=[k for k in jobs if k.startswith(sys.argv[3]) and (OUT/'rules'/f'{k}.json').exists()
+                      and not (home/'results'/f'{k}.json').exists()]
     finally:
         ui.submit(stop).result()
