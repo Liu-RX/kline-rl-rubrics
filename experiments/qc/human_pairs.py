@@ -87,12 +87,23 @@ def report():
         ids=[p[k] for k in ('pass_id','fail_id')]
         results=[]
         links=[]
+        evidence=[]
         for k,label in zip(ids,['通过','未通过']):
             file=HOME/'results'/(k+'.json')
             d=read(file) if file.exists() else None
             results.append(d)
             if d is not None:
                 done+=1
+                folder=HOME/'evidence'/k
+                primary=read(folder/'primary.json')
+                frames={s['id']:s['action']['shot'] for s in primary['shots']}
+                def show(ref,why):
+                    shot=frames[ref]
+                    url=escape(os.path.relpath(folder/(shot+'.jpg'),HOME))
+                    return f'<li><a href="{url}" target="_blank" rel="noopener">{escape(shot)}</a>　{escape(why)}</li>'
+                left=''.join(show(r[2],r[1]) for r in primary['rows'] if r[0]<1)
+                right=''.join(show(g['ref'],g['why']) for g in d['groups'])
+                evidence.append(f'<details><summary>{label}页判分证据</summary>初判<ul>{left or "无扣分"}</ul>复核<ul>{right or "无扣分"}</ul></details>')
                 links.append(f'<a target="_blank" rel="noopener" href="{escape(os.path.relpath(paths[k],HOME))}">{label}</a>')
             else:links.append(label+'（等待）')
         a,b=results
@@ -101,11 +112,11 @@ def report():
             if a and b:summary[m][0 if a[m]>b[m] else 1 if a[m]==b[m] else 2]+=1
             vals=' / '.join(f'{x[m]:.1%}' if x else '—' for x in results)
             cols+=f'<td>{vals}</td>'
-        lines.append(f'<tr><td>{escape(p["题面预览"])}</td><td>{"　".join(links)}</td>{cols}</tr>')
+        lines.append(f'<tr><td>{escape(p["题面预览"])}{"".join(evidence)}</td><td>{"　".join(links)}</td>{cols}</tr>')
     save(HOME/'metrics.json',summary)
     totals=''.join(f'<p>{title}　通过页更高 {s[0]}　并列 {s[1]}　未通过页更高 {s[2]}</p>' for title,s in zip(('增强','复核'),summary.values()))
     stamp=time.strftime('%Y-%m-%d %H:%M:%S')
-    text=f"""<!doctype html><meta charset="utf-8"><title>人工同题对照</title><style>body{{font:16px system-ui;margin:5%;color:#163350}}td{{padding:12px;border-bottom:1px solid #ddd}}td:not(:first-child){{white-space:nowrap}}h2{{color:#036e76}}</style>
+    text=f"""<!doctype html><meta charset="utf-8"><title>人工同题对照</title><style>body{{font:16px system-ui;margin:5%;color:#163350}}td{{padding:12px;border-bottom:1px solid #ddd}}td:not(:first-child){{white-space:nowrap}}h2,summary{{color:#036e76}}summary{{cursor:pointer}}</style>
     <h1>人工同题对照 · 通用视觉质量</h1><h2>已评 {done} / {len(paths)} 份　已配对 {sum(summary['reviewed'])} / {len(lines)} 组</h2>
     最近汇总 {stamp}。重新打开页面可查看更新。未配齐的两侧不进入统计。每组按人工通过页、未通过页顺序显示分数。{totals}
     <table><tr><th>题面预览</th><th>产物</th><th>增强</th><th>复核</th></tr>{"".join(lines)}</table>"""
