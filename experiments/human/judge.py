@@ -13,9 +13,10 @@ class Archive(Harness):
     def __init__(self,r,folder,q=None):
         self.t=r['run_id']
         self.path=(D/read(D/'inputs.json')[self.t]).resolve()
-        root=next(a for a in self.path.parents if a.name=='artifacts')
+        root=self.path.parent
         self.w=Workspace(root)
-        self.w.paths={k:v for k,v in self.w.paths.items() if k!='manifest.json' and not k.startswith('evidence/')}
+        self.w.paths={k:v for k,v in self.w.paths.items() if v.suffix.lower() in ('.html','.htm','.js','.css','.csv','.json','.md') and v.name.lower() not in {'manifest.json','trajectory.json','source_provenance.json','screening.json','index.json','agents.md','tools.md','identity.md','soul.md','heartbeat.md','user.md'} and not any(part.startswith('.') or part in ('evidence','memory') for part in v.relative_to(root).parts)}
+        self.w.paths[self.path.name]=self.path
         self.w.index={k:v.stat().st_size for k,v in self.w.paths.items()}
         self.folder=folder
         folder.mkdir(parents=True,exist_ok=True)
@@ -31,23 +32,34 @@ class Archive(Harness):
         try:return super().use(c)
         finally:self.held=True
 
+final = 'final' in sys.argv[1:]
 def score(key):
     path=D/'new'/f'{key}.json'
+    if final and (D/'fixed'/path.name).exists():
+        path=D/'fixed'/path.name
     data=read(path)
     if not data['draft']:return key
     rules={'objective':[],'subjective':[]}
-    for r in data['draft']['criteria']:
+    criteria=data['draft']['criteria']
+    if final:
+        query=(D/'queries'/f'{key}.txt').read_text()
+        cards={r['id']:r for r in read(ROOT/'kline_rubric_knowledge.json')['cards']}
+        office,reward=g.build_outputs(key,query,data['draft'],g.financial_checks(query,cards))
+        save(D/'office'/path.name,office)
+        dims={i['office_index']:i['dimension'] for i in reward['items']}
+        criteria=[dict(r,dimension=dims.get(i,'delivery')) for i,r in enumerate(office['rubrics_optimized'])]
+    for r in criteria:
         rules['subjective' if r['dimension']=='visual' else 'objective'].append(r['item']+'。'+r['anchors'])
     q=dict(id=key,query=(D/'queries'/f'{key}.txt').read_text(),agentSpec=rules)
     page=D/read(D/'inputs.json')[key]
-    root=next(a for a in page.parents if a.name=='artifacts')
+    root=page.parent
     job=q,dict(run_id=key,pages=[str(page.relative_to(root))])
     folder=ar.HOME/'runs'/key
     if ar.run(job):return key
     sc.challenge(job)
     rows=read(folder/'decision.json')['rows']
     for i,(why,e) in read(folder/'self.json')['findings'].items():rows[int(i)-1]=[0,why,e]
-    save(D/'scores'/f'{key}.json',dict(terms=rules['objective']+rules['subjective'],rows=rows))
+    save(D/('clean' if final else 'scores')/f'{key}.json',dict(terms=rules['objective']+rules['subjective'],rows=rows))
     print('scored',key,flush=True)
 
 if __name__=='__main__':
@@ -56,10 +68,19 @@ if __name__=='__main__':
     launch=BrowserType.launch
     BrowserType.launch=lambda self,**kw:launch(self,**{k:v for k,v in kw.items() if k!='channel'})
     for m in (ar,sc):
-        m.HOME=D/'judge'
+        m.HOME=D/('clean-judge' if final else 'judge')
         m.Harness=Archive
     ar.GUIDE=ar.GUIDE[:ar.GUIDE.index('verify()取')]+'verify()核对交付文件列表。无行情缓存，不用market、replay、qc。缺最终回复不能证明遗漏。\n'+ar.GUIDE[ar.GUIDE.index('以下工具真实操作'):]
+    if final:
+        note=' 历史归档未提供统一评测时点。禁止依据知识截止日或当前日期推断某年为未来、伪造或未披露。无原始行情不能臆断虚构；无最终回复不能推断未作答。'
+        ar.GUIDE+=note
+        sc.DECIDE+=note
+    ar.GUIDE+=' 每条必须引用成功的真实工具编号，视觉项必须引用visualAllowedIds中的编号，不能引用有error的记录。'
     remaining=set(read(D/'inputs.json'))
+    if 'only' in sys.argv:
+        remaining &= set(sys.argv[sys.argv.index('only')+1:])
+    if 'missing' in sys.argv:
+        remaining={k for k in remaining if not (D/('clean' if final else 'scores')/f'{k}.json').exists()}
     with ThreadPoolExecutor(6) as pool:
         tasks=[]
         for _ in range(300):

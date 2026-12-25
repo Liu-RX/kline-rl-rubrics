@@ -299,7 +299,7 @@ def scope_criteria(query, draft):
 
 
 def has_interaction_request(query):
-    return re.search(r"交互|悬停|浮[窗层]|缩放|放大|滚轮|滑块|滑动|切换|拖[动拽]|框选|点击|点开|平移|联动|十字准星|按钮",query)
+    return re.search(r"交互|悬停|指(?:着|上去)看|鼠标(?:停在|划过|移到)|拖(?:一段|选|着)|浮[窗层]|缩放|放大|滚轮|滑块|滑动|切换|拖[动拽]|框选|点击|点开|平移|联动|十字准星|按钮",query)
 
 
 def verify_return_comparison_scope(query, text):
@@ -468,6 +468,10 @@ def verify_numeric_requirements(query, draft):
 
 def missing_research_criteria(query, draft):
     results=[c["item"] for c in draft["criteria"] if c["dimension"]=="result"]
+    if (re.search(r"量价关系|价量关系|量价背离|放量滞涨|成交量.{0,12}(?:同向|同步|一块儿动)|放量.{0,10}(?:滞涨|没怎么走|未涨|不涨)",query)
+            and not any(re.search(r"量价|价量|放量|量增|背离|共变",t) for t in results)):
+        yield ("回答题设的量价关系问题，并以同区间数据支撑判断。",
+               "按问题核对成交量与价格变化的比较基准，若要求定位异动则核验对应日期及数值。允许有依据的无匹配结论，接受附件或最终答复。")
     quarterly=re.search(r"季度.{0,25}(?:趋势|演化|表现|比较|变化)|(?:比较|对比).{0,12}季度",query)
     gap_contribution=re.search(r"隔夜跳空.{0,23}(?:贡献|影响|作用|归因)",query)
     if quarterly and not any("季度" in text for text in results):
@@ -500,7 +504,7 @@ def include_required_evidence(query, office, items):
              "以核过的同口径含息价格首末端点独立计算末值÷首值−1，并与独立计算的价格回报取百分点差。只对候选报告的两个数做相减不能证明含息口径正确。")
     if "前复权" in query:
         bind("market",r"前复权|复权因子|复权价",
-             "若来源采用累乘复权因子，前复权价 = 原价 × 当日因子 ÷ 锚定日因子。当日无公司行动时仍可能与原价不同；只有两个因子相同才可直接等同。抽查因子变化两边及锚定日。")
+             "若来源采用累乘复权因子，前复权价 = 原价 × 当日因子 ÷ 锚定日因子。锚定日为1仅指归一化比值，原始累计因子无须等于1。当日无公司行动时仍可能与原价不同；只有两个因子相同才可直接等同。抽查因子变化两边及锚定日。")
     if re.search(r"(?<![A-Za-z])MA\s*\d+|均线",query,re.I):
         bind("result",r"MA\s*\d+|均线",
              "使用未舍入的同口径源收盘逐个复算题设的每条均线，抽查观察窗首个可计算点及一个非首尾点。含当日的长度窗口只取符合要求的可用日期，核对预热不混入观察窗。")
@@ -514,7 +518,23 @@ def include_required_evidence(query, office, items):
              "将实际日期与可信行情或交易日历在题设窗口内的应有日期集合核对，查头尾和中间缺口。合法的数据缺失按题面查证和披露；只检查日期未越界不能证明覆盖完整。")
 
 
-def build_outputs(task_id, query, result):
+def bind_financial_checks(query, office, items, checks):
+    """Attach once to a relevant owner, never create a new scored requirement."""
+    owners = {
+        "M11": (r"贡献|集中|收益分布|分解|归因",),
+        "K1": (r"结论|研判|趋势|贡献|归因|筛选|入选|选择理由|量价关系", r"分析(?!时段|窗口|周期|区间)"),
+        "B9": (r"停牌|盘中|交易状态|短周", r"交易日|窗口|周线"),
+        "B1/B2/B7/M7": (r"VWAP|成交额|量额", r"股数|(?<!不)复权|拆股"),
+    }
+    for check in checks:
+        candidates = [office[i["office_index"]] for i in items if i["dimension"] in ("market","result","evidence")]
+        target = next((r for pattern in owners[check["id"]] for r in candidates
+                       if re.search(pattern, r["item"], re.I)), None)
+        if target and check["rule"] not in target["anchors"]:
+            target["anchors"] += " 仅在题设适用时核验。" + check["rule"]
+
+
+def build_outputs(task_id, query, result, checks=()):
     result=scope_criteria(query,result)
     criteria = result["criteria"]
     office = []
@@ -549,6 +569,7 @@ def build_outputs(task_id, query, result):
                        "anchors":"在原始与前复权两态分别实际导出明细，核对行数和对应交易日及 OHLCV。用同一日期对照当前图表；对因子不等于基准的日期验证导出的价格确实随状态更新。控件存在不能替代实际导出。"})
         items.append({"id":f"r{index+1:02d}","office_index":index,"dimension":"interaction","weight":4})
     include_required_evidence(query, office, items)
+    bind_financial_checks(query, office, items, checks)
     has_tooltip_item=any(item["dimension"]=="interaction" and re.search(r"悬停|浮窗|提示框",office[item["office_index"]]["item"])
                         for item in items)
     for item in items:
@@ -615,7 +636,7 @@ def generate(path, client, args, cards, prompts):
             excluded.add("F08")
         cards={key:card for key,card in cards.items() if key not in excluded}
         # Archived queries have no guaranteed as-of timestamp.
-        scope_note = " 只按题面或所给时间戳判断时点。不可根据模型知识截止日推定题面日期属于未来；无明确依据时不得要求模拟、推演或替换真实行情。"
+        scope_note = " 只按题面或所给时间戳判断时点。不可根据模型知识截止日推定题面日期属于未来；无明确依据时不得要求模拟、推演或替换真实行情。未知证券、上市状态或更名不得凭记忆断言不存在，按可用证据核验。没有指定精度时按实际展示位数正确舍入，不强制额外小数位。"
         prompts = {k: v + scope_note if k in ("decompose", "draft", "draft_revision") else v
                    for k, v in prompts.items()}
         checks = financial_checks(query, cards)
@@ -679,7 +700,7 @@ def generate(path, client, args, cards, prompts):
             except ValueError:
                 trace.setdefault("notes", []).append("draft refinement unavailable; kept validated draft")
         trace["draft"] = draft
-        office, reward_map=build_outputs(path.stem, query, draft)
+        office, reward_map=build_outputs(path.stem, query, draft, checks)
         trace["qc_coverage"]=reward_map["qc_coverage"]
         return office, reward_map, trace
     except (OSError, ValueError) as exc:
