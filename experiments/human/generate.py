@@ -21,6 +21,9 @@ if __name__=='__main__':
     for q in read(ROOT/'debug_set.json'):
         if q['id'] in ['kline_04','kline_05','kline_extra_K02','kline_02','kline_extra_K03']:
             (D/'queries'/(q['id']+'.txt')).write_text(q['query'])
+    if not (D/'original.json').exists():
+        import subprocess
+        (D/'original.json').write_bytes(subprocess.check_output(['git','show','4ea17c7:kline_rubric_knowledge.json'],cwd=ROOT))
     cases=sorted((D/'queries').glob('k*.txt'))
     jobs=[(a,f) for f in cases for a in ['old','new']]+[('new',f) for f in sorted((D/'queries').glob('h*.txt'))]
     with ThreadPoolExecutor(8) as pool:list(pool.map(run,jobs))

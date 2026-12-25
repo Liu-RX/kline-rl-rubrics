@@ -1,5 +1,5 @@
 """Run V1 tool loop and self-check on artifact archives without actor market caches."""
-import sys,time,hashlib
+import sys,time
 from concurrent.futures import ThreadPoolExecutor
 from .sample import D,ROOT
 from atomic import read,save
@@ -7,7 +7,7 @@ import agent_run as ar,agent_selfcheck as sc
 from agent_harness import Harness,Workspace
 from playwright.sync_api import BrowserType
 from generate_kline_rubrics_llm import Services
-from .generate import g
+import generate_kline_rubrics_llm as g
 
 class Archive(Harness):
     def __init__(self,r,folder,q=None):

@@ -29,7 +29,8 @@ for n,label in enumerate(labels):
     counts['pass_loss' if not issues else 'fail_loss']+=loss>0
     group='fail' if issues else 'pass'
     query=(D/'queries'/f'{k}.txt').read_text()
-    detail=''
+    raw=json.loads(label['artifact'])
+    detail='<p>人工原始备注</p>'+(''.join(f'<div>{names[d]} · {e(label[d])}　{e(str(raw.get(d+"_note","")))}</div>' for d in dims if 'fail' in label[d]) or '<p>八项均通过</p>')
     for x in issues:
         d=x['dimension']
         counts[d]+=1
