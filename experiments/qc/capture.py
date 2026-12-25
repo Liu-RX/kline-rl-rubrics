@@ -1,0 +1,61 @@
+from .sample import D,read,save
+from playwright.sync_api import sync_playwright
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import unquote,urlsplit
+from pathlib import Path
+def capture(key):
+    f=(D/read(D/'inputs.json')[key]).resolve()
+    out=D/'shots'/key
+    out.mkdir(parents=True,exist_ok=True)
+    with sync_playwright() as pw:
+        b=pw.chromium.launch()
+        p=b.new_page(offline=True,viewport={'width':1440,'height':900},service_workers='block')
+        def route(r):
+            u=urlsplit(r.request.url)
+            path=Path(unquote(u.path)).resolve()
+            if u.scheme=='file' and (path==f or path.is_relative_to(f.parent) and path.suffix.lower() in ('.js','.css','.png','.jpg','.woff2','.svg')):return r.continue_()
+            r.abort()
+        p.route('**/*',route)
+        p.goto(f.as_uri(),timeout=15000)
+        p.wait_for_timeout(700)
+        log={}
+        def snap(name,point=None):
+            p.wait_for_timeout(340)
+            p.screenshot(path=out/(name+'.jpg'),quality=92)
+            log[name]=point
+        snap('initial')
+        boxes=p.evaluate("""()=>[...document.querySelectorAll('canvas,svg,img')].map(e=>{let r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}).filter(r=>r[2]>250&&r[3]>110).sort((a,b)=>b[2]*b[3]-a[2]*a[3])""")
+        if boxes:
+            x,y,w,h=boxes[0]
+            p.evaluate('y=>window.scrollTo(0,y)',y+min(h,750)/2-425)
+            p.wait_for_timeout(400)
+            y-=p.evaluate('window.scrollY')
+            def point(a,c):return [max(3,min(1436,int(x+a*w))),max(3,min(895,int(y+c*min(h,850))))]
+            for name,a,c in [('hover',.45,.42),('right',.92,.28),('volume',.29,.80)]:
+                pos=point(a,c)
+                p.mouse.move(*pos,steps=5)
+                snap(name,pos)
+            p.mouse.move(*point(.60,.45))
+            p.mouse.wheel(0,-430)
+            snap('zoom')
+            p.mouse.move(*point(.26,.42))
+            p.mouse.down()
+            p.mouse.move(*point(.68,.42),steps=12)
+            p.mouse.up()
+            snap('drag')
+            p.reload()
+            p.wait_for_timeout(600)
+            p.evaluate('y=>window.scrollTo(0,y)',y+h-770)
+            p.mouse.move(*point(.15,.95))
+            snap('bottom')
+        else:
+            p.mouse.move(610,475)
+            snap('hover',[610,475])
+        p.set_viewport_size({'width':480,'height':900})
+        p.evaluate('window.scrollTo(0,0)')
+        snap('narrow')
+        save(out/'log.json',dict(boxes=boxes,shots=log))
+        b.close()
+    print(key,len(log),flush=True)
+if __name__=='__main__':
+    with ThreadPoolExecutor(4) as p:list(p.map(capture,read(D/'inputs.json')))
