@@ -3,8 +3,13 @@ import argparse,subprocess,sys
 from agent_harness import ROOT,HOME,read,save
 from agent_run import tasks,rules_for
 
-def standalone(held,finance=False):
+def standalone(held,finance=False,restore=False):
     """Output a no-teacher candidate score and keep the three independent logs."""
+    if restore:
+        from agent_run import atomic
+        cfg=dict(line.split('=',1) for raw in (ROOT.parent/'model_config').read_text(encoding='utf-8-sig').splitlines()
+                 if (line:=raw.strip()).startswith(('model_url=','model_key=')))
+        atomic.client=atomic.Services(cfg['model_url'].rstrip('/'),cfg['model_key'],'','')
     for q in tasks(held):
         for r in q['runs']:
             t=r['run_id']
@@ -31,6 +36,20 @@ def standalone(held,finance=False):
                 symbol=read(OUT/'market'/(t+'.json'))['symbol']
                 for i,event in verify(DATA/'tasks'/t/'workspace',symbol,dict(enumerate(d['terms'][:n],1))).items():
                     if rows[i-1][0]:rows[i-1]=[0,event['why'],'factor',i]
+            if restore:
+                from experiments.qc.restored import live
+                from agent_harness import DATA
+                from agent_run import ask
+                mode='standalone_finance_visual' if finance else 'standalone_visual'
+                out=HOME/mode
+                visual=rules_for(q)['subjective']
+                if visual:
+                    page=DATA/'tasks'/t/'workspace'/r['pages'][0]
+                    result=live(ask,out,t,q['query'],visual,rows[:n],folder,page)
+                    save(out/(t+'.json'),dict(result,objectiveTerms=d['terms'][:n]))
+                else:
+                    save(out/(t+'.json'),dict(objective=rows,objectiveTerms=d['terms'],rules={},rows=[],score=sum(x[0] for x in rows)/len(rows)))
+                continue
             save(HOME/('standalone_finance' if finance else 'standalone')/(t+'.json'),dict(rows=rows,terms=d['terms'],score=sum(x[0] for x in rows)/len(rows)))
 
 def main():
@@ -39,7 +58,10 @@ def main():
     parser.add_argument('--standalone',action='store_true',help='no historical verdicts or blind feedback')
     parser.add_argument('--refresh',action='store_true',help='rebuild frozen debug evidence before judging')
     parser.add_argument('--factor-check',action='store_true',help='also check factor change claims on the P0 workspace')
+    parser.add_argument('--restored-visual',action='store_true',help='standalone reward with split checks, per-frame probes and additive review')
     args=parser.parse_args()
+    if args.restored_visual and not args.standalone:
+        parser.error('--restored-visual requires --standalone')
     if args.factor_check and (args.held or not args.standalone):
         parser.error('--factor-check requires --standalone without --held')
     def stage(name,*flags):
@@ -55,7 +77,7 @@ def main():
         if not held:
             stage('agent_export')
             stage('agent_conflicts')
-        standalone(held,args.factor_check)
+        standalone(held,args.factor_check,args.restored_visual)
         if not args.standalone:
             stage('agent_review',*flags)
             if not held:stage('agent_resolve')

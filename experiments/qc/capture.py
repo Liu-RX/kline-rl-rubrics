@@ -6,7 +6,7 @@ from pathlib import Path
 from collect_kline_evidence import CANVAS_AUDIT
 from kline_qc_evidence import CHART_TEXT, DOM_DATES
 
-def capture(key, evidence=False, sliders=False, *, geometry=False, base=None, sweep=False):
+def capture(key, evidence=False, sliders=False, *, geometry=False, base=None, sweep=False, narrow_width=480):
     base=base or D
     if geometry:evidence=True
     f=(base/read(base/'inputs.json')[key]).resolve()
@@ -120,7 +120,7 @@ def capture(key, evidence=False, sliders=False, *, geometry=False, base=None, sw
         else:
             p.mouse.move(610,475)
             snap('hover',[610,475])
-        p.set_viewport_size({'width':480,'height':900})
+        p.set_viewport_size({'width':narrow_width,'height':900})
         p.wait_for_timeout(450)
         p.wait_for_load_state('load')
         p.evaluate('window.scrollTo(0,0)')
