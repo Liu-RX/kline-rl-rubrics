@@ -31,3 +31,4 @@ if __name__=='__main__':
         (D/'queries').mkdir(exist_ok=True)
         (D/'queries'/f'{key}.txt').write_text(query)
         print(key,r['source'],page.stat().st_size,query[:22])
+    (D/'inputs.json').write_text(json.dumps({f'h{n:02}':json.loads(r['html_paths'])[0] for n,r in enumerate(rows)}))

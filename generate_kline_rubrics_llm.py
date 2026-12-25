@@ -614,6 +614,10 @@ def generate(path, client, args, cards, prompts):
         if not has_cleaning_request(query):
             excluded.add("F08")
         cards={key:card for key,card in cards.items() if key not in excluded}
+        # Archived queries have no guaranteed as-of timestamp.
+        scope_note = " 只按题面或所给时间戳判断时点。不可根据模型知识截止日推定题面日期属于未来；无明确依据时不得要求模拟、推演或替换真实行情。"
+        prompts = {k: v + scope_note if k in ("decompose", "draft", "draft_revision") else v
+                   for k, v in prompts.items()}
         checks = financial_checks(query, cards)
         cards = {k: {f: v for f, v in card.items() if f != "checks"} for k, card in cards.items()}
         catalog = [{"id": c["id"], "title": c["title"]} for c in cards.values()]
