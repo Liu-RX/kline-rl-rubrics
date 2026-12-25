@@ -27,11 +27,12 @@ def run(key):
     save(api.home/'results'/(key+'.json'),result)
     print('done',key,len(result['rules']),len(result['checks']))
 
-if __name__=='__main__':
-    mode=sys.argv[1]
+def evaluate(mode):
     assert mode in ('old','new')
     api.model='gemini-3.8-flash'
     api.home=DEST/mode
     api.client=setup()
     keys='h03 n11 n04 h09 h17 h18'.split() if mode=='old' else list(read(HOME/'manifest.json'))
     with ThreadPoolExecutor(5) as pool:list(pool.map(run,keys))
+
+if __name__=='__main__':evaluate(sys.argv[1])

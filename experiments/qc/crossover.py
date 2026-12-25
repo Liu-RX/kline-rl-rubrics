@@ -138,4 +138,9 @@ def evaluate():
             for f in futures:f.result()
             if pending:raise RuntimeError(pending)
     finally:api.ui.submit(api.stop).result()
-if __name__=='__main__' and sys.argv[1]=='evaluate':evaluate()
+if __name__=='__main__' and sys.argv[1]=='evaluate':
+    if sys.argv[2:]==['E']:
+        from .restore_run import evaluate as restored_evaluate
+        restored_evaluate('new')
+    else:
+        evaluate()

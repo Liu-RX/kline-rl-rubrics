@@ -27,7 +27,7 @@ def standalone(held,finance=False,restore=False):
                 e=read(folder/'export.json')
                 if e['parent']!=challenge['digest']:raise ValueError('stale export')
                 rows[e['index']-1]=[0,e['row'][1],'export',e['row'][2]]
-            if (folder/'focus.json').exists():
+            if not restore and (folder/'focus.json').exists():
                 f=read(folder/'focus.json')
                 if f['score']<=rows[n][0]:rows[n]=[f['score'],f['reason'],'focus',f['image']]
             if finance and not held:
@@ -73,7 +73,8 @@ def main():
         root=HOME.parent/'loop' if held else HOME
         if args.refresh or any(not (root/'probes'/(r['run_id']+'.json')).exists() for q in tasks(held) for r in q['runs']):
             stage('loop_probe',*([] if held else ['--dev']))
-        for tool in ['agent_run','agent_selfcheck','agent_focus']:stage(tool,*flags)
+        for tool in ['agent_run','agent_selfcheck']:stage(tool,*flags)
+        if not args.restored_visual:stage('agent_focus',*flags)
         if not held:
             stage('agent_export')
             stage('agent_conflicts')
