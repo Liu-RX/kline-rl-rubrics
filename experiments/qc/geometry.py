@@ -73,11 +73,11 @@ def candidates(folder,filtered=False):
     return [v for rank,v in best.values()]
 
 
-def attach(source,folder,frames,rules,*,filtered=False):
+def attach(source,folder,frames,rules,*,filtered=False,additional=()):
     """Only hints and their exact source frames are given to the visual judge."""
     from shutil import copyfile
     additions={}
-    for item in candidates(source,filtered):
+    for item in candidates(source,filtered)+list(additional):
         shot=item['shot']
         if shot not in additions:
             eid=max(e['id'] for e in frames)+1
@@ -101,11 +101,12 @@ def adjudicate(ask,query,rules,frames,folder,objective,weight,out):
     """Grade named probes separately, then cap their total effect within each visual item."""
     from visual_pass import grade
     from atomic import save,read
+    from .extended import KINDS
     probes=[]
     for e in frames:
         for hint in e['result'].get('review_only',[]):
             if not isinstance(hint,dict):continue
-            target=TARGET.get(hint.get('kind'))
+            target=(TARGET | KINDS).get(hint.get('kind'))
             if target in rules:
                 probes.append((target,e['id'],hint))
     expanded={k:v+' 下列独立核验的对象只在其对应核验项计分。本项只评其余缺陷。' for k,v in rules.items()}
