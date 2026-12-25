@@ -632,6 +632,6 @@ def clipped_dates(charts):
         l,_,r,_=chart['box']
         for text,x,y,end,bottom in chart['texts']:
             if (re.fullmatch(r'(?:20\d\d[-/])?\d{1,2}[-/]\d{1,2}|20\d\d[-/]\d{1,2}',text)
-                    and max(l-x,end-r)>=4 and end>l+4 and x<r-4):
+                    and max(l-x,end-r)>=4 and end>l and x<r):
                 yield dict(kind='date_clip',text=text,box=[x,y,end,bottom],
                            chart=chart['box'],pixels=max(l-x,end-r))

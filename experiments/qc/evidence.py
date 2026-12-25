@@ -37,8 +37,12 @@ def evaluate(base, key, stage):
         if stage=='slider':
             checks.update(read(folder/'slider.json')['frames'])
         clips=[(s,t) for s,v in checks.items() for t in clipped_dates(v)]
-        if clips:
-            shot,t=max(clips,key=lambda x:x[1]['pixels'])
+        emitted=set()
+        for shot,t in sorted(clips,key=lambda x:-x[1]['pixels']):
+            location=('left' if t['box'][0]<t['chart'][0] else 'right',
+                      'handle' if shot.endswith('Edge') and t['box'][1]>t['chart'][3]-50 else 'axis')
+            if location in emitted:continue
+            emitted.add(location)
             candidates.append(dict(id='E',shot=shot,risk=True,evidence=t,
                 why=f"日期 {t['text']} 超出图框 {t['pixels']} 像素，查看原图确认裁切。"))
     out=dict(visual=visual['findings'], browser=candidates,
