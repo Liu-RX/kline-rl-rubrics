@@ -2,10 +2,22 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from atomic import save
-from human_qc import probes
+from human_qc import ORIGINAL_RULES,probes
 from .mandatory import checklist,finish
 
 class MandatoryTest(unittest.TestCase):
+    def test_expanded_rules_preserve_categories_and_reject_stale_generation(self):
+        rules=checklist(probes('日线图'))
+        self.assertEqual(list(rules),list(ORIGINAL_RULES))
+        self.assertEqual(checklist(probes('周线图')),rules)
+        for key,prev in ORIGINAL_RULES.items():
+            self.assertTrue(rules[key].startswith(prev))
+        for key,terms in {'C':['最高点','最低点','底色框'],'I':['悬浮框','固定信息栏','不能用主图响应推断副图响应'],
+                          'R':['上涨日','下跌日','灰色'],'U':['最高点','最低点','越出绘图区','整体模糊']}.items():
+            for term in terms:self.assertIn(term,rules[key])
+        with self.assertRaisesRegex(ValueError,'stale'):
+            checklist([dict(id=k,check=v) for k,v in ORIGINAL_RULES.items()])
+
     def test_rule_integrity(self):
         source=probes('')
         for batch in (source[:-1],source+[source[0]],source[:-1]+[source[0]],
