@@ -19,7 +19,7 @@ def detect(ops,width=1440,height=900):
     for i,(op,p,t) in enumerate(ops):
         if not p:continue
         b=box(p)
-        if not intersect(b,(0,0,width,height)):continue
+        if b[2]<=0 or b[3]<=0 or b[0]>=width or b[1]>=height:continue
         if op=='text' and t.strip():labels.append((t,b))
         if op=='stroke' and len(p)>=12 and all(u[0]<v[0] for u,v in zip(p,p[1:])):
             lines.append((i,p))
@@ -64,7 +64,8 @@ def candidates(folder,filtered=False):
                 if filtered:
                     if kind=='date_overlap':
                         a,b=item['label'].split(' / ')
-                        if a.endswith(b) or b.endswith(a):continue
+                        if any(len(long)>len(short) and long[4:] in ('-'+short,'/'+short)
+                               for long,short in [(a,b),(b,a)]):continue
                     if kind in ('volume_text','candle_text') and (d-y<2 or r-x<2):continue
                 rank=((r-x)*max(1,d-y),path.stem.startswith(('wheel','zoom')))
                 if kind not in best or rank>best[kind][0]:
