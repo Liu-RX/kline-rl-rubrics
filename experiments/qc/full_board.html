@@ -6,17 +6,17 @@
 </style>
 <header><main><small>K LINE　 /　 RL EVALUATION</small><h1>最终扣分与人工反馈</h1><div>56 份交付　·　40 份问题样本　·　16 份通过对照　·　107 个具体问题</div></main></header>
 <main><div id="status"></div><div class="grid" id="cards"></div>
-<section id="compare" class="card"></section><details id="audit"><summary>统计口径、评测范围与限制</summary>逐条对照实际扣分理由，同维度但问题不同不算命中。0.5 和 0 均计扣分，同一问题多次扣分只计一次召回。通过页误报率按人工通过且在质检范围内被扣分的交付计。未匹配扣分占比按可比扣分条目计，人工可能漏标。其他范围包括无同口径标注的独立题面或金融判断。原始交付应在隔离环境查看。历史包没有完整行情缓存及最终回复，历史工具不读取 XLSX。工具提示不直接计分。其中 24 套沿用原生成结果，32 套用 Qwen 生成。两模型共用逐题规则，均以独立客观复查合并后的分数为准。筛选只改变下方列表。</details>
-<div id="filters"><input placeholder="按编号、题面、扣分原因搜索" id="search"><select id="filter"><option value="all">全部交付</option><option value="bad">有人工缺陷</option><option value="good">人工通过</option><option value="miss">有漏检</option><option value="fp">通过页被扣分</option><option value="diff">命中不一致</option></select><label><input style="min-width:0" type="checkbox" id="cuts" checked> 只看扣分</label><button id="collapse">全部收起</button></div>
+<section id="compare" class="card"></section><details id="audit"><summary>统计口径、评测范围与限制</summary>逐条对照实际扣分理由，同维度但问题不同不算命中。0.5 和 0 均计扣分，同一问题多次扣分只计一次召回。通过页分歧率率按人工通过且在质检范围内被扣分的交付计。未匹配扣分占比按可比扣分条目计，人工可能漏标。其他范围包括无同口径标注的独立题面或金融判断。原始交付应在隔离环境查看。历史包没有完整行情缓存及最终回复，历史工具不读取 PNG 附件和 XLSX。工具提示不直接计分。其中 24 套沿用原生成结果，32 套用 Qwen 生成。两模型共用逐题规则，均以独立客观复查合并后的分数为准。筛选只改变下方列表。</details>
+<div id="filters"><input placeholder="按编号、题面、扣分原因搜索" id="search"><select id="filter"><option value="paired">两边均完成</option><option value="all">全部交付</option><option value="bad">有人工缺陷</option><option value="good">人工通过</option><option value="miss">有漏检</option><option value="fp">通过页被扣分</option><option value="diff">命中不一致</option></select><label><input style="min-width:0" type="checkbox" id="cuts" checked> 只看扣分</label><button id="collapse">全部收起</button></div>
 <div class="sub" id="count"></div><div id="cases"></div></main><dialog><button onclick="this.parentNode.close()">关闭</button><img></dialog>
 <script>
 const data=__BATCH__,arms=['flash','neon'],names={flash:'Flash',neon:'Neon'},$=s=>document.querySelector(s),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'—';
 const both=data.filter(c=>arms.every(a=>c.judges[a]?.hit)), compared=both.length>0;
-$('#status').textContent=compared?'同样本对比 · 已复核 '+both.length+' 份':'独立进度 · 缺失评测不计入分母';
+$('#status').textContent=compared?'阶段结果 · 两边均完成 '+both.length+' 份，包含 '+both.filter(c=>!c.human.length).length+' 份通过对照。指标卡仅用配对样本，其余结果可切换至全部交付。':'独立进度 · 缺失评测不计入分母';
 function card(a){
  const done=data.filter(c=>c.judges[a]), reviewed=done.filter(c=>c.judges[a].hit), ds=compared?both:reviewed;
  const good=ds.filter(c=>!c.human.length), cuts=ds.flatMap(c=>c.judges[a].rows.filter(t=>t.v<1)), comp=cuts.filter(t=>t.match!='x'), u=comp.filter(t=>t.match=='u');
- const metrics=[['具体问题召回',ds.flatMap(c=>c.judges[a].hit).length,ds.flatMap(c=>c.human).length],['通过页误报',good.filter(c=>c.judges[a].rows.some(t=>t.match=='u')).length,good.length],['未匹配扣分占比',u.length,comp.length]];
+ const metrics=[['具体问题召回',ds.flatMap(c=>c.judges[a].hit).length,ds.flatMap(c=>c.human).length],['通过页分歧率',good.filter(c=>c.judges[a].rows.some(t=>t.match=='u')).length,good.length],['未匹配扣分占比',u.length,comp.length]];
  return '<div class="card"><h3>'+names[a]+'　<small>终判 '+done.length+'/56　已核对 '+reviewed.length+'</small></h3><div class="metrics">'+metrics.map(([n,x,y])=>'<div class="metric">'+n+'<b>'+pct(x,y)+'</b><small>'+x+' / '+y+'</small><div class="bar"><div style="width:'+(y?100*x/y:0)+'%"></div></div></div>').join('')+'</div><div class="sub">可比扣分 '+comp.length+' 条　其他范围 '+(cuts.length-comp.length)+' 条　通过页任意扣分 '+good.filter(c=>c.judges[a].score<1).length+'/'+good.length+'</div></div>'
 }
 $('#cards').innerHTML=arms.map(card).join('');
@@ -37,7 +37,7 @@ function expand(c){
  return html+'<table><tr><th>Rubric</th><th>Flash</th><th>Neon</th></tr>'+lines+'</table>'+(lines?'':'当前筛选无条目')
 }
 function render(){
- let q=$('#search').value.toLowerCase(),f=$('#filter').value, list=data.filter(c=>JSON.stringify(c).toLowerCase().includes(q)&&({all:true,bad:!!c.human.length,good:!c.human.length,miss:arms.some(a=>c.judges[a]?.hit?.length<c.human.length),fp:!c.human.length&&arms.some(a=>c.judges[a]?.rows.some(t=>t.match=='u')),diff:both.includes(c)&&String(c.judges.flash.hit)!=String(c.judges.neon.hit)})[f]);
+ let q=$('#search').value.toLowerCase(),f=$('#filter').value, list=data.filter(c=>JSON.stringify(c).toLowerCase().includes(q)&&({paired:both.includes(c),all:true,bad:!!c.human.length,good:!c.human.length,miss:arms.some(a=>c.judges[a]?.hit?.length<c.human.length),fp:!c.human.length&&arms.some(a=>c.judges[a]?.rows.some(t=>t.match=='u')),diff:both.includes(c)&&String(c.judges.flash.hit)!=String(c.judges.neon.hit)})[f]);
  let open=new Set([...document.querySelectorAll('.case[open]')].map(x=>x.id));$('#count').textContent=list.length+' 份 · 点击展开查看实际扣分与截图';
  $('#cases').innerHTML=list.map(c=>'<details class="case" id="'+c.key+'"><summary><b>'+c.key.toUpperCase()+'</b><span>'+esc(c.query)+'</span><span>'+(c.human.length?'人工 '+c.human.length+' 项':'人工通过')+'</span>'+arms.map(a=>{let d=c.judges[a];return '<span>'+names[a]+' '+(d?pct(d.score,1)+' · '+(d.hit?.length??'待核'):'—')+'</span>'}).join('')+'</summary><section></section></details>').join('');
  document.querySelectorAll('.case').forEach((el,i)=>{el.ontoggle=()=>{if(el.open)el.querySelector('section').innerHTML=expand(list[i])};el.open=open.has(el.id)})
