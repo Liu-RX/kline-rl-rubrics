@@ -6,7 +6,7 @@ from generate_kline_rubrics_llm import Services, object_text
 from playwright.sync_api import sync_playwright
 from concurrent.futures import ThreadPoolExecutor
 from threading import local
-import sys,json,base64,time,hashlib,traceback
+import sys,json,base64,time,hashlib,traceback,os
 from urllib.parse import urlsplit,unquote
 from pathlib import Path
 
@@ -71,7 +71,7 @@ def ask(prompt,payload,images=()):
         url='data:image/'+typ+';base64,'+base64.b64encode(data).decode()
         content.extend([dict(type='text',text=name),dict(type='image_url',image_url=dict(url=url))])
     body=dict(model=model,messages=[dict(role='system',content=prompt),dict(role='user',content=content)],
-              temperature=0,max_tokens=32768,reasoning_effort='low',response_format=dict(type='json_object'))
+              temperature=0,max_tokens=int(os.environ.get('QC_OUTPUT_LIMIT','32768')),reasoning_effort='low',response_format=dict(type='json_object'))
     st=time.time()
     key=worker.key
     worker.seq+=1
@@ -80,7 +80,10 @@ def ask(prompt,payload,images=()):
         with client.open_request(client.model_base.rstrip('/')+'/v1/chat/completions',client.model_key,body,480) as resp:
             reply=json.load(resp)
         choice=reply['choices'][0]
-        if reply['model']!=model or choice.get('finish_reason')=='length':raise ValueError('model or length')
+        if reply['model']!=model:raise ValueError('model mismatch')
+        if choice.get('finish_reason')=='length':
+            print(key,'truncated',reply.get('usage',{}).get('completion_tokens'),flush=True)
+            raise ValueError('truncated')
         ans=object_text(choice['message']['content'])
         save(home/'runs'/key/'calls'/f'{time.time_ns()}.json',dict(model=model,seconds=time.time()-st,
              usage=reply.get('usage'),answer=ans))
