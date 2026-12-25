@@ -299,6 +299,11 @@ def scope_criteria(query, draft):
 
 
 def has_interaction_request(query):
+    # Explicit chart operations in English and mixed-language queries.
+    if re.search(r"\b(?:interactive|hover(?:s|ing)?|drag(?:s|ging)?|zoom(?:s|ing)?|"
+                 r"click(?:s|ing|able)?|tooltips?|sliders?|panning|toggle(?:s|d)?|"
+                 r"switch(?:ing|ed)? between)\b", query, re.I):
+        return True
     return re.search(r"交互|悬停|指(?:着|上去)看|鼠标(?:停在|划过|移到)|拖(?:一段|选|着)|浮[窗层]|缩放|放大|滚轮|滑块|滑动|切换|拖[动拽]|框选|点击|点开|平移|联动|十字准星|按钮",query)
 
 
