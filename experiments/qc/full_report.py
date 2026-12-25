@@ -7,12 +7,13 @@ from pathlib import Path
 
 arms=('flash','neon')
 def cases():
+    notes=read(OUT/'notes.json') if (OUT/'notes.json').exists() else {}
     for k,base,p in samples():
         spec=OUT/'rules'/f'{k}.json'
         spec_data=read(spec) if spec.exists() else {}
         label=read((D if base==D else PREV)/'labels.json')[int(k[1:])]
         items=[s[1:] for s,_ in rows.get(k,[])]
-        data=dict(key=k,query=spec_data.get('query',''),human=items,notes=json.loads(label['artifact']),
+        data=dict(key=k,review=notes.get(k,{}),objective=len(spec_data.get('agentSpec',{}).get('objective',[])),query=spec_data.get('query',''),human=items,notes=json.loads(label['artifact']),
                   page='../'+str(p.relative_to(D)),judges={},terms=[])
         for a in arms:
             file=OUT/a/'results'/f'{k}.json'

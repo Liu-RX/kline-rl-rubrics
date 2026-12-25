@@ -6,7 +6,7 @@
 </style>
 <header><main><small>K LINE　 /　 RL EVALUATION</small><h1>最终扣分与人工反馈</h1><div>56 份交付　·　40 份问题样本　·　16 份通过对照　·　107 个具体问题</div></main></header>
 <main><div id="status"></div><div class="grid" id="cards"></div>
-<details id="audit"><summary>统计口径、评测范围与限制</summary>逐条对照实际扣分理由，同维度但问题不同不算命中。0.5 和 0 均计扣分，同一问题多次扣分只计一次召回。通过页误报率按人工通过且在质检范围内被扣分的交付计。未匹配扣分占比按可比扣分条目计，人工可能漏标。其他范围包括无同口径标注的独立题面或金融判断。原始交付应在隔离环境查看。历史包没有完整行情缓存及最终回复，工具提示不直接计分。两模型共用逐题规则，均以独立客观复查合并后的分数为准。筛选只改变下方列表。</details>
+<section id="compare" class="card"></section><details id="audit"><summary>统计口径、评测范围与限制</summary>逐条对照实际扣分理由，同维度但问题不同不算命中。0.5 和 0 均计扣分，同一问题多次扣分只计一次召回。通过页误报率按人工通过且在质检范围内被扣分的交付计。未匹配扣分占比按可比扣分条目计，人工可能漏标。其他范围包括无同口径标注的独立题面或金融判断。原始交付应在隔离环境查看。历史包没有完整行情缓存及最终回复，历史工具不读取 XLSX。工具提示不直接计分。其中 24 套沿用原生成结果，32 套用 Qwen 生成。两模型共用逐题规则，均以独立客观复查合并后的分数为准。筛选只改变下方列表。</details>
 <div id="filters"><input placeholder="按编号、题面、扣分原因搜索" id="search"><select id="filter"><option value="all">全部交付</option><option value="bad">有人工缺陷</option><option value="good">人工通过</option><option value="miss">有漏检</option><option value="fp">通过页被扣分</option><option value="diff">命中不一致</option></select><label><input style="min-width:0" type="checkbox" id="cuts" checked> 只看扣分</label><button id="collapse">全部收起</button></div>
 <div class="sub" id="count"></div><div id="cases"></div></main><dialog><button onclick="this.parentNode.close()">关闭</button><img></dialog>
 <script>
@@ -20,13 +20,20 @@ function card(a){
  return '<div class="card"><h3>'+names[a]+'　<small>终判 '+done.length+'/56　已核对 '+reviewed.length+'</small></h3><div class="metrics">'+metrics.map(([n,x,y])=>'<div class="metric">'+n+'<b>'+pct(x,y)+'</b><small>'+x+' / '+y+'</small><div class="bar"><div style="width:'+(y?100*x/y:0)+'%"></div></div></div>').join('')+'</div><div class="sub">可比扣分 '+comp.length+' 条　其他范围 '+(cuts.length-comp.length)+' 条　通过页任意扣分 '+good.filter(c=>c.judges[a].score<1).length+'/'+good.length+'</div></div>'
 }
 $('#cards').innerHTML=arms.map(card).join('');
+let fOnly=0,nOnly=0,shared=0,none=0;
+for(const c of both)c.human.forEach((x,i)=>{
+ const f=c.judges.flash.hit.includes(i+1),n=c.judges.neon.hit.includes(i+1);
+ if(f&&n)shared++;else if(f)fOnly++;else if(n)nOnly++;else none++
+});
+$('#compare').innerHTML='<h3>同一问题的扣分对照</h3>两者均命中 <b>'+shared+'</b>　仅 Flash <b>'+fOnly+'</b>　仅 Neon <b>'+nOnly+'</b>　两者均漏检 <b>'+none+'</b><p class="sub">下方行首显示平均得分和命中数。展开后可切换全部规则，点击截图看证据。分数来自模型原判，复核备注不改分。</p>';
 function cell(t){if(!t)return '—';let label=t.v==1?'':t.match=='x'?'其他范围':t.match=='u'?'人工未标':t.match?'命中 #'+t.match:'待对照';
  return '<b class="'+(t.v==1?'ok':'no')+'">'+t.v+' 分</b> '+label+'<br>'+esc(t.why)+'<small>'+(t.phase=='self'?'客观复查':'初判')+' · '+esc(t.tool)+' E'+t.ref+' '+(t.img?'<a href="'+encodeURI(t.img)+'" class="shot">截图</a>':'')+'</small>'}
 function expand(c){
  let html='<h3>题面</h3><p class="more">'+esc(c.query)+'</p><a target="_blank" rel="noopener noreferrer" href="'+esc(encodeURI(c.page))+'">原始交付 ↗</a>'+arms.map(a=>c.judges[a]?'<a href="'+a+'/runs/'+c.key+'/decision.json">'+names[a]+' 取证</a><a href="'+a+'/runs/'+c.key+'/self.json">复查</a>':'').join('')+'<h3>人工问题</h3>';
  html+='<ol>'+c.human.map((t,i)=>'<li>'+esc(t)+' '+arms.map(a=>'<span class="pill">'+names[a]+' '+(!c.judges[a]?.hit?'—':c.judges[a].hit.includes(i+1)?'✓':'漏检')+'</span>').join('')+'</li>').join('')+'</ol><details><summary>人工原始标注</summary>'+esc(JSON.stringify(c.notes))+'</details>';
  html+='<div class="grid">'+arms.map(a=>c.judges[a]?'<p>'+names[a]+' · '+c.judges[a].rounds+' 轮　'+esc(c.judges[a].actions.join(' → '))+'</p>':'<p>暂无终判</p>').join('')+'</div>';
- let lines=c.terms.map((r,i)=>{let ts=arms.map(a=>c.judges[a]?.rows[i]);if($('#cuts').checked&&!ts.some(t=>t?.v<1))return '';return '<tr><td class="rule"><b>R'+(i+1)+'</b> '+esc(r)+'</td>'+ts.map(t=>'<td>'+cell(t)+'</td>').join('')+'</tr>'}).join('');
+ html+='<div class="grid">'+arms.map(a=>'<div class="sub">'+esc(c.review[a]||'')+'</div>').join('')+'</div>';
+ let lines=c.terms.map((r,i)=>{let ts=arms.map(a=>c.judges[a]?.rows[i]);if($('#cuts').checked&&!ts.some(t=>t?.v<1))return '';return '<tr><td class="rule"><b>'+(i<c.objective?'客观':'视觉')+' R'+(i+1)+'</b> '+esc(r)+'</td>'+ts.map(t=>'<td>'+cell(t)+'</td>').join('')+'</tr>'}).join('');
  return html+'<table><tr><th>Rubric</th><th>Flash</th><th>Neon</th></tr>'+lines+'</table>'+(lines?'':'当前筛选无条目')
 }
 function render(){
