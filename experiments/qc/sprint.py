@@ -24,6 +24,10 @@ def run(key, mode='coverage'):
             return
     runner.worker.key,runner.worker.seq=key,0
     spec=read(OUT/'rules'/(key+'.json'))
+    if mode=='supplement':
+        from .extended import supplement
+        supplement(runner.ask,spec['query'],DEST/'probes',key,runner.jobs[key][0]/'geometry'/key,out)
+        return
     folder=BASE/'runs'/key
     decision=read(folder/'decision.json')
     result=read(BASE/'results'/(key+'.json'))
@@ -55,7 +59,7 @@ def run(key, mode='coverage'):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=['original','split','coverage','focus','compact','geometry','probes','extended'])
+    parser.add_argument('mode',choices=['original','split','coverage','focus','compact','geometry','probes','extended','supplement'])
     parser.add_argument('keys',nargs='+',choices=list(runner.jobs))
     parser.add_argument('--flash',action='store_true',help='Use Flash for visual replay only')
     args=parser.parse_args()

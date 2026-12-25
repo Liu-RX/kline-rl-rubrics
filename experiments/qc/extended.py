@@ -62,3 +62,45 @@ def extra(folder):
                 rank=h.get('cut',(c-a)*(d-b))
                 if key not in best or rank>best[key][0]:best[key]=(rank,dict(h,shot=shot))
     return [item for rank,item in best.values()]
+
+
+def supplement(ask,query,base,key,source,out):
+    """Freeze accepted decisions. Review only new probes, without exposing any old scores."""
+    from atomic import read,save
+    from shutil import copytree,copyfile
+    from visual_pass import grade
+    d=read(base/out.name)
+    folder=out.parent/key
+    copytree(base/key,folder,dirs_exist_ok=True)
+    frames=[]
+    rules={}
+    hints=extra(source)
+    for h in hints:
+        ref=max(s['id'] for s in d['shots'])+1
+        shot=h['shot']
+        name=f'E{ref}.jpg'
+        copyfile(source/(shot+'.jpg'),folder/name)
+        action=dict(tool='frame',shot=shot)
+        frames.append(dict(id=ref,call=action,result=dict(image=name,review_only=[h])))
+        d['shots'].append(dict(id=ref,action=action,hints=[h]))
+        rules[str(ref)]=f'仅判断 E{ref} 的 {h}。必须引用 E{ref}。region 是像素包围框，不代表确有遮挡。找出具体对象、位置和受损读数，贴近或正常出屏不扣。'
+    if frames:
+        def checked(prompt,payload,imgs):
+            ans=ask(prompt,payload,imgs)
+            for j,ref in enumerate(rules,1):
+                if int(str(ans['rows'][str(j)][2]).lstrip('E'))!=int(ref):raise ValueError(f'R{j}须引用 E{ref}')
+            return ans
+        result=folder/'additional.json'
+        grade(checked,query,rules,frames,folder,[],1,result)
+        for hint,row in zip(hints,read(result)['rows']):
+            target=KINDS[hint['kind']]
+            d['checks'].append(dict(target=target,hint=hint,row=row,supplement=True))
+            idx=list(d['rules']).index(target)
+            old=d['rows'][idx]
+            if row[0]<1:
+                why=row[1]+(f'；另见 E{old[2]} '+old[1] if old[0]<1 else '')
+                d['rows'][idx]=[min(row[0],old[0]),why,row[2]]
+    d['visual']=sum(r[0] for r in d['rows'])/len(d['rows'])
+    w=d['visualWeight']
+    d['score']=(sum(r[0] for r in d['objective'])+w*d['visual'])/(len(d['objective'])+w)
+    save(out,d)
