@@ -107,3 +107,46 @@ def agents():
     finally:api.ui.submit(api.stop).result()
 
 if __name__=='__main__' and sys.argv[1]=='agent':agents()
+
+def stage(mode):
+    from .restored import live
+    configure()
+    pages=read(OUT/'pages.json')
+    api.home=OUT/mode
+    source='initial' if mode=='visual' else 'visual/results'
+    waiting='judging' if mode=='visual' else 'inspecting'
+    def one(k):
+        p=pages[k]
+        api.worker.key,api.worker.seq=k,0
+        q=read(OUT/'rules'/(p['q']+'.json'))
+        obj=q['agentSpec']['objective']
+        visual=q['agentSpec']['subjective'] or ['主图绘制及可读性']
+        for i in range(2):
+            try:
+                if mode=='visual':
+                    rows=read(OUT/'initial'/(k+'.json'))['rows'][:len(obj)]
+                    r=live(api.ask,api.home,k,q['query'],visual,rows,OUT/'runs'/k,p['path'],complete_views=True)
+                else:
+                    from .mandatory import finish
+                    r=finish(api.ask,OUT/'visual',k,q['query'],q['reward']['human_review'],obj,
+                             read(OUT/'visual/results'/(k+'.json')))
+                save(api.home/'results'/(k+'.json'),r)
+                print('done',mode,k,round(r['score'],4))
+                return
+            except Exception:
+                traceback.print_exc()
+                if i:raise
+    pending=[k for k in pages if not (api.home/'results'/(k+'.json')).exists()]
+    with ThreadPoolExecutor(5) as pool:
+        fs=[]
+        while pending:
+            for k in pending.copy():
+                if (OUT/source/(k+'.json')).exists():
+                    fs.append(pool.submit(one,k))
+                    pending.remove(k)
+            if not (OUT/waiting).exists():break
+            time.sleep(3)
+        for f in fs:f.result()
+        if pending:raise ValueError(pending)
+
+if __name__=='__main__' and sys.argv[1] in ('visual','final'):stage(sys.argv[1])

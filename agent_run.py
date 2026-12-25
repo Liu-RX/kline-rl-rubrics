@@ -78,6 +78,8 @@ def run(job):
                 return
             except Exception as e:
                 payload['retry']=str(e)[:110] if isinstance(e,(ValueError,KeyError)) else '检查JSON格式与工具参数'
+                if '证据编号' in payload['retry']:
+                    payload['retry']+='。只能引用以下有效记录 '+str(sorted(valid(h.log)))+'。工具报错、未找到和抽样遗漏不能单独证明交付缺失。请查可见页面或补读文件。'
                 print(t,'retry',type(e).__name__,payload['retry'][:65],flush=True)
                 time.sleep(1)
         return t

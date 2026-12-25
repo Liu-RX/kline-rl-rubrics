@@ -6,13 +6,16 @@ from visual_pass import compile_visual,focus,VISUAL
 from .geometry import attach,adjudicate,TARGET
 from .extended import supplement,extra,KINDS
 
-def score(ask,home,key,query,visual,objective,source,frames,history):
+def score(ask,home,key,query,visual,objective,source,frames,history,*,complete_views=False):
     if not visual or not frames:
         raise ValueError('missing visual rules or screenshots')
     folder=home/'probes'/key
     base=folder.with_suffix('.json')
     dest=home/'supplement'/base.name
     rules=compile_visual(query,visual,any(e['result'].get('sliders') for e in history))
+    if complete_views:
+        for name in ('hover','range','volume'):
+            rules.setdefault(name,VISUAL[name])
     rules,frames=focus(rules,frames,history)
     rules,frames=attach(source,folder,frames,rules,filtered=True)
     # An observed quantity panel is applicable even if not requested explicitly.
@@ -49,7 +52,7 @@ def frozen(ask,home,key,task,archive,source):
     return score(ask,home,key,task['query'],task['agentSpec']['subjective'],
                  task['objective'],source,frames,log)
 
-def live(ask,home,key,query,visual,objective,agent_folder,page):
+def live(ask,home,key,query,visual,objective,agent_folder,page,*,complete_views=False):
     """Retain autonomous evidence, add missing views and bind risks to exact frames."""
     from .capture import capture
     from .sample import D
@@ -87,6 +90,8 @@ def live(ask,home,key,query,visual,objective,agent_folder,page):
     history=read(agent_folder/'decision.json')['log']
     refs=[e for e in history if 'image' in e['result'] and 'error' not in e['result']]
     rules=compile_visual(query,visual,bool(sliders) or any(e['result'].get('sliders') for e in refs))
+    if complete_views:
+        rules.update({name:VISUAL[name] for name in ('hover','range','volume')})
     folder=home/'probes'/key
     folder.mkdir(parents=True,exist_ok=True)
     frames=refs[:1]+refs[max(1,len(refs)-4):]
@@ -112,4 +117,4 @@ def live(ask,home,key,query,visual,objective,agent_folder,page):
         history.append(e)
     save(folder/'coverage.json',dict(missing=missing(frames),log=history))
     if missing(frames):raise ValueError(f'{key}: missing {missing(frames)}')
-    return score(ask,home,key,query,visual,objective,src,frames,history)
+    return score(ask,home,key,query,visual,objective,src,frames,history,complete_views=complete_views)

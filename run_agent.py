@@ -3,8 +3,9 @@ import argparse,subprocess,sys
 from agent_harness import ROOT,HOME,read,save
 from agent_run import tasks,rules_for
 
-def standalone(held,finance=False,restore=False):
+def standalone(held,finance=False,restore=False,eight=True):
     """Output a no-teacher candidate score and keep the three independent logs."""
+    restore=restore or eight
     if restore:
         from agent_run import atomic
         cfg=dict(line.split('=',1) for raw in (ROOT.parent/'model_config').read_text(encoding='utf-8-sig').splitlines()
@@ -41,11 +42,20 @@ def standalone(held,finance=False,restore=False):
                 from agent_harness import DATA
                 from agent_run import ask
                 mode='standalone_finance_visual' if finance else 'standalone_visual'
+                if eight:
+                    mode='standalone_finance_eight' if finance else 'standalone_eight'
                 out=HOME/mode
                 visual=rules_for(q)['subjective']
-                if visual:
+                if eight or visual:
                     page=DATA/'tasks'/t/'workspace'/r['pages'][0]
-                    result=live(ask,out,t,q['query'],visual,rows[:n],folder,page)
+                    result=live(ask,out,t,q['query'],visual or ['主图绘制及可读性'],
+                                rows[:n],folder,page,complete_views=eight)
+                    if eight:
+                        from human_qc import probes
+                        from experiments.qc.mandatory import finish
+                        reward=q.get('reward',{})
+                        checks=reward['human_review'] if 'human_review' in reward else probes(q['query'])
+                        result=finish(ask,out,t,q['query'],checks,d['terms'][:n],result)
                     save(out/(t+'.json'),dict(result,objectiveTerms=d['terms'][:n]))
                 else:
                     save(out/(t+'.json'),dict(objective=rows,objectiveTerms=d['terms'],rules={},rows=[],score=sum(x[0] for x in rows)/len(rows)))
@@ -55,11 +65,16 @@ def standalone(held,finance=False,restore=False):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--held',action='store_true',help='also judge 25 held products')
-    parser.add_argument('--standalone',action='store_true',help='no historical verdicts or blind feedback')
+    parser.add_argument('--standalone',action='store_true',help='mandatory eight-category visual QC, no historical verdicts or blind feedback')
     parser.add_argument('--refresh',action='store_true',help='rebuild frozen debug evidence before judging')
     parser.add_argument('--factor-check',action='store_true',help='also check factor change claims on the P0 workspace')
-    parser.add_argument('--restored-visual',action='store_true',help='standalone reward with split checks, per-frame probes and additive review')
+    visual_mode=parser.add_mutually_exclusive_group()
+    visual_mode.add_argument('--legacy-visual',action='store_true',help='replay the original standalone judge without mandatory checks')
+    visual_mode.add_argument('--restored-visual',action='store_true',help='standalone reward with split checks, per-frame probes and additive review')
     args=parser.parse_args()
+    eight=args.standalone and not (args.legacy_visual or args.restored_visual)
+    if args.legacy_visual and not args.standalone:
+        parser.error('--legacy-visual requires --standalone')
     if args.restored_visual and not args.standalone:
         parser.error('--restored-visual requires --standalone')
     if args.factor_check and (args.held or not args.standalone):
@@ -74,11 +89,11 @@ def main():
         if args.refresh or any(not (root/'probes'/(r['run_id']+'.json')).exists() for q in tasks(held) for r in q['runs']):
             stage('loop_probe',*([] if held else ['--dev']))
         for tool in ['agent_run','agent_selfcheck']:stage(tool,*flags)
-        if not args.restored_visual:stage('agent_focus',*flags)
+        if not (args.restored_visual or eight):stage('agent_focus',*flags)
         if not held:
             stage('agent_export')
             stage('agent_conflicts')
-        standalone(held,args.factor_check,args.restored_visual)
+        standalone(held,args.factor_check,args.restored_visual,eight)
         if not args.standalone:
             stage('agent_review',*flags)
             if not held:stage('agent_resolve')
