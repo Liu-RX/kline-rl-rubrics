@@ -39,3 +39,77 @@ def grade(ask, query, rules, events, folder, objective, original_count, target):
     score=(sum(r[0] for r in objective)+original_count*mean)/(len(objective)+original_count)
     save(target,dict(rules=rules,rows=result,score=score,visual=mean,visualWeight=original_count,
                      objective=objective,shots=payload['shots']))
+
+
+def coverage(events, rules, slider=False, observations=()):
+    """Map required operations to the successful image IDs which actually reached the judge."""
+    need={'default','narrow'}
+    if 'hover' in rules:
+        need.update(('hoverL','hoverR'))
+        if 'volume' in rules:need.add('volume')
+    if 'range' in rules:need.update(('zoom','pan'))
+    if slider:need.update(('leftEdge','rightEdge'))
+    for obs in observations:
+        if obs.get('id') in ('A','E') and obs.get('shot'):
+            need.add('probe:'+obs['shot'])
+    seen={}
+    for event in events:
+        c,r=event['call'],event['result']
+        if 'image' not in r or 'error' in r:continue
+        tool,shot=c['tool'],c.get('shot','')
+        tags=set()
+        if tool=='frame':
+            tags.add('probe:'+shot)
+            if shot in ('leftEdge','rightEdge'):tags.add(shot)
+            if shot in ('initial','rest'):tags.add('default')
+            if shot in ('zoom','wheel0','wheel1','wheel2','wheel3'):tags.add('zoom')
+            if shot in ('drag','panRest'):tags.add('pan')
+            if shot in ('volL','volR','volume'):tags.add('volume')
+            if shot in ('priceL','priceR'):tags.add('hover'+shot[-1])
+        if c.get('width')==760 or r.get('viewport',{}).get('width')==760:tags.add('narrow')
+        if tool=='view' and not c.get('clip') and r.get('viewport',{}).get('width')==1440:tags.add('default')
+        if tool=='zoom' and c.get('dy',-460):tags.add('zoom')
+        if tool=='drag' and not c.get('hold') and c.get('x2')!=c.get('x'):tags.add('pan')
+        if tool=='hover' and r.get('chart'):
+            for x,y,w,h in r['chart']:
+                if not w or not h:continue
+                a,b=(int(c['x'])-x)/max(1,w),(int(c['y'])-y)/max(1,h)
+                if not (.03<a<.97 and .04<b<.94):continue
+                if b>.73:tags.add('volume')
+                elif a<.45:tags.add('hoverL')
+                elif a>.55:tags.add('hoverR')
+        for tag in tags & need:seen[tag]=event['id']
+    return seen,sorted(need-set(seen))
+
+
+def complete(h, rules, selected, folder):
+    """Recover overlooked states, then request missing states using the archive browser tools."""
+    import shutil
+    obs=[x for e in h.log if e['call'].get('tool')=='verify'
+         for x in e['result'].get('observations',[])]
+    slider=any(e['result'].get('sliders') for e in h.log) or any(
+        o.get('shot') in ('leftEdge','rightEdge') for o in obs)
+    def inspect(group):return coverage(group,rules,slider,obs)
+    archived={e['id'] for e in h.log}
+    used=list(selected)
+    _,before=inspect(used)
+    for e in h.log:
+        if e in used:continue
+        if len(inspect(used+[e])[1])<len(inspect(used)[1]):used.append(e)
+    mapping=dict(hoverL='priceL',hoverR='priceR',volume='volume',zoom='wheel0',
+                 pan='panRest',default='initial',leftEdge='leftEdge',rightEdge='rightEdge')
+    for tag in inspect(used)[1]:
+        if tag not in inspect(used)[1]:continue
+        call=(dict(tool='view',width=760) if tag=='narrow' else
+              dict(tool='frame',shot=mapping.get(tag,tag.removeprefix('probe:'))))
+        h.call(call)
+        entry=h.log[-1]
+        if 'image' in entry['result'] and 'error' not in entry['result']:used.append(entry)
+    seen,missing=inspect(used)
+    for e in used:
+        name=e['result']['image']
+        if e['id'] in archived and folder!=h.folder:
+            shutil.copyfile(folder/name,h.folder/name)
+    save(h.folder/'coverage.json',dict(before=before,seen=seen,missing=missing,log=h.log))
+    if missing:raise ValueError('missing screenshots '+str(missing))
+    return used

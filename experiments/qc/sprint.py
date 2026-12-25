@@ -1,15 +1,15 @@
 """Re-score only the visual block against frozen tool logs; preserve final objective decisions."""
 from . import full_agent as runner
 from .full_specs import OUT, ROOT, read
-from visual_pass import compile_visual, grade
+from visual_pass import compile_visual, grade, complete
 from concurrent.futures import ThreadPoolExecutor
 from generate_kline_rubrics_llm import Services
-import sys
+import argparse
+from functools import partial
 BASE=OUT/'neon'
 DEST=OUT/'sprint'
 
-def run(key):
-    mode=sys.argv[1]
+def run(key, mode='coverage'):
     out=DEST/mode/(key+'.json')
     if out.exists():return
     runner.worker.key,runner.worker.seq=key,0
@@ -19,16 +19,34 @@ def run(key):
     result=read(BASE/'results'/(key+'.json'))
     n=len(spec['agentSpec']['objective'])
     original=result['terms'][n:]
-    refs=[e for e in decision['log'] if 'image' in e['result']]
+    if not original:
+        raise ValueError('No visual criteria for '+key)
+    refs=[e for e in decision['log'] if 'image' in e['result'] and 'error' not in e['result']]
     frames=[refs[0]]+[e for e in refs[-4:] if e!=refs[0]]
     rules=compile_visual(spec['query'],original,any(e['result'].get('sliders') for e in refs))
     if mode=='original':rules={str(i):t for i,t in enumerate(original,1)}
+    if mode=='coverage':
+        h=runner.Live(dict(run_id=key),DEST/mode/key)
+        h.log=decision['log'].copy()
+        try:
+            frames=complete(h,rules,frames,folder)
+            folder=h.folder
+        finally:h.close()
     grade(runner.ask,spec['query'],rules,frames,folder,result['rows'][:n],len(original),out)
     print('done',key,flush=True)
 
 if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('mode',choices=['original','split','coverage'])
+    parser.add_argument('keys',nargs='+',choices=list(runner.jobs))
+    args=parser.parse_args()
     runner.model='gemini-4-neon'
-    runner.home=DEST/sys.argv[1]
+    runner.home=DEST/args.mode
     cfg=dict(x.strip().split('=',1) for x in (ROOT.parent/'gemini_model_config').read_text().splitlines() if x.startswith('model_'))
     runner.client=Services(cfg['model_url'].rstrip('/'),cfg['model_key'],'','')
-    with ThreadPoolExecutor(3) as p:list(p.map(run,sys.argv[2:]))
+    runner.archive.D=BASE
+    if args.mode=='coverage':runner.ui.submit(runner.start).result()
+    try:
+        with ThreadPoolExecutor(3) as p:list(p.map(partial(run,mode=args.mode),dict.fromkeys(args.keys)))
+    finally:
+        if args.mode=='coverage':runner.ui.submit(runner.stop).result()
