@@ -509,3 +509,75 @@ def screenshot_qc_findings(screenshots, query):
                              "evidence": f"B/{shot['id']}: {len(observed_labels)} 个可辨识日涨跌幅标签中，"
                                          f"{len(wrong)} 个颜色与自身正负相反，{details}。"})
     return findings
+
+# Page coordinates in CSS pixels, including HiDPI canvas and SVG.
+# Keep the raw observations separate from any reference labels.
+CHART_TEXT = r"""() => {
+  const rows=[];
+  for(const el of document.querySelectorAll('canvas,svg')){
+    const b=el.getBoundingClientRect();
+    if(b.width<220||b.height<88||!el.checkVisibility({opacityProperty:true,visibilityProperty:true}))continue;
+    const box=[b.left,b.top,b.right,b.bottom], texts=[];
+    const add=(s,l,t,r,d)=>{
+      if(s && s.length<100 && r>l && d>t && r>0 && d>0 && l<innerWidth && t<innerHeight
+         && l<b.right && r>b.left && t<b.bottom && d>b.top)
+         texts.push([s.trim(),...[l,t,r,d].map(Math.round)]);
+    };
+    if(el.tagName==='CANVAS'){
+      let sx=b.width/el.width,sy=b.height/el.height;
+      for(const a of window.__klineQcPaint?.get(el)||[]){
+        if(a.kind!=='text'||a.alpha<0.5)continue;
+        let [x,y,r,d]=a.box;
+        add(a.caption,b.x+x*sx,b.y+y*sy,b.x+r*sx,b.y+d*sy);
+      }
+    }else for(const e of el.querySelectorAll('text')){
+      if(!e.checkVisibility({opacityProperty:true,visibilityProperty:true}))continue;
+      let r=e.getBoundingClientRect();
+      add(e.textContent,r.left,r.top,r.right,r.bottom);
+    }
+    rows.push({box:box.map(Math.round),texts:texts.slice(-400)});
+    if(rows.length>=8)break;
+  }
+  return rows;
+}"""
+
+
+def axis_collisions(charts):
+    """Suggest visible axis conflicts for screenshot review, never auto-deduct."""
+    from itertools import combinations
+    number = re.compile(r'[+−-]?\d+(?:\.\d+)?(?:万|亿|%|[MK])?')
+    date_label = re.compile(r'20\d{2}年?|\d{1,2}月|(?:\d{2,4}[-/])?\d{1,2}[-/]\d{1,2}')
+    for chart in charts:
+        left, _, right, _ = chart['box']
+        width = right-left
+        texts = [t for t in chart['texts'] if number.fullmatch(t[0]) or date_label.fullmatch(t[0])]
+        for a,b in combinations(texts,2):
+            if a[0]==b[0]:
+                continue
+            dx = min(a[3],b[3])-max(a[1],b[1])
+            dy = min(a[4],b[4])-max(a[2],b[2])
+            if min(dx,dy)<=3:
+                continue
+            dates = all(date_label.fullmatch(t[0]) for t in (a,b))
+            if not dates and min(abs(a[1]-left),abs(a[3]-right))>width*.16:
+                continue
+            yield dict(kind='axis_collision',labels=[a,b],overlap_px=[dx,dy])
+
+# Only collect short visible date tokens. Text nodes avoid counting parents twice.
+DOM_DATES = r"""() => {
+ const out=[], walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ for(let n, i=0;(n=walk.nextNode()) && i++<8000;){
+   let e=n.parentElement;
+   if(!e || e.closest('script,style,svg,canvas') || n.length>250 ||
+      !e.checkVisibility({opacityProperty:true,visibilityProperty:true}))continue;
+   for(let m of n.data.matchAll(/(?:20\d\d[-/年])?\d{1,2}[-/月]\d{1,2}日?/g)){
+     let range=document.createRange();
+     range.setStart(n,m.index);range.setEnd(n,m.index+m[0].length);
+     let r=range.getBoundingClientRect();
+     if(r.width && r.height && r.x>=0 && r.right<=innerWidth && r.y>=0 && r.bottom<=innerHeight)
+       out.push([m[0],...[r.left,r.top,r.right,r.bottom].map(Math.round)]);
+   }
+   if(out.length>=80)break;
+ }
+ return out;
+}"""

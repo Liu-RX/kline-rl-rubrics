@@ -6,6 +6,8 @@ from urllib.request import url2pathname
 from p0_agent import Workspace,DATA,OUT,ROOT,read,save
 from p0_market import stats
 from playwright.sync_api import sync_playwright
+from collect_kline_evidence import CANVAS_AUDIT
+from kline_qc_evidence import CHART_TEXT, axis_collisions
 
 HOME=ROOT/'evaluation/agent'
 
@@ -61,6 +63,7 @@ class Harness:
                 return a.abort()
             p.context.route('**/*',route)
             p.set_default_timeout(2600)
+            p.add_init_script('('+CANVAS_AUDIT+')()')
             p.goto(self.path.as_uri(),timeout=10000)
             p.wait_for_timeout(420)
             self.page=p
@@ -89,6 +92,9 @@ class Harness:
                 try:p.mouse.move(bounded(c['x2'],0,1919),bounded(c['y2'],0,899),steps=15)
                 finally:p.mouse.up()
         p.wait_for_timeout(300)
+        if action in ('zoom','drag') and c.get('rest'):
+            p.mouse.move(2,2)
+            p.wait_for_timeout(350)
         options={}
         if 'clip' in c:
             x,y,w,h=map(int,c['clip'])
@@ -96,7 +102,10 @@ class Harness:
         name=f'E{len(self.log)+1}.png'
         p.screenshot(path=self.folder/name,**options)
         self.images.append(name)
-        return dict(image=name,viewport=p.viewport_size,chart=p.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].filter(e=>e.clientWidth>250).slice(0,6).map(e=>{let b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height].map(Math.round)})"""),
+        hints = []
+        if not options and (action=='reset' or action in ('zoom','drag') and c.get('rest')):
+            hints=list(axis_collisions(p.evaluate(CHART_TEXT)))[:4]
+        return dict(image=name,review_only=hints,viewport=p.viewport_size,chart=p.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].filter(e=>e.clientWidth>250).slice(0,6).map(e=>{let b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height].map(Math.round)})"""),
                     text=p.locator('body').inner_text()[:680])
 
     def use(self,c):

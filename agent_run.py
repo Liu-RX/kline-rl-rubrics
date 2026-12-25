@@ -10,7 +10,7 @@ GUIDE="""你是独立的K线网页评测Agent。只按用户query及编号规则
 read(path,find可选子串,offset字符,length默认1600)读workspace。
 verify()取已按工作目录行情复算的整表、CSV、实测悬停差异和指标异常。examples依次日期、字段、实际、参照。market(start,end)任选日期区间重新统计，返回前6日原始价及复权价和因子。
 replay(stage)取冻结浏览器记录含实际悬停、复算、下载结果等，stage取verify.stages之一或框选brush。qc()看脚本风险线索，不能直接据此扣分。
-以下工具真实操作同一浏览器，自动返回截图、图表矩形[x,y,w,h]和页面文字。view()查看，reset()刷新，hover(x,y)悬停，zoom(x,y,dy负值放大)，drag(x,y,x2,y2)拖拽，click(text精确可见按钮名)，select(text选项)，scroll(dy)。浏览器调用可附width设置窗口宽、clip:[x,y,w,h]截局部，初始1440x900。恢复宽度需显式设置width。最后保留首张和最近4张图。
+以下工具真实操作同一浏览器，自动返回截图、图表矩形[x,y,w,h]和页面文字。view()查看，reset()刷新，hover(x,y)悬停，zoom(x,y,dy负值放大)，drag(x,y,x2,y2)拖拽，click(text精确可见按钮名)，select(text选项)，scroll(dy)。浏览器调用可附width设置窗口宽、clip:[x,y,w,h]截局部，初始1440x900。恢复宽度需显式设置width。查坐标轴时 zoom/drag 可附 rest:true，移开鼠标并在完整截图返回 review_only 相交文字框。可多次改变缩放，只有原图确认具体遮挡才扣分。最后保留首张和最近4张图。
 最终格式 {"rows":{"1":[1,"证据简述",2],"2":[0,"具体读数或遮挡位置",1]}}。每条必须按编号提交，第三项是支持判断的有效工具记录id整数。客观0或1，视觉只取0/0.5/1并引用截图id。短理由不超过48字。局部明显遮挡0.5，多根被盖住、重要信息难读0，清晰1。看文字和底色遮实体影线，忽略连线接触、正常滚动、细微贴边。重点检查日期、价格口径、复权因子错位和交互后数值。复权错误引起下游差异不重复扣。未知不可杜撰，证据不足先追加验证。"""
 LIVE={'hover','zoom','drag','click','scroll','select'}
 

@@ -3,9 +3,12 @@ from playwright.sync_api import sync_playwright
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import unquote,urlsplit
 from pathlib import Path
-def capture(key):
+from collect_kline_evidence import CANVAS_AUDIT
+from kline_qc_evidence import CHART_TEXT, DOM_DATES
+
+def capture(key, evidence=False):
     f=(D/read(D/'inputs.json')[key]).resolve()
-    out=D/'shots'/key
+    out=D/('instrumented' if evidence else 'shots')/key
     out.mkdir(parents=True,exist_ok=True)
     with sync_playwright() as pw:
         b=pw.chromium.launch()
@@ -13,18 +16,26 @@ def capture(key):
         def route(r):
             if r.request.url=='https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js' and (D/'echarts.min.js').exists():
                 return r.fulfill(path=D/'echarts.min.js',content_type='application/javascript')
+            if evidence and r.request.url=='https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js' and (D/'echarts-5.5.1.min.js').exists():
+                return r.fulfill(path=D/'echarts-5.5.1.min.js',content_type='application/javascript')
             u=urlsplit(r.request.url)
             path=Path(unquote(u.path)).resolve()
             if u.scheme=='file' and (path==f or path.is_relative_to(f.parent) and path.suffix.lower() in ('.js','.css','.png','.jpg','.woff2','.svg')):return r.continue_()
             r.abort()
         p.route('**/*',route)
+        if evidence:p.add_init_script('('+CANVAS_AUDIT+')()')
         p.goto(f.as_uri(),timeout=15000)
         p.wait_for_timeout(700)
         log={}
+        frames={}
+        dates={}
         def snap(name,point=None):
             p.wait_for_timeout(340)
             p.screenshot(path=out/(name+'.jpg'),quality=92)
             log[name]=point
+            if evidence:
+                frames[name]=p.evaluate(CHART_TEXT)
+                dates[name]=p.evaluate(DOM_DATES)
         snap('initial')
         boxes=p.evaluate("""()=>[...document.querySelectorAll('canvas,svg,img')].map(e=>{let r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}).filter(r=>r[0]>=-200&&r[1]>=0&&r[2]>250&&r[3]>110).sort((a,b)=>b[2]*b[3]-a[2]*a[3])""")
         if not boxes:
@@ -35,10 +46,18 @@ def capture(key):
             p.wait_for_timeout(400)
             y-=p.evaluate('window.scrollY')
             def point(a,c):return [max(3,min(1436,int(x+a*w))),max(3,min(895,int(y+c*min(h,850))))]
+            if evidence:
+                p.mouse.move(2,2)
+                snap('rest')
             for name,a,c in [('hover',.45,.42),('right',.92,.28),('volume',.29,.80)]:
                 pos=point(a,c)
                 p.mouse.move(*pos,steps=5)
                 snap(name,pos)
+            if evidence:
+                for name,a,c in [('priceL',.24,.38),('priceR',.73,.38),('volL',.24,.82),('volR',.73,.82)]:
+                    pos=point(a,c)
+                    p.mouse.move(*pos,steps=5)
+                    snap(name,pos)
             p.mouse.move(*point(.60,.45))
             p.mouse.wheel(0,-430)
             snap('zoom')
@@ -47,6 +66,15 @@ def capture(key):
             p.mouse.move(*point(.68,.42),steps=12)
             p.mouse.up()
             snap('drag')
+            if evidence:
+                p.mouse.move(2,2)
+                snap('panRest')
+                for i,delta in enumerate([-340,-340,-340,900,900,900,900]):
+                    p.mouse.move(*point(.53,.45))
+                    p.mouse.wheel(0,delta)
+                    p.wait_for_timeout(290)
+                    p.mouse.move(2,2)
+                    snap(f'wheel{i}')
             p.reload()
             p.wait_for_timeout(600)
             p.evaluate('y=>window.scrollTo(0,y)',y+h-770)
@@ -59,7 +87,12 @@ def capture(key):
         p.evaluate('window.scrollTo(0,0)')
         snap('narrow')
         save(out/'log.json',dict(boxes=boxes,shots=log))
+        if evidence:
+            save(out/'dates.json',dates)
+            save(out/'frames.json',frames)
         b.close()
     print(key,len(log),flush=True)
 if __name__=='__main__':
-    with ThreadPoolExecutor(4) as p:list(p.map(capture,read(D/'inputs.json')))
+    import sys
+    with ThreadPoolExecutor(4) as p:
+        list(p.map(lambda k:capture(k,'--evidence' in sys.argv), read(D/'inputs.json')))
