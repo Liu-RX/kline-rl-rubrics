@@ -7,7 +7,7 @@ from p0_agent import Workspace,DATA,OUT,ROOT,read,save
 from p0_market import stats
 from playwright.sync_api import sync_playwright
 from collect_kline_evidence import CANVAS_AUDIT
-from kline_qc_evidence import CHART_TEXT, axis_collisions
+from kline_qc_evidence import CHART_TEXT, DOM_DATES, axis_collisions, dynamic_dates, repeated_date
 
 HOME=ROOT/'evaluation/agent'
 
@@ -103,6 +103,18 @@ class Harness:
         p.screenshot(path=self.folder/name,**options)
         self.images.append(name)
         hints = []
+        if action!='hover' or options:
+            self.last_hover=None
+            self.static_dates=None
+        if action=='hover' and not options:
+            current=dynamic_dates(p.evaluate(CHART_TEXT),p.evaluate(DOM_DATES))
+            if getattr(self,'static_dates',None) is not None and self.last_hover:
+                prev,dates=self.last_hover
+                fact=repeated_date(self.static_dates,dates,current)
+                if fact:hints.append(dict(fact,previous_image=prev))
+            self.last_hover=(name,current)
+        elif action in ('view','reset') and not options:
+            self.static_dates=dynamic_dates(p.evaluate(CHART_TEXT),p.evaluate(DOM_DATES))
         if not options and (action=='reset' or action in ('zoom','drag') and c.get('rest')):
             hints=list(axis_collisions(p.evaluate(CHART_TEXT)))[:4]
         return dict(image=name,review_only=hints,viewport=p.viewport_size,chart=p.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].filter(e=>e.clientWidth>250).slice(0,6).map(e=>{let b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height].map(Math.round)})"""),

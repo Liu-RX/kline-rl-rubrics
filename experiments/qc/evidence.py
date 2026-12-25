@@ -1,6 +1,6 @@
 """Attach reproducible browser facts to visual candidates without reading labels."""
 from .sample import D, read, save
-from kline_qc_evidence import axis_collisions
+from kline_qc_evidence import axis_collisions, dynamic_dates, repeated_date
 
 
 def axis_review(frames, sweep):
@@ -21,6 +21,17 @@ def evaluate(base, key, stage):
     visual=read(base/'v2/gemini-3.8-flash'/(key+'.json'))
     # Retain the first reproducer per class. Repeated frames are not extra penalties.
     candidates=list(axis_review(frames, stage!='rest'))[:1]
+    if stage=='hover':
+        dates=read(folder/'dates.json')
+        def at(name):
+            return dynamic_dates(frames[name], dates[name])
+        for left,right in [('priceL','priceR'),('volL','volR')]:
+            if not all(k in frames for k in ('rest',left,right)):continue
+            fact=repeated_date(at('rest'),at(left),at(right))
+            if fact:
+                candidates.append(dict(id='I',shot=left,compare=right,risk=True,evidence=fact,
+                    why='左右两次悬停均出现至少三处同日动态读数。需核对遮挡或题面要求，重复本身不自动扣分。'))
+                break
     out=dict(visual=visual['findings'], browser=candidates,
              instrumented=any(c['texts'] for rows in frames.values() for c in rows))
     save(base/'review'/stage/(key+'.json'),out)
@@ -29,7 +40,7 @@ def evaluate(base, key, stage):
 
 if __name__=='__main__':
     for base in (D,D/'replay'):
-        for stage in ('rest','sweep'):
+        for stage in ('rest','sweep','hover'):
             results={k:evaluate(base,k,stage) for k in read(base/'inputs.json')
                      if base!=D or int(k[1:])>=2}
             print(base.name,stage,len(results),[(k,c['shot']) for k,v in results.items()

@@ -581,3 +581,27 @@ DOM_DATES = r"""() => {
  }
  return out;
 }"""
+
+
+def dynamic_dates(charts, dom):
+    """Use complete dates only. Keep distinct physical positions, not DOM ancestors."""
+    rows = [t for chart in charts for t in chart['texts']] + dom
+    return [t for t in rows if re.fullmatch(r'20\d\d[-/]\d{1,2}[-/]\d{1,2}',t[0])][:200]
+
+
+def repeated_date(rest, first, second):
+    """Require the same date in three distinct positions on BOTH changed hovers."""
+    def positions(rows, other):
+        result={}
+        for t in rows:
+            if t in rest or t in other:
+                continue
+            key=t[0].replace('/','-')
+            boxes=result.setdefault(key,[])
+            if not any(min(t[3],b[2])>max(t[1],b[0]) and
+                       min(t[4],b[3])>max(t[2],b[1]) for b in boxes):
+                boxes.append(t[1:])
+        return {k:v for k,v in result.items() if len(v)>=3}
+    a,b=positions(first,second),positions(second,first)
+    if len(a)==len(b)==1 and a.keys()!=b.keys():
+        return dict(kind='duplicate_dynamic_date', observations=[a,b],risk=True)

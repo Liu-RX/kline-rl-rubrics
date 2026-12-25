@@ -84,6 +84,8 @@ def capture(key, evidence=False):
             p.mouse.move(610,475)
             snap('hover',[610,475])
         p.set_viewport_size({'width':480,'height':900})
+        p.wait_for_timeout(450)
+        p.wait_for_load_state('load')
         p.evaluate('window.scrollTo(0,0)')
         snap('narrow')
         save(out/'log.json',dict(boxes=boxes,shots=log))
@@ -94,5 +96,8 @@ def capture(key, evidence=False):
     print(key,len(log),flush=True)
 if __name__=='__main__':
     import sys
+    if '--replay' in sys.argv:D=D/'replay'
+    keys=[k for k in read(D/'inputs.json') if '--resume' not in sys.argv or
+          not (D/'instrumented'/k/'frames.json').exists()]
     with ThreadPoolExecutor(4) as p:
-        list(p.map(lambda k:capture(k,'--evidence' in sys.argv), read(D/'inputs.json')))
+        list(p.map(lambda k:capture(k,'--evidence' in sys.argv), keys))
