@@ -1,0 +1,109 @@
+"""Fresh query generation and blinded archive evaluation of both regression cohorts."""
+import sys,time,traceback
+from concurrent.futures import ThreadPoolExecutor
+from types import SimpleNamespace
+from pathlib import Path
+from .crossover import HOME,ROOT,current,setup,read,save
+from . import full_agent as api
+
+OUT=HOME/'eight'
+MODEL='gemini-3.8-flash'
+
+def prepare():
+    manifest={}
+    for key in 'h03 n11 n04 h09 h17 h18'.split():
+        spec=read(api.OUT/'rules'/(key+'.json'))
+        manifest[key]=dict(q=key,path=str(api.jobs[key][1]),query=spec['query'])
+    for key,p in read(HOME/'manifest.json').items():
+        manifest[key]=dict(q=p['q'],path=p['path'],query=(HOME/'queries'/(p['q']+'.txt')).read_text())
+    save(OUT/'pages.json',manifest)
+    save(OUT/'inputs.json',{k:v['path'] for k,v in manifest.items()})
+    return {p['q']:p['query'] for p in manifest.values()}
+
+def generate(item):
+    q,query=item
+    path=OUT/'queries'/(q+'.txt')
+    path.parent.mkdir(exist_ok=True,parents=True)
+    path.write_text(query)
+    out=OUT/'rules'/(q+'.json')
+    if out.exists():
+        assert read(out)['query']==query
+        return
+    cards={x['id']:x for x in read(ROOT/'kline_rubric_knowledge.json')['cards']}
+    args=SimpleNamespace(models=[MODEL],model_max=8,serper_max=0,max_tokens=16384,timeout=150)
+    prompts=read(ROOT/'kline_rubric_prompts.json')
+    for stage in ('decompose','draft','draft_revision'):
+        prompts[stage]+=' 严格局限题面，未要求比较收益类型时完全省略含息收益与价格收益的比较，连否定举例或说明也不要。'
+    for attempt in range(2):
+        office,reward,trace=current.generate(path,setup(),args,cards,prompts)
+        save(OUT/'traces'/f'{q}-{time.time_ns()}.json',trace)
+        if office:break
+        print('retry',q,flush=True)
+    if not office:raise ValueError(q)
+    dims={r['office_index']:r['dimension'] for r in reward['items']}
+    spec=dict(objective=[],subjective=[])
+    for i,r in enumerate(office['rubrics_optimized']):
+        spec['subjective' if dims.get(i)=='visual' else 'objective'].append(r['item']+'。'+r['anchors'])
+    assert len(reward['human_review'])==8
+    save(out,dict(id=q,query=query,agentSpec=spec,reward=reward,office=office))
+    print('ready',q,len(spec['objective']),len(spec['subjective']),flush=True)
+
+if __name__=='__main__' and sys.argv[1]=='generate':
+    with ThreadPoolExecutor(7) as pool:list(pool.map(generate,prepare().items()))
+
+def configure():
+    api.model=api.ar.atomic.MODEL=MODEL
+    api.home=OUT
+    api.client=setup()
+
+def agents():
+    from .full_agent import ar,sc,archive
+    configure()
+    archive.D=OUT
+    class Live(api.Live):
+        def use(self,c):
+            return archive.Archive.use(self,c)
+    for m in ar,sc:
+        m.Harness=Live
+        m.HOME=OUT
+        m.ask=api.ask
+    note=' 仅核验归档交付。缺行情缓存、最终回复、时点不能证明未作答或造假，不凭知识截止日期推断。未发现具体反证不扣，同一根因只扣一次。不同计算口径先核实说明和日期范围，不得直接判矛盾。'
+    ar.GUIDE=ar.GUIDE[:ar.GUIDE.index('verify()取')]+'verify()列出交付文件。'+ar.GUIDE[ar.GUIDE.index('以下工具真实操作'):]+note
+    sc.DECIDE+=note
+    def one(k):
+        p=pages[k]
+        api.worker.key,api.worker.seq=k,0
+        q=read(OUT/'rules'/(p['q']+'.json'))
+        job=q,dict(run_id=k,pages=[Path(p['path']).name])
+        folder=OUT/'runs'/k
+        for i in range(2):
+            try:
+                if ar.run(job):raise ValueError('agent failed')
+                sc.challenge(job)
+                rows=read(folder/'decision.json')['rows']
+                for j,(why,e) in read(folder/'self.json')['findings'].items():
+                    rows[int(j)-1]=[0,why,e,'self']
+                save(OUT/'initial'/(k+'.json'),dict(rows=rows))
+                print('done',k)
+                return
+            except Exception:
+                if i:raise
+                traceback.print_exc()
+    pages=read(OUT/'pages.json')
+    pending=[k for k in pages if not (OUT/'initial'/(k+'.json')).exists()]
+    api.ui.submit(api.start).result()
+    try:
+        with ThreadPoolExecutor(8) as pool:
+            fs=[]
+            while pending:
+                for k in pending.copy():
+                    if (OUT/'rules'/(pages[k]['q']+'.json')).exists():
+                        fs.append(pool.submit(one,k))
+                        pending.remove(k)
+                if not (OUT/'generating').exists():break
+                time.sleep(3)
+            for f in fs:f.result()
+            if pending:raise ValueError(pending)
+    finally:api.ui.submit(api.stop).result()
+
+if __name__=='__main__' and sys.argv[1]=='agent':agents()
