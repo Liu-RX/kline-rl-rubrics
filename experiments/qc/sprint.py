@@ -39,10 +39,12 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode',choices=['original','split','coverage'])
     parser.add_argument('keys',nargs='+',choices=list(runner.jobs))
+    parser.add_argument('--flash',action='store_true',help='Use Flash for visual replay only')
     args=parser.parse_args()
-    runner.model='gemini-4-neon'
+    if args.flash:DEST=OUT/'sprint-flash'
+    runner.model='gemini-3.8-flash' if args.flash else 'gemini-4-neon'
     runner.home=DEST/args.mode
-    cfg=dict(x.strip().split('=',1) for x in (ROOT.parent/'gemini_model_config').read_text().splitlines() if x.startswith('model_'))
+    cfg=dict(x.strip().split('=',1) for x in (ROOT.parent/('model_config' if args.flash else 'gemini_model_config')).read_text().splitlines() if x.startswith('model_'))
     runner.client=Services(cfg['model_url'].rstrip('/'),cfg['model_key'],'','')
     runner.archive.D=BASE
     if args.mode=='coverage':runner.ui.submit(runner.start).result()
