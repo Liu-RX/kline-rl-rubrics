@@ -20,7 +20,7 @@ def prepare(job):
     f.write_text(query)
     if base==D:
         retry=(OUT/'new'/f'{key}.json').exists()
-        guidance=' 题面未明确要求比较价格收益和含息收益时，不要额外引入含息、股息调整收益，连否定性说明也不要。若无需交互，只按可见性验收。' if retry else ''
+        guidance=' 题面未明确要求比较价格收益和含息收益时，不要额外引入含息、股息调整收益，连否定性说明也不要。若无需交互，只按可见性验收。分解时同类指标合并，最多16组，每组最多80字，避免长篇推理。' if retry else ''
         gen.run(('new',f),model='qwen4-max',guidance=guidance)
         data=read(OUT/'new'/f'{key}.json')
     else:

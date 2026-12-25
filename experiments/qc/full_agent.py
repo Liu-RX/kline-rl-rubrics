@@ -117,7 +117,17 @@ if __name__=='__main__':
     config=dict(x.strip().split('=',1) for x in (ROOT.parent/cfg).read_text(encoding='utf-8-sig').splitlines() if x.strip().startswith('model_'))
     client=Services(config['model_url'].rstrip('/'),config['model_key'],'','')
     archive.D=home
-    save(home/'inputs.json',{k:str(p) for k,(b,p) in jobs.items()})
+    mapping={k:str(p) for k,(b,p) in jobs.items()}
+    if not (home/'inputs.json').exists() or read(home/'inputs.json')!=mapping:
+        save(home/'inputs.json',mapping)
+    if len(sys.argv)>3 and sys.argv[3]=='late':
+        cutoff=(home/'inputs.json').stat().st_mtime
+        def selected(k):
+            f=OUT/'rules'/f'{k}.json'
+            return f.exists() and f.stat().st_mtime>cutoff
+    else:
+        def selected(k):
+            return len(sys.argv)<4 or k.startswith(sys.argv[3])
     ar.atomic.MODEL=model
     for m in ar,sc:
         m.HOME=home
@@ -128,7 +138,7 @@ if __name__=='__main__':
     sc.DECIDE+=note
     ui.submit(start).result()
     try:
-        keys=[k for k in jobs if (len(sys.argv)<4 or k.startswith(sys.argv[3])) and not (home/'results'/f'{k}.json').exists() and (OUT/'rules'/f'{k}.json').exists()]
+        keys=[k for k in jobs if selected(k) and not (home/'results'/f'{k}.json').exists() and (OUT/'rules'/f'{k}.json').exists()]
         with ThreadPoolExecutor(int(sys.argv[2])) as pool:
             scheduled=set()
             while True:
@@ -138,7 +148,7 @@ if __name__=='__main__':
                         scheduled.add(k)
                 if len(sys.argv)<5 or not (OUT/'generating').exists():break
                 time.sleep(20)
-                keys=[k for k in jobs if k.startswith(sys.argv[3]) and (OUT/'rules'/f'{k}.json').exists()
+                keys=[k for k in jobs if selected(k) and (OUT/'rules'/f'{k}.json').exists()
                       and not (home/'results'/f'{k}.json').exists()]
     finally:
         ui.submit(stop).result()

@@ -12,7 +12,7 @@ def run(job, model='gemini-3.8-flash', guidance=''):
     config=dict(x.strip().split('=',1) for x in (ROOT.parent/'model_config').read_text(encoding='utf-8-sig').splitlines() if x.strip() and not x.strip().startswith('#'))
     client=g.Services(config['model_url'].rstrip('/'),config['model_key'],'','')
     kb=read(D/'original.json' if arm=='old' else ROOT/'kline_rubric_knowledge.json')
-    args=SimpleNamespace(models=[model],model_max=7,serper_max=0,max_tokens=8192,timeout=150)
+    args=SimpleNamespace(models=[model],model_max=7,serper_max=0,max_tokens=24576 if guidance else 8192,timeout=360 if guidance else 150)
     prompts=read(ROOT/'kline_rubric_prompts.json')
     for stage in ('decompose','draft','draft_revision'):
         if prompts.get(stage):prompts[stage]+=guidance
