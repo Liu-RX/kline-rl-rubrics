@@ -7,7 +7,7 @@ from p0_agent import Workspace,DATA,OUT,ROOT,read,save
 from p0_market import stats
 from playwright.sync_api import sync_playwright
 from collect_kline_evidence import CANVAS_AUDIT
-from kline_qc_evidence import CHART_TEXT, DOM_DATES, axis_collisions, dynamic_dates, repeated_date
+from kline_qc_evidence import CHART_TEXT, DOM_DATES, axis_collisions, dynamic_dates, repeated_date, SLIDER_HANDLES, clipped_dates
 
 HOME=ROOT/'evaluation/agent'
 
@@ -89,7 +89,16 @@ class Harness:
             if action=='zoom':p.mouse.wheel(0,bounded(c.get('dy',-460),-1500,1500))
             if action=='drag':
                 p.mouse.down()
-                try:p.mouse.move(bounded(c['x2'],0,1919),bounded(c['y2'],0,899),steps=15)
+                try:
+                    p.mouse.move(bounded(c['x2'],0,1919),bounded(c['y2'],0,899),steps=15)
+                    if c.get('hold'):
+                        p.wait_for_timeout(350)
+                        name=f'E{len(self.log)+1}.png'
+                        hints=list(clipped_dates(p.evaluate(CHART_TEXT)))[:5]
+                        p.screenshot(path=self.folder/name)
+                        self.images.append(name)
+                        self.last_hover=self.static_dates=None
+                        return dict(image=name,review_only=hints,during_drag=True)
                 finally:p.mouse.up()
         p.wait_for_timeout(300)
         if action in ('zoom','drag') and c.get('rest'):
@@ -115,9 +124,11 @@ class Harness:
             self.last_hover=(name,current)
         elif action in ('view','reset') and not options:
             self.static_dates=dynamic_dates(p.evaluate(CHART_TEXT),p.evaluate(DOM_DATES))
-        if not options and (action=='reset' or action in ('zoom','drag') and c.get('rest')):
-            hints=list(axis_collisions(p.evaluate(CHART_TEXT)))[:4]
-        return dict(image=name,review_only=hints,viewport=p.viewport_size,chart=p.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].filter(e=>e.clientWidth>250).slice(0,6).map(e=>{let b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height].map(Math.round)})"""),
+        if not options and (action in ('view','reset') or action in ('zoom','drag') and c.get('rest')):
+            charts=p.evaluate(CHART_TEXT)
+            hints=list(axis_collisions(charts))[:4]+list(clipped_dates(charts))[:4]
+        return dict(image=name,review_only=hints,
+                    sliders=p.evaluate(SLIDER_HANDLES)[:3] if action=='view' else [],viewport=p.viewport_size,chart=p.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].filter(e=>e.clientWidth>250).slice(0,6).map(e=>{let b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height].map(Math.round)})"""),
                     text=p.locator('body').inner_text()[:680])
 
     def use(self,c):

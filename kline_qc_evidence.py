@@ -605,3 +605,33 @@ def repeated_date(rest, first, second):
     a,b=positions(first,second),positions(second,first)
     if len(a)==len(b)==1 and a.keys()!=b.keys():
         return dict(kind='duplicate_dynamic_date', observations=[a,b],risk=True)
+
+SLIDER_HANDLES = """() => {
+  const results=[];
+  if(!window.echarts?.getInstanceByDom)return results;
+  for(let el of document.querySelectorAll('[_echarts_instance_]')){
+    const chart=echarts.getInstanceByDom(el), r=el.getBoundingClientRect();
+    if(!chart || r.width<220 || r.height<88)continue;
+    chart.getModel().eachComponent('dataZoom',z=>{
+      if(z.subType!=='slider'||z.get('show')===false)return;
+      const v=chart.getViewOfComponentModel(z);
+      const matrix=(v?._sliderGroup||v?._displayables?.sliderGroup)?.transform;
+      if(!matrix||!v._size||!v._handleEnds||Math.abs(matrix[0])<.1)return;
+      const [a,b,c,d,x,y]=matrix,[w,h]=v._size;
+      const point=t=>Math.round(r.left+x+a*t+c*h/2);
+      results.push({y:Math.round(r.top+y+d*h/2),ends:v._handleEnds.map(point),
+                    targets:[point(0),point(w)],width:r.width});
+    });
+  }
+  return results.sort((a,b)=>b.width-a.width);
+}"""
+
+
+def clipped_dates(charts):
+    for chart in charts:
+        l,_,r,_=chart['box']
+        for text,x,y,end,bottom in chart['texts']:
+            if (re.fullmatch(r'(?:20\d\d[-/])?\d{1,2}[-/]\d{1,2}|20\d\d[-/]\d{1,2}',text)
+                    and max(l-x,end-r)>=4 and end>l+4 and x<r-4):
+                yield dict(kind='date_clip',text=text,box=[x,y,end,bottom],
+                           chart=chart['box'],pixels=max(l-x,end-r))

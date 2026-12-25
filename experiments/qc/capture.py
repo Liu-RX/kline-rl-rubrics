@@ -6,7 +6,7 @@ from pathlib import Path
 from collect_kline_evidence import CANVAS_AUDIT
 from kline_qc_evidence import CHART_TEXT, DOM_DATES
 
-def capture(key, evidence=False):
+def capture(key, evidence=False, sliders=False):
     f=(D/read(D/'inputs.json')[key]).resolve()
     out=D/('instrumented' if evidence else 'shots')/key
     out.mkdir(parents=True,exist_ok=True)
@@ -36,6 +36,26 @@ def capture(key, evidence=False):
             if evidence:
                 frames[name]=p.evaluate(CHART_TEXT)
                 dates[name]=p.evaluate(DOM_DATES)
+        if sliders:
+            from kline_qc_evidence import SLIDER_HANDLES
+            handles=p.evaluate(SLIDER_HANDLES)
+            if handles:
+                p.evaluate('y=>scrollBy(0,y-650)',handles[0]['y'])
+                p.wait_for_timeout(350)
+                for i,name in enumerate(['leftEdge','rightEdge']):
+                    bar=p.evaluate(SLIDER_HANDLES)[0]
+                    x,y=bar['ends'][i],bar['y']
+                    if not (0<x<1440 and 0<y<900):continue
+                    p.mouse.move(x,y,steps=6)
+                    p.mouse.down()
+                    try:
+                        p.mouse.move(bar['targets'][i],y,steps=8)
+                        snap(name,[x,y,bar['targets'][i]])
+                    finally:p.mouse.up()
+            save(out/'slider.json',dict(actions=log,frames=frames))
+            b.close()
+            print(key,len(log),flush=True)
+            return
         snap('initial')
         boxes=p.evaluate("""()=>[...document.querySelectorAll('canvas,svg,img')].map(e=>{let r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}).filter(r=>r[0]>=-200&&r[1]>=0&&r[2]>250&&r[3]>110).sort((a,b)=>b[2]*b[3]-a[2]*a[3])""")
         if not boxes:
@@ -100,4 +120,4 @@ if __name__=='__main__':
     keys=[k for k in read(D/'inputs.json') if '--resume' not in sys.argv or
           not (D/'instrumented'/k/'frames.json').exists()]
     with ThreadPoolExecutor(4) as p:
-        list(p.map(lambda k:capture(k,'--evidence' in sys.argv), keys))
+        list(p.map(lambda k:capture(k,'--evidence' in sys.argv or '--sliders' in sys.argv,'--sliders' in sys.argv), keys))

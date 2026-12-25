@@ -1,6 +1,6 @@
 """Attach reproducible browser facts to visual candidates without reading labels."""
 from .sample import D, read, save
-from kline_qc_evidence import axis_collisions, dynamic_dates, repeated_date
+from kline_qc_evidence import axis_collisions, dynamic_dates, repeated_date, clipped_dates
 
 
 def axis_review(frames, sweep):
@@ -21,7 +21,7 @@ def evaluate(base, key, stage):
     visual=read(base/'v2/gemini-3.8-flash'/(key+'.json'))
     # Retain the first reproducer per class. Repeated frames are not extra penalties.
     candidates=list(axis_review(frames, stage!='rest'))[:1]
-    if stage=='hover':
+    if stage in ('hover','clip','slider'):
         dates=read(folder/'dates.json')
         def at(name):
             return dynamic_dates(frames[name], dates[name])
@@ -32,6 +32,15 @@ def evaluate(base, key, stage):
                 candidates.append(dict(id='I',shot=left,compare=right,risk=True,evidence=fact,
                     why='左右两次悬停均出现至少三处同日动态读数。需核对遮挡或题面要求，重复本身不自动扣分。'))
                 break
+    if stage in ('clip','slider'):
+        checks={s:v for s,v in frames.items() if s.startswith('wheel') or s in ('rest','initial','panRest')}
+        if stage=='slider':
+            checks.update(read(folder/'slider.json')['frames'])
+        clips=[(s,t) for s,v in checks.items() for t in clipped_dates(v)]
+        if clips:
+            shot,t=max(clips,key=lambda x:x[1]['pixels'])
+            candidates.append(dict(id='E',shot=shot,risk=True,evidence=t,
+                why=f"日期 {t['text']} 超出图框 {t['pixels']} 像素，查看原图确认裁切。"))
     out=dict(visual=visual['findings'], browser=candidates,
              instrumented=any(c['texts'] for rows in frames.values() for c in rows))
     save(base/'review'/stage/(key+'.json'),out)
@@ -40,7 +49,7 @@ def evaluate(base, key, stage):
 
 if __name__=='__main__':
     for base in (D,D/'replay'):
-        for stage in ('rest','sweep','hover'):
+        for stage in ('rest','sweep','hover','clip','slider'):
             results={k:evaluate(base,k,stage) for k in read(base/'inputs.json')
                      if base!=D or int(k[1:])>=2}
             print(base.name,stage,len(results),[(k,c['shot']) for k,v in results.items()
