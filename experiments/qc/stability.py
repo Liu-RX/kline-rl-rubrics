@@ -65,3 +65,46 @@ if __name__=='__main__':
     cfg=dict(x.strip().split('=',1) for x in (ROOT.parent/'model_config').read_text().splitlines() if x.startswith('model_'))
     api.client=Services(cfg['model_url'].rstrip('/'),cfg['model_key'],'','')
     with ThreadPoolExecutor(5) as pool:list(pool.map(match,KEYS))
+
+
+def stats(values):
+    gaps=[]; flips=distinct=tied=both=0
+    for a,b in combinations(values,2):
+        if a.split('__')[0]!=b.split('__')[0]:continue
+        delta=[round(x-y,10) for x,y in zip(values[a],values[b])]
+        gaps.extend(map(abs,delta))
+        for x,y in combinations(delta,2):
+            if x*y<0:flips+=1
+            if x*y!=0:distinct+=1
+            elif x or y:tied+=1
+            else:both+=1
+    return dict(std=mean(map(pstdev,values.values())),gap=mean(gaps),flips=flips,distinct=distinct,tied=tied,both=both,
+                max_std=max(map(pstdev,values.values())),perfect=sum(len(set(x))==1 for x in values.values()))
+
+def repeatability(keys,mode):
+    counts=[0,0,0,0]
+    for k in keys:
+        matched=read(DEST/'matches'/f'{k}.json')
+        for ids in matched['groups']:
+            items=[matched['items'][i-1] for i in ids]
+            runs=set(i['run'] for i in items if i['mode']==mode)
+            counts[len(runs)]+=1
+    _,a,b,c=counts
+    return dict(once=a,twice=b,always=c,pair_jaccard=(b+3*c)/(2*a+3*b+3*c))
+
+def analyze():
+    severity_labels={**read(HOME/'severity1.json'),**read(HOME/'severity2.json')}
+    runs={k:[trial(k,folder) for folder in RUNS] for k in KEYS}
+    metrics={}
+    for mode in ('enhanced','reviewed'):
+        metrics[mode]={f:stats({k:[r[mode][f] for r in rs] for k,rs in runs.items()}) for f in ('score','visual')}
+        metrics[mode]['issues']=repeatability(KEYS,mode)
+    penalties={}
+    for k,rs in runs.items():
+        level=severity_labels[k][0]
+        penalties[k]=[severity(r['reviewed']['score'],r['reviewed']['visual'],r['weight'],level) for r in rs]
+    for arm in ('original','visual_cap','deduction'):
+        metrics[arm]=stats({k:[p[arm] for p in ps] for k,ps in penalties.items()})
+    save(DEST/'metrics.json',metrics)
+    save(DEST/'penalties.json',penalties)
+    return metrics
