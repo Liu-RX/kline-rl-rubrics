@@ -1,6 +1,7 @@
 """Offline label audit and paired counterfactual. Never pass notes to the judge."""
 from .display_probe import HOME, ROOT, OUT, pairs, read, save, RULES
 from .root_review import aggregate
+from .display_style import counterevidence
 import re, csv, json
 from html import escape
 
@@ -26,11 +27,17 @@ def inventory():
     with (ROOT.parent/'inventory.csv').open(encoding='utf-8-sig') as f:
         return {r['id']:audit(r) for r in csv.DictReader(f) if r['label_K']=='1'}
 
+def challenge(key,g):
+    f=OUT/key/'styles.json'
+    if f.exists() and g['rule']==2 and g['value']<1:
+        return counterevidence(read(f),g['why'])
+    return ''
+
 def score(key,mode):
     old=read(HOME/'results'/(key+'.json'))
     base=old['groups']
     groups=read(OUT/key/'review.json')['groups']
-    added=[dict(g,rule=g['rule']+6) for g in groups if g['value']<1 and g['rule'] in mode]
+    added=[dict(g,rule=g['rule']+6) for g in groups if g['value']<1 and g['rule'] in mode and not (3 in mode and challenge(key,g))]
     def total(gs):
         return aggregate(8,gs,[])['minimum']['score']
     assert total(base)==old['reviewed']
@@ -50,7 +57,7 @@ def report():
         for k,(n,l) in inv.items():
             if l:w.writerow([k,len(n),'、'.join(l),json.dumps(n,ensure_ascii=False)])
     rows=[]
-    modes=[[],[1],[2],[1,2]]
+    modes=[[],[1],[2],[1,2],[1,2,3]]
     counts=[[0,0,0] for _ in modes]
     for p in pairs():
         keys=[p[z] for z in ('pass_id','fail_id')]
@@ -69,19 +76,19 @@ def report():
             def link(ref,why):
                 return f'<a href="../evidence/{k}/{refs[ref]}.jpg">E{ref}</a> '+escape(why)
             cells=[escape(p['题面预览'][:45]),escape(str(n) if n else '人工通过'),
-                   f'{score(k,[]):.2%} → {score(k,[1,2]):.2%}']
+                   f'{score(k,[]):.2%} → {score(k,[1,2]):.2%} → {score(k,[1,2,3]):.2%}']
             cells.extend(f'{v} '+link(r,w) for v,w,r in page['rows'])
-            cells.append('<br>'.join(str(g['value'])+' '+link(g['ref'],g['why']) for g in groups) or '无新增提案')
+            cells.append('<br>'.join(str(g['value'])+' '+link(g['ref'],g['why'])+' '+escape(challenge(k,g)) for g in groups) or '无新增提案')
             rows.append('<tr>'+''.join('<td>'+s+'</td>' for s in cells)+'</tr>')
     print(counts)
     title='同题配对 · 清晰度与填充'
-    summary='　'.join(f'{n} {a} / {b} / {c}' for n,(a,b,c) in zip(['原版','清晰度','填充','两项'],counts))
+    summary='　'.join(f'{n} {a} / {b} / {c}' for n,(a,b,c) in zip(['原版','清晰度','填充','两项','两项加绘制核验'],counts))
     (OUT/'index.html').write_text(f"""<!doctype html><meta charset="utf-8"><title>{title}</title>
     <style>body{{font:15px/1.6 system-ui;margin:3%;color:#133550}}td,th{{padding:10px;border-bottom:1px solid #ccc}}th{{position:sticky;top:0;background:#143853;color:white}}tr:nth-child(even){{background:#eef6f6}}a{{color:teal}}</style>
     <h1>{title}</h1><p>每组通过页在前。按通过页更高 / 平局 / 未通过页更高统计。{summary}</p>
     <p>复用原始八项复核分。清晰度并入主图，填充并入蜡烛，项内取低分。点击 E 编号看截图。<a href="audit.csv">原备注筛查</a></p>
     <p>{escape(' '.join(RULES.values()))}</p>
-    <table><tr><th>题面</th><th>人工记录</th><th>复核前后版本</th><th>清晰度初判</th><th>填充初判</th><th>新增复核</th></tr>{''.join(rows)}</table>""")
+    <table><tr><th>题面</th><th>人工记录</th><th>原分 → 两项 → 绘制核验</th><th>清晰度初判</th><th>填充初判</th><th>新增复核</th></tr>{''.join(rows)}</table>""")
 
 if __name__=='__main__':
     report()
