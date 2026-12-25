@@ -39,10 +39,18 @@ def generate():
         arm,path=job
         out=HOME/arm/'rules'/(path.stem+'.json')
         if out.exists():return
+        retry=sys.argv[1]=='retry'
+        tracepath=out.with_suffix('.trace.json')
+        if retry and not tracepath.exists():return
         gen,root=(old,HOME) if arm=='A' else (current,ROOT)
         args=SimpleNamespace(models=['gemini-3.8-flash'],model_max=7,serper_max=0,max_tokens=16384,timeout=180)
         cards={x['id']:x for x in read(root/'kline_rubric_knowledge.json')['cards']}
-        office,reward,trace=gen.generate(path,setup(),args,cards,read(root/'kline_rubric_prompts.json'))
+        prompts=read(root/'kline_rubric_prompts.json')
+        if retry:
+            save(out.with_suffix('.first.json'),read(tracepath))
+            for stage in ('decompose','draft','draft_revision'):
+                prompts[stage]+=' 严格局限题面，未要求比较收益类型时完全省略含息收益与价格收益的比较，连否定举例或说明也不要。'
+        office,reward,trace=gen.generate(path,setup(),args,cards,prompts)
         save(out.with_suffix('.trace.json'),trace)
         if not office:
             print(arm,path.stem,'failed',len(trace['calls']));return
@@ -58,7 +66,9 @@ def generate():
     jobs=[(a,p) for p in sorted((HOME/'queries').glob('*.txt')) for a in 'AB']
     with ThreadPoolExecutor(6) as pool:list(pool.map(one,jobs))
 
-if __name__=='__main__' and sys.argv[1]=='generate':generate()
+if __name__=='__main__' and sys.argv[1] in ('generate','retry'):generate()
+
+CALIBRATION=""" 按以下通用口径复核全部截图。优先常规桌面及题设要求的实际操作，未要求移动适配时仅在480px出现的现象不扣。按完整视图和交互视图分别检查文字、标记、坐标、图形间是否互相覆盖、缺字或模糊。逐项指出实际丢失或受影响的读数。区分标记引线接触和文字底色覆盖、静态遮挡和短暂浮层、真实失焦与图片压缩。固定信息区能提供同等读数即可。允许多种自洽配色、空心和中性量柱。不得把未触发的操作当成缺失。仅在原有规则范围内扣分。"""
 
 def evaluate():
     from . import full_agent as api
@@ -69,7 +79,7 @@ def evaluate():
     api.client=setup()
     api.home=archive.D=ar.HOME=sc.HOME=HOME
     pages=read(HOME/'manifest.json')
-    jobs={arm+k:p for k,p in pages.items() for arm in 'ABC'}
+    jobs={arm+k:p for k,p in pages.items() for arm in 'ABCD'}
     save(HOME/'inputs.json',{k:p['path'] for k,p in jobs.items()})
     class Live(api.Live):
         def use(self,c):
@@ -80,7 +90,7 @@ def evaluate():
     note=' 仅核验归档交付。缺行情缓存、最终回复、时点不能证明未作答或造假，不凭知识截止日期推断。未发现具体反证不扣，同一根因只扣一次。'
     ar.GUIDE=ar.GUIDE[:ar.GUIDE.index('verify()取')]+'verify()列出交付文件。'+ar.GUIDE[ar.GUIDE.index('以下工具真实操作'):]+note
     sc.DECIDE+=note
-    def spec(k):return HOME/('B' if k[0]=='C' else k[0])/'rules'/(jobs[k]['q']+'.json')
+    def spec(k):return HOME/('B' if k[0] in 'CD' else k[0])/'rules'/(jobs[k]['q']+'.json')
     def score(k):
         p=jobs[k]
         q=read(spec(k))
@@ -88,7 +98,7 @@ def evaluate():
         folder=HOME/'runs'/k
         dest=HOME/'results'/(k+'.json')
         if dest.exists():return
-        if k.startswith('C'):
+        if k[0] in 'CD':
             src=SOURCE/'evidence'/p['k']
             shots=read(src/'primary.json')['shots']
             events=[dict(id=s['id'],call=s['action'],result=dict(image=s['action']['shot']+'.jpg',review_only=s['hints'])) for s in shots]
@@ -96,7 +106,7 @@ def evaluate():
             if not visual:
                 save(dest,dict(rows=[],shots=[]));return
             def judge(prompt,payload,imgs):
-                return api.ask(prompt+' 逐图核对hints，几何相交不一定遮挡，仅按题面及逐题规则判分。narrow为480px，wheel为缩放，panRest为拖动，priceL/R为悬停。',payload,imgs)
+                return api.ask(prompt+' 逐图核对hints，几何相交不一定遮挡，仅按题面及逐题规则判分。narrow为480px，wheel为缩放，panRest为拖动，priceL/R为悬停。'+(CALIBRATION if k[0]=='D' else ''),payload,imgs)
             grade(judge,q['query'],dict(enumerate(visual,1)),events,src,[],len(visual),dest)
         else:
             job=q,dict(run_id=k,pages=[Path(p['path']).name])
@@ -115,7 +125,7 @@ def evaluate():
     api.ui.submit(api.start).result()
     try:
         with ThreadPoolExecutor(8) as pool:
-            pending=list(jobs)
+            pending=[k for k in jobs if k[0] in (sys.argv[2] if len(sys.argv)>2 else 'ABCD')]
             random.Random(42).shuffle(pending)
             futures=[]
             while pending:
