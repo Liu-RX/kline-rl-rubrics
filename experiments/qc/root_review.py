@@ -43,3 +43,31 @@ def review(ask,query,rules,proposals,images,out):
                 if trial==2:raise
                 payload['retry']=str(exc)[:120]
     save(out,dict(proposals=proposals,groups=groups))
+
+CLUSTER="""只对已由截图确认的缺陷按根因归并，不重判分数。相同组件、边界方向、冲突对象和机制在不同日期、价格、截图或缩放级别复现只计一次。不能仅因同属坐标轴、同处图表或同一分项就合并。若涉及不同对象、方向或不确定则分开。只输出 {"groups":[[1,2],[3]]}，每条编号恰出现一次，不能跨规则合并。"""
+
+def merge(groups,partition):
+    flat=[i for ids in partition for i in ids]
+    if any(type(i)!=int for i in flat) or sorted(flat)!=list(range(1,len(groups)+1)):
+        raise ValueError('invalid partition')
+    merged=[]
+    for ids in partition:
+        batch=[groups[i-1] for i in ids]
+        if len({g['rule'] for g in batch})!=1:raise ValueError('must stay in same rule')
+        g=min(batch,key=lambda x:x['value'])
+        merged.append(dict(g,ids=sorted(i for x in batch for i in x['ids']),refs=sorted(set(x['ref'] for x in batch))))
+    return merged
+
+def cluster(ask,reviewed,out):
+    groups=[g for g in reviewed['groups'] if g['value']<1]
+    partition=[[i] for i in range(1,len(groups)+1)]
+    if len({g['rule'] for g in groups})<len(groups):
+        data={i:dict(rule=g['rule'],why=g['why']) for i,g in enumerate(groups,1)}
+        for trial in range(3):
+            try:
+                partition=ask(CLUSTER,data)['groups']
+                merge(groups,partition)
+                break
+            except (ValueError,KeyError,TypeError,IndexError):
+                if trial==2:raise
+    save(out,dict(groups=merge(groups,partition),partition=partition))

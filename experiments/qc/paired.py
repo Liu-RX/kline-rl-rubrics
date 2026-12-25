@@ -1,7 +1,7 @@
 """Frozen V1 visual experiment and independent review of previous six deliveries."""
 from .paired_capture import HOME,DATA,ROOT,V1,KEYS,read,save
 from . import full_agent as api
-from .root_review import review
+from .root_review import review,cluster
 from .geometry import candidates
 from .extended import extra
 from .evidence import axis_review,clipped_dates
@@ -67,10 +67,12 @@ def paired(k,out):
 def run(k):
     api.worker.key,api.worker.seq=k,0
     out=HOME/'review'/(k+'.json')
-    if out.exists():return
+    final=HOME/"roots"/out.name
+    if final.exists():return
     for attempt in range(2):
         try:
-            (paired if k in KEYS else six)(k,out)
+            if not out.exists():(paired if k in KEYS else six)(k,out)
+            cluster(api.ask,read(out),final)
             print('done',k,flush=True)
             return
         except Exception:
