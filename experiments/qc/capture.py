@@ -11,6 +11,8 @@ def capture(key):
         b=pw.chromium.launch()
         p=b.new_page(offline=True,viewport={'width':1440,'height':900},service_workers='block')
         def route(r):
+            if r.request.url=='https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js' and (D/'echarts.min.js').exists():
+                return r.fulfill(path=D/'echarts.min.js',content_type='application/javascript')
             u=urlsplit(r.request.url)
             path=Path(unquote(u.path)).resolve()
             if u.scheme=='file' and (path==f or path.is_relative_to(f.parent) and path.suffix.lower() in ('.js','.css','.png','.jpg','.woff2','.svg')):return r.continue_()
@@ -24,7 +26,9 @@ def capture(key):
             p.screenshot(path=out/(name+'.jpg'),quality=92)
             log[name]=point
         snap('initial')
-        boxes=p.evaluate("""()=>[...document.querySelectorAll('canvas,svg,img')].map(e=>{let r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}).filter(r=>r[2]>250&&r[3]>110).sort((a,b)=>b[2]*b[3]-a[2]*a[3])""")
+        boxes=p.evaluate("""()=>[...document.querySelectorAll('canvas,svg,img')].map(e=>{let r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}).filter(r=>r[0]>=-200&&r[1]>=0&&r[2]>250&&r[3]>110).sort((a,b)=>b[2]*b[3]-a[2]*a[3])""")
+        if not boxes:
+            boxes=p.evaluate("""()=>[...document.querySelectorAll('[class*=chart i],[id*=chart i],[class*=kline i]')].map(e=>{let r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}).filter(r=>r[0]>=0&&r[2]>250&&r[3]>110)""")
         if boxes:
             x,y,w,h=boxes[0]
             p.evaluate('y=>window.scrollTo(0,y)',y+min(h,750)/2-425)
