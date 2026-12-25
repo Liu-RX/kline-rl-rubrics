@@ -5,14 +5,14 @@ from .sample import ROOT,D
 from atomic import read,save
 import generate_kline_rubrics_llm as g
 
-def run(job):
+def run(job, model='gemini-3.8-flash'):
     arm,path=job
     dest=D/arm/(path.stem+'.json')
     if dest.exists() and read(dest)['draft']:return
     config=dict(x.strip().split('=',1) for x in (ROOT.parent/'model_config').read_text(encoding='utf-8-sig').splitlines() if x.strip() and not x.strip().startswith('#'))
     client=g.Services(config['model_url'].rstrip('/'),config['model_key'],'','')
     kb=read(D/'original.json' if arm=='old' else ROOT/'kline_rubric_knowledge.json')
-    args=SimpleNamespace(models=['gemini-3.8-flash'],model_max=7,serper_max=0,max_tokens=8192,timeout=150)
+    args=SimpleNamespace(models=[model],model_max=7,serper_max=0,max_tokens=8192,timeout=150)
     office,reward,trace=g.generate(path,client,args,{x['id']:x for x in kb['cards']},read(ROOT/'kline_rubric_prompts.json'))
     save(dest,dict(draft=trace.get('draft') if office else None,trace=trace))
     print(arm,path.stem,bool(office),str(trace.get('error',''))[:85],flush=True)
