@@ -58,7 +58,7 @@ def standalone(held,finance=False,restore=False,eight=True):
                         result=finish(ask,out,t,q['query'],checks,d['terms'][:n],result)
                         # Independent evidence alongside the reward, never double-charge.
                         from experiments.qc.impact import inspect
-                        result['impact']=inspect(page,q['query'],out/'impact'/t)
+                        result['impact']=inspect(page,q['query'],out/'impact'/t,ask=ask)
                     save(out/(t+'.json'),dict(result,objectiveTerms=d['terms'][:n]))
                 else:
                     save(out/(t+'.json'),dict(objective=rows,objectiveTerms=d['terms'],rules={},rows=[],score=sum(x[0] for x in rows)/len(rows)))

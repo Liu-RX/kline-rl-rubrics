@@ -8,7 +8,7 @@ DATE = re.compile(r'(?<!\d)20\d\d[-年./]\d{1,2}[-月./]\d{1,2}')
 VOLUME = re.compile(r'(?:成交)?量[：:\s]*([\d,.]+)\s*([万亿]?)')
 
 
-def inspect(path, query, dest):
+def inspect(path, query, dest, ask=None):
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
     result = dict(findings=[], trace=[], evidence=[], coverage={})
@@ -21,8 +21,8 @@ def inspect(path, query, dest):
             page.add_init_script(path=str(Path(__file__).with_suffix('.js')))
             page.goto(Path(path).resolve().as_uri())
             run(page, query, dest, result, Path(path).parent)
-            from . import impact_states
-            for module in [impact_states]:
+            from . import impact_states, impact_controls, impact_consistency
+            for module in [impact_states, impact_controls, impact_consistency]:
                 name=module.__name__.split('.')[-1]
                 try:
                     page.mouse.move(1,1)
@@ -36,6 +36,14 @@ def inspect(path, query, dest):
                         result['findings'].append(f)
                 except Exception as exc:
                     result['coverage'][name]={'error':str(exc)[:280]}
+            if ask and result['coverage'].get('pan')=='待核实':
+                from .impact_agent import check
+                try:
+                    agent=check(page,query,dest,ask,result.get('reference'))
+                    result['coverage']['agent']=agent
+                    result['evidence'].extend(a['frame'] for a in agent['history'])
+                except Exception as exc:
+                    result['coverage']['agent']=dict(status='unverified',error=type(exc).__name__)
             browser.close()
     except Exception as e:
         result['error'] = str(e)[:300]

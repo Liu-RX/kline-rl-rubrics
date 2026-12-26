@@ -7,10 +7,16 @@ def jobs():
     return {**inputs(),**read(HOME/'real50/pages.json')}
 def main(stage,keys):
     pages=jobs()
+    use_model=stage in ('fallback','combined')
+    if use_model:
+        from .eight_run import configure,api
+        configure()
+        api.home=OUT/stage
     def one(k):
         folder=OUT/stage/k
         p=pages[k]
-        result=inspect(p['path'],p['query'],folder)
+        if use_model:api.worker.key,api.worker.seq=k,0
+        result=inspect(p['path'],p['query'],folder,ask=api.ask if use_model else None)
         save(folder/'result.json',result)
         print(k,[(a['code'],a['level']) for a in result['findings']],result.get('error','')[:90],flush=True)
     with ThreadPoolExecutor(6) as pool:list(pool.map(one,keys or pages))
