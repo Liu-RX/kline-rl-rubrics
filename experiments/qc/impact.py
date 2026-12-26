@@ -21,6 +21,21 @@ def inspect(path, query, dest):
             page.add_init_script(path=str(Path(__file__).with_suffix('.js')))
             page.goto(Path(path).resolve().as_uri())
             run(page, query, dest, result, Path(path).parent)
+            from . import impact_states
+            for module in [impact_states]:
+                name=module.__name__.split('.')[-1]
+                try:
+                    page.mouse.move(1,1)
+                    page.reload()
+                    extra=module.check(page,query,dest)
+                    result['coverage'][name]=extra['coverage']
+                    result['evidence'].extend(extra.get('evidence',[]))
+                    for f in extra['findings']:
+                        if f['code']=='empty' and any(a['code']=='pan' and '空' in a['why'] for a in result['findings']):
+                            continue
+                        result['findings'].append(f)
+                except Exception as exc:
+                    result['coverage'][name]={'error':str(exc)[:280]}
             browser.close()
     except Exception as e:
         result['error'] = str(e)[:300]

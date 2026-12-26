@@ -72,6 +72,7 @@
      const candles=bars.length<5?series.filter(([l,t])=>covered(l,t)).length:bars.filter(([cx])=>marks.some(([l,t,u,v,s])=>!s&&u>=1&&u<w*.15&&Math.abs(l+u/2-cx)<2&&t+v<h*.72&&covered(cx,t+v/2))).length;
      boxes.push({text:text.slice(0,240),area:+area.toFixed(3),lost,candles,axis:ticks.filter(p=>covered(...p)).length});
    }
-   return {x,y,w,h,bars,series,boxes,buttons,ticks:ticks.length,dates:marks.map(a=>a[4]).filter(s=>/\d[年.\/-]\d/.test(s)&&!/^\d+\.\d+$/.test(s)),text:document.body.innerText};
+   const bodyCount=new Set([...bodies.values()].flatMap(g=>[...g.keys()])).size;
+   return {x,y,w,h,bars,series,bodyCount,boxes,buttons,ticks:ticks.length,dates:marks.map(a=>a[4]).filter(s=>/\d[年.\/-]\d/.test(s)&&!/^\d+\.\d+$/.test(s)),text:document.body.innerText};
  };
 })();
