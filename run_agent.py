@@ -56,6 +56,9 @@ def standalone(held,finance=False,restore=False,eight=True):
                         reward=q.get('reward',{})
                         checks=reward['human_review'] if 'human_review' in reward else probes(q['query'])
                         result=finish(ask,out,t,q['query'],checks,d['terms'][:n],result)
+                        # Independent evidence alongside the reward, never double-charge.
+                        from experiments.qc.impact import inspect
+                        result['impact']=inspect(page,q['query'],out/'impact'/t)
                     save(out/(t+'.json'),dict(result,objectiveTerms=d['terms'][:n]))
                 else:
                     save(out/(t+'.json'),dict(objective=rows,objectiveTerms=d['terms'],rules={},rows=[],score=sum(x[0] for x in rows)/len(rows)))

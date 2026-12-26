@@ -1,0 +1,226 @@
+"""Desktop black-box checks. Findings for review only; no gold data or page globals."""
+from pathlib import Path
+from statistics import median
+import re
+from playwright.sync_api import sync_playwright
+
+DATE = re.compile(r'(?<!\d)20\d\d[-年./]\d{1,2}[-月./]\d{1,2}')
+VOLUME = re.compile(r'(?:成交)?量[：:\s]*([\d,.]+)\s*([万亿]?)')
+
+
+def inspect(path, query, dest):
+    dest = Path(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    result = dict(findings=[], trace=[], evidence=[], coverage={})
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            page = browser.new_page(viewport=dict(width=1440, height=960), service_workers='block')
+            page.set_default_timeout(4000)
+            page.route('**/*', lambda r: r.continue_() if r.request.url.startswith('file:') else r.abort())
+            page.add_init_script(path=str(Path(__file__).with_suffix('.js')))
+            page.goto(Path(path).resolve().as_uri())
+            run(page, query, dest, result)
+            browser.close()
+    except Exception as e:
+        result['error'] = str(e)[:300]
+    return result
+
+
+def run(page, query, dest, result):
+    chart = page.evaluate_handle("""()=>[...document.querySelectorAll('canvas,svg')]
+       .filter(c=>c.clientWidth>300&&c.clientHeight>150)
+       .sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0]""")
+    coverage = result['coverage']
+    if not chart.as_element():
+        coverage['chart'] = '未定位'
+        return
+    chart.evaluate("c=>c.scrollIntoView({block:'center',behavior:'instant'})")
+    mouse = page.mouse
+
+    def snap(wait=65):
+        page.wait_for_timeout(wait)
+        return chart.evaluate('c=>chartRead(c)')
+
+    def photo(name):
+        page.screenshot(path=str(dest/(name+'.jpg')), type='jpeg', quality=78)
+        result['evidence'].append(name+'.jpg')
+
+    def flag(code, grade, reason):
+        result['findings'].append(dict(code=code, level=grade, why=reason))
+
+    def away():
+        mouse.move(1, 1)
+        return snap()
+
+    base = snap(350)
+    x,y,w,h = (base[k] for k in ('x','y','w','h'))
+    bars = base['bars']
+    n = len(bars)
+    result['columns'] = n
+    photo('start')
+    old = {b['text'] for b in base['boxes']}
+    for b in base['boxes']:
+        if b['axis'] >= max(3,base['ticks']/2):
+            flag('axis','S1',f"面板遮住 {b['axis']}/{base['ticks']} 个价格刻度")
+            break
+
+    def drag(start, end):
+        mouse.move(x+w*start,y+h*.43)
+        mouse.down()
+        mouse.move(x+w*end,y+h*.43,steps=9)
+        mouse.up()
+        return away()
+
+    def readout(state):
+        return '\n'.join([b['text'] for b in state['boxes'] if b['text'] not in old]+
+                         [line for line in state['text'].splitlines() if line not in base['text'].splitlines() or (DATE.search(line) and '开' in line and '收' in line)])
+
+    def hover(cx, row=.4, wait=70):
+        mouse.move(x+cx, y+h*row)
+        return snap(wait)
+
+    samples = []
+    for row in (.4,.82):
+        for i,frac in enumerate((.22,.49,.73)):
+            a = hover(w*frac,row,160)
+            boxes = [b for b in a['boxes'] if b['text'] not in old]
+            if not boxes:
+                continue
+            b = max(boxes,key=lambda b:b['area'])
+            b.pop('text')
+            samples.append(dict(b,row=row,frac=frac))
+            if i==1:
+                photo('hover'+str(int(row*100)))
+    result['hover'] = samples
+    coverage['hover'] = len(samples)
+    for key,label in [('lost','量柱'),('candles','蜡烛')]:
+        hits = [s for s in samples if n>=5 and s[key]>=max(2,n*.16) and (s[key]>=3 or s["area"]>=.08) and s['area']>=.055]
+        if len({s['frac'] for s in hits})>=2:
+            flag('overlay','S1',f"多处悬停遮挡{label}，最多 {max(s[key] for s in hits)}/{n} 根")
+            break
+    else:
+        if len({s['frac'] for s in samples if s['area']>=.30})>=2:
+            flag('overlay','S1',f"多个位置浮窗遮住图面，最大占比 {max(s['area'] for s in samples):.0%}")
+    away()
+
+    if 10<=n<=80 and '量' in query:
+        series=[]
+        for cx,height in bars:
+            text=readout(hover(cx,wait=22))
+            m=VOLUME.search(text)
+            if m and DATE.search(text):
+                series.append((DATE.search(text)[0],height,float(m[1].replace(',',''))*{'万':1e4,'亿':1e8,'':1}[m[2]]))
+        result['volume']=series
+        if len(set(t[0] for t in series))==len(series)==n and min(t[2] for t in series)>0:
+            def error(offset):
+                ratios=[series[i][1]/series[i+offset][2] for i in range(1,n-1)]
+                scale=median(ratios)
+                return sum(abs(r/scale-1)<.035 for r in ratios)/(n-2)
+            fit={i:round(error(i),3) for i in (-1,0,1)}
+            coverage['volume']=fit
+            shift=max(fit,key=fit.get)
+            if fit[0]<.5 and fit[shift]>=.9:
+                flag('alignment','S1',f'量柱与当日悬停量等比例吻合率 {fit[0]:.0%}，对应偏移 {shift:+} 日后 {fit[shift]:.0%}')
+        away()
+
+    if re.search('拖选|拖动选|框选',query):
+        first=away()
+        states=[drag(.18,.57),drag(.78,.44)]
+        coverage['brush']=[s['text']!=first['text'] or s['dates']!=first['dates'] for s in states]
+        photo('brush')
+        if not any(coverage['brush']) and n>=6 and re.search('拖.{0,8}选区', first['text']):
+            flag('brush','S0','明确提示选区，两次反向拖选不同区间，释放后均无日期或文字反馈')
+        page.mouse.dblclick(x+w*.5,y+h*.4)
+        away()
+
+    if base['buttons'] and re.search('事件|标注|标记',query):
+        for bx,by in base['buttons'][:4]:
+            mouse.click(bx,by)
+            opened=away()
+            cards=[b['text'] for b in opened['boxes'] if b['text'] not in old and DATE.search(b['text'])]
+            if not cards:
+                continue
+            photo('event')
+            page.keyboard.press('Escape')
+            after=drag(.57,.85) if bx<x+w*.5 else drag(.15,.42)
+            photo('switch')
+            coverage['event']=after['dates']!=opened['dates']
+            if coverage['event'] and any(b['text'] in cards for b in after['boxes']):
+                flag('event','S1','事件浮窗在移出、Esc 和拖选另一区间后仍显示原事件')
+            break
+
+    if not re.search('平移|拖拽|拖动(?!选)|左右拖',query):
+        return
+    coverage['pan']='待核实'
+    def endpoints(state):
+        dates=[]
+        for indices in ([0,1],[-1,-2]):
+            for idx in indices:
+                if len(state['bars'])<2:
+                    return []
+                cx=state['bars'][idx][0]
+                tip=readout(hover(cx,wait=45))
+                m=next((DATE.search(line) for line in tip.splitlines() if len(DATE.findall(line))==1),None)
+                if m:
+                    break
+            dates.append(m[0] if m else None)
+        away()
+        return dates
+
+    def wheel(step):
+        mouse.move(x+w*.5,y+h*.4)
+        mouse.wheel(0,step)
+        page.wait_for_timeout(100)
+        return away()
+
+    reference=endpoints(base)
+    for _ in range(6):
+        full=wheel(280)
+        if len(full['bars'])<=n:
+            break
+        n=len(full['bars'])
+        reference=endpoints(full)
+    if len(reference)!=2 or not all(reference) or reference[0]==reference[1]:
+        return
+    result['reference']=reference
+    for _ in range(8):
+        z=wheel(-280)
+        if 4<=len(z['bars'])<=n*.60:
+            break
+    if not 4<=len(z['bars'])<=n*.8:
+        return
+    photo('zoom')
+    current=endpoints(z)
+    trace=result['trace']
+    trace.append(current)
+    if len(set(current))!=2 or not all(current):
+        return
+    stops=[]
+    for i,(start,end) in enumerate([(.2,.78),(.78,.2),(.2,.78)]):
+        for _ in range(12):
+            state=drag(start,end)
+            if not state['bars'] and not state['dates'] and not snap(300)['bars']:
+                photo('empty')
+                flag('pan','S0','缩放后持续拖动导致全图量柱和日期消失，停止后仍为空')
+                coverage['pan']='空白'
+                return
+            nxt=endpoints(state)
+            trace.append(nxt)
+            if len(set(nxt))!=2 or not all(nxt):
+                return
+            same=current==nxt
+            current=nxt
+            if same:
+                break
+        else:
+            return
+        stops.append(current[i%2])
+        photo('end'+str(i))
+        if i==1 and stops==reference:
+            break
+    coverage['pan']=stops
+    if len(set(map(tuple,trace)))==1:
+        flag('pan','S0','已确认放大缩短可视区间，双向拖动后首末日期均不变')
+    elif reference[0] not in stops[::2] or reference[1]!=stops[1]:
+        flag('pan','S1',f'放大后连续拖至停止，可见端点 {stops[0]} 至 {stops[1]}，原范围 {reference[0]} 至 {reference[1]}')
