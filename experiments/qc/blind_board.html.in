@@ -1,0 +1,50 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>K 线盲测 · 50 份交付</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#192f43;font:14px/1.6 system-ui;font-variant-numeric:tabular-nums}main{max-width:1500px;margin:auto;padding:24px 3%}header{background:#102b40;color:white;padding:22px 4%}h1,h2,h3,p{margin:6px 0}h1{font-size:24px}h2{font-size:18px}header p{color:#c1d5df}#metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:14px 0}#metrics div,article,aside,details{background:white;border:1px solid #dde5ea;border-radius:12px;padding:15px}#metrics b{display:block;font-size:27px;color:#06695f}small,.dim{color:#627685}section{display:grid;grid-template-columns:350px minmax(0,1fr);gap:18px;align-items:start}aside{position:sticky;top:8px}#list{max-height:72vh;overflow:auto}button,select,input,a{font:inherit;border-radius:6px;padding:6px 9px;margin:2px;border:1px solid #d9e2e9;background:white;cursor:pointer;color:#165588;text-decoration:none;display:inline-block}button:hover,a:hover{background:#e5f3f1}input{width:98%}#list button{display:block;text-align:left;width:98%;border:0;border-bottom:1px solid #e4edf1;color:inherit}#list b{float:right;font-size:17px}#list .active{background:#e0f2ef;border-left:4px solid #097665}#list em{display:block;background:#549a99;height:3px;margin-top:6px}.risk{color:#ae411d}.ok{color:#087366}.note,.loss,.mark{padding:10px 14px;border-radius:8px;margin:8px 0;background:#eff5f8;overflow-wrap:anywhere}.mark{background:#fff0e5}.loss{border-left:3px solid #ce6745;background:#fff9f4}#total{float:right;text-align:center;font-size:33px;line-height:1.2;margin-left:20px;color:#087366}#total small{display:block;font-size:12px}summary{cursor:pointer;font-weight:600}details{margin:12px 0}details details{padding:8px;border-radius:6px}img,iframe{display:block;width:100%;border:1px solid #dae5ed;border-radius:8px;margin-top:10px}iframe{height:670px}img{max-height:470px;object-fit:contain;background:#f6f7f9}hr{border:0;border-top:1px solid #e2e9ed;margin:18px 0}article{min-width:0}#query{white-space:pre-wrap}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px;border-bottom:1px solid #e1e8ee}@media(max-width:850px){section{display:block}aside{position:static}#list{max-height:230px}#metrics{grid-template-columns:repeat(2,1fr)}#metrics b{font-size:21px}}
+</style>
+<header><h1>K 线交付盲测　/　50 个新问题</h1><p>冻结版本 9e12da3　·　Gemini 3.8 Flash　·　单页历史归档　·　100 分制</p></header>
+<main><div id=metrics></div>
+<div class="note"><b>严重问题与总分</b>　20 份确认有严重问题的产物均分 88.50，其他 30 份均分 89.10。前者有 10 份达到 90 分，其中 9 份漏扣。3 份满分中 2 份有严重问题。</div>
+<details><summary>如何解读分数与召回率　·　查看分类统计、样本范围与证据限制</summary>
+<p>来自历史未通过样本，查询和 HTML 去重，每题一份。未取得最终回复和外部行情缓存，因此评价限于归档交付。缺少回复可能造成内容缺失扣分。保留模型原判，日期争议标记仅作提醒。</p>
+<p>盲审员只看题面、截图或源码。另一路独立核实原有反馈，补查两侧悬停、缩放后同点读数和计算。汇总时由模型逐例比对触发条件、对象和受损现象。未确认严重问题不等于没有问题。总分未使用盲审标签或专项结论。</p>
+<table><thead><tr><th>类型</th><th>确认问题</th><th>专项命中</th><th>正式扣到</th></tr></thead><tbody id=stats></tbody></table>
+<p>按具体问题计，错级仍算检出。专项 17 项中有 4 项平移误报、1 项待核；正式命中与专项命中无重合。未逐项核验全部普通扣分，不能据此估计正式评分的整体误报率。</p>
+<p>逆回购计息依据<a target=_blank href="https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20170519_4313753.shtml">上交所计息规则</a>。本地查看需保留原始归档目录。<a href="board.json" target=_blank>导出本轮数据</a></p></details>
+<section><aside><input id=search placeholder="搜索股票、编号或具体问题"><select id=filter><option value=all>全部产物</option><option value=high>高分仍有漏扣</option><option value=s0>S0 核心错误</option><option value=bad>已确认严重问题</option><option value=miss>专项漏检</option><option value=wrong>专项误报或存疑</option><option value=date>日期判罚需复核</option><option value=paid>正式扣到严重问题</option></select>
+<select id=order><option value=risk>严重问题优先</option><option value=asc>总分升序</option><option value=desc>总分降序</option></select><p id=count></p><div id=list></div></aside><article id=detail></article></section></main>
+<script>
+const data=DATA_HERE;
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),fmt=s=>s.toFixed(2),link=(url,t)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(t)+'</a>',avg=a=>a.reduce((n,x)=>n+x.score,0)/a.length;
+const issues=data.flatMap(x=>x.issues),bad=x=>x.issues.length>0,high=x=>x.score>=90&&x.issues.some(t=>!t.paid),flag=x=>x.flags.some(f=>f.review);
+const sorted=data.map(x=>x.score).sort((a,b)=>a-b);
+$('metrics').innerHTML=[['全样本均分',fmt(avg(data))],['中位数',fmt((sorted[24]+sorted[25])/2)],['≥90 分仍有严重漏扣',data.filter(high).length+' 份'],['专项命中',issues.filter(t=>t.hit).length+' / '+issues.length],['正式评分扣到',issues.filter(t=>t.paid).length+' / '+issues.length]].map(([a,b])=>'<div>'+a+'<b>'+b+'</b></div>').join('');
+$('stats').innerHTML=Object.entries({overlay:'大面积遮挡',stale:'缩放后读数',brush:'拖选失效',layout:'跨区绘制与标注',math:'金融计算和解释'}).map(([c,name])=>{let a=issues.filter(t=>t.code===c);return '<tr><td>'+name+'</td><td>'+a.length+'</td><td>'+a.filter(t=>t.hit).length+'</td><td>'+a.filter(t=>t.paid).length+'</td></tr>'}).join('');
+let current=location.hash.slice(1),selected=[];
+function show(k){
+ current=k;location.hash=k;const x=data.find(x=>x.k===k);document.querySelectorAll('#list button').forEach(b=>b.classList.toggle('active',b.id===k));
+ const loss=x.rows.filter(a=>a.loss>0);
+ function row(a){return '<div class="'+(a.loss?'loss':'note')+'"><b>R'+a.i+'　'+(a.i<=x.n?'客观':'视觉与交互')+'　'+a.value+' / 1　'+(a.loss?'−'+fmt(a.loss)+' 分':'')+'</b> '+(a.pic?link(a.pic,'证据'):'')+'<p>'+esc(a.why)+'</p><details><summary>评分标准</summary>'+esc(a.term)+'</details></div>'}
+ $('detail').innerHTML='<div id=total>'+fmt(x.score)+'<small>正式总分 / 100</small></div><small>'+k+'</small><h2>交付评测</h2><p id=query>'+esc(x.q)+'</p><div class=note>客观 '+fmt(x.obj)+'　·　视觉与交互 '+fmt(x.vis)+'　·　权重 '+x.n+' ∶ '+x.w+'　·　扣分项 '+loss.length+'</div>'+
+ (x.dateRisk?'<p class=mark>有扣分理由涉及未来日期或虚构年份。缺少评测时点，单凭年份无法证实造假。</p>':'')+
+ link(x.url,'打开原产物 ↗')+'<button id=live>在看板内交互</button>'+link('rules/'+k+'.json','原始 rubrics')+link('final/results/'+k+'.json','正式判分')+link('impact/'+k+'/result.json','专项记录')+
+ '<div id=preview><img src="instrumented/'+k+'/initial.jpg"></div><h3>独立复核 · 严重问题</h3>'+
+ (x.issues.map(i=>'<div class=mark><b>'+i.level+'　'+(i.hit?'专项检出':'专项漏检')+'　'+(i.paid?'正式扣分 R'+i.paid:'正式未扣到')+'</b><p>'+esc(i.why)+'</p></div>').join('')||'<p class=dim>本轮没有确认的严重问题。</p>')+
+ '<h3>专项发现 · 不计入总分</h3>'+(x.flags.map(f=>'<div class=note><b>'+f.level+'</b> '+esc(f.why)+'<p class=risk>'+esc(f.review)+'</p></div>').join('')||'未触发')+
+ '<details><summary>查看交互证据与盲审记录</summary>'+x.refs.map(([t,u])=>link(u,t)).join('')+'<hr>'+['blind','notes','overlay_review'].map((m,i)=>link(m+'/'+k+'.json',['独立初审','历史反馈核验','遮挡初审'][i])).join('')+'<p>初审含未采纳的意见。历史反馈如下。</p>'+esc(x.notes.join(' / '))+'</details>'+
+ '<h3>正式扣分明细　−'+fmt(100-x.score)+' 分</h3>'+(loss.map(row).join('')||'未扣分')+'<details><summary>通过项与全部对应规则</summary>'+x.rows.filter(a=>!a.loss).map(row).join('')+'</details>';
+ $('live').onclick=()=>{$('preview').innerHTML='<iframe sandbox="allow-scripts" src="'+esc(x.url)+'"></iframe>'};
+}
+function render(){
+ const term=$('search').value.toLowerCase().trim(),type=$('filter').value,order=$('order').value;
+ selected=data.filter(x=>({all:true,s0:x.issues.some(i=>i.level==="S0"),bad:bad(x),high:high(x),wrong:flag(x),date:x.dateRisk,miss:x.issues.some(i=>!i.hit),paid:x.issues.some(i=>i.paid)})[type]&&[x.k,x.q,...x.issues.map(i=>i.why),...x.rows.filter(a=>a.loss).map(a=>a.why)].join(' ').toLowerCase().includes(term));
+ const rank=x=>x.issues.some(i=>i.level==='S0')?2:bad(x)?1:0;
+ selected.sort((a,b)=>order==='asc'?a.score-b.score:order==='desc'?b.score-a.score:rank(b)-rank(a)||b.score-a.score);
+ $('count').textContent=selected.length+' 份'+(selected.length?'　筛选均分 '+fmt(avg(selected)):'');
+ $('list').innerHTML=selected.map(x=>'<button id="'+x.k+'"><b>'+fmt(x.score)+'</b>'+esc(x.q.slice(0,17))+'…<br><small class="'+(bad(x)?'risk':'dim')+'">'+x.k+'　'+(bad(x)?x.issues.length+' 项严重':'未确认严重')+(flag(x)?' · 复核':'')+'</small><em style="width:'+x.score+'%"></em></button>').join('');
+ for(const x of selected)$(x.k).onclick=()=>{show(x.k);$('detail').scrollIntoView({block:'start'})};
+ if(selected.length)show(selected.some(x=>x.k===current)?current:selected[0].k);else $('detail').textContent='没有匹配的产物';
+}
+$('search').oninput=$('filter').onchange=$('order').onchange=render;render();
+</script></html>
