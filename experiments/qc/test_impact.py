@@ -7,6 +7,27 @@ from experiments.qc.impact_finance import reconcile
 
 
 class ImpactTests(unittest.TestCase):
+    def test_pan_bounds(self):
+        from .impact import spans
+        ref=['2026-8-25','2026-10-22']
+        self.assertTrue(spans(ref,['2026-06-01','2026-10-22','2026-08-25']))
+        self.assertFalse(spans(ref,['2026-09-01','2026-10-22','2026-09-01']))
+        self.assertFalse(spans(ref,['2026-08-25','2026-10-21','2026-08-25']))
+
+    def test_agent_dates(self):
+        from .impact_agent import observed
+        def step(action,*dates):
+            return dict(action=action,state=dict(dates=list(dates)))
+        h=[step(['initial'],'26/08/25','26/10/22'),step(['wheel',100,50,-350]),
+           step(['drag',100,50,400,50],'2026-06-01')]
+        self.assertFalse(observed(h,[])['confirmed'])
+        h.append(step(['drag',400,50,100,50],'2026-10-21'))
+        self.assertFalse(observed(h,[])['confirmed'])
+        h.append(step(['hover',100,50],'2026-10-22'))
+        self.assertTrue(observed(h,[])['confirmed'])
+        h.append(step(['reset']))
+        self.assertFalse(observed(h,[])['confirmed'])
+
     def test_collapsed(self):
         with TemporaryDirectory() as tmp:
             html=Path(tmp)/'chart.html'

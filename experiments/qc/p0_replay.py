@@ -7,7 +7,7 @@ def jobs():
     return {**inputs(),**read(HOME/'real50/pages.json')}
 def main(stage,keys):
     pages=jobs()
-    use_model=stage in ('fallback','combined')
+    use_model=stage.startswith('fallback') or stage=='combined'
     if use_model:
         from .eight_run import configure,api
         configure()

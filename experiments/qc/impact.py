@@ -244,13 +244,19 @@ def run(page, query, dest, result, folder):
     if not re.search('平移|拖[拽动](?!选)|左右拖',query):
         return
     coverage['pan']='待核实'
+    # Keep one coordinate source throughout the gesture, even if several
+    # price candles temporarily share a baseline and resemble volume bars.
+    source='series' if len(base['series'])>=max(6,2*len(base['bars'])) else 'bars'
+    def columns(state):
+        return state[source]
+    n=len(columns(base))
     def endpoints(state):
         dates=[]
         for indices in ([0,1],[-1,-2]):
             for idx in indices:
-                if len(state['bars'])<2:
+                if len(columns(state))<2:
                     return []
-                cx=state['bars'][idx][0]
+                cx=columns(state)[idx][0]
                 tip=readout(hover(cx,wait=45))
                 m=next((DATE.search(line) for line in tip.splitlines() if len(DATE.findall(line))==1),None)
                 if m:
@@ -268,18 +274,18 @@ def run(page, query, dest, result, folder):
     reference=endpoints(base)
     for _ in range(6):
         full=wheel(280)
-        if len(full['bars'])<=n:
+        if len(columns(full))<=n:
             break
-        n=len(full['bars'])
+        n=len(columns(full))
         reference=endpoints(full)
     if len(reference)!=2 or not all(reference) or reference[0]==reference[1]:
         return
     result['reference']=reference
     for _ in range(8):
         z=wheel(-280)
-        if 4<=len(z['bars'])<=n*.60:
+        if 4<=len(columns(z))<=n*.60:
             break
-    if not 4<=len(z['bars'])<=n*.8:
+    if not 4<=len(columns(z))<=n*.8:
         return
     photo('zoom')
     current=endpoints(z)
@@ -291,9 +297,9 @@ def run(page, query, dest, result, folder):
     for i,(start,end) in enumerate([(.2,.78),(.78,.2),(.2,.78)]):
         for _ in range(12):
             state=drag(start,end)
-            if not state['bars'] and not state['dates'] and not snap(300)['bars']:
+            if not columns(state) and not state['bodyCount'] and not snap(450)['bodyCount']:
                 photo('empty')
-                flag('pan','S0','缩放后持续拖动导致全图量柱和日期消失，停止后仍为空')
+                flag('pan','S0','缩放后持续拖动导致行情图柱消失，停止后仍为空')
                 coverage['pan']='空白'
                 return
             nxt=endpoints(state)
