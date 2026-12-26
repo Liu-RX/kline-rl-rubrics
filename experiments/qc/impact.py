@@ -20,14 +20,14 @@ def inspect(path, query, dest):
             page.route('**/*', lambda r: r.continue_() if r.request.url.startswith('file:') else r.abort())
             page.add_init_script(path=str(Path(__file__).with_suffix('.js')))
             page.goto(Path(path).resolve().as_uri())
-            run(page, query, dest, result)
+            run(page, query, dest, result, Path(path).parent)
             browser.close()
     except Exception as e:
         result['error'] = str(e)[:300]
     return result
 
 
-def run(page, query, dest, result):
+def run(page, query, dest, result, folder):
     chart = page.evaluate_handle("""()=>[...document.querySelectorAll('canvas,svg')]
        .filter(c=>c.clientWidth>300&&c.clientHeight>150)
        .sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0]""")
@@ -106,12 +106,22 @@ def run(page, query, dest, result):
 
     if 10<=n<=80 and '量' in query:
         series=[]
+        tips={}
         for cx,height in bars:
             text=readout(hover(cx,wait=22))
+            for line in text.splitlines():
+                if DATE.search(line) and '开' in line and '收' in line:
+                    tips[DATE.search(line)[0]]=line
             m=VOLUME.search(text)
             if m and DATE.search(text):
                 series.append((DATE.search(text)[0],height,float(m[1].replace(',',''))*{'万':1e4,'亿':1e8,'':1}[m[2]]))
         result['volume']=series
+        if '.csv' in query.lower():
+            from experiments.qc.impact_finance import reconcile
+            try:
+                reconcile(folder,query,base['text'],tips,result)
+            except (ValueError, ArithmeticError, OSError, TypeError) as err:
+                coverage['csv']=type(err).__name__
         if len(set(t[0] for t in series))==len(series)==n and min(t[2] for t in series)>0:
             def error(offset):
                 ratios=[series[i][1]/series[i+offset][2] for i in range(1,n-1)]
