@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width">
+<title>AAPL · 行情复盘</title><style>body{background:#f1f4f8;color:#12283e;max-width:1180px;margin:24px auto;font:15px/1.55 system-ui;padding:0 16px}
+section,article{padding:14px 20px;background:white;border-radius:12px}h1{font:700 26px system-ui}small{color:#49637c;font:14px system-ui}
+header{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}b{display:block;font-size:22px}
+svg{width:100%;display:block}#info{font-weight:550;color:#065f67;min-height:28px}footer{margin-top:16px;color:#37546b}svg text{fill:#36516d;font-size:14px}</style>
+<h1>AAPL.O　<small>日线 · 前复权　2026-07-28 — 2026-08-24</small></h1>
+<header><article>最高价（美元）<b>HIGHEST</b><small>PEAKDAY</small></article><article>区间涨跌幅<b>GAIN%</b></article><article>最大回撤<b>DRAWDOWN%</b></article><article>末日 MA5（美元）<b>MOVING</b></article></header>
+<section><div id=info></div><svg viewBox="0 0 1140 475"></svg></section>
+<footer>来源：附件 quotes.csv · iFinD 冻结样本。价格（美元）按当日因子 ÷ 末日因子调整，成交量（股）不复权。<br>首尾收盘计算涨跌幅，最大回撤按逐日收盘较此前高点的最大跌幅，MA5 取含末日的五日收盘均值。悬停查看每日明细。绿涨红跌。</footer>
+<script>
+const a=SERIES,svg=document.querySelector('svg'),info=document.querySelector('#info')
+function add(tag,attrs,text=''){let e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);e.textContent=text;svg.append(e);return e}
+let lo=Math.floor(Math.min(...a.map(x=>+x[3]))-1),hi=Math.ceil(Math.max(...a.map(x=>+x[2]))+1),vm=Math.ceil(Math.max(...a.map(x=>x[5]))/1e6)*1e6
+const y=v=>22+278*(hi-v)/(hi-lo)
+for(let i=0;i<6;i++){let v=hi-i*(hi-lo)/5;add('line',{x1:38,x2:1060,y1:y(v),y2:y(v),stroke:'#e4eaf1'});add('text',{x:1068,y:y(v)+5},v.toFixed(2))}
+add('text',{x:38,y:329},'成交量（股）')
+for(let i=0;i<3;i++)add('text',{x:1065,y:435-42*i},(vm*i/2e6)+'百万')
+const mark=add('rect',{y:8,width:50,height:425,fill:'#edf5fa'})
+a.forEach(([d,o,h,l,c,v],i)=>{
+ const x=63+51*i,fill=+c>=+o?'#059583':'#dd5b50'
+ add('line',{x1:x,x2:x,y1:y(h),y2:y(l),stroke:fill,'stroke-width':2})
+ add('rect',{x:x-12,y:Math.min(y(o),y(c)),width:24,height:Math.max(1,Math.abs(y(o)-y(c))),fill})
+ add('rect',{x:x-12,y:430-84*v/vm,width:24,height:84*v/vm,fill})
+ if(i%2===0||i===19)add('text',{x,y:459,'text-anchor':'middle'},d.slice(5))
+ const e=add('rect',{x:x-25.5,width:51,height:439,y:0,fill:'transparent'})
+ const show=()=>{mark.setAttribute('x',x-25);info.textContent=d+'　开 '+o+'　高 '+h+'　低 '+l+'　收 '+c+'　成交量 '+v+' 股'}
+ e.onpointerenter=show;if(i===19)show()
+})
+</script></html>
