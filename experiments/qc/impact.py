@@ -60,11 +60,31 @@ def run(page, query, dest, result, folder):
     result['columns'] = n
     photo('start')
     old = {b['text'] for b in base['boxes']}
-    for b in base['boxes']:
-        if b['axis'] >= max(3,base['ticks']/2):
-            flag('axis','S1',f"面板遮住 {b['axis']}/{base['ticks']} 个价格刻度")
-            break
+    def axis_check(state, action):
+        for b in state['boxes']:
+            if b['axis'] >= max(3,state['ticks']/2):
+                flag('axis','S1',f"{action}面板遮住 {b['axis']}/{state['ticks']} 个价格刻度")
+                return True
+        return False
 
+    if not axis_check(base,'初始') and base['ticks']>=3:
+        toggles=page.evaluate("""()=>[...document.querySelectorAll('button,[role=button],summary,h1,h2,h3,h4,h5,div,span')]
+            .filter(e=>!e.closest('a,form') && e.clientHeight && e.clientHeight<80 &&
+                e.innerText.length<42 && /事件|公告|图例|列表|详情|标注/.test(e.innerText)
+                && (e.matches('button,summary,[role=button]')||getComputedStyle(e).cursor==='pointer'))
+            .map(e=>e.getBoundingClientRect()).map(b=>[b.x+b.width/2,b.y+b.height/2])""")
+        for tx,ty in toggles[:3]:
+            if not (x<=tx<=x+w and y<=ty<=y+h):
+                continue
+            mouse.click(tx,ty)
+            expanded=snap(320)
+            found=axis_check(expanded,'展开后')
+            if found:
+                photo('panel')
+            mouse.click(tx,ty)
+            away()
+            if found:
+                break
     def drag(start, end):
         mouse.move(x+w*start,y+h*.43)
         mouse.down()
@@ -102,6 +122,12 @@ def run(page, query, dest, result, folder):
     else:
         if len({s['frac'] for s in samples if s['area']>=.30})>=2:
             flag('overlay','S1',f"多个位置浮窗遮住图面，最大占比 {max(s['area'] for s in samples):.0%}")
+    for f in result['findings']:
+        if f['code']=='overlay':
+            key='lost' if '量柱' in f['why'] else ('candles' if '蜡烛' in f['why'] else 'area')
+            worst=max(samples,key=lambda s:s[key])
+            hover(w*worst['frac'],worst['row'],200)
+            photo('peak')
     away()
 
     if 10<=n<=80 and '量' in query:
@@ -134,7 +160,7 @@ def run(page, query, dest, result, folder):
                 flag('alignment','S1',f'量柱与当日悬停量等比例吻合率 {fit[0]:.0%}，对应偏移 {shift:+} 日后 {fit[shift]:.0%}')
         away()
 
-    if re.search('拖选|拖动选|框选',query):
+    if re.search('拖选|拖[动拽]选|框选',query):
         first=away()
         states=[drag(.18,.57),drag(.78,.44)]
         coverage['brush']=[s['text']!=first['text'] or s['dates']!=first['dates'] for s in states]
@@ -160,7 +186,7 @@ def run(page, query, dest, result, folder):
                 flag('event','S1','事件浮窗在移出、Esc 和拖选另一区间后仍显示原事件')
             break
 
-    if not re.search('平移|拖拽|拖动(?!选)|左右拖',query):
+    if not re.search('平移|拖[拽动](?!选)|左右拖',query):
         return
     coverage['pan']='待核实'
     def endpoints(state):

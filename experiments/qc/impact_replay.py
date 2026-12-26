@@ -4,11 +4,11 @@ from experiments.qc.abc.run import BASE, OUT, HOME, read, save
 from experiments.qc.impact import inspect
 
 DEST=HOME/'impact01'
-EXTRA=['09853e155c','0f62eee69b']
+EXTRA=['09853e155c','0f62eee69b','29892a121c']
 
 
 def inputs():
-    extra=read(HOME/'eight/pages.json')
+    extra={**read(HOME/'eight/pages.json'),**read(HOME/'five/pages.json')}
     return {**read(BASE/'pages.json'),**read(OUT/'pages.json'),
             **read(HOME/'impact_holdout/pages.json'),**{k:extra[k] for k in EXTRA}}
 
