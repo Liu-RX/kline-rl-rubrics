@@ -115,9 +115,12 @@ def run(page, query, dest, result, folder):
     result['hover'] = samples
     coverage['hover'] = len(samples)
     for key,label in [('lost','量柱'),('candles','蜡烛')]:
-        hits = [s for s in samples if n>=5 and s[key]>=max(2,n*.16) and (s[key]>=3 or s["area"]>=.08) and s['area']>=.055]
+        total = len(base['series']) if key=='candles' and n<5 else n
+        hits = [s for s in samples if total>=5 and s[key]>=max(2,total*.16)
+                and (s[key]>=3 or s["area"]>=.08)
+                and (s['area']>=.055 or s[key]>=max(3,total*.20))]
         if len({s['frac'] for s in hits})>=2:
-            flag('overlay','S1',f"多处悬停遮挡{label}，最多 {max(s[key] for s in hits)}/{n} 根")
+            flag('overlay','S1',f"多处悬停遮挡{label}，最多 {max(s[key] for s in hits)}/{total} 根")
             break
     else:
         if len({s['frac'] for s in samples if s['area']>=.30})>=2:
@@ -162,11 +165,40 @@ def run(page, query, dest, result, folder):
 
     if re.search('拖选|拖[动拽]选|框选',query):
         first=away()
-        states=[drag(.18,.57),drag(.78,.44)]
+        def pixels():
+            return page.screenshot(clip=dict(x=max(0,x),y=max(0,y),width=min(w,1440-max(x,0)),height=min(h,960-max(y,0))))
+        before=pixels()
+        states=[]
+        changed=[]
+        # A result card can be created on mouseup and immediately destroyed on click.
+        removed=page.evaluate_handle("""()=>{
+          const hits=[];
+          const observer=new MutationObserver(records=>{
+            for(const rec of records)for(const e of rec.removedNodes){
+              const s=e.textContent||'';
+              if(e.nodeType===1&&s.length<1500&&/区间|选段|选中|选取/.test(s)
+                 && (s.match(/20\d\d[-./年]\d{1,2}[-./月]\d{1,2}/g)||[]).length>=2)hits.push(s.slice(0,100))
+            }
+          });observer.observe(document.body,{subtree:true,childList:true});return {observer,hits}
+        }""")
+        discarded=[]
+        modified=bool(re.search(r'Shift.{0,8}(?:框选|拖)',first['text'],re.I))
+        if modified:page.keyboard.down('Shift')
+        try:
+            for lo,hi in ((.18,.57),(.78,.44)):
+                drag(lo,hi)
+                states.append(snap(250))
+                changed.append(pixels()!=before)
+                discarded.append(removed.evaluate('s=>s.hits.splice(0)'))
+        finally:
+            removed.evaluate('s=>s.observer.disconnect()')
+            if modified:page.keyboard.up('Shift')
+        coverage['lostSelection']=discarded
+        coverage['brushPixels']=changed
         coverage['brush']=[s['text']!=first['text'] or s['dates']!=first['dates'] for s in states]
         photo('brush')
-        if not any(coverage['brush']) and n>=6 and re.search('拖.{0,8}选区', first['text']):
-            flag('brush','S0','明确提示选区，两次反向拖选不同区间，释放后均无日期或文字反馈')
+        if not any(coverage['brush']) and (not any(changed) or all(discarded)) and max(n,len(base['series']))>=6:
+            flag('brush','S0','两次拖选均生成并立即移除了区间结果，松手后无可读统计' if all(discarded) else '题面要求拖选，两次反向拖选不同区间，释放后图形、日期和文本均还原')
         page.mouse.dblclick(x+w*.5,y+h*.4)
         away()
 
@@ -258,5 +290,11 @@ def run(page, query, dest, result, folder):
     coverage['pan']=stops
     if len(set(map(tuple,trace)))==1:
         flag('pan','S0','已确认放大缩短可视区间，双向拖动后首末日期均不变')
-    elif reference[0] not in stops[::2] or reference[1]!=stops[1]:
+    elif not spans(reference,stops):
         flag('pan','S1',f'放大后连续拖至停止，可见端点 {stops[0]} 至 {stops[1]}，原范围 {reference[0]} 至 {reference[1]}')
+
+def spans(reference, stops):
+    """An extended range is also reachable. Compare numeric dates, not strings."""
+    def day(s):
+        return tuple(map(int,re.findall(r'\d+',s)))
+    return min(map(day,stops[::2]))<=day(reference[0]) and day(stops[1])>=day(reference[1])

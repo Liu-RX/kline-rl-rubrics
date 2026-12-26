@@ -25,6 +25,9 @@
  }
  const box=e=>e.getBoundingClientRect();
  window.chartRead=c=>{
+   if(!c.isConnected){
+     c=[...document.querySelectorAll('canvas,svg')].sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0];
+   }
    const {x,y,width:w,height:h}=box(c), sx=w/c.width,sy=h/c.height;
    const marks=c.tagName==='CANVAS'?(ink.get(c)||[]).map(([l,t,u,v,s])=>[l*sx,t*sy,u*sx,v*sy,s]):
       [...c.querySelectorAll('rect,text')].map(e=>{const b=box(e);return [b.x-x,b.y-y,b.width,b.height,e.textContent]});
@@ -36,6 +39,20 @@
    }
    const bars=[...(Object.values(groups).sort((a,b)=>b.size-a.size)[0]||[])].sort((a,b)=>a[0]-b[0]);
    const bottom=Number(Object.keys(groups).find(k=>groups[k].size===bars.length));
+   // A price-only chart may have no shared volume baseline. Look for regularly
+   // spaced, same-width candle bodies instead, without treating them as volume.
+   const bodies=new Map();
+   for(const [l,t,u,v,s] of marks){
+     if(s||u<1||u>w*.12||v<.5||v>h*.85||l<0||l+u>w||t<0||t+v>h)continue;
+     const width=Math.round(u*2),cx=Math.round(l+u/2);
+     if(!bodies.has(width))bodies.set(width,new Map());
+     bodies.get(width).set(cx,t+v/2);
+   }
+   const series=[...bodies.values()].map(m=>[...m.entries()].sort((a,b)=>a[0]-b[0])).filter(a=>{
+     if(a.length<6||a.at(-1)[0]-a[0][0]<w*.45)return false;
+     const step=(a.at(-1)[0]-a[0][0])/(a.length-1);
+     return a.filter(([l],i)=>Math.abs(l-a[0][0]-i*step)<1.6).length>=a.length*.9;
+   }).sort((a,b)=>b.length-a.length)[0]||[];
    const boxes=[],buttons=[];
    for(const e of document.querySelectorAll('body *')){
      if(e===c||e.contains(c)||c.contains(e)||!(e instanceof HTMLElement))continue;
@@ -52,9 +69,9 @@
      const covered=(l,t)=>l>=L&&l<=R&&t>=T&&t<=B;
      const area=Math.max(0,Math.min(w,R)-Math.max(0,L))*Math.max(0,Math.min(h,B)-Math.max(0,T))/(w*h);
      const lost=bars.filter(([l,v])=>l>=L&&l<=R&&Math.min(B,bottom)-Math.max(T,bottom-v)>=v*.5).length;
-     const candles=bars.filter(([cx])=>marks.some(([l,t,u,v,s])=>!s&&u>=1&&u<w*.15&&Math.abs(l+u/2-cx)<2&&t+v<h*.72&&covered(cx,t+v/2))).length;
+     const candles=bars.length<5?series.filter(([l,t])=>covered(l,t)).length:bars.filter(([cx])=>marks.some(([l,t,u,v,s])=>!s&&u>=1&&u<w*.15&&Math.abs(l+u/2-cx)<2&&t+v<h*.72&&covered(cx,t+v/2))).length;
      boxes.push({text:text.slice(0,240),area:+area.toFixed(3),lost,candles,axis:ticks.filter(p=>covered(...p)).length});
    }
-   return {x,y,w,h,bars,boxes,buttons,ticks:ticks.length,dates:marks.map(a=>a[4]).filter(s=>/\d[年.\/-]\d/.test(s)&&!/^\d+\.\d+$/.test(s)),text:document.body.innerText};
+   return {x,y,w,h,bars,series,boxes,buttons,ticks:ticks.length,dates:marks.map(a=>a[4]).filter(s=>/\d[年.\/-]\d/.test(s)&&!/^\d+\.\d+$/.test(s)),text:document.body.innerText};
  };
 })();
