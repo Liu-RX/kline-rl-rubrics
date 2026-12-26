@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 import re
 SLOW='--settle' in sys.argv
 BASE=OUT/'diverse'/('settled' if SLOW else 'pointer')
-def test(item):
+def test(item, fraction=.33):
     k,p=item
     f=BASE/k
     f.mkdir(exist_ok=True,parents=True)
@@ -16,7 +16,7 @@ def test(item):
         t.route('**/*',lambda r:r.continue_() if r.request.url==uri else r.abort())
         t.goto(uri)
         t.wait_for_timeout(370)
-        x,y=t.evaluate("""()=>{let c=[...document.querySelectorAll('canvas,svg')].sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0];c.scrollIntoView({block:'center',behavior:'instant'});let r=c.getBoundingClientRect();return [Math.floor(r.x+.33*r.width),Math.floor(r.y+.44*r.height)]}""")
+        x,y=t.evaluate("""fraction=>{let c=[...document.querySelectorAll('canvas,svg')].sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0];c.scrollIntoView({block:'center',behavior:'instant'});let r=c.getBoundingClientRect();return [Math.floor(r.x+fraction*r.width),Math.floor(r.y+.44*r.height)]}""",fraction)
         def readout():
             t.wait_for_timeout(230)
             return t.evaluate("""()=>[...document.querySelectorAll('body *')].filter(e=>{let s=getComputedStyle(e),r=e.getBoundingClientRect();return ['fixed','absolute'].includes(s.position)&&s.visibility==='visible'&&+s.opacity>.5&&r.width>35&&r.height>20&&r.height<480&&r.x<innerWidth&&r.y<innerHeight&&/开|收|高|低/.test(e.innerText)}).map(e=>e.innerText).filter(s=>s.length<550).join(' ')""")

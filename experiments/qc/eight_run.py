@@ -1,5 +1,5 @@
 """Fresh query generation and blinded archive evaluation of both regression cohorts."""
-import sys,time,traceback
+import sys,time,traceback,os
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 from pathlib import Path
@@ -93,7 +93,7 @@ def agents():
     pending=[k for k in pages if not (OUT/'initial'/(k+'.json')).exists()]
     api.ui.submit(api.start).result()
     try:
-        with ThreadPoolExecutor(8) as pool:
+        with ThreadPoolExecutor(int(os.getenv("QC_AGENT_WORKERS",8))) as pool:
             fs=[]
             while pending:
                 for k in pending.copy():
@@ -137,7 +137,7 @@ def stage(mode):
                 traceback.print_exc()
                 if i:raise
     pending=[k for k in pages if not (api.home/'results'/(k+'.json')).exists()]
-    with ThreadPoolExecutor(5) as pool:
+    with ThreadPoolExecutor(int(os.getenv("QC_STAGE_WORKERS",5))) as pool:
         fs=[]
         while pending:
             for k in pending.copy():

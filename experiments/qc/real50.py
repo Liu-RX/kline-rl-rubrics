@@ -7,7 +7,7 @@ from .crossover import HOME,ROOT,read,save,setup
 from .human_pairs import STORE
 OUT=HOME/'real50'
 def sha(b):return hashlib.sha256(b).hexdigest()
-def draw():
+def draw(cohorts=(("fail",50),),seed=20261227):
     if (OUT/'pages.json').exists():return
     files=dict(map(json.loads,(STORE/'index.jsonl').open()))
     inv=list(csv.DictReader((ROOT.parent/'inventory.csv').open(encoding='utf-8-sig')))
@@ -28,9 +28,9 @@ def draw():
     ids.update(IDS)
     seen.update(a['query_hash'] for a in inv if a['id'] in ids)
     rows=list(csv.DictReader((ROOT.parent/'K线单页候选.csv').open(encoding='utf-8-sig')))
-    random.Random(20261227).shuffle(rows)
+    random.Random(seed).shuffle(rows)
     pages={};gold={}
-    for kind,n in [('fail',50)]:
+    for kind,n in cohorts:
         for a in rows:
             if a['result']!=kind or kind=='fail' and a['notes']!='1':continue
             q=a['preview'];i=a['id'];h=a['query_hash']
