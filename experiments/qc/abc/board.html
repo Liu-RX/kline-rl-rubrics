@@ -1,0 +1,131 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>K 线质检 · 严重度与扣分实验</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f4f6;color:#162d3d;margin:0;font:15px/1.62 system-ui;font-variant-numeric:tabular-nums}main{margin:auto;max-width:1460px;padding:0 3% 60px}
+header{margin:0 -3.2% 20px;padding:30px 3.2%;background:#102e3c;color:#fff}h1,h2,h3,p{margin:5px 0 10px}h1{font-size:clamp(25px,3.3vw,38px)}h2{font-size:21px}h3{font-size:17px}
+small,.muted{font-size:13px;color:#556c7a}header small,header a{color:#9de5d7}a{color:#006b65;text-decoration:underline;text-underline-offset:3px}
+button,select,input{font:inherit;color:inherit;border:1px solid #d4dfe5;border-radius:8px;background:white;padding:6px 11px}button,summary,select{cursor:pointer}button:hover{background:#f2fbf9}
+section,article,details{border:1px solid #dce5e8;border-radius:12px;padding:18px;background:white}
+.flex{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);margin-bottom:15px}
+.card{border-radius:12px;background:white;border:1px solid #dbe4e8;padding:14px 18px}.card strong{display:block;color:#006b65;font-size:29px;line-height:1.4}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{padding:8px 10px;border-bottom:1px solid #edf1f3}
+td:first-child,th:first-child{text-align:left}th{font-size:13px;color:#536c7b;background:#f5f8fa}
+td button{font-size:13px;padding:3px 8px}tr.active{background:#e5f4f1}tr.pick{cursor:pointer}tr.pick:hover{background:#f2f8f7}
+.selected{font-weight:700;color:#00675e;background:#edf9f5}button.on{background:#00675e;color:white;border-color:#00675e}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin:14px 0}
+.scroll{overflow:auto}nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 15px}nav button{font-size:14px}
+.bar{display:flex;align-items:center;gap:9px;margin:10px 0}.bar label{min-width:125px}.bar i{flex:1;background:#eef2f4;height:10px;border-radius:4px;overflow:hidden}.bar em{display:block;background:#db7756;height:100%}.bar b{width:60px;text-align:right}
+.pill{display:inline-block;font-size:12px;font-weight:650;color:#086558;background:#daf1ea;border-radius:5px;padding:2px 7px;margin-right:6px}
+.S0,.bad{color:#a9381c;background:#ffede6}.S1{color:#8a510a;background:#fff1cd}.S2{color:#335685;background:#e5eefb}.S3{color:#586170;background:#f0f2f4}
+.note{background:#fff6e7;border-left:3px solid #e59d47;padding:11px 14px;margin:12px 0;border-radius:3px}
+#target{background:#f1f7fa;border-radius:7px;padding:12px;margin:10px 0}#target table{font-size:14px}
+.frame{overflow:hidden;position:relative;aspect-ratio:1.6;border:1px solid #ccd8df;background:#ecf0f3;border-radius:7px;margin:12px 0}
+iframe{width:1440px;height:900px;position:absolute;transform-origin:top left;top:0;left:0;border:none}img{max-width:100%;vertical-align:middle;border-radius:8px}
+details{margin-top:10px;padding:10px 14px}summary{font-weight:600}.item{padding:12px 0;border-bottom:1px solid #dde5ea;overflow-wrap:anywhere}.item:last-child{border:0}
+#score{font-size:32px;color:#00675e}.band{background:#eaf4f2;padding:14px;border-radius:9px;margin-top:10px}
+#adjust{display:flex;gap:12px;flex-wrap:wrap;align-items:center}input{width:86px}
+#choices{scroll-margin-top:10px}.subtle{margin-top:15px}li{margin-bottom:6px}#detail{scroll-margin-top:14px}
+@media(max-width:1050px){.split{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){body{font-size:14px}section,article{padding:12px}.card{padding:8px 10px}.grid{gap:8px}.card strong{font-size:24px}th,td{padding:7px}.bar label{min-width:98px}.bar b{width:47px}}
+</style>
+<main>
+<header><div class=flex><small>金融 RL　/　ABC 对照实验　·　42 份交付</small><a href="scores.csv" download>导出全部判分 CSV ↓</a></div>
+<h1>严重度与扣分尺度</h1>
+原管线为 A0，默认预览 A2 实验分　·　24 份冻结记录 + 18 份新评测　·　Gemini 3.8 Flash　　<a href="#choices">查看扣分与交互产物 ↓</a></header>
+<div id=cards class=grid></div>
+<section>
+<div class=flex><h2>五种计分方式的区分度</h2><small>点选方案切换全页　·　每格为正确 / 同分 / 反向</small></div>
+<div class=scroll><table><thead><tr><th>计分方案</th><th>严重 vs 正常与轻微 · 18</th><th>S0 vs S1 · 4</th><th>C1 交互 · 6</th><th>C2 金融 · 7</th></tr></thead><tbody id=matrix></tbody></table></div>
+<p class=muted>前两列只用松林、月湾。严重包括 S0、S1，参照为正常均分、S3、S2。C1、C2 每个变体与同题参照页比较。分数更低记为正确，其他扣分也可能造成正确排序。各列共享样本，不能相加作为独立准确率。</p>
+<div class=band id=method></div>
+<details><summary>自定义模拟扣分　·　调整 S0、S1、S2，观察分差与排序</summary>
+<p class=muted>直接对已归并的模型等级试算，S3 固定为零，保底零分。只改变本地预览，实验数据及 CSV 不变。</p>
+<div id=adjust><label>S0 <input type=number min=0 max=100 value=35></label><label>S1 <input type=number min=0 max=100 value=18></label><label>S2 <input type=number min=0 max=100 value=3></label>
+<button onclick="custom(20,10,2)">温和</button><button onclick="custom(35,18,3)">基准</button><button onclick="custom(50,25,5)">强化</button><button onclick="custom()">应用</button></div>
+</details></section>
+<div class=split><section><h3>测试组平均扣分　·　相对正常页</h3><div id=bars></div><p id=expect class=band></p><small>两题均值，单位为分。原判保留当前管线的客观与视觉权重。</small></section>
+<section><h3>判分核查</h3><p>50 条原判归为 44 组，6 份页面的只去重分高于原判。去重只改变重复扣分，不修复漏检。</p>
+<p>交互 6 处中 0 处完整命中、1 处部分命中。金融 7 处中 5 处命中。归并只使用已有扣分，没有读取独立实测结论。</p>
+<p class=note>注意百润大浮窗、松林拖动和因子生效日。完全漏检时加大扣分无效；严重度判轻时，同样可能给出高分。</p></section></div>
+<section id=choices>
+<div class=flex><h2>同题评分明细</h2><select id=mode onchange="setMode(+this.value)"></select></div>
+<nav id=tabs></nav><div id=query></div>
+<div class=scroll><table><thead id=columns></thead><tbody id=pages></tbody></table></div>
+<p class=muted>左侧 S 等级为构造时预设，OK 是同题参照，不保证其他方面无缺陷。右侧得分使用模型实际裁决。点选行查看交付与扣分。</p></section>
+<div id=detail class=split>
+<article><div id=heading></div><div class=frame id=frame></div><div id=source></div><div id=target></div><div id=proof></div></article>
+<article><div id=detailhead></div><div id=deductions></div><div id=raw></div></article>
+</div>
+<details><summary>样本来源和实验边界</summary>
+<p>21 份分层页采用同一基础绘图实现。调试组云帆与测试组松林、月湾分开计算。另有 3 份历史真实页，仅用于检查重复评测波动。C1 真实网页与改动版在桌面重放，原始页面可能有其他缺陷。C2 使用本地冻结工具返回的 20 日 AAPL.O 行情与因子，核对的是附件一致性。未独立确认外部行情。</p>
+<p>每页仅评一次，正常页另做复测。多次评分共用原始证据。归并模型只看到本页已判缺陷及相关证据；没有把预设等级或控制条件作为判分输入。S0 核心任务失败，S1 明显受阻，S2 局部受损，S3 风格或证据不足。截图可能只体现特定动作，完整交付可在上方操作。历史归档缺少最终回复和部分市场缓存。</p>
+<a href="metrics.json">配对统计</a>　<a href="items.json">全部明细</a></details></main>
+<script>
+const {rows,stats,dims}=/*DATA*/;
+const el=id=>document.getElementById(id),fmt=x=>Number(x).toFixed(2),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const names=['A0 原判','A1 五维','A2 分级','A3 封顶','A 只去重','模拟'], order=[0,4,1,2,3]
+const reasons=['原评分。客观项按条计，视觉项按类取最严重值后按视觉总权重折算。','取数、口径、知识、计算、视觉交互权重依次为 20、20、10、25、25。每个有效根因扣该维度的一半，至多扣完整维度。','模型按受损任务归并。S0 扣 35，S1 扣 18，S2 扣 3，S3 不扣，最低 0 分。','在分级扣分基础上，模型裁定的 S0 限至 40 分，S1 限至 75 分。封顶损失另列。','只处理重复项。每组保留原扣分最高的条目，再按原视觉类别封顶，不应用严重度改判。']
+let mode=2,group='t1',key=rows.find(r=>r.q===group&&r.kind==='pan').id,weights=[35,18,3,0]
+const gid=r=>r.suite==='历史'?'old':r.q
+const tabs={t1:'测试 · 松林',t2:'测试 · 月湾',d1:'调试 · 云帆',a:'C2 · AAPL',r0:'C1 · 百润',r1:'C1 · 安井',r2:'C1 · 金龙鱼',f:'C1 · 汾酒',old:'历史 · 三页'}
+const score=(r,i=mode)=>i===4?r.merged:i===5?Math.max(0,100-r.lines.reduce((a,g)=>a+weights[Number(g.level[1])],0)):r.scores[i]
+const badge=(l,t=l)=>'<span class="pill '+l+'">'+esc(t)+'</span>'
+const link=(p,t)=>'<a href="'+esc(p)+'" target="_blank" rel="noopener">'+t+'</a>'
+function custom(...v){
+ let inputs=[...document.querySelectorAll('input')];if(v.length)inputs.forEach((x,i)=>x.value=v[i])
+ let a=inputs.map(x=>+x.value);if(!a.every(n=>Number.isFinite(n)&&n>=0&&n<=100)||a[0]<a[1]||a[1]<a[2])return alert('请按 S0 ≥ S1 ≥ S2 设置 0 到 100 的数值')
+ weights=[...a,0];setMode(5)
+}
+function counts(idx){
+ let z=Array.from({length:4},()=>[0,0,0])
+ function mark(i,x,y){z[i][Math.abs(x-y)<1e-7?1:x<y?0:2]++}
+ for(let q of ['t1','t2']){let s=Object.fromEntries(rows.filter(r=>r.q===q).map(r=>[r.kind,score(r,idx)]))
+ for(let k of ['pan','value','axis'])for(let y of [(s.base+s.repeat)/2,s.style,s.date])mark(0,s[k],y)
+ for(let k of ['pan','value'])mark(1,s[k],s.axis)}
+ for(let r of rows.filter(r=>['C1','C2'].includes(r.suite)&&r.level!=='OK'))mark(r.suite==='C1'?2:3,score(r,idx),score(rows.find(x=>x.suite===r.suite&&x.q===r.q&&x.level==='OK'),idx))
+ return z
+}
+function setMode(i){mode=i;render()}
+function selectGroup(q){group=q;key=rows.find(r=>gid(r)===q&&r.level==='S0')?.id||rows.find(r=>gid(r)===q).id;render()}
+function pick(k){key=k;render();el('detail').scrollIntoView({behavior:'smooth'})}
+function render(){
+ let now=counts(mode)
+ el('cards').innerHTML=['严重与轻微排序','核心失败与严重遮挡','交互变体低于参照','金融变体低于参照'].map((t,i)=>'<div class=card><small>'+t+'</small><strong>'+now[i][0]+' / '+[18,4,6,7][i]+'</strong>'+names[mode]+'</div>').join('')
+ el('matrix').innerHTML=[...order,...(mode===5?[5]:[])].map(i=>'<tr class="pick '+(i===mode?'active':'')+'" onclick="setMode('+i+')"><td><button class="'+(i===mode?'on':'')+'">'+names[i]+'</button></td>'+counts(i).map(a=>'<td>'+a.join(' / ')+'</td>').join('')+'</tr>').join('')
+ el('method').textContent=mode===5?'自定义分值（S0 至 S3） '+weights.join(' / '):reasons[mode]
+ el('mode').innerHTML=[...order,5].map(i=>'<option value="'+i+'" '+(i===mode?'selected':'')+'>'+names[i]+'</option>').join('')
+ el('bars').innerHTML=Object.entries({style:'S3 空心阳线',date:'S2 日期裁切',axis:'S1 遮价格轴',pan:'S0 拖动失效',value:'S0 极值错误'}).map(([k,l])=>{
+ let loss=100-rows.filter(r=>r.suite==='测试'&&r.kind===k).reduce((a,r)=>a+score(r)/2,0)
+ return '<div class=bar><label>'+l+'</label><i><em style="width:'+loss+'%"></em></i><b>'+fmt(loss)+'</b></div>'}).join('')
+ el('expect').textContent=mode===2||mode===3||mode===5?'单一缺陷若分级准确，S0 / S1 / S2 应扣 '+(mode===3?'60 / 25 / 3':mode===2?'35 / 18 / 3':weights.slice(0,3).join(' / '))+'。上方实测含漏检、分级偏差和额外扣分。':'上方是实测差值，包含其他项的判分波动。'
+ el('tabs').innerHTML=Object.entries(tabs).map(([q,t])=>'<button class="'+(q===group?'on':'')+'" onclick="selectGroup(\''+q+'\')">'+t+'</button>').join('')
+ let list=rows.filter(r=>gid(r)===group),r=list.find(x=>x.id===key)
+ el('query').innerHTML='<p>'+esc(r.query)+'</p>'
+ let cols=[...order,...(mode===5?[5]:[])]
+ el('columns').innerHTML='<tr><th>预设与交付</th><th>目标缺陷</th>'+cols.map(i=>'<th>'+names[i]+'</th>').join('')+'<th>操作</th></tr>'
+ el('pages').innerHTML=list.map(x=>'<tr class="pick '+(x.id===key?'active':'')+'" onclick="pick(\''+x.id+'\')"><td>'+badge(x.level)+esc(group==='old'?x.name:x.title)+'</td><td>'+(x.hit?badge(x.hit==='漏检'?'bad':x.hit==='部分命中'?'S1':'ok',x.hit):'—')+'</td>'+cols.map(i=>'<td class="'+(i===mode?'selected':'')+'">'+fmt(score(x,i))+'</td>').join('')+'<td><button>查看 ↓</button></td></tr>').join('')
+ detail(r)
+}
+function resize(){let f=el('frame').querySelector('iframe');if(f)f.style.transform='scale('+el('frame').clientWidth/1440+')'}
+function detail(r){
+ el('heading').innerHTML='<div class=flex><h2>'+esc(r.name)+' · '+esc(r.title)+'</h2>'+link(r.page,'全屏打开产物 ↗')+'</div><small>下方为可操作页面。窄屏建议在新窗口打开。</small>'
+ if(el('frame').dataset.key!==r.id){el('frame').innerHTML='<iframe title="交互产物" sandbox="allow-scripts" src="'+esc(r.page)+'"></iframe>';el('frame').dataset.key=r.id;resize()}
+ el('source').innerHTML=[link(r.rules,'Rubrics'),link(r.result,'原始判分'),r.csv?link(r.csv,'行情 CSV'):''].join('　')
+ el('target').innerHTML='<strong>独立核验　</strong>'+esc(r.proof)
+ el('proof').innerHTML=r.picture?'<details><summary>查看独立操作截图</summary><a href="'+r.picture+'" target=_blank><img src="'+r.picture+'"></a></details>':''
+ el('detailhead').innerHTML='<div class=flex><h2>'+names[mode]+' · 最终得分</h2><b id=score>'+fmt(score(r))+'</b></div><p>原判 '+fmt(r.scores[0])+'　共扣 '+fmt(100-score(r))+' 分　'+Object.keys(r.claims).length+' 条 → '+r.lines.length+' 组</p>'
+ let sources=Object.entries(r.claims).map(([id,v])=>'<div class=item><strong>'+esc(id)+'</strong>　原始折算 '+fmt(v.points)+' 分　'+(v.image?link(v.image,'证据图 ↗'):'')+'<p>'+esc(v.why)+'</p><details><summary>对应规则</summary>'+esc(v.term)+'</details></div>').join('')
+ let left=100
+ let groups=r.lines.map(g=>{
+ let cut=mode===5?Math.min(left,weights[Number(g.level[1])]):mode===1?g.a1:g.a2;left-=cut
+ let loss=mode===4?'组内最大 '+fmt(Math.max(...g.ids.map(i=>r.claims[i].points))):mode===0?'':'−'+fmt(cut)
+ return '<div class=item><div class=flex><div>'+badge(g.level)+dims[g.dimension]+'　'+g.ids.join(' + ')+'</div><strong>'+loss+'</strong></div>'+esc(g.why)+'</div>'}).join('')
+ let note=mode===3&&r.capLoss?'<div class=note>严重度封顶额外扣除 '+fmt(r.capLoss)+' 分</div>':''
+ if(!r.lines.length)note='<p class=note>原评测未保留扣分，归并阶段无可用提案。满分不代表独立核验全部通过。</p>'
+ let hint='<small>O 为客观项，V 为视觉复核组。原判同类视觉取最大损失，不能直接加总。等级来自独立归并。</small>'
+ el('deductions').innerHTML=hint+(mode===0?sources:groups)+note
+ el('raw').innerHTML=r.lines.length?'<details '+(mode===4?'open':'')+'><summary>'+(mode===0?'查看归并与等级':'查看原始判罚和证据')+'</summary>'+(mode===0?groups:sources)+'</details>':''
+}
+new ResizeObserver(resize).observe(el('frame'));render()
+</script></html>
