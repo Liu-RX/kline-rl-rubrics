@@ -14,3 +14,4 @@ summary b{display:inline-block;color:#15756a;width:42px}summary b:before{content
 details{border-top:1px solid #dfe6eb}.card{padding:12px 20px;border-radius:9px;overflow-wrap:anywhere}.sub{margin-top:16px}.links,footer{margin:16px 0}
 @media(max-width:650px){body{font-size:14px;padding:6px 10px}.grid{grid-template-columns:1fr}.line{grid-template-columns:1fr 48px 52px;gap:4px}.bar{grid-template-columns:135px 1fr 55px}summary b{width:auto}.card{padding:10px}}
 </style>
+<style>blockquote{margin:12px 0;background:#fcf3e9;border-left:3px solid #db8c30;padding:14px}</style>

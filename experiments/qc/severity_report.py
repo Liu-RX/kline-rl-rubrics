@@ -137,6 +137,10 @@ def render():
             extra=''
             if q=='t2' and kind in ('value','axis'):
                 extra='同题所有版本都没有成交量轴数字刻度。此页因它被扣分，两份正常页客观项却均未扣。'
+            elif q=='t1' and kind=='value':
+                extra='最低价错误扣 8.33 分，另 1.39 分来自同题所有版本都缺少的成交量轴数字刻度。'
+            elif q=='d1' and kind=='axis':
+                extra='同一价格轴遮挡同时进入客观项和视觉项。'
             elif q=='t2' and kind=='pan':
                 extra='客观项和视觉项都对同一拖动空白扣分。'
             elif q=='t1' and kind=='axis':
@@ -146,6 +150,11 @@ def render():
             <div class=card><p>独立实测　{proof}</p><strong>客观扣 {row['objective_loss']:.2f}　视觉折算扣 {row['visual_loss']:.2f}</strong><p>{extra}</p>{details(row)}</div></details>""")
         html.append('</section>')
     html.append('<h2 id=real>真实交付 · 对照人工备注与实际操作</h2><p>只对指定交互或版式做盲审，不为整份产物指定等级。归档缺少完整的最终回复和行情参照，请单独查验涉及事实的扣分。</p>')
+    review={
+        'r0':'本轮交互未误扣。进场研判被扣分，归档中缺最终回复，无法确认当时是否另作说明。',
+        'r1':'模型扣了固定框遮挡，但引用的 E14 是悬停截图，未验证跨区间残留。该视觉问题仅影响总分 1.39 分。',
+        'r2':'没有因空心阳线扣分。总分下降来自两条时间判罚。'
+    }
     for q,(feedback,level,note,pics) in NATURAL.items():
         row=groups[q]['real']
         html.append(f"""<section><span>{level}</span><h2>{NAMES[q]}　·　总分 {row['score']:.2f}</h2>
@@ -154,7 +163,8 @@ def render():
             path=OUT/'natural_review'/f'{q}_{suffix}.png'
             assert path.is_file()
             html.append(f'<a href="{path.relative_to(OUT)}" target="_blank" rel="noopener"><img alt="{NAMES[q]}复现" src="{path.relative_to(OUT)}"></a>')
-        html.append('</div>'+link(OUT/'rules'/f'{q}.json','完整 Rubrics')+details(row)+'</section>')
+        caution=' 模型仅凭年份作出虚构认定，缺独立时点证据，保留原分供审计。' if q in ('r1','r2') else ''
+        html.append(f'</div><blockquote>{review[q]}{caution}</blockquote>'+link(OUT/'rules'/f'{q}.json','完整 Rubrics')+details(row)+'</section>')
     html.append('<footer>实验基线 01　·　'+link(OUT/'metrics.json','配对统计')+'　'+link(OUT/'oracle.json','独立操作记录')+'　'+link(OUT/'labels.json','预设等级')+'</footer></html>')
     (OUT/'index.html').write_text(''.join(html))
 
