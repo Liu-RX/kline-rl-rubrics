@@ -51,7 +51,17 @@ def check(page,query,dest):
     page.wait_for_timeout(2100)
     at=quote(page)
     screen=state()
-    if at['day']:photo('stationary')
+    if at['day']:
+        photo('stationary')
+        # A fixed quote panel can preserve a selection independently of the pointer.
+        result['coverage']['nearPointer']=page.evaluate("""([x,y])=>
+          [...document.querySelectorAll('body *')].some(e=>{
+            const b=e.getBoundingClientRect(),s=getComputedStyle(e);
+            return ['fixed','absolute'].includes(s.position)&&b.width>35&&b.height>20&&b.height<480
+              &&s.visibility!=='hidden'&&+s.opacity>.5&&b.left-90<x&&b.right+90>x
+              &&b.top-90<y&&b.bottom+90>y&&/开|收|高|低/.test(e.innerText)
+              &&/20[0-9]{2}[-./年]/.test(e.innerText)&&e.innerText.length<550
+          })""",[x,y])
     def refresh():
         mouse.move(x+1,y)
         mouse.move(x,y)

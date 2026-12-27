@@ -130,6 +130,8 @@ def stage(mode):
                     from .mandatory import finish
                     r=finish(api.ask,OUT/'visual',k,q['query'],q['reward']['human_review'],obj,
                              read(OUT/'visual/results'/(k+'.json')))
+                    from formal_reward import finalize
+                    r=finalize(r,p['path'],q['query'],api.home/'impact'/k,api.ask)
                 save(api.home/'results'/(k+'.json'),r)
                 print('done',mode,k,round(r['score'],4))
                 return
