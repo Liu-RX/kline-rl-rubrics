@@ -185,7 +185,9 @@ def audit(source,query,visible=None):
         parser=Text()
         parser.feed(source)
         visible='\n'.join(parser.words)
-    text=re.sub(r'\s+','',visible.replace('−','-').replace('％','%'))
+    # Preserve boundaries between adjacent numeric fields after layout whitespace removal.
+    visible=visible.replace('−','-').replace('％','%')
+    text=re.sub(r'\s+','',re.sub(r'(?<=\d)\s+(?=\d)','|',visible))
     series=extract(source)
     report=dict(scope='页面内部复算，不验证外部行情真实性',series={k:[len(v),v[0]['date'],v[-1]['date']] for k,v in series.items()},
                 checks=[],findings=[])
@@ -216,7 +218,7 @@ def audit(source,query,visible=None):
         byday={a['date']:a['v'] for a in data}
         if len(byday)!=len(data) or set(byday)!=set(r['date'] for r in rows):continue
         for row in rows:row.setdefault(name.lower(),byday[row['date']])
-    if not re.search('指数移动平均|指数平滑|加权移动平均|后复权.*前复权|前复权.*后复权',text):
+    if not re.search(r'(?<![A-Z])(?:EMA|WMA)(?![A-Z])|指数移动平均|指数平滑|加权移动平均|后复权.*前复权|前复权.*后复权',text,re.I):
         periods={int(k[2:]) for r in rows for k in r if k.startswith('ma')}
         periods.update(int(x) for x in re.findall(r'(?<![A-Za-z])MA([1-9]\d{0,2})(?!\d)',text,re.I))
         for period in sorted(periods)[:20]:
@@ -227,7 +229,7 @@ def audit(source,query,visible=None):
             samples=[(r['date'],r[code],calc['curve'][r['date']]) for r in rows if code in r and r['date'] in calc['curve']]
             # Accept only explicit last-day cards, never treat arbitrary hover text as the close.
             if required:
-                card=rf'(?:末日|最后一天|最新|{period}日均线)(?:的)?(?:MA{period}|{period}日均线)[：:=为]?([0-9]+\.\d+)'
+                card=rf'(?:末日|最后一天|最新|{period}日均线)(?:的)?(?:MA{period}|{period}日均线)[：:=为|]?([0-9]+\.\d+)'
                 for m in re.finditer(card,text,re.I):
                     samples.append((rows[-1]['date'],m[1],calc['value']))
             if not samples:continue

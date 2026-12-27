@@ -142,7 +142,7 @@ def stage(mode, keys=None):
                              read(OUT/'visual/results'/(k+'.json')))
                     from formal_reward import finalize
                     r=finalize(r,p['path'],q['query'],api.home/'impact'/k,api.ask,
-                               atoms=q['reward']['atoms'],
+                               atoms=q['reward']['atoms'],archive=True,
                                visual_rows=read(OUT/'initial'/(k+'.json'))['rows'][len(obj):],
                                shot_folder=OUT/'visual/supplement'/k,agent_folder=OUT/'runs'/k)
                 save(api.home/'results'/(k+'.json'),r)

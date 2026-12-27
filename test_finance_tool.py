@@ -34,6 +34,20 @@ class FinancialTests(unittest.TestCase):
         self.assertFalse(audit(self.src,'MA3','半年最大回撤12%')['findings'])
         self.assertEqual(len(audit(self.src,'MA3','最新MA3为25.98 近6日最大回撤10%')['findings']),2)
         self.assertFalse(audit(self.src+';const alt='+json.dumps(self.rows[1:]),'MA3','最新MA3为99.99')['findings'])
+    def test_numeric_boundary(self):
+        for sep in (' ', '\n', '\t'):
+            visible='最后一天 MA3'+sep+'26.00'+sep+'2025-10-23'
+            result=audit(self.src,'MA3',visible)
+            self.assertFalse(result['findings'])
+            self.assertEqual(result['checks'][0]['compared'][0][1],'26.00')
+            self.assertTrue(audit(self.src,'MA3',visible.replace('26.00','25.98'))['findings'])
+
+    def test_exponential_is_not_simple(self):
+        source='const daily='+json.dumps([dict(r,ma3=20) for r in self.rows])
+        self.assertTrue(audit(source,'MA3','简单均线')['findings'])
+        self.assertFalse(audit(source,'MA3','均线为EMA（3）')['findings'])
+        self.assertFalse(audit(source,'MA3','采用wma3')['findings'])
+
     def test_settlement(self):
         self.assertEqual([repo_days(d) for d in range(5)],[1,1,1,3,1])
         self.assertFalse(audit('','逆回购','周四做1天期GC001计息3天')['findings'])
