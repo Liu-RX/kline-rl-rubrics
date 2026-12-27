@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>独立 50 份 · 正式评测回归</title>
+<style>
+*{box-sizing:border-box}body{background:#eff3f6;color:#162e40;font:15px/1.62 system-ui;margin:0;font-variant-numeric:tabular-nums}
+header{background:#123345;color:#f5faf9;padding:26px 4vw 50px}header small{color:#83dfcc;letter-spacing:2px}h1,h2,h3,p{margin:7px 0}h1{font-size:27px}
+main{margin:-32px 3vw 28px}.metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+section,aside,article,.metric{background:white;border-radius:12px;box-shadow:0 1px 4px #17354912;padding:15px;min-width:0}
+.metric b{display:block;font-size:27px;color:#03675d}small,.muted{color:#546979;font-size:13px}section{margin:12px 0}
+.grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:12px}
+aside{position:sticky;top:10px;align-self:start}#list{overflow:auto;height:70vh}button,input,select{font:inherit;background:white;color:inherit;border:1px solid #d2dfe4;border-radius:6px;padding:6px;cursor:pointer}
+aside input,aside select,aside button{width:100%;text-align:left;margin:3px 0}aside button{border:0;background:#f5f8fa;padding:9px}
+button span{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-size:13px}
+button.active,button:hover{background:#d9f2ec;color:#064e48}button b{font-size:17px}a{color:#03675d;text-underline-offset:3px}
+article{overflow-wrap:anywhere;padding:20px}.rule{padding:11px;border-bottom:1px solid #e5eaee}
+.bad{background:#fff7ef}.good{background:#f2f8f6}.drop{background:#f4f5f7}.pill{background:#e7eef5;padding:2px 6px;border-radius:5px;font-size:13px;display:inline-block}
+.S0{background:#fee2df;color:#9c2625}.S1{background:#ffedd1;color:#8c4805}.OK{background:#daf4eb;color:#106653}
+summary{cursor:pointer;font-weight:600}details{margin:9px 0}.score{font-weight:700;font-size:26px;color:#006e61}img{width:100%;display:block;border:1px solid #dfe6ef;border-radius:8px;margin:10px 0}
+.bar{height:5px;background:#e1e9ec;margin-top:4px}.bar i{display:block;background:#339284;height:100%}#hist{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:9px 0}
+@media(max-width:850px){.grid{display:block}.metrics,#hist{grid-template-columns:repeat(3,1fr)}aside{position:static;margin-bottom:10px}#list{height:175px}.metric{padding:8px}.metric b{font-size:20px}main{margin-left:2vw;margin-right:2vw}}
+</style>
+<header><small>K 线交付评测　/　独立样本</small><h1>原子规则与严重问题封顶</h1>50 份新交付 · 每题一份 · Gemini 3.8 Flash · 全部来自历史人工未通过样本</header>
+<main><div id="metrics" class="metrics"></div><section><div id="hist"></div><div id="note"></div>
+<details><summary>如何看待这次结果</summary>
+仅统计同一对象、相同故障和对应状态的实际扣分。重复规则只保留同一根因中最重的一笔，同一行可能包含多处实测问题。疑点包括复现不足、含义不清或偏好争议。人工记录之外由独立复核发现的严重问题单列。未被人工写到不等于误报。本批无法估计总体误报率或同题排序效果。<br>
+原子项均分所属父项权重。视觉原子项和八类必答及任务一致性共用视觉分值。预标等级只描述最大风险。只有专项确认的 S0 和 S1 触发 50 和 80 分上限，门槛失效归零。首轮和复核版复用同一批浏览器证据，复核版修复数值边界、均线口径，并加入归档时点和证据核对。缺少最终文字答复和外部行情缓存。复核会有模型波动。
+</details></section>
+<div class="grid"><aside><input id="find" placeholder="搜索标的、编号、题面"><select id="filter"><option>全部产物</option><option>人工反馈中的严重问题</option><option>独立补查的严重问题</option><option>严重问题未命中</option><option>命中严重问题但未封顶</option><option>封顶改变得分</option><option>得分 ≥90</option><option>恰好 80 分</option><option>复核前后有变化</option></select>
+<select id="sort"><option>最终得分从低到高</option><option>最终得分从高到低</option><option>复核改分幅度从大到小</option></select><small id="count"></small><div id="list"></div></aside><article id="detail"></article></div></main>
+<script>
+const [s,data]=/*DATA*/;
+const $=id=>document.getElementById(id),e=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),num=v=>(v*100).toFixed(2),tag=v=>'<span class="pill '+v+'">'+v+'</span>',ratio=r=>r.join(' / '),major=x=>x.refs.concat(x.extra).filter(a=>a.level!=='S2');
+$('metrics').innerHTML=[['最终均分',s.mean.toFixed(2)],['封顶前均分',s.raw.toFixed(2)],['封顶实际改分',s.lower+' 份'],['明确问题命中',ratio(s.clear)],['人工严重命中',ratio(s.major)],['独立补查命中',ratio(s.extra)]].map(([k,v])=>'<div class="metric"><small>'+k+'</small><b>'+v+'</b></div>').join('');
+$('hist').innerHTML=[0,50,60,70,80,90].map((n,i)=>{let m=i===0?50:n+10,c=data.filter(x=>100*x.score>=n&&(100*x.score<m||m===100)).length;return '<div>'+n+(m===100?'–':'–<')+m+'　<b>'+c+'</b><div class="bar"><i style="width:'+c*2+'%"></i></div></div>'}).join('');
+$('note').textContent='中位数 '+s.median.toFixed(2)+' 分，'+s.at80+' 份恰好 80 分，'+s.score90+' 份达到 90 分。含疑点的全部人工反馈命中 '+ratio(s.allRefs)+'。';
+let key=location.hash.slice(1),expandRows=false;
+function draw(){
+let f=$('filter').selectedIndex,sort=$('sort').selectedIndex,q=$('find').value.toLowerCase();
+let xs=data.filter(x=>(x.k+x.query).toLowerCase().includes(q)&&[true,x.refs.some(a=>a.level!=='S2'),x.extra.length,major(x).some(a=>!a.match),major(x).some(a=>a.match&&!a.specialistRow),x.uncapped>x.score,x.score>=.9,x.score===.8,Math.abs(x.first-x.score)>1e-6][f]).sort((a,b)=>sort===2?Math.abs(b.first-b.score)-Math.abs(a.first-a.score):(a.score-b.score)*(sort?-1:1));
+$('count').textContent=xs.length+' 份　·　◆ 有严重问题参考记录';
+if(!xs.some(x=>x.k===key))key=xs[0]?.k;
+$('list').innerHTML=xs.map(x=>'<button class="'+(x.k===key?'active':'')+'" onclick="key=\''+x.k+'\';location.hash=key;draw()"><b>'+num(x.score)+'</b>　'+tag(x.severity)+' '+(major(x).length?'◆':'')+' <small>'+x.k+'</small><span>'+e(x.query)+'</span></button>').join('');
+let x=xs.find(x=>x.k===key);if(!x){$('detail').textContent='无匹配产物';return}
+const refs=rows=>rows.map(a=>'<div class="rule '+(a.match?'good':'bad')+'">'+tag(a.level)+' <b>'+(a.match?'已扣 '+a.match+' / '+a.levelPaid+(a.level!=='S2'&&!a.specialistRow?' · 本项未触发封顶':''):'未精确命中')+'</b>　'+e(a.why)+'</div>').join('')||'无记录';
+const evidence=Object.keys(x.shots),first=['initial','start'].find(n=>x.shots[n])||evidence[0];
+$('detail').innerHTML='<a target="_blank" rel="noopener" href="'+x.file+'">打开原始 HTML ↗</a>　<a target="_blank" href="'+x.record+'">判分 JSON ↗</a>　'+x.k+
+'<p>'+e(x.query)+'</p><div class="score">'+num(x.score)+' 分　'+tag(x.severity)+'</div>首轮 '+num(x.first)+'　·　复核后基础分 '+num(x.uncapped)+'　·　'+(x.cap===1?'无封顶':'上限 '+num(x.cap))+'　·　自主复算返回数值 '+x.computed+' 次　·　专项自动对账 '+x.checks+' 条'+
+'<p><select id="shot">'+evidence.map(k=>'<option '+(k===first?'selected':'')+'>'+e(k)+'</option>').join('')+'</select>　<a id="pic" target="_blank" href="'+x.shots[first]+'">放大查看 ↗</a></p><img id="frame" src="'+x.shots[first]+'">'+
+'<h3>人工反馈对照</h3>'+refs(x.refs)+(x.extra.length?'<h3>独立补查</h3>'+refs(x.extra):'')+
+'<details><summary>人工备注原文</summary>'+x.notes.map(n=>'<p>'+e(n)+'</p>').join('')+'</details>'+
+'<h3>专项确认记录</h3>'+(x.confirmed.map(z=>'<p>'+tag(z.level)+' '+e(z.why)+'</p>').join('')||'未触发专项裁决')+'<h3>规则与实扣记录</h3><label><input type="checkbox" '+(expandRows?'checked':'')+' onchange="expandRows=this.checked;draw()"> 展开通过项与复核撤销项</label><p class="muted">A 为原子规则，R 为必答项。点开可看父项、原始判词和证据。分值为封顶前扣分。</p>'+
+x.ledger.filter(a=>expandRows||a.points||a.actual&&a.actual!=='DROP').sort((a,b)=>b.points-a.points).map(a=>'<div class="rule '+(a.points?'bad':a.actual==='DROP'?'drop':'')+'"><b>'+a.id+'　'+(a.points?'−'+a.points.toFixed(2):a.actual==='DROP'?'已撤销':a.group?'同根不重复扣':'通过')+'</b>　'+(a.level?'预标 '+tag(a.level):'')+(a.actual&&a.actual!=='DROP'?' 实判 '+tag(a.actual)+' 根因 '+a.group:'')+'<p>'+e(a.item)+'</p>'+e(a.review||a.why)+(a.review&&a.review!==a.why?'<p class=muted>'+e(a.why)+'</p>':'')+
+'<details><summary>证据与规则来源</summary>'+e(a.evidence)+'<p>'+e(a.why)+'</p>'+(a.picture?'<a href="'+a.picture+'" target="_blank">查看取证截图</a>':'')+(a.original?'<p>父项 '+a.parent+'　'+e(a.original)+'</p>':'')+'</details></div>').join('');
+$('shot').onchange=()=>{$('frame').src=$('pic').href=x.shots[$('shot').value]};
+}
+$('filter').onchange=$('sort').onchange=$('find').oninput=draw;draw();
+</script></html>
