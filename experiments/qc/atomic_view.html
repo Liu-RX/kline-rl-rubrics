@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50 份 K 线交付 · 原子化与分级计分</title>
+<style>
+body{margin:auto;max-width:1320px;padding:24px;background:#f4f6f8;color:#182f42;font:15px/1.6 system-ui;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:8px 0}small,.muted{color:#536b7c}section,article,aside{background:white;border:1px solid #dbe4eb;border-radius:12px;padding:16px;margin:12px 0;overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}td,th{padding:5px 10px;border-bottom:1px solid #edf0f3}td:first-child,th:first-child{text-align:left}
+button,input,select{font:inherit;color:inherit;padding:7px;border:1px solid #cbd6df;border-radius:6px;background:white;cursor:pointer}
+.active,button:hover{background:#dcf5ef;color:#086353}main{display:grid;grid-template-columns:310px 1fr;gap:14px}aside{position:sticky;top:10px;height:82vh}aside button{display:block;width:100%;text-align:left;margin:5px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+b,a{color:#086353}.S0,.S1,.S2{padding:2px 6px;margin-right:4px;background:#e5edf5;border-radius:5px}.S0{background:#ffe2dd;color:#a42324}.S1{background:#fff0cc;color:#86530a}
+.rule{border-top:1px solid #e0e8ee;padding:10px}.fail{background:#fff9f1}summary{cursor:pointer}details{margin:6px 0}article{overflow-wrap:anywhere}#query{white-space:pre-wrap}
+@media(max-width:820px){main{display:block}aside{height:180px;position:static}body{padding:8px}}
+</style>
+<small>评测实验　/　50 份历史交付　/　同批证据回放</small>
+<h1>原子化与严重度计分</h1>
+<p>532 个父项 → 689 个原子项　·　S0 170（含 50 个门槛）　 S1 387　 S2 132</p>
+<section>
+<select id="branch"></select> <small>点击表格行切换扣分方案，查看下方逐页结果</small>
+<table><thead><tr><th>方案</th><th>均分</th><th>已知严重 20</th><th>其余 30</th><th>均分差</th><th>排序正确率</th><th>严重 ≥90</th><th>其余 &lt;80</th><th>满分</th></tr></thead><tbody id="stats"></tbody></table>
+<p id="note"></p>
+<details><summary>如何读表与复核证据</summary>
+父项与原子项由 Gemini 3.8 Flash 分开判分，使用相同存档截图、源码摘录和复算结果。门槛失败归零，其他父项等权，子项均分父权。父级预标取子项最高等级。正式版沿用此前完整评测，只有扣分项有等级。三组基线不同。<br>
+统一扣 12 与分级扣分使用相同根因分组。分级扣分按 S0/S1/S2 顺序从 100 分扣，半损减半，同根因只取最大损失，正式版按扣分行计。全项封顶对任何失分按最高等级限制为 50 / 80 / 不限，专项封顶只读正式检查 confirmed。<br>
+均分差为其余减已知严重。排序正确率取 600 对中已知严重页得分更低的比例，同分算一半。其余页没有标为已知严重，仍可能有问题。参考标签仅用于统计，不能据此推断误报率。归档缺最终回复。</details>
+</section>
+<input id="find" placeholder="搜索题面或编号"> <select id="filter"><option>全部产物</option><option>已知严重</option><option>严重仍 ≥90</option><option>同父项得分不同</option></select> <span id="count"></span>
+<main><aside id="list"></aside><article id="detail"></article></main>
+<script>
+const [data,table]=/*DATA*/;
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const branches=['父项重评','原子重评','正式版回放'],methods=['基线','扣 15 / 6 / 1','扣 30 / 12 / 2','全项封顶','专项封顶','统一扣 12'];
+let b=1,m=0,key='',only=false;
+$('branch').innerHTML=branches.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('');$('branch').value=b;
+function draw(){
+$('stats').innerHTML=table.filter(t=>t[0]==b).map(([j,i,...r])=>'<tr style="cursor:pointer" class="'+(i===m?'active':'')+'" onclick="m='+i+';draw()"><td>'+methods[i]+'</td>'+r.slice(0,8).map((v,k)=>'<td>'+v+(k==4?'%':'')+'</td>').join('')+'</tr>').join('');
+$('note').textContent=['父项使用原规则文本，每项单独评分。','原子版有 14 组同父子项得分不同。分级只改变扣多少，无法补上漏检。','正式版保留八类检查与专项裁决。专项封顶使严重页中 ≥90 分的数量从 6 降至 2。'][b];
+const f=$('filter').selectedIndex,s=x=>x.scores[b][m],q=$('find').value.toLowerCase();
+let xs=data.filter(x=>(x.k+x.q).toLowerCase().includes(q)&&[true,x.issues.length,x.issues.length&&s(x)>=90,x.rows[1].some(a=>x.rows[1].some(c=>a.parent==c.parent&&a.value!=c.value))][f]).sort((a,c)=>s(a)-s(c));
+if(!xs.some(x=>x.k===key))key=xs[0]?.k;
+$('count').textContent=xs.length+' 份，按当前方案从低到高';
+$('list').innerHTML=xs.map(x=>'<button class="'+(x.k===key?'active':'')+'" onclick="key=\''+x.k+'\';draw()"><b>'+s(x).toFixed(1)+'</b> '+(x.issues.length?'◆ ':'')+esc(x.q)+'</button>').join('');
+let x=xs.find(x=>x.k===key);if(!x){$('detail').textContent='没有匹配项';return}
+const lines=rs=>rs.map(r=>'<p>'+esc(r.level)+' · '+esc(r.why)+'</p>').join('')||'无';
+$('detail').innerHTML='<a target="_blank" rel="noopener" href="'+x.url+'">打开原产物 ↗</a>　'+x.k+'<h2>'+branches[b]+'　'+methods[m]+'　'+s(x).toFixed(2)+' 分</h2>'+
+branches.map((v,i)=>v+' '+x.scores[i][m].toFixed(2)).join('　')+'<p id="query">'+esc(x.q)+'</p><details open><summary>已知严重问题 ◆ '+x.issues.length+'</summary>'+lines(x.issues)+'</details><details><summary>正式专项已确认 '+x.confirmed.length+'</summary>'+lines(x.confirmed)+'</details>'+
+(b==2?'正式版扣分行':'<label><input type="checkbox" onchange="only=this.checked;draw()" '+(only?'checked':'')+'> 只看扣分</label>')+
+x.rows[b].filter(a=>!only||a.value<1).map(a=>'<div class="rule '+(a.value<1?'fail':'')+'"><span class="'+a.level+'">'+a.level+'</span> '+a.id+(b==1?' ← P'+a.parent:'')+'　<b>'+a.value+' / 1</b> '+(a.value<1?'· 根因 '+a.group:'')+'　'+esc(a.item||'')+'<p>'+esc(a.why)+'</p>'+(b==2?'':'<details><summary>核验要求与父项</summary>'+esc(a.evidence)+'<p>'+esc(x.rows[0][a.parent-1].item)+'</p></details>')+'</div>').join('');
+}
+$('branch').onchange=()=>{b=+$('branch').value;draw()};$('filter').onchange=$('find').oninput=draw;draw()
+</script></html>
