@@ -1,5 +1,5 @@
 """Primary entry point. Default uses the 65 debug products and frozen inputs."""
-import argparse,subprocess,sys
+import argparse,subprocess,sys,os
 from agent_harness import ROOT,HOME,read,save
 from agent_run import tasks,rules_for
 
@@ -21,13 +21,15 @@ def standalone(held,finance=False,restore=False,eight=True):
             rows=[[*x[:2],'decision',x[2]] for x in d['rows']]
             for i,(why,ident) in challenge['findings'].items():
                 rows[int(i)-1]=[0,why,'self',ident]
-            if (folder/'conflicts.json').exists():
-                for i,(v,why) in read(folder/'conflicts.json')['rows'].items():
+            if not held and (folder/'conflicts.json').exists():
+                conflicts=read(folder/'conflicts.json')
+                valid=all(int(i)<=n and d['terms'][int(i)-1]==a['term'] for i,a in conflicts['required'].items())
+                for i,(v,why) in (conflicts['rows'] if valid else {}).items():
                     if not v:rows[int(i)-1]=[v,why,'conflicts',int(i)]
-            if (folder/'export.json').exists():
+            if not held and (folder/'export.json').exists():
                 e=read(folder/'export.json')
-                if e['parent']!=challenge['digest']:raise ValueError('stale export')
-                rows[e['index']-1]=[0,e['row'][1],'export',e['row'][2]]
+                if e['parent']==challenge['digest']:
+                    rows[e['index']-1]=[0,e['row'][1],'export',e['row'][2]]
             if not restore and (folder/'focus.json').exists():
                 f=read(folder/'focus.json')
                 if f['score']<=rows[n][0]:rows[n]=[f['score'],f['reason'],'focus',f['image']]
@@ -57,7 +59,9 @@ def standalone(held,finance=False,restore=False,eight=True):
                         checks=reward['human_review'] if 'human_review' in reward else probes(q['query'])
                         result=finish(ask,out,t,q['query'],checks,d['terms'][:n],result)
                         from formal_reward import finalize
-                        result=finalize(result,page,q['query'],out/'impact'/t,ask)
+                        result=finalize(result,page,q['query'],out/'impact'/t,ask,
+                                        atoms=reward['atoms'],visual_rows=rows[n:],
+                                        shot_folder=out/'supplement'/t,agent_folder=folder)
                     save(out/(t+'.json'),dict(result,objectiveTerms=d['terms'][:n]))
                 else:
                     save(out/(t+'.json'),dict(objective=rows,objectiveTerms=d['terms'],rules={},rows=[],score=sum(x[0] for x in rows)/len(rows)))
@@ -75,6 +79,8 @@ def main():
     visual_mode.add_argument('--restored-visual',action='store_true',help='standalone reward with split checks, per-frame probes and additive review')
     args=parser.parse_args()
     eight=args.standalone and not (args.legacy_visual or args.restored_visual)
+    if eight:
+        os.environ['KLINE_ATOMIC_RUN']='1'
     if args.legacy_visual and not args.standalone:
         parser.error('--legacy-visual requires --standalone')
     if args.restored_visual and not args.standalone:

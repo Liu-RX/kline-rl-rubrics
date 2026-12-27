@@ -9,7 +9,10 @@ def export(q,r):
     d=read(folder/'self.json')
     cols=d['log'][1]['result'].get('columns_rows_wrongWidth',{})
     if not any(x[-1]>0 for x in cols.values()):return
-    i,=[i for i,x in enumerate(rules_for(q)['objective'],1) if '导出' in x and '列数' in x]
+    terms=rules_for(q)['objective']
+    matches=[i for i,t in enumerate(terms,1) if '导出' in t]
+    if not matches:return
+    i=next((j for j in matches if '列数' in terms[j-1]),matches[0])
     dest=folder/'export.json'
     if dest.exists() and read(dest)['parent']==d['digest']:return
     h=Harness(r,folder/'export',q)
@@ -38,6 +41,6 @@ def export(q,r):
     finally:h.close()
 
 if __name__=='__main__':
-    atomic.client=Services.load(ROOT.parent/'1214_model_api_config')
+    atomic.client=model_client()
     for q in tasks():
         for r in q['runs']:export(q,r)

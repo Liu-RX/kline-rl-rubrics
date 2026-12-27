@@ -8,6 +8,9 @@ DATE = re.compile(r'(?<!\d)20\d\d[-年./]\d{1,2}[-月./]\d{1,2}')
 VOLUME = re.compile(r'(?:成交)?量[：:\s]*([\d,.]+)\s*([万亿]?)')
 
 
+from .browser_budget import limited
+
+@limited
 def inspect(path, query, dest, ask=None):
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)

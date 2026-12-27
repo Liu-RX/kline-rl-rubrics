@@ -62,3 +62,27 @@ def scores(rows, baseline=None):
         cap = min(cap, {'S0':50, 'S1':80, 'S2':100}[level])
     total = sum(deductions.values())
     return [round(v,6) for v in (baseline,max(0,100-total),max(0,100-2*total),min(cap,baseline))]
+
+def agent_spec(atoms):
+    spec = dict(objective=[], subjective=[])
+    for a in atoms:
+        key = 'subjective' if a['dimension']=='visual' else 'objective'
+        spec[key].append(a['item'] + '。验证要求：' + a['evidence'])
+    return spec
+
+def frozen_atoms(query, spec, invoke):
+    """Adapt older debug sets with plain strings and no office or gate metadata."""
+    entries=[]
+    dims=[]
+    for name,dim in [('objective','result'),('subjective','visual')]:
+        for item in spec[name]:
+            dims.append(dict(office_index=len(entries),dimension=dim))
+            entries.append(dict(type=name,item=item))
+    office=dict(rubrics_optimized=entries)
+    payload=request(query,office)
+    for attempt in range(3):
+        try:
+            return compile_atoms(office,dict(items=dims),invoke(PROMPT,payload))
+        except (ValueError,KeyError,TypeError):
+            if attempt==2:raise
+            payload['retry']='逐父项完整覆盖，检查编号、等级与去重。'

@@ -68,5 +68,5 @@ def challenge(job):
     finally:h.close()
 
 if __name__=='__main__':
-    atomic.client=Services.load(ROOT.parent/'1214_model_api_config')
+    atomic.client=model_client()
     with ThreadPoolExecutor(10) as pool:list(pool.map(challenge,[(q,r) for q in tasks('--held' in sys.argv) for r in q['runs']]))

@@ -6,6 +6,9 @@ from pathlib import Path
 from collect_kline_evidence import CANVAS_AUDIT
 from kline_qc_evidence import CHART_TEXT, DOM_DATES
 
+from .browser_budget import limited
+
+@limited
 def capture(key, evidence=False, sliders=False, *, geometry=False, base=None, sweep=False, narrow_width=480):
     base=base or D
     if geometry:evidence=True

@@ -27,10 +27,22 @@ def generate(item):
     path.write_text(query)
     out=OUT/'rules'/(q+'.json')
     if out.exists():
-        assert read(out)['query']==query
+        existing=read(out)
+        assert existing['query']==query
+        if existing['reward'].get('atoms'):
+            return
+        # Old cached entries must be recompiled before the agent sees them.
+        from rubric_atoms import PROMPT,request,compile_atoms,agent_spec
+        api.worker.key,api.worker.seq=q,0
+        configure()
+        office=existing['office']
+        atoms=compile_atoms(office,existing['reward'],api.ask(PROMPT,request(query,office)))
+        existing['reward']['atoms']=atoms
+        existing['agentSpec']=agent_spec(atoms)
+        save(out,existing)
         return
     cards={x['id']:x for x in read(ROOT/'kline_rubric_knowledge.json')['cards']}
-    args=SimpleNamespace(models=[MODEL],model_max=8,serper_max=0,max_tokens=16384,timeout=150)
+    args=SimpleNamespace(models=[MODEL],atomic=True,model_max=10,serper_max=0,max_tokens=16384,timeout=150)
     prompts=read(ROOT/'kline_rubric_prompts.json')
     for stage in ('decompose','draft','draft_revision'):
         prompts[stage]+=' 严格局限题面，未要求比较收益类型时完全省略含息收益与价格收益的比较，连否定举例或说明也不要。'
@@ -40,10 +52,8 @@ def generate(item):
         if office:break
         print('retry',q,flush=True)
     if not office:raise ValueError(q)
-    dims={r['office_index']:r['dimension'] for r in reward['items']}
-    spec=dict(objective=[],subjective=[])
-    for i,r in enumerate(office['rubrics_optimized']):
-        spec['subjective' if dims.get(i)=='visual' else 'objective'].append(r['item']+'。'+r['anchors'])
+    from rubric_atoms import agent_spec
+    spec=agent_spec(reward['atoms'])
     assert len(reward['human_review'])==8
     save(out,dict(id=q,query=query,agentSpec=spec,reward=reward,office=office))
     print('ready',q,len(spec['objective']),len(spec['subjective']),flush=True)
@@ -108,7 +118,7 @@ def agents():
 
 if __name__=='__main__' and sys.argv[1]=='agent':agents()
 
-def stage(mode):
+def stage(mode, keys=None):
     from .restored import live
     configure()
     pages=read(OUT/'pages.json')
@@ -131,14 +141,17 @@ def stage(mode):
                     r=finish(api.ask,OUT/'visual',k,q['query'],q['reward']['human_review'],obj,
                              read(OUT/'visual/results'/(k+'.json')))
                     from formal_reward import finalize
-                    r=finalize(r,p['path'],q['query'],api.home/'impact'/k,api.ask)
+                    r=finalize(r,p['path'],q['query'],api.home/'impact'/k,api.ask,
+                               atoms=q['reward']['atoms'],
+                               visual_rows=read(OUT/'initial'/(k+'.json'))['rows'][len(obj):],
+                               shot_folder=OUT/'visual/supplement'/k,agent_folder=OUT/'runs'/k)
                 save(api.home/'results'/(k+'.json'),r)
                 print('done',mode,k,round(r['score'],4))
                 return
             except Exception:
                 traceback.print_exc()
                 if i:raise
-    pending=[k for k in pages if not (api.home/'results'/(k+'.json')).exists()]
+    pending=[k for k in (pages if keys is None else keys) if not (api.home/'results'/(k+'.json')).exists()]
     with ThreadPoolExecutor(int(os.getenv("QC_STAGE_WORKERS",5))) as pool:
         fs=[]
         while pending:

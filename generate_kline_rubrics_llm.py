@@ -739,10 +739,11 @@ def main():
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--atomic",action="store_true",help="Compile parent-linked S0/S1/S2 atoms into --reward-map")
+    parser.add_argument("--atomic",action=argparse.BooleanOptionalAction,default=None,help="Compile parent-linked S0/S1/S2 atoms into --reward-map")
     parser.add_argument("--reward-map", type=Path)
     parser.add_argument("--trace", type=Path, help="stage data, timing and API usage")
     args = parser.parse_args()
+    if args.atomic is None:args.atomic=bool(args.reward_map)
     try:
         fail_if(args.atomic and (not args.reward_map or args.model_max<3),"--atomic requires --reward-map and at least three model calls")
         fail_if(args.model_max < 2 or args.serper_max < 0 or args.jobs < 1 or args.timeout <= 0 or args.max_tokens < 1,
