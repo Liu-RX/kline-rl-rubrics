@@ -632,6 +632,11 @@ def financial_checks(query, cards):
 
 def generate(path, client, args, cards, prompts):
     trace = {"task_id": path.stem, "calls": [], "serper": []}
+    full_args=args
+    if getattr(args,'atomic',False):
+        from copy import copy
+        args=copy(args)
+        args.model_max-=1
     try:
         query = path.read_text(encoding="utf-8-sig").strip()
         fail_if(not query, "empty query")
@@ -708,6 +713,12 @@ def generate(path, client, args, cards, prompts):
         trace["draft"] = draft
         office, reward_map=build_outputs(path.stem, query, draft, checks)
         trace["qc_coverage"]=reward_map["qc_coverage"]
+        if getattr(full_args,'atomic',False):
+            from rubric_atoms import PROMPT,request,compile_atoms
+            reply=model_json(client,full_args,"atomize",PROMPT,request(query,office),
+                             lambda d:compile_atoms(office,reward_map,d),trace)
+            reward_map['atoms']=compile_atoms(office,reward_map,reply)
+            trace['atom_count']=len(reward_map['atoms'])
         return office, reward_map, trace
     except (OSError, ValueError) as exc:
         trace["error"] = API_error(exc)
@@ -728,10 +739,12 @@ def main():
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--atomic",action="store_true",help="Compile parent-linked S0/S1/S2 atoms into --reward-map")
     parser.add_argument("--reward-map", type=Path)
     parser.add_argument("--trace", type=Path, help="stage data, timing and API usage")
     args = parser.parse_args()
     try:
+        fail_if(args.atomic and (not args.reward_map or args.model_max<3),"--atomic requires --reward-map and at least three model calls")
         fail_if(args.model_max < 2 or args.serper_max < 0 or args.jobs < 1 or args.timeout <= 0 or args.max_tokens < 1,
                 "invalid concurrency or budgets")
         paths = [f for q in args.queries for f in (sorted(q.glob("*.txt")) if q.is_dir() else [q])]
