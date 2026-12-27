@@ -7,7 +7,7 @@ from .crossover import HOME,ROOT,read,save,setup
 from .human_pairs import STORE
 OUT=HOME/'real50'
 def sha(b):return hashlib.sha256(b).hexdigest()
-def draw(cohorts=(("fail",50),),seed=20261227):
+def draw(cohorts=(("fail",50),),seed=20261227,inventory_pool=False):
     if (OUT/'pages.json').exists():return
     files=dict(map(json.loads,(STORE/'index.jsonl').open()))
     inv=list(csv.DictReader((ROOT.parent/'inventory.csv').open(encoding='utf-8-sig')))
@@ -29,16 +29,23 @@ def draw(cohorts=(("fail",50),),seed=20261227):
     seen.update(a['query_hash'] for a in inv if a['id'] in ids)
     rows=list(csv.DictReader((ROOT.parent/'K线单页候选.csv').open(encoding='utf-8-sig')))
     random.Random(seed).shuffle(rows)
+    if inventory_pool:
+        import re
+        rows=[a for a in inv if a['query_K']=='1']
+        random.Random(seed).shuffle(rows)
     pages={};gold={}
     for kind,n in cohorts:
         for a in rows:
             if a['result']!=kind or kind=='fail' and a['notes']!='1':continue
             q=a['preview'];i=a['id'];h=a['query_hash']
-            if h in seen or sha(q.encode())!=h or len(files.get(i,[]))!=1:continue
+            if i in ids or h in seen or sha(q.encode())!=h or len(files.get(i,[]))!=1:continue
             name,parts,_,deps,digest=files[i][0]
             if deps or digest in rawset:continue
             data=b''.join(gzip.decompress(base64.b64decode((STORE/(part+'.js')).read_bytes().split(b'"')[3])) for part in parts)
             assert sha(data)==digest
+            if inventory_pool:
+                symbols=re.findall(r'(?<![0-9])[0-9]{6}(?![0-9])|(?<=[(（])[A-Z]{2,5}(?=[)）])',q)
+                if len(set(symbols))!=1 or symbols[0] not in data.decode('utf8','ignore'):continue
             k=sha(i.encode())[:10]
             path=OUT/'pages'/k/Path(name).name
             path.parent.mkdir(parents=True,exist_ok=True)
