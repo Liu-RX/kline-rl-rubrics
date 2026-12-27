@@ -1,0 +1,51 @@
+import json, unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from finance_tool import audit,calculate,extract,tool,repo_days
+from formal_reward import adjudicate
+from test_formal_reward import base
+
+class FinancialTests(unittest.TestCase):
+    def setUp(self):
+        self.rows=[dict(date=f'2024-04-{i+1:02}',open=x,high=x+1,low=x-1,close=x,volume=100+i)
+                   for i,x in enumerate([20,30,24,18,24,36])]
+        self.src='const daily='+json.dumps(self.rows)
+    def test_general_tool(self):
+        with TemporaryDirectory() as d:
+            p=Path(d)/'a.html'
+            p.write_text(self.src)
+            self.assertEqual(tool(p,dict(op='ma',window=3))['calculation']['value'],26)
+            self.assertEqual(tool(p,dict(op='drawdown'))['calculation']['percent'],-40)
+            self.assertEqual(tool(p,dict(op='summary',field='volume',last=3))['calculation']['mean'],104)
+            self.assertEqual(tool(p,dict(op='return',start='2024-04-04'))['calculation']['percent'],100)
+            self.assertIn('error',tool(p,dict(op='ma',window=7)))
+            self.assertIn('error',tool(p,dict(op='eval')))
+            self.assertIn('error',tool(p,dict(op='return',last=-1)))
+    def test_curve_and_incomplete_window(self):
+        self.rows[-2]['m3']=99
+        self.rows[-1]['m3']=26
+        s='const candles='+json.dumps(self.rows).replace('"m3":','m3:')
+        d=audit(s,'蜡烛图','MA3')
+        self.assertEqual(d['findings'][0]['level'],'S1')
+        self.assertEqual(len(d['checks'][0]['mismatches']),1)
+        self.assertFalse(audit(self.src,'MA7','最新MA7为12.33')['findings'])
+    def test_precision_and_multi_window(self):
+        self.assertFalse(audit(self.src,'MA3','最新MA3为26.00 近6日最大回撤40%')['findings'])
+        self.assertFalse(audit(self.src,'MA3','半年最大回撤12%')['findings'])
+        self.assertEqual(len(audit(self.src,'MA3','最新MA3为25.98 近6日最大回撤10%')['findings']),2)
+        self.assertFalse(audit(self.src+';const alt='+json.dumps(self.rows[1:]),'MA3','最新MA3为99.99')['findings'])
+    def test_settlement(self):
+        self.assertEqual([repo_days(d) for d in range(5)],[1,1,1,3,1])
+        self.assertFalse(audit('','逆回购','周四做1天期GC001计息3天')['findings'])
+        self.assertFalse(audit('','逆回购','节前周五做1天期GC001计息3天')['findings'])
+        self.assertEqual(audit('','逆回购','周二做1天期GC001计息3天')['findings'][0]['level'],'S0')
+    def test_direct_binding(self):
+        b=base()
+        b['objectiveTerms']=['正确算出近6日最大回撤']
+        r=adjudicate(b,dict(audit(self.src,'','近6日最大回撤10%'),coverage={}))
+        self.assertEqual(r['objective'][0][0],0)
+        self.assertEqual(r['score'],.5)
+    def test_unsupported(self):
+        self.assertFalse(extract('var x = [__import__("os")]'))
+        self.assertFalse(extract('const rows='+json.dumps(self.rows+self.rows)))
+        with self.assertRaises(ValueError):calculate(self.rows,'summary',field='price')

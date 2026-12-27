@@ -1,4 +1,4 @@
-"""Reconcile visible quotes against an explicit, co-located CSV. Shadow only."""
+"""Reconcile visible quotes against an explicit, co-located CSV."""
 from decimal import Decimal as D, ROUND_HALF_UP
 import csv
 import re

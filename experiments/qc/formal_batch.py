@@ -1,7 +1,6 @@
 """Fresh official runs on a fixed panel, with no access to audit labels."""
 from . import eight_run as run
 from .blind50 import OUT,HOME,save,read,ThreadPoolExecutor,sys
-from concurrent.futures import as_completed
 DEST=HOME/'formal_batch'
 def main(stage):
     run.OUT=DEST

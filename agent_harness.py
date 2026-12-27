@@ -134,6 +134,9 @@ class Harness:
     def use(self,c):
         tool=c['tool']
         a=self.checks
+        if tool=='calculate':
+            from finance_tool import tool as calculate
+            return calculate(self.path,c)
         if tool=='read':return self.w.tool(c)
         if tool=='overlap':
             base=HOME.parent/'loop' if self.held else HOME

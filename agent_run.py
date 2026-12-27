@@ -8,6 +8,7 @@ GUIDE="""你是独立的K线网页评测Agent。只按用户query及编号规则
 取证格式 {"plan":"简短说明本轮验证目标","calls":[{"tool":"view"},{"tool":"read","path":"..."},{"tool":"verify"}]}。每轮1至6个调用顺序执行，最多4轮。首轮自行选读文件、全页view、verify。后续根据实测结果决定如何操作，至少一次实际交互（无交互题可用局部查看），另查窄屏可读性。不要用重复动作消耗轮次。
 工具：
 read(path,find可选子串,offset字符,length默认1600)读workspace。
+calculate(op,series可选,field默认close,last限制输入行数可选，tail只截取均线输出,start和end可选日期,window均线窗口,annual年化日数)对页面内嵌OHLC独立复算。op取list列序列、summary统计、ma逐日均线、drawdown最大回撤、return首尾涨跌、volatility年化波动。field支持open high low close volume。普通无假期交易周可用op=repo_days，weekday从周一0至周五4，tenor为名义天数。对题面数值要求主动调用，核对取样日期、口径、独立数值，禁止把复述页面值称为复算。找不到序列先读源码，不得据此推断行情真伪。
 verify()取已按工作目录行情复算的整表、CSV、实测悬停差异和指标异常。examples依次日期、字段、实际、参照。market(start,end)任选日期区间重新统计，返回前6日原始价及复权价和因子。
 replay(stage)取冻结浏览器记录含实际悬停、复算、下载结果等，stage取verify.stages之一或框选brush。qc()看脚本风险线索，不能直接据此扣分。
 以下工具真实操作同一浏览器，自动返回截图、图表矩形[x,y,w,h]和页面文字。view()查看，reset()刷新，hover(x,y)悬停，zoom(x,y,dy负值放大)，drag(x,y,x2,y2)拖拽，click(text精确可见按钮名)，select(text选项)，scroll(dy)。浏览器调用可附width设置窗口宽、clip:[x,y,w,h]截局部，初始1440x900。恢复宽度需显式设置width。view 的 sliders 列出滑块左右把手 ends、目标边界 targets 及 y，可 drag 附 hold:true 获取松手前完整截图并自动释放。查坐标轴时 zoom/drag 可附 rest:true，移开鼠标并在完整截图返回 review_only 相交文字框。查日期重复先 view 再连续 hover 两个不同日期，核对 review_only 的前后坐标，日期重复单独提示风险。可多次改变缩放，只有原图确认具体遮挡才扣分。最后保留首张和最近4张图。

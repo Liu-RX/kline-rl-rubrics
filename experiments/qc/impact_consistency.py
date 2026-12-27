@@ -1,4 +1,4 @@
-"""Shadow cross-checks of visible claims; no external or evaluator-supplied answers."""
+"""Financial cross-checks of visible claims; no external or evaluator-supplied answers."""
 import json
 import re
 from decimal import Decimal as D

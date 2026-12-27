@@ -1,4 +1,4 @@
-"""Desktop black-box checks. Findings for review only; no gold data or page globals."""
+"""Browser and financial evidence. Only formal_reward may commit deductions."""
 from pathlib import Path
 from statistics import median
 import re
@@ -20,6 +20,13 @@ def inspect(path, query, dest, ask=None):
             page.route('**/*', lambda r: r.continue_() if r.request.url.startswith('file:') else r.abort())
             page.add_init_script(path=str(Path(__file__).with_suffix('.js')))
             page.goto(Path(path).resolve().as_uri())
+            from finance_tool import audit,load
+            try:
+                report=audit(load(path),query,page.locator('body').inner_text())
+                result['finance']=report
+                result['findings'].extend(report['findings'])
+            except (OSError,ValueError,TypeError,ArithmeticError) as exc:
+                result['coverage']['finance']={'error':type(exc).__name__}
             run(page, query, dest, result, Path(path).parent)
             from . import impact_states, impact_controls, impact_consistency
             for module in [impact_states, impact_controls, impact_consistency]:

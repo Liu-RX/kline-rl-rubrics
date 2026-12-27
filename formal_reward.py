@@ -20,8 +20,26 @@ def prior_level(row,objective):
         return 'S0'
     return 'S1' if objective or row[0]==0 else 'S2'
 
+FINANCE=dict(repo_days=r'计息|实际占款',volume_direction='涨跌归因|量价归因|放量.*缩量',
+             drawdown='最大回撤|最大下跌段',ohlc='复权.*计算|复权.*价格|开高低收',
+             shares='成交量.*单位|单位.*成交量',high_date='最高价.*日期|最高价.*交易日',
+             high='最高价',low='最低价',mean_volume='日均成交量|平均成交量',
+             day_sum='上涨.*下跌.*天数|涨跌天数',peak_volume='放量倍数|放量比例|成交量增幅',
+             trade_wins='胜率',signal_timing='成交时点|交易信号|买卖规则',
+             profit_identity='总盈亏',holding_period='持有时间|持股时间',close_extreme='收盘日')
+FINANCE['return']='涨跌幅|收益率'
+
 def bind(f, terms):
     code=f['code']
+    pattern=FINANCE.get(code)
+    if re.fullmatch('ma[1-9][0-9]*',code):
+        n=code[2:]
+        pattern=rf'(?<![0-9])(?:MA\s*{n}(?!\d)|{n}日(?:移动)?均线)'
+    if pattern:
+        # Non-requested claims belong to task consistency, not unrelated rubrics.
+        hits=[i for i,t in enumerate(terms) if re.search(pattern,primary(t),re.I)]
+        if len(hits)==1 and f['level']!='S2':return hits[0]
+        return 'task'
     pattern=OBJECTIVES.get(code)
     if pattern:
         matches=[i for i,t in enumerate(terms) if re.search(pattern,primary(t),re.I)]
@@ -78,6 +96,11 @@ def adjudicate(base, impact):
     w=result['visualWeight']
     v=sum(r[0] for r in visual)/len(visual)
     score=(sum(r[0] for r in objective)+w*v)/(n+w)
+    result['financialEvidence']=dict(
+        status='checked' if impact.get('finance',{}).get('checks') or impact.get('reconciliation') or
+               impact.get('coverage',{}).get('impact_consistency') else 'not_verified',
+        checks=impact.get('finance',{}).get('checks',[]),
+        scope='独立计算和页面对照；未匹配的数值维持原判，不视为复算通过')
     result.update(score=score,visual=v,confirmed=events,advisory=held,
                   levels=levels,severity=min(levels.values(),default='OK'))
     return result
