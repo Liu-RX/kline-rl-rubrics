@@ -49,3 +49,23 @@ class FinancialTests(unittest.TestCase):
         self.assertFalse(extract('var x = [__import__("os")]'))
         self.assertFalse(extract('const rows='+json.dumps(self.rows+self.rows)))
         with self.assertRaises(ValueError):calculate(self.rows,'summary',field='price')
+
+class VolumeLayout(unittest.TestCase):
+    def test_positional_schema(self):
+        rows=[['2024-06-03',10,11,9,10,9,125],['2024-06-04',10,11,9,11,10,155]]
+        src='const raw='+json.dumps(rows)
+        self.assertNotIn('volume',extract(src)['raw'][0])
+        documented='// [日期, 开, 高, 低, 收, 前收, 成交量(股)]\n'+src
+        self.assertEqual(extract(documented)['raw'][0]['volume'],125)
+        self.assertNotIn('volume',extract(documented+'; yVol(d[5])')['raw'][0])
+
+    def test_rebuttal(self):
+        b=base()
+        b['objectiveTerms']=['成交量最大日及单位']
+        b['objective']=[[0,'3100400股换算错误，非3.1万手',3]]
+        b['score']=.5
+        a={'coverage':{},'findings':[],'finance':{'checks':[dict(code='shares',fail=False,
+           peak={'value':3100400},shown='3.1',expected='3.1004')]}}
+        self.assertEqual(adjudicate(b,a)['score'],1)
+        b['objective'][0][1]+='；日期不符'
+        self.assertEqual(adjudicate(b,a)['score'],.5)

@@ -46,6 +46,26 @@ def bind(f, terms):
         if len(matches)==1:return matches[0]
     return OWNERS.get(code)
 
+def rebuttal(term,why,impact):
+    """Remove a contradicted single-cause loss, never overrule a separate defect."""
+    if re.search('；|此外|且未|另有|同时未|但未|也未|无法交互|无法离线',why):return
+    states=impact.get('coverage',{}).get('impact_states',{})
+    chart=states.get('initial') or {}
+    tip=(states.get('pointer') or [{}])[0]
+    if (re.search('主图|绘制|打开',primary(term)) and re.search('未.*绘制|未.*渲染|仅有文字|只有表格|没有.*主图',why)
+            and chart.get('series',0)>=8 and chart.get('ticks',0)>=2 and tip.get('day')
+            and all(w in tip.get('detail','') for w in '开高低收')
+            and impact.get('coverage',{}).get('hover',0)>=2):
+        return '主图已渲染，检测到日期、价格刻度、连续图柱及悬停 OHLC。','start.jpg'
+    if not re.search('成交量',primary(term)) or not re.search('换算|折合|四舍五入',why):return
+    if re.search('日期不|最大日错|错位|来源不|单位缺失|无法追溯',why):return
+    plain=re.sub(r'[,\s]','',why)
+    for c in impact.get('finance',{}).get('checks',[]):
+        if c['code']=='shares' and not c['fail'] and c.get('peak'):
+            raw=str(int(c['peak']['value']))+'股'
+            if raw in plain and c['shown']+'万手' in plain:
+                return f"{raw} = {c['expected']} 万手，按展示精度舍入为 {c['shown']} 万手。",'shares'
+
 def adjudicate(base, impact):
     """Apply each cause once. Score each row once, preserving its original evidence."""
     if 'preReview' in base:raise ValueError('expected a pre-integration decision')
@@ -57,6 +77,14 @@ def adjudicate(base, impact):
     assert n==len(terms) and len(names)==len(visual)>0
     result['preReview']={k:deepcopy(base[k]) for k in ('objective','rows','score','visual')}
     result['impact']=impact
+    result['reversals']=[]
+    for i,row in enumerate(objective):
+        if row[0]!=0:continue
+        evidence=rebuttal(terms[i],row[1],impact)
+        if evidence:
+            why,key=evidence
+            result['reversals'].append(dict(rubric=i+1,why=why,original=row[1]))
+            row[:]=[1,why,'impact/'+key]
     events=[]
     held=[]
     seen=set()

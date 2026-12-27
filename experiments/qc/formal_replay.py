@@ -20,9 +20,11 @@ def score(stage, browser):
     result={}
     for k,p in read(OUT/'pages.json').items():
         before=read(OUT/'final/results'/f'{k}.json')
-        impact=read(OUT/browser/k/'result.json')
+        src=OUT/browser/k/'result.json'
+        if browser=='formal3' and not src.exists():src=OUT/'formal2'/k/'result.json'
+        impact=read(src)
         r=adjudicate(before,impact)
-        assert r['score']<=before['score']+1e-9
+        assert r['reversals'] or r['score']<=before['score']+1e-9
         save(OUT/stage/k/'scored.json',r)
         result[k]=dict(before=before['score'],after=r['score'],codes=[a['code'] for a in r['confirmed']])
         if r['confirmed'] or r['advisory']:print(k,round(before['score']*100,2),round(r['score']*100,2),result[k]['codes'],[f['code'] for f in r['advisory']])
