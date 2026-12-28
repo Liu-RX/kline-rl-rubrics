@@ -28,7 +28,7 @@ def one(k,mode):
 def judge(d,ask,k,p,src,folder,mode):
     from .general import retry,verify_impact,visual_finding
     from .impact import measured_overlay
-    from formal_reward import score_impact,supplement
+    from formal_reward import score_impact,review_supplement,extend_visual
     from copy import deepcopy
     from kline_qc_coverage import resolve_plan
     from .merge_live import prepare
@@ -69,7 +69,11 @@ def judge(d,ask,k,p,src,folder,mode):
         if not (new/arm).exists():shutil.copytree(Path(spec['path'])/arm,new/arm)
     spec['path']=str(new)
     b['v28Spec']=spec
-    return retry(lambda:supplement(b,p['path'],p['query'],aux,k,ask))
+    # Keep the extra full-frame control as a separately measurable final stage.
+    def first_pass():
+        reviewed=review_supplement(b,p['path'],p['query'],aux,k,ask)
+        return extend_visual(reviewed,ask,p['query'],aux,k)
+    return retry(first_pass)
 
 from pathlib import Path
 def main(mode,keys):

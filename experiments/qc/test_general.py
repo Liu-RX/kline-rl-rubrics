@@ -81,3 +81,15 @@ class Independent(unittest.TestCase):
         charge(d,lambda *_:dict(groups=[[1,1]]),[dict(code='supplemental_interaction',why='停留错误',level='S1')])
         self.assertEqual(d['cap'],1)
         self.assertEqual(d['ledger'][-1]['actual'],'S2')
+
+    def test_screen_pair_requires_confirmation(self):
+        from .general import pan_loss
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp)
+            im=Image.effect_noise((320,240),100)
+            for s in ['beforePan','afterPan']:im.save(folder/(s+'.jpg'))
+            self.assertEqual(pan_loss(folder,None)['level'],'SKIP')
+            Image.new('RGB',im.size).save(folder/'afterPan.jpg')
+            for level in ('DROP','S0'):
+                self.assertEqual(pan_loss(folder,lambda *_:dict(level=level,why='对照',before='有图',after='对照'))['level'],level)
