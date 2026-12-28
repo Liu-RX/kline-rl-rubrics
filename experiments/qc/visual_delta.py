@@ -23,6 +23,12 @@ def frame_pair(source,ref,folder,hint):
         part=part.resize((2*part.width,2*part.height))
         out=Image.new('RGB',(w,h+part.height+12),'#818181')
         out.paste(im);out.paste(part,(0,h+12))
+        if hint.get('hover'):
+            if Path(hint['hover']).name!=hint['hover']:raise ValueError('hover name')
+            with Image.open(source.with_name(hint['hover']+'.jpg')) as hover:
+                pair=Image.new('RGB',(w,out.height+h),'white')
+                pair.paste(out);pair.paste(hover,(0,out.height))
+                out=pair
         out.save(folder/f'E{ref}.jpg',quality=95)
         return bounds
 
@@ -38,6 +44,7 @@ def adjudicate(ask,query,source,folder,hints):
         frames.append(dict(id=i,call=dict(tool='frame',shot=shot,action=h.get('action'),crop=box),
             result=dict(image=images[i].name,review_only=[h])))
         rules[str(i)]=f"仅核验 E{i} 的 {h['kind']}，必须引用 E{i}。上部原图，下部为同一状态放大局部。明确指出受损对象、缺字或遮挡方向。文字仍可读时也要检查图标是否压字。日期只认容器实际裁切，报告切换的区间。几何数字非结论，空心风格、极小涨跌、图标锚点接触、正常留白、截图截边不扣。"
+        if h.get('hover'):rules[str(i)]+="末图为同位置悬停。结合该日日期、开收盘和价格刻度核验实体缺口，缺乏对应读数时只记录疑点。"
     def checked(prompt,payload,imgs):
         ans=ask(prompt,payload,imgs)
         for i in images:

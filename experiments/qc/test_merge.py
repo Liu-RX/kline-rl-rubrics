@@ -53,3 +53,26 @@ class Plans(unittest.TestCase):
         self.assertEqual(default['checks'][0]['atoms'],['A03'])
         r['evidence_plan']['checks'][0]['actions'].append('execute')
         with self.assertRaises(ValueError):resolve_plan(r)
+
+class Draw(unittest.TestCase):
+    def test_collapse(self):
+        from .drawing_evidence import locate
+        def series(n,gap,h):
+            ops=[]
+            for x in range(12,12+n*8,8):
+                ops.extend([('stroke',[(x,y) for y in [5,12,12+gap,40]],''),('outline',[(x-2,12),(x+2,12+h)],1)])
+            return list(locate(ops,[0,0,300,200]))
+        self.assertFalse(series(1,9,1))
+        self.assertFalse(series(12,1,1))
+        self.assertFalse(series(12,9,9))
+        self.assertEqual(series(12,9,1)[0]['suspect'],12)
+    def test_dots(self):
+        from .drawing_evidence import locate
+        self.assertFalse(list(locate([('circle',[(4,10),(16,22)],'')],[0,10,260,300])))
+        self.assertTrue(list(locate([('circle',[(4,4),(16,16)],'')],[0,10,260,300])))
+    def test_volume(self):
+        from .drawing_evidence import locate
+        vs=[('rect',[(x,180),(x+4,200)],'') for x in range(10,110,10)]
+        for edge in [180,183]:
+            ops=vs+[('rect',[(100,165),(104,edge)],'')]
+            self.assertEqual(bool(list(locate(ops,[0,0,300,200]))),edge>180)

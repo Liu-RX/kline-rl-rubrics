@@ -22,6 +22,12 @@
  hook('rect',(c,x,y,w,h)=>paths.set(c,[point(c,x,y),point(c,x+w,y+h)]))
  for(const op of ['fill','stroke'])hook(op,c=>record(c,op,paths.get(c)?.slice()))
  hook('fillRect',(c,x,y,w,h)=>record(c,'rect',[point(c,x,y),point(c,x+w,y+h)]))
+ if(window.__qcDetails){
+   hook('strokeRect',(c,x,y,w,h)=>record(c,'outline',[point(c,x,y),point(c,x+w,y+h)],c.lineWidth*c.getTransform().a))
+   hook('arc',(c,x,y,r,a,b)=>{
+     if(Math.abs(a-b)>=6.27)record(c,'circle',[point(c,x-r,y-r),point(c,x+r,y+r)])
+   })
+ }
  hook('fillText',(c,s,x,y)=>{
     const m=c.measureText(s)
     record(c,'text',[point(c,x-m.actualBoundingBoxLeft,y-m.actualBoundingBoxAscent),point(c,x+m.actualBoundingBoxRight,y+m.actualBoundingBoxDescent)],String(s).slice(0,100))

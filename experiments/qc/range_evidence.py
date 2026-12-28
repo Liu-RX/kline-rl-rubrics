@@ -24,12 +24,13 @@ def sequence(controls):
         if len(group)<2 or any(len(v)!=1 for v in group.values()):
             yield card,[];continue
         yield card,[(state,group[n][0]) for state,n in [('short',min(group)),('all' if max(group)==100000 else 'long',max(group))]]
-def browser(pw,page):
+def browser(pw,page,details=False):
     b=pw.chromium.launch()
     p=b.new_page(viewport={'width':1440,'height':900},offline=True,service_workers='block')
     path=Path(page).resolve()
     p.route('**/*',lambda r:r.continue_() if r.request.url==path.as_uri() else offline(r))
     p.add_init_script('('+CANVAS_AUDIT+')()')
+    if details:p.add_init_script('window.__qcDetails=true')
     p.add_init_script(path=Path(__file__).with_name('paint.js'))
     p.set_default_timeout(3500)
     p.goto(path.as_uri(),timeout=15000)
