@@ -1,4 +1,5 @@
 """Offline differential browser probes. No access to reference labels."""
+from .chart_runtime import offline
 from pathlib import Path
 import io,sys,re
 from concurrent.futures import ThreadPoolExecutor
@@ -53,11 +54,7 @@ def setup(b,path):
     p=b.new_page(viewport={'width':1440,'height':960},offline=True,service_workers='block')
     def route(r):
         if r.request.url==path.as_uri():return r.continue_()
-        for ver,name in [('5.4.3','echarts-5.4.3.min.js'),('5.5.0','echarts.min.js'),('5.5.1','echarts-5.5.1.min.js')]:
-            lib=OUT.parent.parent/name
-            if r.request.url==f'https://cdn.jsdelivr.net/npm/echarts@{ver}/dist/echarts.min.js' and lib.exists():
-                return r.fulfill(path=lib,content_type='application/javascript')
-        return r.abort()
+        return offline(r)
     p.route('**/*',route)
     p.set_default_timeout(3200)
     p.goto(path.as_uri())

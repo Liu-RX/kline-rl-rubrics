@@ -1,4 +1,5 @@
 """Paired standalone archive evaluation. One process per model, no labels as inputs."""
+from .chart_runtime import offline
 from .full_specs import OUT, D, ROOT, read, save, samples
 from experiments.human import judge as archive
 import agent_run as ar, agent_selfcheck as sc
@@ -37,7 +38,7 @@ class Live(archive.Archive):
                 for v,name in [('5.5.0','echarts.min.js'),('5.5.1','echarts-5.5.1.min.js')]:
                     if r.request.url==f'https://cdn.jsdelivr.net/npm/echarts@{v}/dist/echarts.min.js':
                         return r.fulfill(path=D/name,content_type='application/javascript')
-                r.abort()
+                return offline(r)
             from collect_kline_evidence import CANVAS_AUDIT
             p.context.route('**/*',route)
             p.add_init_script('('+CANVAS_AUDIT+')()')

@@ -1,3 +1,4 @@
+from .chart_runtime import offline
 from .sample import D,read,save
 from playwright.sync_api import sync_playwright
 from concurrent.futures import ThreadPoolExecutor
@@ -26,7 +27,7 @@ def capture(key, evidence=False, sliders=False, *, geometry=False, base=None, sw
             u=urlsplit(r.request.url)
             path=Path(unquote(u.path)).resolve()
             if u.scheme=='file' and (path==f or path.is_relative_to(f.parent) and path.suffix.lower() in ('.js','.css','.png','.jpg','.woff2','.svg')):return r.continue_()
-            r.abort()
+            return offline(r)
         p.route('**/*',route)
         if evidence:p.add_init_script('('+CANVAS_AUDIT+')()')
         if geometry:p.add_init_script(path=Path(__file__).with_name('paint.js'))
@@ -47,10 +48,16 @@ def capture(key, evidence=False, sliders=False, *, geometry=False, base=None, sw
             from kline_qc_evidence import SLIDER_HANDLES
             handles=p.evaluate(SLIDER_HANDLES)
             if handles:
-                p.evaluate('y=>scrollBy(0,y-650)',handles[0]['y'])
+                p.evaluate("y=>scrollBy({top:y-560,behavior:'instant'})",handles[0]['y'])
                 p.wait_for_timeout(350)
                 for i,name in enumerate(['leftEdge','rightEdge']):
-                    bar=p.evaluate(SLIDER_HANDLES)[0]
+                    bars=p.evaluate(SLIDER_HANDLES)
+                    if not bars:break
+                    bar=bars[0]
+                    if not 40<bar['y']<850:
+                        p.evaluate("y=>scrollBy({top:y-560,behavior:'instant'})",bar['y'])
+                        p.wait_for_timeout(400)
+                        bar=p.evaluate(SLIDER_HANDLES)[0]
                     x,y=bar['ends'][i],bar['y']
                     if not (0<x<1440 and 0<y<900):continue
                     p.mouse.move(x,y,steps=6)

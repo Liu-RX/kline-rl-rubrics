@@ -1,4 +1,5 @@
 """Browser and financial evidence. Only formal_reward may commit deductions."""
+from .chart_runtime import offline
 from pathlib import Path
 from statistics import median
 import re
@@ -21,7 +22,7 @@ def inspect(path, query, dest, ask=None, *, hover_only=False):
             browser = pw.chromium.launch()
             page = browser.new_page(viewport=dict(width=1440, height=960), service_workers='block')
             page.set_default_timeout(4000)
-            page.route('**/*', lambda r: r.continue_() if r.request.url.startswith('file:') else r.abort())
+            page.route('**/*', lambda r: r.continue_() if r.request.url.startswith('file:') else offline(r))
             page.add_init_script(path=str(Path(__file__).with_suffix('.js')))
             page.goto(Path(path).resolve().as_uri())
             from finance_tool import audit,load
