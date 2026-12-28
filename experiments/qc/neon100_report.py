@@ -90,6 +90,11 @@ def report(final=True):
         if items and label in ('clear','serious'):
             result[label]['delta95']=interval(items)
             result[label]['nonRisk']={a:sum(bool(x[a]) and not x[a+'Risk'] for x in items) for a in ARMS}
+    if final:
+        strict=read(OUT/'overlay_strict.json')
+        assert len(strict)==21
+        result['twoPositions']=stats(strict)
+        csvout(OUT/'overlay.csv',strict)
     result['groups']={g:stats([x for x in clear if x['family']==g]) for g in sorted({x['family'] for x in clear})}
     for arm in ARMS:
         entries=[x for x in cost if x['model']==arm]
