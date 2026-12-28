@@ -9,9 +9,10 @@ VOLUME = re.compile(r'(?:成交)?量[：:\s]*([\d,.]+)\s*([万亿]?)')
 
 
 from .browser_budget import limited
+from tool_validity import geometry,evaluate_hover,supplement
 
 @limited
-def inspect(path, query, dest, ask=None):
+def inspect(path, query, dest, ask=None, *, hover_only=False):
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
     result = dict(findings=[], trace=[], evidence=[], coverage={})
@@ -30,9 +31,9 @@ def inspect(path, query, dest, ask=None):
                 result['findings'].extend(report['findings'])
             except (OSError,ValueError,TypeError,ArithmeticError) as exc:
                 result['coverage']['finance']={'error':type(exc).__name__}
-            run(page, query, dest, result, Path(path).parent)
+            run(page, query, dest, result, Path(path).parent,hover_only=hover_only)
             from . import impact_states, impact_controls, impact_consistency
-            for module in [impact_states, impact_controls, impact_consistency]:
+            for module in ([] if hover_only else [impact_states, impact_controls, impact_consistency]):
                 name=module.__name__.split('.')[-1]
                 try:
                     page.mouse.move(1,1)
@@ -57,10 +58,34 @@ def inspect(path, query, dest, ask=None):
             browser.close()
     except Exception as e:
         result['error'] = str(e)[:300]
+    finish_measurements(result,dest,ask)
     return result
 
 
-def run(page, query, dest, result, folder):
+def finish_measurements(result,dest,ask):
+    coverage=result['coverage']
+    check=coverage.setdefault('overlayMeasurement',dict(status={'candles':'unverified','lost':'unverified'},
+                             fallback=True,reasons=['图表未定位或检测中断']))
+    pan=coverage.get('pan')
+    coverage['interactionMeasurement']=dict(
+        pan=('endpoints' if isinstance(pan,list) else 'empty' if pan=='空白' else
+             coverage.get('agent',{}).get('status','unverified') if pan is not None else 'not_run'),
+        brush='response_only' if 'brush' in coverage else 'not_run')
+    finance=result.get('finance',{})
+    coverage['financeMeasurement']=dict(comparisons=len(finance.get('checks',[])),
+        status='compared' if finance.get('checks') else 'unverified',
+        reason=finance.get('skip') or ('' if finance.get('checks') else '没有可直接对账的声明'))
+    if check.get('frames') and ask:
+        for attempt in range(2):
+            try:
+                check['review']=supplement(ask,dest,check['frames'])
+                break
+            except Exception as exc:
+                check['review']=dict(status='unverified',error=type(exc).__name__)
+                if not isinstance(exc,(KeyError,TypeError,ValueError)):break
+
+
+def run(page, query, dest, result, folder, *, hover_only=False):
     chart = page.evaluate_handle("""()=>[...document.querySelectorAll('canvas,svg')]
        .filter(c=>c.clientWidth>300&&c.clientHeight>150)
        .sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0]""")
@@ -134,6 +159,7 @@ def run(page, query, dest, result, folder):
         return snap(wait)
 
     samples = []
+    observations = []
     for row in (.4,.82):
         for i,frac in enumerate((.22,.49,.73)):
             a = hover(w*frac,row,160)
@@ -143,13 +169,16 @@ def run(page, query, dest, result, folder):
             b = max(boxes,key=lambda b:b['area'])
             b.pop('text')
             samples.append(dict(b,row=row,frac=frac))
+            observations.append(geometry(a))
             if i==1:
                 photo('hover'+str(int(row*100)))
+    check=coverage['overlayMeasurement']=evaluate_hover(base,samples,observations)
     result['hover'] = samples
     coverage['hover'] = len(samples)
     for key,label in [('lost','量柱'),('candles','蜡烛')]:
-        total = len(base['series']) if key=='candles' and n<5 else n
-        hits = [s for s in samples if total>=5 and s[key]>=max(2,total*.16)
+        total = check['baseline'][key]
+        if check['status'][key]!='measured':continue
+        hits = [s for s in samples if s[key] is not None and s[key]>=max(2,total*.16)
                 and (s[key]>=3 or s["area"]>=.08)
                 and (s['area']>=.055 or s[key]>=max(3,total*.20))]
         if len({s['frac'] for s in hits})>=2:
@@ -161,11 +190,21 @@ def run(page, query, dest, result, folder):
     for f in result['findings']:
         if f['code']=='overlay':
             key='lost' if '量柱' in f['why'] else ('candles' if '蜡烛' in f['why'] else 'area')
-            worst=max(samples,key=lambda s:s[key])
+            worst=max(samples,key=lambda s:s[key] or 0)
             hover(w*worst['frac'],worst['row'],200)
             photo('peak')
     away()
+    if check['fallback'] and not any(f['code']=='overlay' for f in result['findings']):
+        frames={}
+        for i,(fx,fy) in enumerate(((.25,.55),(.5,.72),(.75,.82))):
+            hover(w*fx,fy,180)
+            name=f'fallback{i}'
+            photo(name)
+            frames[name]=fx
+        check['frames']=frames
+        away()
 
+    if hover_only:return
     if 10<=n<=80 and '量' in query:
         series=[]
         tips={}

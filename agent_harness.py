@@ -188,4 +188,7 @@ class Harness:
             result=self.use(c)
         except Exception as e:
             result={'error':str(e)[:130]}
+        from tool_validity import annotate
+        if isinstance(c,dict) and isinstance(result,dict):
+            annotate(c,result)
         self.log.append(dict(id=len(self.log)+1,call=c,result=result))

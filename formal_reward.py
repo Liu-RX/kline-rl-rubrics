@@ -87,6 +87,10 @@ def adjudicate(base, impact):
             row[:]=[1,why,'impact/'+key]
     events=[]
     held=[]
+    review=impact.get('coverage',{}).get('overlayMeasurement',{}).get('review',{})
+    if review.get('status')=='candidate':
+        held.append(dict(code='overlay_visual',level='S1',why=review['why'],frames=review['frames'],
+                         reason='图元测量不完整，独立截图补查线索，不自动扣分'))
     seen=set()
     for item in impact['findings']:
         f=dict(item)
