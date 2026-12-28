@@ -11,6 +11,7 @@ class Overlay(unittest.TestCase):
                 def ask(*args):return dict(level='S1',why='遮挡',observations=[dict(frame=s,objects=['量柱'],why='走势缺失') for s in names])
                 return review_overlay(ask,tmp,impact)
             self.assertIsNone(visual_finding(run([])))
-            for s in ['start',*m['frames']]:(Path(tmp)/(s+'.jpg')).write_bytes(b'x')
+            from PIL import Image
+            for s in ['start',*m['frames']]:Image.new('RGB',(50,50)).save(Path(tmp)/(s+'.jpg'))
             with self.assertRaises(ValueError):run(['fallback0']*2)
             self.assertEqual(visual_finding(run(m['frames']))['level'],'S1')
