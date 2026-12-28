@@ -126,3 +126,18 @@ class Integration(unittest.TestCase):
             self.assertIn('原图完整证据',a['why'])
             self.assertEqual('新证据' in a['why'],shot!='drag28')
             self.assertEqual('row' in g,shot!='drag28')
+
+class ArchiveScope(unittest.TestCase):
+    def test_no_siblings(self):
+        from .delivery import Delivery
+        for scope in ['workspace','html']:
+            with tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp)
+                for name in ('projects/session.jsonl','workdir/run.log','screening.json','index.json','trajectory.json',scope+'/view.html'):
+                    path=root/name
+                    path.parent.mkdir(exist_ok=True)
+                    path.write_text('fixture')
+                w=Delivery(root,'ok')
+                self.assertEqual(list(w.index),[scope+'/view.html'])
+                self.assertEqual(w.incomplete,scope=='html')
+                self.assertIn('error',w.tool(dict(path='trajectory.json')))

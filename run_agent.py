@@ -63,7 +63,13 @@ def standalone(held,finance=False,restore=False,eight=True,archive=None):
                 from experiments.qc.merge_live import mode as extension
                 out=HOME/(mode+('_'+extension() if eight and extension() else ''))
                 if archive:
-                    ask=contextual(ask,rec)
+                    from experiments.qc import eight_run as batch
+                    from experiments.qc.delivery import load
+                    if load(rec).digest!=rec['fingerprint']:raise ValueError('archive inputs changed')
+                    batch.OUT=source/'inline_logs'
+                    batch.configure()
+                    batch.api.worker.key,batch.api.worker.seq=t,0
+                    ask=contextual(batch.api.ask,rec)
                     out=source/'standalone'/digest([version(),extension(),atomic.MODEL,q,d['digest'],rec['fingerprint']])
                 visual=rules_for(q)['subjective']
                 if eight or visual:
@@ -81,7 +87,10 @@ def standalone(held,finance=False,restore=False,eight=True,archive=None):
                         from formal_reward import finalize
                         result=finalize(result,page,q['query'],out/'impact'/t,ask,
                                         atoms=reward['atoms'],visual_rows=rows[n:],
-                                        shot_folder=out/'supplement'/t,agent_folder=folder,archive=bool(archive))
+                                        shot_folder=out/'supplement'/t,agent_folder=folder,archive=bool(archive),supplemental=not archive)
+                        if archive:
+                            from formal_reward import supplement
+                            result=supplement(result,page,q['query'],source/'supplemental',t,ask)
                     save(out/(t+'.json'),dict(result,objectiveTerms=d['terms'][:n]))
                 else:
                     save(out/(t+'.json'),dict(objective=rows,objectiveTerms=d['terms'],rules={},rows=[],score=sum(x[0] for x in rows)/len(rows)))
