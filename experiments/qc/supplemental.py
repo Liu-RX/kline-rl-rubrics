@@ -53,3 +53,36 @@ def batch(out,arm):
     with ThreadPoolExecutor(int(os.getenv('QC_EXTRA_WORKERS',16))) as pool:
         ok=list(pool.map(one,read(out/'pages.json').items()))
         if not all(ok):raise RuntimeError(ok.count(False))
+
+def review_all(out):
+    from . import eight_run as run
+    from formal_reward import supplement
+    root=out/'supplemental'
+    run.OUT=out/'reviewed'
+    run.configure()
+    pending=read(out/'pages.json')
+    def one(k,p,src,dest):
+        run.api.worker.key,run.api.worker.seq=k,0
+        for i in range(3):
+            try:
+                r=supplement(read(src),p['path'],p['query'],root,k,run.api.ask)
+                save(dest,r)
+                print('reviewed',k,r['score'],flush=True)
+                return
+            except Exception as e:
+                print('retry',k,type(e).__name__,flush=True)
+                if i==2:raise
+    with ThreadPoolExecutor(20) as pool:
+        futures=[]
+        while pending:
+            for k,p in list(pending.items()):
+                src=out/'final/results'/(k+'.json')
+                dest=run.OUT/'results'/(k+'.json')
+                if dest.exists():del pending[k]
+                elif src.exists() and all((root/arm/k/'verdict.json').exists() for arm in ('B','C')):
+                    futures.append(pool.submit(one,k,p,src,dest))
+                    del pending[k]
+            if not (out/'reviewing').exists():break
+            time.sleep(3)
+        for f in futures:f.result()
+        if pending:raise ValueError(list(pending))

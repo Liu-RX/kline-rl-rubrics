@@ -21,6 +21,9 @@ def main(mode):
     if mode in ('B','C'):
         from .supplemental import batch
         return batch(OUT,mode)
+    if mode=='review':
+        from .supplemental import review_all
+        return review_all(OUT)
     if mode=='generate':
         with ThreadPoolExecutor(int(os.getenv('QC_GENERATORS',42))) as pool:
             list(pool.map(run.generate,[(p['q'],p['query']) for p in read(OUT/'pages.json').values()]))
