@@ -78,7 +78,7 @@ def ask(prompt,payload,images=()):
     worker.seq+=1
     print(key,'request',worker.seq,len(images),flush=True)
     try:
-        with client.open_request(client.model_base.rstrip('/')+'/v1/chat/completions',client.model_key,body,480) as resp:
+        with client.open_request(client.model_base.rstrip('/')+'/v1/chat/completions',client.model_key,body,int(os.environ.get("QC_REQUEST_TIMEOUT","480"))) as resp:
             reply=json.load(resp)
         choice=reply['choices'][0]
         if reply['model']!=model:raise ValueError('model mismatch')

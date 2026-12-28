@@ -48,7 +48,7 @@ def judge(d,ask,k,p,src,folder,mode):
     cached=work/'base'/name
     if not cached.exists():
         f=DEST/'overlay3/results'/name
-        if f.exists():
+        if mode=='trial' and f.exists():
             impact['overlayReview']=read(f)
             item=visual_finding(impact['overlayReview'])
             if item:impact['findings'].append(item)
@@ -73,6 +73,8 @@ def judge(d,ask,k,p,src,folder,mode):
 
 from pathlib import Path
 def main(mode,keys):
+    import os
+    os.environ.setdefault("QC_REQUEST_TIMEOUT","100")
     run.OUT=DEST/mode
     run.configure()
     with ThreadPoolExecutor(22) as pool:list(pool.map(lambda k:one(k,mode),keys or read(OUT/'pages.json')))
