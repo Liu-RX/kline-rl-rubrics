@@ -16,7 +16,7 @@ function show(p){
  '<a target=_blank rel=noopener href="'+esc(p.product)+'">打开交付产物 ↗</a>　<a href="'+esc(p.prev)+'">旧账本</a>　<a href="'+esc(p.ledger)+'">新账本</a></section><section><h3>人工问题与实扣项</h3>'+
  (p.issues.map(i=>'<article><b>'+esc(i.scope+' '+i.level+'　'+i.issue)+'</b><br>'+esc(i.before||'未命中')+' → <span class='+(i.after?'good':'bad')+'>'+esc(i.after||'未命中')+' '+esc(i.newLevel)+'</span><br><small>'+esc(i.note)+'</small></article>').join('')||'无人工问题条目')+
  (p.errors?'<div class=warn>误扣项 '+esc(p.errors)+'</div>':'')+(p.audit.notes?'<p class=warn>独立复核　'+esc(p.audit.notes)+'</p>':'')+(p.oldAudit?.notes?'<details><summary>原版复核</summary>'+esc(p.oldAudit.notes)+'</details>':'')+'</section>'+
- (p.images.length?'<section><h3>截图证据</h3>三联图依次为原图、悬停、消失的彩色图元。单图为遮挡峰值或拖动前后全屏。<p>'+esc(p.overlay?.why)+esc(p.pan?.why)+'</p>'+p.images.map(u=>'<a target=_blank href="'+u+'"><img src="'+u+'"></a>').join('')+'</section>':'')+
+ (p.images.length?'<section><h3>截图证据</h3>三联图依次为原图、悬停、消失的彩色图元。单图为遮挡峰值、悬停对照或拖动前后全屏。<p>'+esc(p.overlay?.why)+esc(p.pan?.why)+'</p>'+p.images.map(u=>'<small>'+esc(u.split('/').pop().slice(10))+'</small><a target=_blank href="'+u+'"><img src="'+u+'"></a>').join('')+'</section>':'')+
  (p.blocked.length?'<section><h3>补查被拦截，未计分</h3>'+p.blocked.map(a=>'<article>'+esc(a.guard)+'<br>'+esc(a.why)+'</article>').join('')+'</section>':'')+
  '<section><details><summary>展开原版扣分 '+p.old.length+' 项</summary>'+costs(p.old)+'</details><h3>本轮实扣 '+p.paid.length+' 项</h3>'+costs(p.paid)+'</section>';window.scrollTo(0,0)}
 function render(){

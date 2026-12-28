@@ -24,6 +24,13 @@ def evidence(k,d):
         img=out/(k+f.name)
         img.write_bytes(f.read_bytes())
         links.append(str(img.relative_to(DEST)))
+    if any(e.get('code')=='supplemental_overlay' for a in d['ledger'] for e in a.get('generalEvidence',[])):
+        for s in ('base-full','hover0-full','hover1-full','hover2-full'):
+            f=source(k)/'supplemental/B'/k/(s+'.jpg')
+            if f.exists():
+                img=out/(k+f.name)
+                img.write_bytes(f.read_bytes())
+                links.append(str(img.relative_to(DEST)))
     if d.get('panPair',{}).get('level') in ('S0','DROP'):
         for label in ('beforePan','afterPan'):
             f=source(k)/'supplemental/control'/k/(label+'.jpg')
