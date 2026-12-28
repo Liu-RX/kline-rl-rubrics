@@ -12,3 +12,11 @@ class Quality(unittest.TestCase):
         self.assertEqual(d['merged']['G01']['target'],'G02')
         self.assertEqual(sum(a['points']>0 for a in d['ledger']),1)
         self.assertEqual(d['cap'],.8)
+
+    def test_prices(self):
+        from .quality_scores import scores
+        d=dict(ledger=[dict(id=str(i),group=i,actual=s,why='',points=1) for i,s in enumerate(['S0','S1','S2'])],score=.5,uncapped=.9)
+        d['ledger'].append(dict(group=2,actual='S2',points=0))
+        self.assertEqual(scores(d)['fixed'],69)
+        d['ledger'][0]['gate']=True
+        self.assertEqual(scores(d)['fixed'],0)
