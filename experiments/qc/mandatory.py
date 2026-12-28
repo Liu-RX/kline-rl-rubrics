@@ -83,6 +83,6 @@ def finish(ask,home,key,query,items,terms,base):
             rows.append(rawrow if rawrow[0]==1 else [1,'复核未保留本项扣分，详见分组依据',rawrow[2]])
     visual=sum(r[0] for r in rows)/len(rows)
     w=base['visualWeight']
-    return dict(objective=objective,objectiveTerms=terms,rules=rules,rows=rows,shots=shots,
+    return dict(**({"v28Spec":base["v28Spec"]} if "v28Spec" in base else {}),objective=objective,objectiveTerms=terms,rules=rules,rows=rows,shots=shots,
                 proposals=proposals,groups=groups,mandatory=check,visual=visual,visualWeight=w,
                 baseline=base['score'],score=(sum(r[0] for r in objective)+w*visual)/(len(objective)+w))

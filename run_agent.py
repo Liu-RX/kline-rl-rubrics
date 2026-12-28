@@ -2,8 +2,9 @@
 import argparse,subprocess,sys,os
 from agent_harness import ROOT,HOME,read,save
 from agent_run import tasks,rules_for
+from kline_qc_coverage import resolve_plan
 
-def standalone(held,finance=False,restore=False,eight=True):
+def standalone(held,finance=False,restore=False,eight=True,archive=None):
     """Output a no-teacher candidate score and keep the three independent logs."""
     restore=restore or eight
     if restore:
@@ -11,10 +12,23 @@ def standalone(held,finance=False,restore=False,eight=True):
         cfg=dict(line.split('=',1) for raw in (ROOT.parent/'model_config').read_text(encoding='utf-8-sig').splitlines()
                  if (line:=raw.strip()).startswith(('model_url=','model_key=')))
         atomic.client=atomic.Services(cfg['model_url'].rstrip('/'),cfg['model_key'],'','')
-    for q in tasks(held):
+    if archive:
+        from pathlib import Path
+        from experiments.qc.delivery import contextual
+        from experiments.qc.merge_live import mode as extension,version
+        from experiments.qc.visual_delta import digest
+        source,key=archive
+        source=Path(source).resolve()
+        rec=read(source/'pages.json')[key]
+        if not key.isalnum() or not rec['q'].isalnum():raise ValueError('invalid archive key')
+        q=read(source/'rules'/(rec['q']+'.json'))
+        if q['query']!=rec['query']:raise ValueError('query mismatch')
+        jobs=[dict(q,runs=[dict(run_id=key,pages=[rec['path']])])]
+    else:jobs=tasks(held)
+    for q in jobs:
         for r in q['runs']:
             t=r['run_id']
-            folder=HOME/'runs'/t
+            folder=(source if archive else HOME)/'runs'/t
             d=read(folder/'decision.json')
             challenge=read(folder/'self.json')
             n=len(rules_for(q)['objective'])
@@ -46,12 +60,18 @@ def standalone(held,finance=False,restore=False,eight=True):
                 mode='standalone_finance_visual' if finance else 'standalone_visual'
                 if eight:
                     mode='standalone_finance_eight' if finance else 'standalone_eight'
-                out=HOME/mode
+                from experiments.qc.merge_live import mode as extension
+                out=HOME/(mode+('_'+extension() if eight and extension() else ''))
+                if archive:
+                    ask=contextual(ask,rec)
+                    out=source/'standalone'/digest([version(),extension(),atomic.MODEL,q,d['digest'],rec['fingerprint']])
                 visual=rules_for(q)['subjective']
                 if eight or visual:
                     page=DATA/'tasks'/t/'workspace'/r['pages'][0]
                     result=live(ask,out,t,q['query'],visual or ['主图绘制及可读性'],
-                                rows[:n],folder,page,complete_views=eight)
+                                rows[:n],folder,page,complete_views=eight,
+                                evidence_plan=resolve_plan(q.get('reward',{})) if eight else None,
+                                context_hash=d.get('digest',''))
                     if eight:
                         from human_qc import probes
                         from experiments.qc.mandatory import finish
@@ -61,7 +81,7 @@ def standalone(held,finance=False,restore=False,eight=True):
                         from formal_reward import finalize
                         result=finalize(result,page,q['query'],out/'impact'/t,ask,
                                         atoms=reward['atoms'],visual_rows=rows[n:],
-                                        shot_folder=out/'supplement'/t,agent_folder=folder)
+                                        shot_folder=out/'supplement'/t,agent_folder=folder,archive=bool(archive))
                     save(out/(t+'.json'),dict(result,objectiveTerms=d['terms'][:n]))
                 else:
                     save(out/(t+'.json'),dict(objective=rows,objectiveTerms=d['terms'],rules={},rows=[],score=sum(x[0] for x in rows)/len(rows)))
@@ -77,10 +97,14 @@ def main():
     visual_mode=parser.add_mutually_exclusive_group()
     visual_mode.add_argument('--legacy-visual',action='store_true',help='replay the original standalone judge without mandatory checks')
     visual_mode.add_argument('--restored-visual',action='store_true',help='standalone reward with split checks, per-frame probes and additive review')
+    parser.add_argument('--archive',nargs=2,metavar=('ROOT','KEY'),help='reuse a completed archive agent run and independently judge it inline')
     args=parser.parse_args()
     eight=args.standalone and not (args.legacy_visual or args.restored_visual)
     if eight:
         os.environ['KLINE_ATOMIC_RUN']='1'
+    if args.archive:
+        if not eight or args.factor_check or args.held:parser.error('use --standalone --archive ROOT KEY')
+        return standalone(False,archive=args.archive)
     if args.legacy_visual and not args.standalone:
         parser.error('--legacy-visual requires --standalone')
     if args.restored_visual and not args.standalone:

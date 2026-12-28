@@ -52,7 +52,7 @@ def frozen(ask,home,key,task,archive,source):
     return score(ask,home,key,task['query'],task['agentSpec']['subjective'],
                  task['objective'],source,frames,log)
 
-def live(ask,home,key,query,visual,objective,agent_folder,page,*,complete_views=False):
+def live(ask,home,key,query,visual,objective,agent_folder,page,*,complete_views=False,evidence_plan=None,context_hash=""):
     """Retain autonomous evidence, add missing views and bind risks to exact frames."""
     from .capture import capture
     from .sample import D
@@ -75,6 +75,10 @@ def live(ask,home,key,query,visual,objective,agent_folder,page,*,complete_views=
             capture(key,base=root,geometry=True,narrow_width=760,**opts)
         if not (src/'sweep.json').exists():save(src/'sweep.json',{})
         save(stamp,fingerprint)
+    from .merge_live import mode,prepare
+    spec=None
+    if evidence_plan is not None and mode():
+        spec=prepare(root/'extension',page,query,evidence_plan,mode(),context_hash)
     states=read(src/'frames.json')
     sliders=read(src/'slider.json')['frames']
     observations=list(axis_review(states,True))[:1]
@@ -117,4 +121,6 @@ def live(ask,home,key,query,visual,objective,agent_folder,page,*,complete_views=
         history.append(e)
     save(folder/'coverage.json',dict(missing=missing(frames),log=history))
     if missing(frames):raise ValueError(f'{key}: missing {missing(frames)}')
-    return score(ask,home,key,query,visual,objective,src,frames,history,complete_views=complete_views)
+    result=score(ask,home,key,query,visual,objective,src,frames,history,complete_views=complete_views)
+    if spec:result['v28Spec']=spec
+    return result

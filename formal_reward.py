@@ -146,14 +146,26 @@ def finalize(base,page,query,folder,ask,*,atoms=None,visual_rows=None,shot_folde
     if not supplemental:return baseline
     from pathlib import Path
     directory=Path(folder)
+    root=directory.parent.parent/'supplemental'
     try:
-        return supplement(baseline,page,query,directory.parent.parent/'supplemental',directory.name,ask)
+        reviewed=review_supplement(baseline,page,query,root,directory.name,ask)
     except Exception as exc:
         # A broken auxiliary probe must never be treated as a delivery defect.
         baseline['supplemental']={'status':'unavailable','error':type(exc).__name__}
-        return baseline
+        reviewed=baseline
+    return extend_visual(reviewed,ask,query,root,directory.name)
+
+def extend_visual(result,ask,query,root,k):
+    if not result.get('v28Spec'):return result
+    from experiments.qc.merge_live import augment
+    from atomic import MODEL
+    return augment(result,ask,query,root/'B'/k,MODEL)
 
 def supplement(baseline,page,query,root,k,ask):
+    reviewed=review_supplement(baseline,page,query,root,k,ask)
+    return extend_visual(reviewed,ask,query,root,k)
+
+def review_supplement(baseline,page,query,root,k,ask):
     from experiments.qc.evidence_review import review,apply
     return apply(baseline,review(baseline,page,query,root,k,ask))
 

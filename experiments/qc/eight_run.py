@@ -3,6 +3,7 @@ import sys,time,traceback,os
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 from pathlib import Path
+from kline_qc_coverage import resolve_plan
 from .crossover import HOME,ROOT,current,setup,read,save
 from . import full_agent as api
 
@@ -30,6 +31,7 @@ def generate(item):
         existing=read(out)
         assert existing['query']==query
         if existing['reward'].get('atoms'):
+            resolve_plan(existing['reward'])
             return
         # Old cached entries must be recompiled before the agent sees them.
         from rubric_atoms import PROMPT,request,compile_atoms,agent_spec
@@ -139,7 +141,8 @@ def stage(mode, keys=None):
             try:
                 if mode=='visual':
                     rows=read(OUT/'initial'/(k+'.json'))['rows'][:len(obj)]
-                    r=live(ask,api.home,k,q['query'],visual,rows,OUT/'runs'/k,p['path'],complete_views=True)
+                    r=live(ask,api.home,k,q['query'],visual,rows,OUT/'runs'/k,p['path'],complete_views=True,
+                           evidence_plan=resolve_plan(q['reward']),context_hash=p.get('fingerprint',''))
                 else:
                     from .mandatory import finish
                     r=finish(ask,OUT/'visual',k,q['query'],q['reward']['human_review'],obj,

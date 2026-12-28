@@ -42,4 +42,29 @@ def main(mode):
         from .supplemental import batch,review_all
         return review_all(OUT) if mode=='review' else batch(OUT,mode)
     else:raise ValueError(mode)
-if __name__=='__main__':main(sys.argv[1])
+
+def complete():
+    """Run the identical extension over the fresh P0 ledger, retaining the control."""
+    from .merge_live import prepare,augment
+    from .delivery import contextual
+    from kline_qc_coverage import resolve_plan
+    import time
+    run.OUT=ROOT/'regenerated'
+    run.configure()
+    def one(job):
+        k,p=job
+        run.api.worker.key,run.api.worker.seq=k,0
+        rule=read(OUT/'rules'/(k+'.json'))
+        spec=prepare(run.OUT/'proof'/k,p['path'],p['query'],resolve_plan(rule['reward']),'ABC',p['fingerprint'])
+        src=OUT/'reviewed/results'/(k+'.json')
+        while not src.exists():
+            if (OUT/'closed').exists():raise ValueError(k)
+            time.sleep(3)
+        d=read(src)
+        d['v28Spec']=spec
+        r=augment(d,contextual(run.api.ask,p),p['query'],OUT/'supplemental/B'/k,run.MODEL)
+        assert d['cap']==r['cap'] and d['confirmed']==r['confirmed']
+        save(run.OUT/'results'/src.name,r)
+        print('complete',k,r['score'],flush=True)
+    with ThreadPoolExecutor(32) as pool:list(pool.map(one,read(OUT/'pages.json').items()))
+if __name__=='__main__':complete() if sys.argv[1]=='complete' else main(sys.argv[1])

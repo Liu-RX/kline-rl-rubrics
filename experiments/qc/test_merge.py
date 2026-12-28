@@ -87,3 +87,29 @@ class Recheck(unittest.TestCase):
             h=dict(kind='test',region=[80,80,100,100],shot='initial')
             d=dict(visualDelta={s:dict(checks=[dict(hint=h,value=v) for v in [0,.5,1,1,1]]) for s in 'AB'})
             self.assertEqual(len(collect(d,dict(A=f,B=f),f,f/'out')['hints']),2)
+
+class Integration(unittest.TestCase):
+    def test_inline_and_batch(self):
+        from unittest.mock import patch
+        from formal_reward import finalize,supplement
+        d={'v28Spec':{'stage':'A'}}
+        with patch('experiments.qc.impact.inspect',return_value={}),patch('formal_reward.adjudicate',return_value=d),patch('formal_reward.review_losses',return_value=d),patch('formal_reward.review_supplement',return_value=d),patch('experiments.qc.merge_live.augment',return_value=d) as ext:
+            finalize(d,'page','q',Path('root/impact/k'),None,atoms=[])
+            before=finalize(d,'page','q',Path('root/impact/k'),None,atoms=[],supplemental=False)
+            supplement(before,'page','q',Path('root/supplemental'),'k',None)
+            self.assertEqual(ext.call_count,2)
+            self.assertEqual(*ext.call_args_list)
+
+    def test_capture_cache(self):
+        from .merge_live import prepare
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp,patch('experiments.qc.range_evidence.capture_ranges') as cap:
+            f=Path(tmp)
+            page=f/'page.html'
+            page.write_text('a')
+            def run(q='test',plan=None):return prepare(f,page,q,plan,'A')['token']
+            a=run()
+            self.assertNotEqual(run('other'),a)
+            self.assertNotEqual(run(plan=dict(version=2)),a)
+            page.write_text('b')
+            self.assertNotEqual(run(),a)
