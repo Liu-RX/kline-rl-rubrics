@@ -83,6 +83,8 @@ class Live(archive.Archive):
             return dict(image=name,state=shot)
         return super().use(c)
 
+reasoning_effort='low'
+
 def ask(prompt,payload,images=()):
     content=[dict(type='text',text=json.dumps(payload,ensure_ascii=False))]
     for name,data in images:
@@ -90,7 +92,7 @@ def ask(prompt,payload,images=()):
         url='data:image/'+typ+';base64,'+base64.b64encode(data).decode()
         content.extend([dict(type='text',text=name),dict(type='image_url',image_url=dict(url=url))])
     body=dict(model=model,messages=[dict(role='system',content=prompt),dict(role='user',content=content)],
-              temperature=0,max_tokens=int(os.environ.get('QC_OUTPUT_LIMIT','32768')),reasoning_effort='low',response_format=dict(type='json_object'))
+              temperature=0,max_tokens=int(os.environ.get('QC_OUTPUT_LIMIT','32768')),reasoning_effort=reasoning_effort,response_format=dict(type='json_object'))
     st=time.time()
     key=worker.key
     worker.seq+=1
@@ -104,7 +106,7 @@ def ask(prompt,payload,images=()):
             print(key,'truncated',reply.get('usage',{}).get('completion_tokens'),flush=True)
             raise ValueError('truncated')
         ans=object_text(choice['message']['content'])
-        save(home/'runs'/key/'calls'/f'{time.time_ns()}.json',dict(model=model,seconds=time.time()-st,
+        save(home/'runs'/key/'calls'/f'{time.time_ns()}.json',dict(model=model,effort=reasoning_effort,seconds=time.time()-st,
              usage=reply.get('usage'),answer=ans))
         return ans
     except Exception as ex:
