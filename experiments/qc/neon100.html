@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Neon High · K 线 100 份截图对照</title>
+<style>
+body{margin:0;background:#f3f6f9;color:#16324b;font:15px/1.6 system-ui}main,header>div{max-width:1150px;margin:auto;padding:24px}header{background:#112d45;color:white}h1{font-size:26px;margin:0}h2{font-size:18px}a,b{color:#00756a}header a{color:#a6ede5}table{width:100%;text-align:left;border-collapse:collapse}th,td{padding:7px;border-bottom:1px solid #dee6ed}header td,header th{border-color:#33516b}input,select{border:1px solid #ccd6dd;padding:9px;border-radius:6px;font:inherit}details{padding:13px;background:white;border-radius:8px;margin:8px 0}summary{cursor:pointer;display:flex;justify-content:space-between;gap:1em}summary span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}summary b{white-space:nowrap}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}section{overflow-wrap:anywhere}.miss{color:#b04225}small{color:#55718b}.nav{position:sticky;top:0;padding:10px 0;background:#f3f6f9} @media(max-width:700px){.two{display:block}body{font-size:13px}main,header>div{padding:12px}}
+</style>
+<header><div><h1>Neon High 与 Flash · 100 份 K 线产物</h1>
+<p>同图、同题、同提示词。按具体问题匹配，含偏好提示。候选不直接扣分。严重组按参考问题分级，命中表示发现对应症状。</p>
+<table><thead><tr><th>参考集</th><th>Flash</th><th>Neon High</th><th>仅 Neon</th><th>仅 Flash</th><th>都漏检</th></tr></thead><tbody id="summary"></tbody></table>
+<p><a href="comparison.csv">逐条匹配</a>　<a href="cost.csv">调用明细</a>　<a href="../index.html">原正式评分</a></p></div></header>
+<main>
+<div class=nav><input id=q placeholder="搜索题目、编号、人工问题"> <select id=g><option value="">全部交付</option><option value="neon">仅 Neon 命中</option><option value="flash">仅 Flash 命中</option><option value="miss">两者均漏</option><option value="severe">严重参考</option><option value="lost">Neon 漏掉的严重问题</option><option value="pass">人工通过对照</option></select> <b id=count></b></div>
+<p>标题右侧列出两组候选总数。展开可查看截图、具体命中编号和全部候选。明确问题与严重组有交集，疑点仅自动匹配。</p>
+<div id=list></div></main>
+<script>
+const data=__CARDS__,stats=__STATS__,el=id=>document.getElementById(id),e=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+el('summary').innerHTML=[['clear','明确人工问题'],['serious','已确认严重问题'],['overlay','其中浮窗遮挡'],['missS','原正式漏检的严重问题']].map(([k,n])=>{const s=stats[k];return '<tr>'+[n,s.flash+'/'+s.total,s.neon+'/'+s.total,s.neonOnly,s.flashOnly,s.neither].map(v=>'<td>'+v+'</td>').join('')+'</tr>'}).join('');
+function selected(r,g){return !g||g==='pass'||(r.group!=='疑点'&&({neon:r.neon&&!r.flash,flash:r.flash&&!r.neon,miss:!r.flash&&!r.neon,severe:r.severe,lost:r.severe&&!r.neon})[g])}
+function render(){
+let g=el('g').value,rows=data.filter(p=>(!g||(g==='pass'?p.group==='pass':p.issues.some(r=>selected(r,g))))&&(p.key+p.title+p.issues.map(r=>r.issue).join(' ')).includes(el('q').value.trim()));
+el('count').textContent=rows.length+' 份';
+el('list').innerHTML=rows.map(p=>'<details><summary><span>'+e(p.title)+'</span><b>F '+p.flash.length+'　N '+p.neon.length+'</b></summary><p>'+e(p.title)+'</p><small>'+p.key+' · '+p.group+'</small>　<a target=_blank rel=noopener href="../'+e(p.product)+'">查看交付</a>　'+Object.entries(p.frames).map(([k,v])=>'<a target=_blank rel=noopener href="../'+e(v)+'">'+e(k)+'</a>').join('　')+
+'<table>'+p.issues.map(r=>'<tr><td>'+(r.severe?'<b>严重</b> ':'')+e(r.group)+' · '+e(r.issue)+'</td>'+['flash','neon'].map(a=>'<td>'+(r[a]?'<b>'+a[0].toUpperCase()+r[a]+'</b>':'<span class=miss>—</span>')+'</td>').join('')+'</tr>').join('')+'</table><div class=two>'+['flash','neon'].map(a=>'<section><h2>'+(a==='flash'?'Flash':'Neon High')+'</h2>'+p[a].map((x,i)=>'<p><b>'+a[0].toUpperCase()+(i+1)+'</b> <small>'+e(x.shot)+(x.risk?' · 偏好':'')+'</small><br>'+e(x.why)+'</p>').join('')+'</section>').join('')+'</div></details>').join('')}
+el('q').oninput=el('g').onchange=render;render()
+</script></html>
