@@ -12,7 +12,7 @@ def mode():
 def version():
     root=Path(__file__).resolve().parent
     return digest([hashlib.sha256(f.read_bytes()).hexdigest() for f in [
-        *(root/n for n in ('merge_live.py','paint.js','range_evidence.py','drawing_evidence.py','directed.py','visual_delta.py','root_review.py','impact_controls.py')),
+        *(root/n for n in ('merge_live.py','general.py','paint.js','range_evidence.py','drawing_evidence.py','directed.py','visual_delta.py','root_review.py','impact_controls.py')),
         *(root.parents[1]/n for n in ('visual_pass.py','kline_qc_evidence.py','kline_qc_coverage.py'))]])
 
 def prepare(folder,page,query,plan,stage,context=''):

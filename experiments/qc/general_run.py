@@ -19,10 +19,59 @@ def one(k,mode):
     ask=contextual(run.api.ask,p)
     if mode.startswith('overlay'):
         r=review_overlay(ask,folder,d['impact'])
+    elif mode in ('trial','all'):
+        r=judge(d,ask,k,p,src,folder,mode)
     else:raise ValueError(mode)
     if r:
         save(dest,r)
         print(k,r.get('level'),r.get('score'),flush=True)
+def judge(d,ask,k,p,src,folder,mode):
+    from .general import retry,verify_impact,visual_finding
+    from .impact import measured_overlay
+    from formal_reward import score_impact,supplement
+    from copy import deepcopy
+    from kline_qc_coverage import resolve_plan
+    from .merge_live import prepare
+    import shutil
+    work=DEST/mode
+    name=k+'.json'
+    # Reuse primary observations only. Never submit old decisions or labels.
+    base=dict(d['preReview'],rules=d['rules'],objectiveTerms=d['objectiveTerms'],visualWeight=d['visualWeight'])
+    impact=deepcopy(d['impact'])
+    impact['findings']=[a for a in impact['findings'] if a['code']!='overlay']
+    measurement=impact['coverage'].get('overlayMeasurement',{})
+    if measurement.get('baseline'):
+        hit=measured_overlay(impact['hover'],measurement)
+        if hit:impact['findings'].append(hit)
+    rule=read(OUT/'rules'/name)['reward']
+    rows=read(src/'initial'/name)['rows'][len(base['objective']):]
+    cached=work/'base'/name
+    if not cached.exists():
+        f=DEST/'overlay3/results'/name
+        if f.exists():
+            impact['overlayReview']=read(f)
+            item=visual_finding(impact['overlayReview'])
+            if item:impact['findings'].append(item)
+        else:impact=verify_impact(ask,folder,impact)
+        b=retry(lambda:score_impact(deepcopy(base),impact,p['path'],p['query'],folder,ask,rule['atoms'],rows,
+                      src/'visual/supplement'/k,src/'runs'/k,True,False))
+        save(cached,b)
+    b=read(cached)
+    aux=work/'supplemental'
+    for arm in ('B','C','control'):
+        orig=src/'supplemental'/arm/k
+        target=aux/arm/k
+        if orig.exists() and not target.exists():shutil.copytree(orig,target)
+    spec=deepcopy(d['v28Spec'])
+    assert spec['plan']==resolve_plan(rule)
+    new=work/'proof'/k
+    for arm in 'AB':
+        if not (new/arm).exists():shutil.copytree(Path(spec['path'])/arm,new/arm)
+    spec['path']=str(new)
+    b['v28Spec']=spec
+    return retry(lambda:supplement(b,p['path'],p['query'],aux,k,ask))
+
+from pathlib import Path
 def main(mode,keys):
     run.OUT=DEST/mode
     run.configure()

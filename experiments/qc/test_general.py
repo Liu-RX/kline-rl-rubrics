@@ -22,3 +22,62 @@ class Overlay(unittest.TestCase):
         check=dict(baseline=dict(lost=20,candles=20),status=dict(lost='measured',candles='measured'))
         self.assertIsNone(measured_overlay(samples[:1],check))
         self.assertEqual(set(measured_overlay(samples,check)['objects']),{'lost','candles'})
+
+class Independent(unittest.TestCase):
+    def test_wrong_action(self):
+        from formal_reward import adjudicate
+        from test_formal_reward import base,audit
+        b=base()
+        b['objectiveTerms']=['点击边缘交易日浮窗不截断']
+        d=audit('stale')
+        d['coverage']['impact_states']={'nearPointer':True}
+        r=adjudicate(b,d,independent=True)
+        self.assertEqual(r['objective'],b['objective'])
+        self.assertEqual(r['independent'][0]['level'],'S2')
+        self.assertFalse(r['confirmed'])
+
+    def test_gate(self):
+        from .general import guard_gates,charge
+        from test_atomic_formal import AtomicFormal
+        t=AtomicFormal()
+        t.setUp()
+        t.a[0]['gate']=True
+        t.b['objective'][0][0]=0
+        for failed in (False,True):
+            r=t.judge([['A01','S0',1,'误报']])
+            r['independent']=[]
+            guard_gates(r,lambda *_:dict(gateFailed=failed,why='证据',level='S0' if failed else 'S2'),'.')
+            from formal_reward import reprice
+            charge(reprice(r),None,r['independent'])
+            self.assertEqual(r['cap'],0 if failed else 1)
+            if not failed:
+                self.assertEqual(r['ledger'][0]['points'],0)
+                self.assertEqual(r['ledger'][-1]['id'],'G01')
+                self.assertGreater(r['ledger'][-1]['points'],0)
+
+    def test_separate_evidence_same_charge(self):
+        from test_atomic_formal import AtomicFormal
+        from .general import charge
+        t=AtomicFormal();t.setUp()
+        def overlay(s):return dict(why=s,code='overlay',level='S1')
+        r=charge(t.judge([]),lambda *_:dict(groups=[[1,1],[2,1]]),[overlay('蜡烛'),overlay('量柱')])
+        self.assertEqual(r['cap'],.8)
+        self.assertEqual(len(r['ledger'][-1]['generalEvidence']),2)
+        self.assertEqual(sum(a['points']>0 for a in r['ledger']),1)
+        self.assertEqual(r['uncapped'],.875)
+
+    def test_missing_ink(self):
+        from .general import lost_pixels
+        from PIL import Image
+        red=Image.new('RGB',(35,20),'red')
+        self.assertEqual(lost_pixels(red,red),(None,0))
+        self.assertEqual(lost_pixels(red,Image.new('RGB',red.size,'black'))[1],35)
+
+    def test_recovery_not_upgraded_by_duplicate(self):
+        from test_atomic_formal import AtomicFormal
+        from .general import charge
+        t=AtomicFormal();t.setUp()
+        d=charge(t.judge([]),None,[dict(code='stale',why='停留错误移动恢复',level='S2')])
+        charge(d,lambda *_:dict(groups=[[1,1]]),[dict(code='supplemental_interaction',why='停留错误',level='S1')])
+        self.assertEqual(d['cap'],1)
+        self.assertEqual(d['ledger'][-1]['actual'],'S2')
