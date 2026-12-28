@@ -1,5 +1,5 @@
 """Frozen V1 visual experiment and independent review of previous six deliveries."""
-from .paired_capture import HOME,DATA,ROOT,V1,KEYS,read,save
+from .paired_capture import HOME,delivery_root,ROOT,V1,KEYS,read,save
 from . import full_agent as api
 from .root_review import review,cluster
 from .geometry import candidates
@@ -39,7 +39,7 @@ def evidence(folder):
 
 def paired(k,out):
     q=k.split('__')[0]
-    query=(DATA/'queries'/(q+'.txt')).read_text()
+    query=(delivery_root()/'queries'/(q+'.txt')).read_text()
     rules=read(V1/'rules'/(q+'.json'))
     v=read(V1/'standalone'/(k+'.json'))
     visual=rules['subjective']

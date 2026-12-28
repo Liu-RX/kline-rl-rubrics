@@ -11,7 +11,25 @@ import sys,json,base64,time,hashlib,traceback,os
 from urllib.parse import urlsplit,unquote
 from pathlib import Path
 
-jobs={k:(b,p.resolve()) for k,b,p in samples()}
+from collections.abc import Mapping
+from functools import cached_property
+
+class ArchiveJobs(Mapping):
+    # Only the legacy replay uses these local manifests. Other judges share this module.
+    @cached_property
+    def records(self):
+        return {k:(b,p.resolve()) for k,b,p in samples()}
+
+    def __iter__(self):
+        return iter(self.records)
+
+    def __len__(self):
+        return len(self.records)
+
+    def __getitem__(self,key):
+        return self.records[key]
+
+jobs=ArchiveJobs()
 worker=local()
 ui=ThreadPoolExecutor(1)
 engine=None

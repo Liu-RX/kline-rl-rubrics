@@ -1,5 +1,41 @@
 ﻿# K 线 Rubrics 生产与评测
 
+## 当前版本
+
+[最新回归结果及已知问题](experiments/qc/GENERAL_RESULTS.md) · [V28 归档评测指南](experiments/qc/V28_RUNBOOK.md) · [V28 对照实验](experiments/qc/V28_RESULTS.md)
+
+| 环节 | 入口 | 说明 |
+| --- | --- | --- |
+| 生成 | [generate_kline_rubrics_llm.py](generate_kline_rubrics_llm.py) | 带 `--reward-map` 时默认生成 S0/S1/S2 原子项，见 [rubric_atoms.py](rubric_atoms.py) |
+| 取证 | [run_agent.py](run_agent.py) | 使用 `--standalone` 独立评测。设置 `KLINE_V28=ABC` 启用区间、绘制和定向检查 |
+| 终判 | [formal_reward.py](formal_reward.py) | 复核原子项、行情复算、交互和视觉证据。按根因去重并计算原始分和封顶分 |
+| 自主发现 | [general.py](experiments/qc/general.py) | 已验证的新缺陷可单独记为 G 项。同因补证可归入已有行 |
+| 实验 | [experiments/qc](experiments/qc) | 调试集与留出集的逐项匹配、独立复核和本地看板 |
+
+### 在干净仓库运行核心回归
+
+以下命令适用于 macOS 和 Linux。测试无需模型密钥或原始交付。首次安装依赖和 Chromium 需要联网。
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-qc.txt
+python -m playwright install chromium
+./scripts/test_qc.sh
+```
+
+### 评测归档交付
+
+准备可信归档和仓库上一级的 `model_config`，其中配置 `model_url`、`model_key`。保留每份交付的 workspace 和最终回复。批量入口需要归档中的 `pages.json` 和 `rules/`，单页复审还需要初判和自查记录。详见[归档评测指南](experiments/qc/V28_RUNBOOK.md)。
+
+```sh
+KLINE_V28=ABC QC_OUTPUT_LIMIT=20000 python -m experiments.qc.merge_batch /path/to/archive
+```
+
+模型调用会消耗配额。仅在受信任环境中处理交付。原始交付、模型配置和本轮实验缓存保存在本地。最近的 50 份调试和 12 份留出回归复用了冻结的初评与取证。已知严重问题命中有所改善，留出集的评分区分度仍需验证。
+
+## 早期固定调试集与基线
+
 固定调试集包含 13 道题，每题 5 份交付。用 [debug_set.json](debug_set.json) 查原题、run_id、交付文件和页面。按 run_id 关联取证记录与判分结果。
 
 ## 生产规则
@@ -27,7 +63,7 @@ python generate_kline_rubrics_llm.py kline_extra_K02.txt --output sample.json --
 | `python run_agent.py` | 调试复审，需备齐历史反证与反馈，生成报告 |
 | `python run_agent.py --held` | 额外评测 25 份留出产物，规则在 evaluation/loop/rules |
 
-客观项取 0 或 1，视觉项结合截图取 0、0.5 或 1，总分为逐项平均。排查时先看[工作目录取证](evaluation/p0/report.md)，再看[评测报告](evaluation/agent/report.md)和[三模型盲评对照](evaluation/trio/report.md)。看板的动态数据需要本地生成。
+早期基线的客观项取 0 或 1，视觉项结合截图取 0、0.5 或 1，总分为逐项平均。排查时先看[工作目录取证](evaluation/p0/report.md)，再看[评测报告](evaluation/agent/report.md)和[三模型盲评对照](evaluation/trio/report.md)。看板的动态数据需要本地生成。
 
 ## 固定调试集
 

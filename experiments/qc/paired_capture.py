@@ -6,14 +6,19 @@ from pathlib import Path
 import sys
 
 HOME=D/'paired'
-DATA=next(ROOT.parent.glob('pangu_stage2_kline_delivery_*'))
+def delivery_root():
+    folder=next(ROOT.parent.glob('pangu_stage2_kline_delivery_*'),None)
+    if folder is None:
+        raise FileNotFoundError('Paired replay requires ../pangu_stage2_kline_delivery_*')
+    return folder
+
 V1=ROOT/'evaluation/agent'
 PILOT=('kline_04','kline_05','kline_extra_K02')
 EXPAND=('kline_09','kline_extra_K03','kline_07')
 KEYS=[f'{q}__r{i:02}' for q in PILOT+EXPAND for i in range(1,5)]
 
 def page(k):
-    folder=DATA/'tasks'/k/'workspace'
+    folder=delivery_root()/'tasks'/k/'workspace'
     return next(folder/f for f in read(folder/'delivery.json')['files'] if f.lower().endswith('.html'))
 
 def run(k):

@@ -198,7 +198,7 @@ def audit(source,query,visible=None):
     if '逆回购' in query+text and 'GC001' in text.upper():
         pattern=r'周([一二三四五])(?:买入?|做|操作|成交)(?:1|一)天期(?:[（(]?GC001[）)]?)?[^。；！？]{0,42}?(?:计息(\d+)天|按(\d+)天计息|[=＝](\d+)天息)'
         for m in re.finditer(pattern,text,re.I):
-            if re.search('假期|节前|休市|举反例|错误|误区|不是|并非|不应|假设|调休|国庆|春节|\d月\d+日',text[max(0,m.start()-18):m.end()]):continue
+            if re.search(r'假期|节前|休市|举反例|错误|误区|不是|并非|不应|假设|调休|国庆|春节|\d月\d+日',text[max(0,m.start()-18):m.end()]):continue
             day=repo_days('一二三四五'.index(m[1]))
             got=int(m[2] or m[3] or m[4])
             check('repo_days','S0',f'普通周{m[1]}成交的一天期 GC001，首期与到期交收相隔 {day} 天，页面称 {got} 天。',got!=day,

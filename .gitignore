@@ -27,3 +27,5 @@ evaluation/combined/published/*__r*.json
 !v2/catalog.json
 /.browser-cli/
 /evaluation/v2/
+
+!requirements-qc.txt

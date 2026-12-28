@@ -1,5 +1,5 @@
 """Read-only join of independent blind reviews, historic judgments and local replays."""
-from .paired_capture import HOME,DATA,V1,KEYS,PILOT,EXPAND,page,read,save
+from .paired_capture import HOME,delivery_root,V1,KEYS,PILOT,EXPAND,page,read,save
 from .root_review import aggregate
 from .six_report import STYLE
 from itertools import combinations
@@ -99,7 +99,7 @@ def run():
         report.append('</table></aside>')
     for q in PILOT+EXPAND:
         group=[r for r in rows if r['query']==q]
-        report.append(f'<section><h2>{q}</h2><p>{e((DATA/"queries"/(q+".txt")).read_text())}</p>各列为综合分 / 视觉分。点击下方副本查看分项、截图和复核记录。<aside><table><tr><th>副本</th><th>盲评</th>'+''.join(f'<th>{a}</th>' for a in ARMS.values())+'</tr>')
+        report.append(f'<section><h2>{q}</h2><p>{e((delivery_root()/"queries"/(q+".txt")).read_text())}</p>各列为综合分 / 视觉分。点击下方副本查看分项、截图和复核记录。<aside><table><tr><th>副本</th><th>盲评</th>'+''.join(f'<th>{a}</th>' for a in ARMS.values())+'</tr>')
         for r in group:
             report.append(f'<tr><td>{link(page(r["key"]),r["key"].split("__")[1])}</td><td>{r["blind"][0]}/4</td>'+''.join(f'<td>{r["scores"][a]["score"]:.2%} / {r["scores"][a]["visual"]:.1%}</td>' for a in ARMS)+'</tr>')
         report.append('</table></aside>'+''.join(evidence(r) for r in group)+'</section>')
