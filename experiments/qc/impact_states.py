@@ -26,7 +26,7 @@ def check(page,query,dest):
         result['evidence'].append(name+'.jpg')
     def state():
         return page.evaluate("""()=>{
-         const c=[...document.querySelectorAll('canvas,svg')].filter(c=>c.clientWidth>300&&c.clientHeight>150)
+         const c=[...document.querySelectorAll('canvas,svg')].filter(el=>el.getBoundingClientRect().right>0&&el.getBoundingClientRect().left<innerWidth&&el.getBoundingClientRect().bottom+scrollY>0).filter(c=>c.clientWidth>300&&c.clientHeight>150)
              .sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0];
          if(!c)return null;
          const {x,y,w,h,bars,series,dates,ticks,bodyCount}=chartRead(c);
@@ -36,7 +36,7 @@ def check(page,query,dest):
         s=state()
         if not s:return None
         return int(s['x']+s['w']*fraction),int(s['y']+s['h']*.44)
-    page.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0]?.scrollIntoView({block:'center',behavior:'instant'})""")
+    page.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].filter(el=>el.getBoundingClientRect().right>0&&el.getBoundingClientRect().left<innerWidth&&el.getBoundingClientRect().bottom+scrollY>0).sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0]?.scrollIntoView({block:'center',behavior:'instant'})""")
     page.wait_for_timeout(420)
     initial=state()
     if not initial:return result
@@ -82,7 +82,7 @@ def check(page,query,dest):
     mouse.move(1,1)
     page.reload()
     page.wait_for_timeout(320)
-    page.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0]?.scrollIntoView({block:'center',behavior:'instant'})""")
+    page.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].filter(el=>el.getBoundingClientRect().right>0&&el.getBoundingClientRect().left<innerWidth&&el.getBoundingClientRect().bottom+scrollY>0).sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0]?.scrollIntoView({block:'center',behavior:'instant'})""")
     history=[]
     result['coverage']['stress']=history
     def vanished(s):

@@ -106,7 +106,7 @@ def measured_overlay(samples,check):
 
 
 def run(page, query, dest, result, folder, *, hover_only=False):
-    chart = page.evaluate_handle("""()=>[...document.querySelectorAll('canvas,svg')]
+    chart = page.evaluate_handle("""()=>[...document.querySelectorAll('canvas,svg')].filter(el=>el.getBoundingClientRect().right>0&&el.getBoundingClientRect().left<innerWidth&&el.getBoundingClientRect().bottom+scrollY>0)
        .filter(c=>c.clientWidth>300&&c.clientHeight>150)
        .sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0]""")
     coverage = result['coverage']

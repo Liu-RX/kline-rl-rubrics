@@ -26,7 +26,7 @@
  const box=e=>e.getBoundingClientRect();
  window.chartRead=c=>{
    if(!c.isConnected){
-     c=[...document.querySelectorAll('canvas,svg')].sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0];
+     c=[...document.querySelectorAll('canvas,svg')].filter(el=>el.getBoundingClientRect().right>0&&el.getBoundingClientRect().left<innerWidth&&el.getBoundingClientRect().bottom+scrollY>0).sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0];
    }
    const {x,y,width:w,height:h}=box(c), sx=w/c.width,sy=h/c.height;
    const marks=c.tagName==='CANVAS'?(ink.get(c)||[]).map(([l,t,u,v,s])=>[l*sx,t*sy,u*sx,v*sy,s]):

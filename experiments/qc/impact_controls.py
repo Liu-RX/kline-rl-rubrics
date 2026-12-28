@@ -31,7 +31,7 @@ WATCH = """() => {
    }
  }
  return {restore:()=>Object.assign(proto,orig),read:()=>{
-   const c=[...document.querySelectorAll('canvas,svg')]
+   const c=[...document.querySelectorAll('canvas,svg')].filter(el=>el.getBoundingClientRect().right>0&&el.getBoundingClientRect().left<innerWidth&&el.getBoundingClientRect().bottom+scrollY>0)
       .filter(c=>c.clientWidth>220&&c.clientHeight>120)
       .sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0];
    if(!c)return {labels:[],bodies:[],image:''};

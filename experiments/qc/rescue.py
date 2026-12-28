@@ -42,12 +42,12 @@ def diff(a,b,folder,name):
     return result
 
 def chart(page):
-    box=page.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].map(c=>c.getBoundingClientRect()).filter(r=>r.width>260&&r.height>120).sort((x,y)=>y.width*y.height-x.width*x.height).map(r=>[r.x,r.y,r.width,r.height])[0]""")
+    box=page.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].map(c=>c.getBoundingClientRect()).filter(r=>r.width>260&&r.height>120&&r.right>0&&r.bottom+scrollY>0&&r.left<innerWidth).sort((x,y)=>y.width*y.height-x.width*x.height).map(r=>[r.x,r.y,r.width,r.height])[0]""")
     if not box:raise ValueError('no visible chart')
     if box[1]<0 or box[1]+box[3]>page.viewport_size['height']:
         page.evaluate("y=>window.scrollTo({top:y,behavior:'instant'})",page.evaluate("scrollY")+box[1]-max(0,(page.viewport_size['height']-box[3])/2))
         page.wait_for_timeout(250)
-        box=page.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].map(c=>c.getBoundingClientRect()).filter(r=>r.width>260&&r.height>120).sort((x,y)=>y.width*y.height-x.width*x.height).map(r=>[r.x,r.y,r.width,r.height])[0]""")
+        box=page.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].map(c=>c.getBoundingClientRect()).filter(r=>r.width>260&&r.height>120&&r.right>0&&r.bottom+scrollY>0&&r.left<innerWidth).sort((x,y)=>y.width*y.height-x.width*x.height).map(r=>[r.x,r.y,r.width,r.height])[0]""")
     return box
 
 def setup(b,path):
