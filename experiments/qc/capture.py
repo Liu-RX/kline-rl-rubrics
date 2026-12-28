@@ -59,6 +59,13 @@ def capture(key, evidence=False, sliders=False, *, geometry=False, base=None, sw
                         p.wait_for_timeout(400)
                         bar=p.evaluate(SLIDER_HANDLES)[0]
                     x,y=bar['ends'][i],bar['y']
+                    if not 0<x<1440:
+                        p.evaluate('x=>scrollBy({left:x-720,behavior:"instant"})',x)
+                        p.wait_for_timeout(350)
+                        bars=p.evaluate(SLIDER_HANDLES)
+                        if not bars:continue
+                        bar=bars[0]
+                        x,y=bar['ends'][i],bar['y']
                     if not (0<x<1440 and 0<y<900):continue
                     p.mouse.move(x,y,steps=6)
                     p.mouse.down()
@@ -71,9 +78,9 @@ def capture(key, evidence=False, sliders=False, *, geometry=False, base=None, sw
             print(key,len(log),flush=True)
             return
         if not sweep:snap('initial')
-        boxes=p.evaluate("""()=>[...document.querySelectorAll('canvas,svg,img')].map(e=>{let r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}).filter(r=>r[0]>=-200&&r[1]>=0&&r[2]>250&&r[3]>110).sort((a,b)=>b[2]*b[3]-a[2]*a[3])""")
+        boxes=p.evaluate("""()=>[...document.querySelectorAll('canvas,svg,img')].map(e=>{let r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}).filter(r=>r[0]>=-200&&r[1]>=0&&r[2]>200&&r[3]>110).sort((a,b)=>b[2]*b[3]-a[2]*a[3])""")
         if not boxes:
-            boxes=p.evaluate("""()=>[...document.querySelectorAll('[class*=chart i],[id*=chart i],[class*=kline i]')].map(e=>{let r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}).filter(r=>r[0]>=0&&r[2]>250&&r[3]>110)""")
+            boxes=p.evaluate("""()=>[...document.querySelectorAll('[class*=chart i],[id*=chart i],[class*=kline i]')].map(e=>{let r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}).filter(r=>r[0]>=0&&r[2]>200&&r[3]>110)""")
         if boxes:
             x,y,w,h=boxes[0]
             p.evaluate('y=>window.scrollTo(0,y)',y+min(h,750)/2-425)

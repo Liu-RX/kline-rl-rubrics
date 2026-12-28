@@ -9,6 +9,7 @@ from collections import Counter
 def report():
     gold=read(D/'gold.json')
     confirm={k:v for i in [1,2] for k,v in read(D/f'confirm{i}.json').items()}
+    extra={k:v for i in [1,2] for k,v in read(D/f"extra{i}.json").items()}
     cards=[];rows=[];checks=[];issues=[]
     for k,p in PAGES.items():
         name=k+'.json'
@@ -27,7 +28,7 @@ def report():
         notes=[]
         for n,(x,m) in enumerate(zip(allrefs,hits),1):
             group='补查' if n>len(human) else '明确' if x['clear'] else '疑点'
-            v=verified.get(n,{})
+            v=verified.get(n,{}) if n<=len(human) else next(t for t in extra[k] if t['num']==n-len(human))
             issues.append(dict(key=k,group=group,num=n,level=x['level'],issue=x['issue'],hit=m,grade=levels.get(m,''),confirmed=v.get('confirmed',''),why=v.get('why','')))
             notes.append(f"{group} {x['level']} · {x['issue']} → {m or '未命中'} "+v.get('why',''))
         for i,l,w in claims:
@@ -39,7 +40,7 @@ def report():
         cards.append(dict(**r,product=quote(str(Path(p['path']).relative_to(D))),notes=notes,causes=claims,previous=r['cap']))
     if not rows:return
     stats={'n':len(rows)}
-    for g,items in [('clear',[x for x in issues if x['group']=='明确']),('human',[x for x in issues if x['group']!='补查']),('serious',[x for x in issues if x['group']=='明确' and x['level'] in ('S0','S1')]),('verified',[x for x in issues if x['confirmed']==True]),('extra',[x for x in issues if x['group']=='补查'])]:
+    for g,items in [('clear',[x for x in issues if x['group']=='明确']),('human',[x for x in issues if x['group']!='补查']),('serious',[x for x in issues if x['group']=='明确' and x['level'] in ('S0','S1')]),('verified',[x for x in issues if x['confirmed']==True and x['group']=='明确']),('verifiedExtra',[x for x in issues if x['confirmed']==True and x['group']=='补查']),('combined',[x for x in issues if x['confirmed']==True]),('extra',[x for x in issues if x['group']=='补查'])]:
         stats[g]=dict(n=len(items),hit=sum(bool(x['hit']) for x in items),serious=sum(x['grade'] in ('S0','S1') for x in items))
     for g,items in [('paid',checks),('major',[x for x in checks if x['level'] in ('S0','S1')])]:
         stats[g]=dict(n=len(items),status=Counter(x['status'] for x in items),major=sum(x['status']=='yes' and x['grade'] in ('S0','S1') for x in items),human=sum(x['human'] for x in items))
