@@ -88,7 +88,7 @@ def adjudicate(base, impact):
     events=[]
     held=[]
     review=impact.get('coverage',{}).get('overlayMeasurement',{}).get('review',{})
-    if review.get('status')=='candidate':
+    if review.get('status')=='candidate' and not impact.get('overlayReview'):
         held.append(dict(code='overlay_visual',level='S1',why=review['why'],frames=review['frames'],
                          reason='图元测量不完整，独立截图补查线索，不自动扣分'))
     seen=set()
@@ -139,7 +139,8 @@ def adjudicate(base, impact):
 
 def finalize(base,page,query,folder,ask,*,atoms=None,visual_rows=None,shot_folder=None,agent_folder=None,archive=False,supplemental=True):
     from experiments.qc.impact import inspect
-    result=adjudicate(base,inspect(page,query,folder,ask=ask))
+    from experiments.qc.general import verify_impact
+    result=adjudicate(base,verify_impact(ask,folder,inspect(page,query,folder,ask=ask)))
     if atoms is None:
         return result
     baseline=review_losses(result,atoms,visual_rows,query,ask,shot_folder,agent_folder,archive)
