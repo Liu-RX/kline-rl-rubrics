@@ -39,6 +39,11 @@ def probe(spec,actions,folder):
         for i,a in enumerate(actions[:10]):
             try:
                 op,*args=a
+                if op in ('drag','wheel'):
+                    from .rescue import repeated_handlers
+                    if repeated_handlers(p)>=16:
+                        shots.append('error'+str(i)+'ExcessListeners')
+                        continue
                 if op=='reset':p.reload()
                 elif op=='click':p.get_by_text(str(args[0]),exact=True).first.click(timeout=700)
                 elif op=='hover':m.move(*pos(*args))

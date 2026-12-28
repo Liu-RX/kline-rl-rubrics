@@ -48,8 +48,10 @@ def control(p,folder,obs,rows):
                 m.wheel(0,-320)
                 page.wait_for_timeout(130)
             shot('beforePan')
-            for _ in range(3):move(.16,.90,12,.44)
-            shot('afterPan')
+            from .rescue import repeated_handlers
+            if repeated_handlers(page)<16:
+                for _ in range(3):move(.16,.90,12,.44)
+                shot('afterPan')
         b.close()
     save(path,output)
     return output

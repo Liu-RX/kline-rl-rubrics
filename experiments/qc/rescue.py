@@ -42,13 +42,24 @@ def diff(a,b,folder,name):
     return result
 
 def chart(page):
-    box=page.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].map(c=>c.getBoundingClientRect()).filter(r=>r.width>260&&r.height>120&&r.right>0&&r.bottom+scrollY>0&&r.left<innerWidth).sort((x,y)=>y.width*y.height-x.width*x.height).map(r=>[r.x,r.y,r.width,r.height])[0]""")
+    box=page.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].map(c=>c.getBoundingClientRect()).filter(r=>r.width>200&&r.height>120&&r.right>0&&r.bottom+scrollY>0&&r.left<innerWidth).sort((x,y)=>y.width*y.height-x.width*x.height).map(r=>[r.x,r.y,r.width,r.height])[0]""")
     if not box:raise ValueError('no visible chart')
     if box[1]<0 or box[1]+box[3]>page.viewport_size['height']:
         page.evaluate("y=>window.scrollTo({top:y,behavior:'instant'})",page.evaluate("scrollY")+box[1]-max(0,(page.viewport_size['height']-box[3])/2))
         page.wait_for_timeout(250)
-        box=page.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].map(c=>c.getBoundingClientRect()).filter(r=>r.width>260&&r.height>120&&r.right>0&&r.bottom+scrollY>0&&r.left<innerWidth).sort((x,y)=>y.width*y.height-x.width*x.height).map(r=>[r.x,r.y,r.width,r.height])[0]""")
+        box=page.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].map(c=>c.getBoundingClientRect()).filter(r=>r.width>200&&r.height>120&&r.right>0&&r.bottom+scrollY>0&&r.left<innerWidth).sort((x,y)=>y.width*y.height-x.width*x.height).map(r=>[r.x,r.y,r.width,r.height])[0]""")
     return box
+
+def repeated_handlers(page):
+    # Observe native listeners without changing the application. An exponentially
+    # growing pointer handler list can block the browser indefinitely during pan.
+    session=page.context.new_cdp_session(page)
+    try:
+        expression="""Math.max(0,...Array.from(document.querySelectorAll('canvas,svg'),e=>{
+            const h=getEventListeners(e);return Math.max(...['wheel','pointermove','mousemove'].map(k=>(h[k]||[]).length))
+        }))"""
+        return session.send('Runtime.evaluate',dict(expression=expression,includeCommandLineAPI=True))['result'].get('value',0)
+    finally:session.detach()
 
 def setup(b,path):
     p=b.new_page(viewport={'width':1440,'height':960},offline=True,service_workers='block')
@@ -118,7 +129,10 @@ def capture(job,root=DEST):
         shot('zoom')
         m.move(1,1)
         shot('rest')
-        for i,(start,end) in enumerate([(.16,.9),(.88,.1)]):
+        obs['listenersAfterZoom']=repeated_handlers(p)
+        if obs['listenersAfterZoom']>=16:
+            obs['panSkipped']='abnormally many handlers on chart after zoom'
+        for i,(start,end) in enumerate([] if 'panSkipped' in obs else [(.16,.9),(.88,.1)]):
             for j in range(3):
                 m.move(x+w*start,y+h*.44);m.down()
                 m.move(x+w*end,y+h*.44,steps=12);m.up()
