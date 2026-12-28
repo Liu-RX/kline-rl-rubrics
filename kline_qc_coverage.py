@@ -186,3 +186,32 @@ def bind_coverage(query, office, gates, items):
         plan.append({"check_id": check.id, "rule": check.rule, "item_id": owner,
                      "method": check.method, "states": list(check.states)})
     return plan
+
+# Action names are data. They never contain JavaScript, paths or selectors.
+EVIDENCE_TEMPLATES = (
+    ('E','range_control_present',('range_short','range_all'),('full_frame','first_date','last_date')),
+    ('R','candles_visible',('zoom_in','hover_sample'),('body_wick','ohlc_readout','price_axis')),
+    ('C','volume_present',('compare_panels',),('last_column','neighbours')),
+    ('O','annotations_visible',('inspect_markers',),('full_frame','local_crop')),
+    ('U','evidence_gap',('pan_restore','edge_recheck'),('before','after','restored')),
+    ('I','evidence_gap',('hover_edges','drag_compare'),('pointer','date','volume')),
+)
+
+def compile_plan(items):
+    checks=[]
+    for owner,when,actions,outputs in EVIDENCE_TEMPLATES:
+        dimension='interaction' if owner in ('I','U') else 'visual'
+        checks.append(dict(owner=owner,when=when,actions=list(actions),evidence=list(outputs),
+                           items=[r['id'] for r in items if r['dimension']==dimension]))
+    return dict(version=1,checks=checks)
+
+def resolve_plan(reward):
+    items=reward.get('items',[])
+    expected=compile_plan(items)
+    supplied=reward.get('evidence_plan',expected)
+    if supplied!=expected:raise ValueError('unsupported evidence plan')
+    parents={r['id']:r['office_index']+1 for r in items}
+    for check in expected['checks']:
+        check['atoms']=[a['id'] for a in reward.get('atoms',[]) if a['parent'] in
+                        {parents[i] for i in check['items']}]
+    return expected

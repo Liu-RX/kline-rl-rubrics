@@ -42,3 +42,14 @@ class DeliveryTest(unittest.TestCase):
             self.assertEqual(set(w.index),{'report.md','notes.xlsx','instructions.html'})
             self.assertNotEqual(w.digest,Delivery(d,'other').digest)
             self.assertEqual(w.context()['actor_final'],'done')
+
+class Plans(unittest.TestCase):
+    def test_legacy_and_explicit(self):
+        from kline_qc_coverage import compile_plan,resolve_plan
+        r=dict(items=[dict(id='X',office_index=1,dimension='visual')],atoms=[dict(parent=2,id='A03')])
+        default=resolve_plan(r)
+        r['evidence_plan']=compile_plan(r['items'])
+        self.assertEqual(resolve_plan(r),default)
+        self.assertEqual(default['checks'][0]['atoms'],['A03'])
+        r['evidence_plan']['checks'][0]['actions'].append('execute')
+        with self.assertRaises(ValueError):resolve_plan(r)

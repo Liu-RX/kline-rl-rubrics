@@ -616,12 +616,13 @@ def build_outputs(task_id, query, result, checks=()):
                     r"气泡|(?:最高|最低|极值).{0,10}(?:标注|标记)",entry["item"]):
                 entry["anchors"]+=" 本项只按实测浮窗与交互判分，图内高低点气泡由独立视觉项核对。"
     from human_qc import probes
+    from kline_qc_coverage import compile_plan
     return (
         {"task_id": task_id, "query": query, "rubrics_optimized": office},
         {"query_id": task_id, "query_sha256": digest(query),
          "rubrics_sha256": digest(json.dumps(office, ensure_ascii=False, sort_keys=True)),
          "required_floor": list(gates), "gate_positions": gates, "items": items,
-         "qc_coverage": qc_coverage, "human_review": probes(query)},
+         "qc_coverage": qc_coverage, "human_review": probes(query), "evidence_plan": compile_plan(items)},
     )
 
 
