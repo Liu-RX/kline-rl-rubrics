@@ -171,7 +171,7 @@ def score_impact(base,impact,page,query,folder,ask,atoms,visual_rows,shot_folder
         # A broken auxiliary probe must never be treated as a delivery defect.
         baseline['supplemental']={'status':'unavailable','error':type(exc).__name__}
         reviewed=baseline
-    return finish_review(reviewed,ask,query,root,directory.name)
+    return finish_review(reviewed,ask,query,root,directory.name,page)
 
 def extend_visual(result,ask,query,root,k):
     if not result.get('v28Spec'):return result
@@ -181,11 +181,12 @@ def extend_visual(result,ask,query,root,k):
 
 def supplement(baseline,page,query,root,k,ask):
     reviewed=review_supplement(baseline,page,query,root,k,ask)
-    return finish_review(reviewed,ask,query,root,k)
+    return finish_review(reviewed,ask,query,root,k,page)
 
-def finish_review(reviewed,ask,query,root,k):
+def finish_review(reviewed,ask,query,root,k,page):
     from experiments.qc.general import protect_pan
-    return protect_pan(extend_visual(reviewed,ask,query,root,k),ask,root,k)
+    from experiments.qc.quality import finalize
+    return finalize(protect_pan(extend_visual(reviewed,ask,query,root,k),ask,root,k),ask,root,k,page)
 
 def review_supplement(baseline,page,query,root,k,ask):
     from experiments.qc.evidence_review import review,apply
