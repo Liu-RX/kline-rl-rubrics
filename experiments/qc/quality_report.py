@@ -32,7 +32,7 @@ def report():
         notes.extend(x['why'] for x in d.get('merged',{}).values())
         cards.append(dict(**r,product=p['product'],notes=notes,causes=causes(d)))
     stats={}
-    for col in ['previous','cap','raw','fixed']:
+    for col in ['previous','cap','raw','fixed','hybrid']:
         stat=stats[col]={g:metrics([r for r in rows if g=='all' or r['group']==g],col) for g in ['all','sealed50','pass','fail']}
         stat['wins']=sum((a[col]>b[col])+.5*(a[col]==b[col]) for a in rows if a['group']=='pass' for b in rows if b['group']=='fail')
         print(col,stat['all'],stat['pass']['mean'],stat['fail']['mean'],stat['wins'])
