@@ -1,7 +1,7 @@
 """Label-free evidence stages, usable inline or precomputed in batch."""
 from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor,as_completed
-import os,time,hashlib,json
+from concurrent.futures import ThreadPoolExecutor
+import os,time,hashlib
 from . import rescue
 from .real50 import save,read
 from .browser_budget import limited
@@ -20,7 +20,10 @@ def collect(k,p,root,ask,arm):
         d=read(f)
         if d['inputHash']!=digest:raise ValueError('cache mismatch')
         return d
+    stamp=root/'B'/k/'input.sha256'
+    if stamp.exists() and stamp.read_text()!=digest:raise ValueError('capture input changed')
     capture(k,p,root)
+    stamp.write_text(digest)
     if arm=='B':d=rescue.judge_b(k,p,ask,root)
     elif arm=='C':
         from .rescue_code import judge_c
@@ -65,7 +68,9 @@ def review_all(out):
         run.api.worker.key,run.api.worker.seq=k,0
         for i in range(3):
             try:
-                r=supplement(read(src),p['path'],p['query'],root,k,run.api.ask)
+                baseline=read(src)
+                if 'supplemental' in baseline:raise ValueError('already reviewed')
+                r=supplement(baseline,p['path'],p['query'],root,k,run.api.ask)
                 save(dest,r)
                 print('reviewed',k,r['score'],flush=True)
                 return

@@ -1,5 +1,5 @@
 """Launch independent formal stages against frozen archives."""
-import sys,os,shutil
+import sys,os
 from concurrent.futures import ThreadPoolExecutor
 from . import real50 as data,eight_run as run
 from .real50 import HOME,save,read
@@ -28,6 +28,9 @@ def main(mode):
         with ThreadPoolExecutor(int(os.getenv('QC_GENERATORS',42))) as pool:
             list(pool.map(run.generate,[(p['q'],p['query']) for p in read(OUT/'pages.json').values()]))
     elif mode=='agent':run.agents()
-    elif mode in ('visual','final'):run.stage(mode)
+    elif mode in ('visual','final'):
+        # Keep the paired baseline separate. The review stage writes the official score.
+        if mode=='final':os.environ['QC_DEFER_REVIEW']='1'
+        run.stage(mode)
     else:raise ValueError(mode)
 if __name__=='__main__':main(sys.argv[1])

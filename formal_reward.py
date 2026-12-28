@@ -146,7 +146,12 @@ def finalize(base,page,query,folder,ask,*,atoms=None,visual_rows=None,shot_folde
     if not supplemental:return baseline
     from pathlib import Path
     directory=Path(folder)
-    return supplement(baseline,page,query,directory.parent.parent/'supplemental',directory.name,ask)
+    try:
+        return supplement(baseline,page,query,directory.parent.parent/'supplemental',directory.name,ask)
+    except Exception as exc:
+        # A broken auxiliary probe must never be treated as a delivery defect.
+        baseline['supplemental']={'status':'unavailable','error':type(exc).__name__}
+        return baseline
 
 def supplement(baseline,page,query,root,k,ask):
     from experiments.qc.evidence_review import review,apply
