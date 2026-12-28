@@ -1,0 +1,28 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>K 线评测 · 通用扣分回归</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#16304a;font:15px/1.65 system-ui}header{background:#102a40;color:white;padding:24px 4%}h1,h2,h3,p{margin:0 0 10px}section,aside,article{background:white;padding:16px;border-radius:10px;margin-bottom:12px}#metrics,main,.line{display:flex;gap:12px}#metrics{flex-wrap:wrap}#metrics div{padding-right:3vw;color:#b1c9dc}strong{font-size:22px;color:#68e3cf;display:block}main{margin:20px 4%;align-items:start}aside{width:31%;position:sticky;top:12px}#list{max-height:70vh;overflow:auto;margin-top:12px}#detail{flex:1;min-width:0}button,input,select{font:inherit;border:1px solid #dce6ed;padding:8px;border-radius:6px;color:inherit;background:white;max-width:100%}button{display:block;text-align:left;cursor:pointer;width:100%;margin:4px 0}button:hover,button.sel{background:#def5ef;border-color:#4aa591}a,.good{color:#06736a}header a{color:#9ad9fa}.bad{color:#b44420}.line{flex-wrap:wrap;justify-content:space-between}small,summary{color:#526a80}summary{cursor:pointer}img{width:100%}article{border:1px solid #e0e9ed;padding:12px;overflow-wrap:anywhere}.warn{background:#fff5eb;padding:8px}h3{margin-top:14px}input{width:100%;margin-bottom:8px} @media(max-width:800px){main{display:block}aside{width:auto;position:static}#list{max-height:190px}}
+</style>
+<header><h1>通用扣分回归 · 50 份调试 + 12 份留出</h1><div id=metrics></div>
+同一份证据重判。左为 V28 合入版，右为本次。命中须对应实际扣分，严重组含补查，与明确组有交集。
+<a href=issues.csv>逐条 CSV</a>　<a href=scores.csv>得分 CSV</a></header>
+<main><aside><input id=q placeholder="搜索产物、缺陷或编号"><select id=filter><option>全部</option><option>严重</option><option>新增命中</option><option>漏检</option><option>退化</option><option>留出通过</option><option>留出失败</option><option>留出误扣</option><option>通用扣分</option><option>补查被拦截</option></select>　<span id=count></span><div id=list></div></aside><div id=detail></div></main>
+<script>
+const {pages,stats}=__DATA__, el=s=>document.getElementById(s), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), fmt=x=>x.toFixed(1), serious=i=>['S0','S1'].includes(i.level);
+el('metrics').innerHTML=Object.entries(stats).map(([k,s])=>'<div>'+k+' · '+s.total+' 条<strong>'+s.before+' → '+s.after+'</strong></div>').join('');
+function costs(arr){return arr.map(a=>'<article><b>'+esc(a.id+' · '+a.level+(a.confirmed?'（行 '+a.origin+'，专项 '+a.confirmed+'）':'')+' · 组 '+a.root+'　−'+a.amount.toFixed(2))+'</b><br><small>'+esc(a.item)+'</small><p>'+esc(a.why)+'</p>'+(a.review&&a.why!==a.review?'<details><summary>裁决依据</summary>'+esc(a.review)+'</details>':'')+'</article>').join('')||'无扣分'}
+function show(p){
+ document.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.id===p.key));
+ el('detail').innerHTML='<section><small>'+esc(p.group+' / '+p.key)+'</small><h2>'+esc(p.title)+'</h2><div class=line><b>总分 '+fmt(p.before)+' → '+fmt(p.after)+'</b>全屏复核前 '+fmt(p.firstPass)+'　本轮封顶前 '+fmt(p.raw)+'　上限 '+p.oldCap+' → '+p.cap+'</div>'+
+ '<a target=_blank rel=noopener href="'+esc(p.product)+'">打开交付产物 ↗</a>　<a href="'+esc(p.prev)+'">旧账本</a>　<a href="'+esc(p.ledger)+'">新账本</a></section><section><h3>人工问题与实扣项</h3>'+
+ (p.issues.map(i=>'<article><b>'+esc(i.scope+' '+i.level+'　'+i.issue)+'</b><br>'+esc(i.before||'未命中')+' → <span class='+(i.after?'good':'bad')+'>'+esc(i.after||'未命中')+' '+esc(i.newLevel)+'</span><br><small>'+esc(i.note)+'</small></article>').join('')||'无人工问题条目')+
+ (p.errors?'<div class=warn>误扣项 '+esc(p.errors)+'</div>':'')+(p.audit.notes?'<p class=warn>独立复核　'+esc(p.audit.notes)+'</p>':'')+(p.oldAudit?.notes?'<details><summary>原版复核</summary>'+esc(p.oldAudit.notes)+'</details>':'')+'</section>'+
+ (p.images.length?'<section><h3>截图证据</h3>三联图依次为原图、悬停、消失的彩色图元。单图为遮挡峰值或拖动前后全屏。<p>'+esc(p.overlay?.why)+esc(p.pan?.why)+'</p>'+p.images.map(u=>'<a target=_blank href="'+u+'"><img src="'+u+'"></a>').join('')+'</section>':'')+
+ (p.blocked.length?'<section><h3>补查被拦截，未计分</h3>'+p.blocked.map(a=>'<article>'+esc(a.guard)+'<br>'+esc(a.why)+'</article>').join('')+'</section>':'')+
+ '<section><details><summary>展开原版扣分 '+p.old.length+' 项</summary>'+costs(p.old)+'</details><h3>本轮实扣 '+p.paid.length+' 项</h3>'+costs(p.paid)+'</section>';window.scrollTo(0,0)}
+function render(){
+ let n=el('filter').selectedIndex, items=pages.filter(p=>[true,p.issues.some(serious),p.issues.some(i=>!i.before&&i.after),p.issues.some(i=>!i.after),p.issues.some(i=>i.before&&!i.after),p.group==='pass',p.group==='fail',p.group!=='sealed50'&&p.errors,p.paid.some(a=>a.evidence?.length),p.blocked.length][n]&&JSON.stringify(p).includes(el('q').value.trim()));
+ el('count').textContent=items.length+' 份';el('list').innerHTML='';el('detail').innerHTML='无结果';
+ for(let p of items){let b=document.createElement('button');b.id=p.key;b.innerHTML='<div class=line><small>'+esc(p.group+' · '+p.key)+'</small><b>'+fmt(p.before)+' → '+fmt(p.after)+'</b></div>'+esc(p.title);b.onclick=()=>show(p);el('list').append(b)}
+ if(items.length)show(items[0])}
+el('q').oninput=el('filter').onchange=render;render()
+</script></html>

@@ -13,8 +13,10 @@ def publish():
     run.OUT=audit.OUT=DEST/'paired'
     run.configure()
     pages=read(ROOT/'pages.json')
-    for k,p in pages.items():
+    def publish_one(k):
+        p=pages[k]
         name=k+'.json'
+        while not (DEST/'matches'/name).exists():time.sleep(3)
         d=read(DEST/'all/results'/name)
         assert digest(d)==read(DEST/'seal'/name)
         m=read(DEST/'matches'/name)
@@ -29,6 +31,7 @@ def publish():
             refs=[dict(why=i['issue']) for i in p['issues']]
             m=[t[1] for t in audit.align(k,refs,{},paid(d))]
         save(run.OUT/'matches'/name,m)
+    with ThreadPoolExecutor(32) as pool:list(pool.map(publish_one,pages))
 if __name__=='__main__':
     import sys
     os.environ.setdefault('QC_REQUEST_TIMEOUT','120')
