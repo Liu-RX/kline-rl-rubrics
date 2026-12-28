@@ -25,3 +25,11 @@ class Rescue(unittest.TestCase):
 
     def test_oversized(self):
         with self.assertRaises(ValueError):execute('',' '*24001)
+
+    def test_retry_lines(self):
+        from json import JSONDecodeError
+        from unittest.mock import Mock
+        from .rescue_code import request_plan
+        ask=Mock(side_effect=[JSONDecodeError('escape','',0),
+            {'lines':['if html:', '    print(len(html))'], 'actions':[]}])
+        self.assertEqual(request_plan(ask,'',{},[])['python'],'if html:\n    print(len(html))')
