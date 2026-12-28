@@ -30,6 +30,8 @@ def validate(items,rows,targets,refs,checks):
             if not any(a['mismatch'] and a['id']==x.get('account') for a in checks):
                 x.update(level='DROP',guard='no reconciliation');continue
         evidence=set(x.get('refs') or [])&refs
+        if (x['id']=='D' or re.search('步数|插值|drag1|采样频率|单步拖',x['why'])) and not {'repeat8','repeat28'}<=evidence:
+            x.update(level='DROP',guard='no multi-step confirmation');continue
         if not evidence or (kind=='overlay' and len({s.replace('-full','') for s in evidence if re.fullmatch('hover[0-2](?:-full)?|S[0-9]+|newS[0-9]+',s)})<2):
             x.update(level='DROP',guard='insufficient references')
     return items
@@ -54,9 +56,17 @@ def review(result,page,query,root,k,ask):
         if (bf/(s+'.jpg')).exists():pics[s]=(bf/(s+'.jpg')).read_bytes()
     for s in run['shots']:
         if s.startswith('S'):pics[s]=(cf/(s+'.jpg')).read_bytes()
+    from .pointer_control import control
+    folder=root/'control'/k
+    try:
+        report['control']=info['control']=control(p,folder,obs,rows)
+        for name in info['control']:
+            pics[name]=(folder/(name+'.jpg')).read_bytes()
+    except Exception as exc:
+        report['controlError']=type(exc).__name__
     refs={'source'}
     if run['result'].get('exit')==0:refs.add('python')
-    prompt=PROMPT+' 依次输出且只输出以下id，保留原字符串 '+str(list(rows))+'，勿重编号，why简短。'
+    prompt=PROMPT+'''以复测全视口为准。单步经常无法触发正常拖动，禁止仅凭drag1与drag28差异扣分。涉及拖动采样差异的必须引用repeat8和repeat28，均为多步同端点操作，若两次一致或仅惯性平移幅度变化则DROP。beforePan和afterPan是同一视口放大后右拖三次前后，图形整片消失不能因默认态正常而撤销，需明确判定，不得把正常时间窗口变化当空白。''' +' 依次输出且只输出以下id，保留原字符串 '+str(list(rows))+'，勿重编号，why简短。'
     answer=ask(prompt,info,list(pics.items()))
     if 'reviews' not in answer:
         dest=root/'review'/k

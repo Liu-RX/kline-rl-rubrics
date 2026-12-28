@@ -36,3 +36,9 @@ class Review(unittest.TestCase):
         self.assertEqual(sum(a['points']>0 for a in score['ledger']),1)
         self.assertEqual(origin['score'],1)
         self.assertEqual(apply(origin,dict(reviews=[dict(x,level='DROP')]))['score'],1)
+
+    def test_control(self):
+        from .evidence_review import validate
+        for refs,expect in [(['drag1','drag28'],'DROP'),(['repeat8','repeat28'],'S1')]:
+            x=dict(id='D',target='R12',kind='interaction',level='S1',why='步数改变选区',refs=refs)
+            self.assertEqual(validate([x],{'D':{}},{'R12'},set(refs),[])[0]['level'],expect)

@@ -43,11 +43,22 @@ def diff(a,b,folder,name):
 def chart(page):
     box=page.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].map(c=>c.getBoundingClientRect()).filter(r=>r.width>260&&r.height>120).sort((x,y)=>y.width*y.height-x.width*x.height).map(r=>[r.x,r.y,r.width,r.height])[0]""")
     if not box:raise ValueError('no visible chart')
+    if box[1]<0 or box[1]+box[3]>page.viewport_size['height']:
+        page.evaluate("y=>window.scrollTo({top:y,behavior:'instant'})",page.evaluate("scrollY")+box[1]-max(0,(page.viewport_size['height']-box[3])/2))
+        page.wait_for_timeout(250)
+        box=page.evaluate("""()=>[...document.querySelectorAll('canvas,svg')].map(c=>c.getBoundingClientRect()).filter(r=>r.width>260&&r.height>120).sort((x,y)=>y.width*y.height-x.width*x.height).map(r=>[r.x,r.y,r.width,r.height])[0]""")
     return box
 
 def setup(b,path):
     p=b.new_page(viewport={'width':1440,'height':960},offline=True,service_workers='block')
-    p.route('**/*',lambda r:r.continue_() if r.request.url==path.as_uri() else r.abort())
+    def route(r):
+        if r.request.url==path.as_uri():return r.continue_()
+        for ver,name in [('5.4.3','echarts-5.4.3.min.js'),('5.5.0','echarts.min.js'),('5.5.1','echarts-5.5.1.min.js')]:
+            lib=OUT.parent.parent/name
+            if r.request.url==f'https://cdn.jsdelivr.net/npm/echarts@{ver}/dist/echarts.min.js' and lib.exists():
+                return r.fulfill(path=lib,content_type='application/javascript')
+        return r.abort()
+    p.route('**/*',route)
     p.set_default_timeout(3200)
     p.goto(path.as_uri())
     p.wait_for_timeout(360)
@@ -82,6 +93,7 @@ def capture(job,root=DEST):
             m.move(1,1)
             p.reload()
             p.wait_for_timeout(320)
+            chart(p)
         for n in (1,28):
             reset()
             m.move(x+w*.23,y+h*.4);m.down()
