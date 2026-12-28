@@ -20,12 +20,16 @@ with tarfile.open(fileobj=sys.stdout.buffer,mode='w|gz') as out:
     a=json.loads(l)
     if a['type']=='final_answer':answer=a['payload'].get('content') or answer
   files={}
-  for row in json.load((p/'artifacts/manifest.json').open()):
+  records=json.load((p/'artifacts/manifest.json').open())
+  roots={Path(r['exported_path']).relative_to(p/'artifacts').parts[0] for r in records}
+  scope='workspace' if 'workspace' in roots else 'html' if 'html' in roots else None
+  for row in records:
    f=Path(row['exported_path'])
    rel=f.relative_to(p/'artifacts')
    assert '..' not in rel.parts and not f.is_symlink()
    assert f.resolve().is_relative_to((p/'artifacts').resolve())
-   if rel.parts[0] not in ('workspace','html'):continue
+   if scope and rel.parts[0]!=scope:continue
+   if rel.parts[0] in {'projects','workdir','trajectory.json','screening.json'}:continue
    data=f.read_bytes()
    assert sha(data)==row['sha256']
    files[str(rel)]=row['sha256']
@@ -70,3 +74,30 @@ if __name__=='__main__':
     if not (ROOT/'selection.json').exists():select(HOME)
     fetch(ROOT)
     prepare()
+
+def verify_current():
+    """Produce a safe input manifest without overwriting the original experiment."""
+    from .merge_run import read,save,load,OUT
+    deliveries=read(ROOT/'deliveries.json')
+    target=ROOT/'verified'
+    inputs=read(OUT/'pages.json')
+    changed=read(ROOT/'clean/pages.json')
+    jobs={}
+    for k,p in deliveries.items():
+        p.pop('fingerprint',None)
+        w=load(p)
+        assert w.answer and not set(t.split('/')[0] for t in w.index)&{'projects','workdir','trajectory.json','screening.json'}
+        p['fingerprint']=w.digest
+        if k not in inputs:continue
+        assert p==changed.get(k,inputs[k])
+        jobs[k]=p
+        source=ROOT/'clean' if k in changed else OUT
+        save(target/'rules'/(k+'.json'),read(OUT/'rules'/(k+'.json')))
+        path=target/'runs'/k
+        path.parent.mkdir(parents=True,exist_ok=True)
+        if not path.exists():path.symlink_to(source/'runs'/k)
+        assert path.resolve()==(source/'runs'/k).resolve()
+    save(target/'deliveries.json',deliveries)
+    save(target/'pages.json',jobs)
+    save(target/'inputs.json',{k:p['path'] for k,p in jobs.items()})
+    print(len(deliveries),len(jobs))

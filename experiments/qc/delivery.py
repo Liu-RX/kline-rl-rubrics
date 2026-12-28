@@ -17,7 +17,7 @@ class Delivery(Workspace):
         self.incomplete=scope=='html'
         self.paths={p.relative_to(self.root).as_posix():p for p in sorted(self.root.rglob('*'))
                     if p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(self.root)
-                    and (scope is None or p.relative_to(self.root).parts[0]==scope)
+                    and (p.relative_to(self.root).parts[0]==scope if scope else p.relative_to(self.root).parts[0] not in {'projects','workdir'})
                     and allowed(p.relative_to(self.root))}
         self.index={k:p.stat().st_size for k,p in self.paths.items()}
         self.digest=hashlib.sha256(json.dumps([answer,[(k,hashlib.sha256(v.read_bytes()).hexdigest()) for k,v in self.paths.items()]],ensure_ascii=False).encode()).hexdigest()
