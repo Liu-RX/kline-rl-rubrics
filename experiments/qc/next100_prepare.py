@@ -14,7 +14,7 @@ def shape(text):
     return sha(' '.join((a or b) for a,b in tokens).encode()) if len(tokens)>40 else sha(text.encode())
 
 def prepare():
-    assert (D/'archive.done').exists()
+    assert (D/'archive.done').exists() or os.environ.get('QC_VERIFY_INDIVIDUAL')=='1'
     jobs={**read(D/'selection.json'),**read(D/'reserve.json')}
     inventory={x['id']:x for x in csv.DictReader(open('../inventory.csv',encoding='utf-8-sig'))}
     used_hash=set()
