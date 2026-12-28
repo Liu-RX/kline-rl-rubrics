@@ -42,9 +42,18 @@ def run(job, *, high=False):
     raise RuntimeError(key)
 if __name__=='__main__':
     if sys.argv[1:2]==['--high']:
-        jobs=[(k,MODELS[2]) for k in sys.argv[2:]]
-        if not jobs:raise SystemExit('provide sample keys')
-        with ThreadPoolExecutor(3) as pool:list(pool.map(lambda job:run(job,high=True),jobs))
+        import argparse
+        parser=argparse.ArgumentParser(description="Replay the archived screenshots with high reasoning")
+        parser.add_argument('--model',choices=MODELS[:3],default=MODELS[2])
+        parser.add_argument('--workers',type=int,default=3)
+        parser.add_argument('keys',nargs='+')
+        args=parser.parse_args(sys.argv[2:])
+        keys=list(dict.fromkeys(args.keys))
+        if not set(keys)<=read(D/'inputs.json').keys():
+            parser.error('unknown sample key')
+        jobs=[(k,args.model) for k in keys]
+        with ThreadPoolExecutor(args.workers) as pool:
+            list(pool.map(lambda job:run(job,high=True),jobs))
         sys.exit()
     jobs=[(k,m) for k in list(read(D/'inputs.json'))[:2] for m in MODELS] if len(sys.argv)==1 else [(k,sys.argv[1]) for k in list(read(D/'inputs.json'))[2:]]
     with ThreadPoolExecutor(8) as pool:list(pool.map(run,jobs))
