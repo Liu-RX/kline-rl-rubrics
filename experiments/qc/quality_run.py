@@ -21,4 +21,5 @@ if __name__=='__main__':
     os.environ.setdefault('QC_REQUEST_TIMEOUT','70')
     run.OUT=OUT/tasks[-1]
     run.configure()
-    with ThreadPoolExecutor(22) as pool:list(pool.map(one,[f.stem for f in (DEST/'paired/results').glob('*.json')]))
+    keys=[f.stem for f in (DEST/'paired/results').glob('*.json')]
+    with ThreadPoolExecutor(22) as pool:list(pool.map(one,sorted(keys,key=lambda k:not (OUT/tasks[0]/(k+'.json')).exists())))
