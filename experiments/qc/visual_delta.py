@@ -18,11 +18,14 @@ def frame_pair(source,ref,folder,hint):
         l,t,r,b=hint['region']
         bounds=(max(0,int(l)-78),max(0,int(t)-45),min(w,int(r)+78),min(h,int(b)+45))
         if bounds[2]<=bounds[0] or bounds[3]<=bounds[1]:raise ValueError('outside frame')
+        if 'original' in hint or 'metrics' in hint:
+            bounds=(0,0,w,h)
         part=im.crop(bounds)
         part.thumbnail((w//2,140))
         part=part.resize((2*part.width,2*part.height))
         out=Image.new('RGB',(w,h+part.height+12),'#818181')
         out.paste(im);out.paste(part,(0,h+12))
+        if 'original' in hint or 'metrics' in hint:out=im.copy()
         if hint.get('hover'):
             if Path(hint['hover']).name!=hint['hover']:raise ValueError('hover name')
             with Image.open(source.with_name(hint['hover']+'.jpg')) as hover:
@@ -43,7 +46,7 @@ def adjudicate(ask,query,source,folder,hints):
         images[i]=folder/f'E{i}.jpg'
         frames.append(dict(id=i,call=dict(tool='frame',shot=shot,action=h.get('action'),crop=box),
             result=dict(image=images[i].name,review_only=[h])))
-        rules[str(i)]=f"仅核验 E{i} 的 {h['kind']}，必须引用 E{i}。上部原图，下部为同一状态放大局部。明确指出受损对象、缺字或遮挡方向。文字仍可读时也要检查图标是否压字。日期只认容器实际裁切，报告切换的区间。几何数字非结论，空心风格、极小涨跌、图标锚点接触、正常留白、截图截边不扣。"
+        rules[str(i)]=f"仅核验 E{i} 的 {h['kind']}，必须引用 E{i}。按操作描述核对各分图，未注明时上部原图下部为放大局部。明确指出受损对象、缺字或遮挡方向。文字仍可读时也要检查图标是否压字。日期只认容器实际裁切，报告切换的区间。几何数字非结论，空心风格、极小涨跌、图标锚点接触、正常留白、截图截边不扣。"
         if h.get('hover'):rules[str(i)]+="末图为同位置悬停。结合该日日期、开收盘和价格刻度核验实体缺口，缺乏对应读数时只记录疑点。"
     def checked(prompt,payload,imgs):
         ans=ask(prompt,payload,imgs)
@@ -62,7 +65,7 @@ def apply(ask,query,d,report,folder,stage):
     checks=deepcopy(report['checks'])
     props=[dict(rule=names.index(c['hint']['owner'])+1,why=c['why'],ref=c['ref'],action=c['action'],object=c['hint']) for c in checks if c['value']<1]
     def verify(prompt,payload,pics):
-        return ask(prompt+' 图片上方为原图，下方是同一帧局部。按候选指定对象、状态、日期范围核对，核查被图标压住的字。existing已经计过的同根因应返回1并指出重复的行。若是不同操作状态下的独立损害须写明。保留的组只能沿用组内对应截图的规则。',dict(payload,existing=existing),pics)
+        return ask(prompt+' 图片顺序见各候选kind。未注明时上方原图下方局部。按候选指定对象、状态、日期范围核对，核查被图标压住的字。existing已经计过的同根因应返回1并指出重复的行。若是不同操作状态下的独立损害须写明。保留的组只能沿用组内对应截图的规则。',dict(payload,existing=existing),pics)
     if props:
         review(verify,query,list(d['rules'].values()),props,{p['ref']:folder/("E%d.jpg"%p['ref']) for p in props},folder/'review.json')
         groups=read(folder/'review.json')['groups']

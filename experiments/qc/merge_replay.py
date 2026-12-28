@@ -21,6 +21,9 @@ def replay(stage):
             try:
                 s=stage[-1]
                 src=ROOT/s/k
+                if s=='C':
+                    from .directed import collect
+                    collect(d,{a:ROOT/a/k for a in 'AB'},P0/'supplemental/B'/k,src)
                 hints=ranges(src) if s=='A' else read(src/'observations.json')['hints']
                 q=p['query']
                 result=adjudicate(run.api.ask,q,src,folder,hints)

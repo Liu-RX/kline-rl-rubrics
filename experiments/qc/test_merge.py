@@ -76,3 +76,14 @@ class Draw(unittest.TestCase):
         for edge in [180,183]:
             ops=vs+[('rect',[(100,165),(104,edge)],'')]
             self.assertEqual(bool(list(locate(ops,[0,0,300,200]))),edge>180)
+
+class Recheck(unittest.TestCase):
+    def test_round_budget(self):
+        from .directed import collect
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            f=Path(tmp)
+            Image.new('RGB',(200,200),'white').save(f/'initial.jpg')
+            h=dict(kind='test',region=[80,80,100,100],shot='initial')
+            d=dict(visualDelta={s:dict(checks=[dict(hint=h,value=v) for v in [0,.5,1,1,1]]) for s in 'AB'})
+            self.assertEqual(len(collect(d,dict(A=f,B=f),f,f/'out')['hints']),2)
