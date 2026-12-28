@@ -15,3 +15,10 @@ class Overlay(unittest.TestCase):
             for s in ['start',*m['frames']]:Image.new('RGB',(50,50)).save(Path(tmp)/(s+'.jpg'))
             with self.assertRaises(ValueError):run(['fallback0']*2)
             self.assertEqual(visual_finding(run(m['frames']))['level'],'S1')
+
+    def test_same_popup_two_objects(self):
+        from .impact import measured_overlay
+        samples=[dict(lost=7,candles=6,area=.12,frac=x,row=.5) for x in [.2,.6]]
+        check=dict(baseline=dict(lost=20,candles=20),status=dict(lost='measured',candles='measured'))
+        self.assertIsNone(measured_overlay(samples[:1],check))
+        self.assertEqual(set(measured_overlay(samples,check)['objects']),{'lost','candles'})

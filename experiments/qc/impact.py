@@ -86,6 +86,25 @@ def finish_measurements(result,dest,ask):
                 if not isinstance(exc,(KeyError,TypeError,ValueError)):break
 
 
+def measured_overlay(samples,check):
+    affected={}
+    for key,label in [('lost','量柱'),('candles','蜡烛')]:
+        total = check['baseline'][key]
+        if check['status'][key]!='measured':continue
+        hits = [s for s in samples if s[key] is not None and s[key]>=max(2,total*.16)
+                and (s[key]>=3 or s["area"]>=.08)
+                and (s['area']>=.055 or s[key]>=max(3,total*.20))]
+        if len({s['frac'] for s in hits})>=2:
+            affected[key]=dict(label=label,maximum=max(s[key] for s in hits),total=total,
+                               positions=[(s['frac'],s['row']) for s in hits])
+    if affected:
+        why='；'.join(f"多处悬停遮挡{v['label']}，最多 {v['maximum']}/{v['total']} 根" for v in affected.values())
+    elif len({s['frac'] for s in samples if s['area']>=.30})>=2:
+        why=f"多个位置浮窗遮住图面，最大占比 {max(s['area'] for s in samples):.0%}"
+    else:return None
+    return dict(code='overlay',level='S1',why=why,objects=affected)
+
+
 def run(page, query, dest, result, folder, *, hover_only=False):
     chart = page.evaluate_handle("""()=>[...document.querySelectorAll('canvas,svg')]
        .filter(c=>c.clientWidth>300&&c.clientHeight>150)
@@ -176,24 +195,16 @@ def run(page, query, dest, result, folder, *, hover_only=False):
     check=coverage['overlayMeasurement']=evaluate_hover(base,samples,observations)
     result['hover'] = samples
     coverage['hover'] = len(samples)
-    for key,label in [('lost','量柱'),('candles','蜡烛')]:
-        total = check['baseline'][key]
-        if check['status'][key]!='measured':continue
-        hits = [s for s in samples if s[key] is not None and s[key]>=max(2,total*.16)
-                and (s[key]>=3 or s["area"]>=.08)
-                and (s['area']>=.055 or s[key]>=max(3,total*.20))]
-        if len({s['frac'] for s in hits})>=2:
-            flag('overlay','S1',f"多处悬停遮挡{label}，最多 {max(s[key] for s in hits)}/{total} 根")
-            break
-    else:
-        if len({s['frac'] for s in samples if s['area']>=.30})>=2:
-            flag('overlay','S1',f"多个位置浮窗遮住图面，最大占比 {max(s['area'] for s in samples):.0%}")
-    for f in result['findings']:
-        if f['code']=='overlay':
-            key='lost' if '量柱' in f['why'] else ('candles' if '蜡烛' in f['why'] else 'area')
+    finding=measured_overlay(samples,check)
+    if finding:
+        result['findings'].append(finding)
+        finding['frames']=[]
+        for index,key in enumerate(finding['objects'] or ['area']):
             worst=max(samples,key=lambda s:s[key] or 0)
             hover(w*worst['frac'],worst['row'],200)
-            photo('peak')
+            name='peak' if not index else 'peak_'+key
+            photo(name)
+            finding['frames'].append(name)
     away()
     if check['fallback'] and not any(f['code']=='overlay' for f in result['findings']):
         frames={}
