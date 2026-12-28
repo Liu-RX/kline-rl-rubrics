@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>完整评测对照 · K 线新 100 份</title>
+<style>
+body{margin:0;background:#f3f6f9;color:#182f46;font:15px/1.6 system-ui}main,header>div{max-width:1200px;margin:auto;padding:22px}header{background:#122d46;color:white}h1{font-size:26px;margin:0}h2{font-size:18px}a,b{color:#047367}header a{color:#a6ede5}table{width:100%;text-align:left;border-collapse:collapse}th,td{padding:7px;border-bottom:1px solid #dee6ed}header td,header th{border-color:#33516b}input,select{border:1px solid #ccd6dd;padding:9px;border-radius:6px;font:inherit}details{padding:13px;background:white;border-radius:8px;margin:8px 0}summary,.cols{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) repeat(3,10%);gap:8px}summary span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}section{overflow-wrap:anywhere}.miss{color:#b04225}small{color:#55718b}.nav{position:sticky;top:0;padding:10px 0;background:#f3f6f9}.cols{font-weight:bold;background:#dde6ee;padding:10px;margin-top:12px}.audit{background:#f4f7fb;padding:10px;font-size:14px}@media(max-width:710px){.two{display:block}body{font-size:13px}main,header>div{padding:12px}summary,.cols{grid-template-columns:minmax(0,1fr) repeat(3,16%)}}
+</style>
+<header><div><h1>100 份新交付 · 完整评测 A/B</h1>
+<p>A 组使用 Flash Low，B 组使用 Neon High。两组共享 Flash 生成的原子 Rubric，独立探索页面、复算、复核并判分。只统计实际扣分根因。</p>
+<table><thead><tr><th>参考项</th><th>Flash</th><th>Neon</th><th>两组均命中</th><th>均未命中</th></tr></thead><tbody id=summary></tbody></table>
+<p><a href="issues.csv">问题匹配</a>　<a href="scores.csv">全部得分</a>　<a href="checks.csv">判罚审核</a>　<a href="cost.csv">调用明细</a></p></div></header>
+<main><div class=nav><input id=q placeholder="查询编号或题面"> <select id=g><option value="">全部</option><option value=pass>人工通过</option><option value=fail>人工未通过</option><option value=B>仅 Neon 命中</option><option value=A>仅 Flash 命中</option><option value=both>严重问题均漏</option><option value=severe>已确认严重</option><option value=over>误扣或判重过度</option></select> <button id=sort>按分差绝对值排序</button> <b id=count></b>
+<div class=cols><span>交付</span><span>A 得分</span><span>B 得分</span><span>B−A</span></div></div>
+<p>分数使用原始正式 Reward × 100。展开查看各自实扣及独立审核。审核不修改得分。严重组和人工组有交集。</p>
+<div id=list></div></main>
+<script>
+const data=__CARDS__,stats=__STATS__,el=id=>document.getElementById(id),e=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+el('summary').innerHTML=[['clear','明确人工问题'],['serious','确认严重问题'],['graded','严重且判重']].map(([k,n])=>{const s=stats[k];return '<tr>'+[n,s.A+'/'+s.n,s.B+'/'+s.n,s.both,s.n-s.A-s.B+s.both].map(v=>'<td>'+v+'</td>').join('')+'</tr>'}).join('');
+let sorted=false;
+const mismatch=x=>x.status==='no'||(x.status==='yes'&&x.level!=='S2'&&x.grade==='S2');
+function select(p,g){if(!g||p.group===g)return true;if(g==='over')return [...p.claims.A,...p.claims.B].some(mismatch);return p.issues.some(r=>r.group!=='疑点'&&({A:r.A&&!r.B,B:r.B&&!r.A,severe:r.serious,both:r.serious&&!r.A&&!r.B})[g])}
+function arm(p,a){return '<section><h2>'+a+' · '+(a==='A'?'Flash':'Neon High')+'　'+['S0','S1','S2'].map(l=>l+' × '+p[a+l]).join(' / ')+'</h2><a href="'+a+'/reviewed/results/'+p.key+'.json">原始账本</a>　<a href="'+a+'/supplemental/B/'+p.key+'/base-full.jpg">截图</a>'+p.claims[a].map(x=>'<p><b>'+e(x.id)+' · '+e(x.level)+'</b>　'+e(x.claim)+'</p><div class="audit '+(mismatch(x)?'miss':'')+'">'+e(x.reviewer==='flash'?'模型审核':'独立复核')+'　'+e(({yes:'成立',no:'不成立或重复',unknown:'证据不足'})[x.status])+' '+e(x.grade)+'　'+e(x.why)+'</div>').join('')+'</section>'}
+function render(){
+let g=el('g').value,rows=data.filter(p=>select(p,g)&&(p.key+p.title).includes(el('q').value.trim()));
+if(sorted)rows.sort((a,b)=>Math.abs(b.Bcap-b.Acap)-Math.abs(a.Bcap-a.Acap));
+el('count').textContent=rows.length+' 份';
+el('list').innerHTML=rows.map(p=>'<details><summary><span>'+e(p.title)+'</span><b>'+p.Acap.toFixed(2)+'</b><b>'+p.Bcap.toFixed(2)+'</b><span>'+(p.Bcap-p.Acap).toFixed(2)+'</span></summary><p>'+e(p.title)+'</p><small>'+p.key+' · '+p.group+'</small>　<a target=_blank rel=noopener href="'+e(p.product)+'">查看交付</a>　<a href="rules/'+p.key+'.json">Rubric</a>'+
+'<table><tr><th>参考项</th><th>A</th><th>B</th></tr>'+p.issues.map(r=>'<tr><td>'+(r.serious?'<b>严重</b> ':'')+e(r.group)+' · '+e(r.issue)+'</td>'+['A','B'].map(a=>'<td>'+(r[a]?'<b>'+e(r[a])+' '+e(r[a+'level'])+'</b>':'—')+'</td>').join('')+'</tr>').join('')+'</table><div class=two>'+arm(p,'A')+arm(p,'B')+'</div></details>').join('')}
+el('sort').onclick=()=>{sorted=!sorted;render()};el('q').oninput=el('g').onchange=render;render()
+</script></html>
