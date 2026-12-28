@@ -113,3 +113,16 @@ class Integration(unittest.TestCase):
             self.assertNotEqual(run(plan=dict(version=2)),a)
             page.write_text('b')
             self.assertNotEqual(run(),a)
+
+    def test_guard_and_preservation(self):
+        from .visual_delta import charge
+        from unittest.mock import patch
+        for shot in ['initial','drag28']:
+            a=dict(id='R1',actual='S2',group=1,review='摘要',why='原图完整证据',value=.5)
+            d=dict(ledger=[a],objective=[])
+            g=dict(ids=[1],ref=1,rule=1,value=.5,why='新证据')
+            with patch('experiments.qc.visual_delta.reprice',side_effect=lambda x:x):
+                charge(d,[dict(hint=dict(shot=shot))],[g],[dict(ref=1,rule=1)],'.','C')
+            self.assertIn('原图完整证据',a['why'])
+            self.assertEqual('新证据' in a['why'],shot!='drag28')
+            self.assertEqual('row' in g,shot!='drag28')

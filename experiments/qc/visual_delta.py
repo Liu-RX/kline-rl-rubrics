@@ -70,22 +70,33 @@ def apply(ask,query,d,report,folder,stage):
         review(verify,query,list(d['rules'].values()),props,{p['ref']:folder/("E%d.jpg"%p['ref']) for p in props},folder/'review.json')
         groups=read(folder/'review.json')['groups']
     else:groups=[]
+    return charge(d,checks,groups,props,folder,stage)
+
+def charge(d,checks,groups,props,folder,stage):
+    # Sample count alone does not distinguish pan from selection. Only P0's
+    # separate repeat8/repeat28 control can validate an interpolation defect.
     next_group=max((a.get('group',0) for a in d['ledger']),default=0)
     for g in groups:
         matches=[checks[props[i-1]['ref']-1] for i in g['ids']]
         for m in matches:m['review']=g
+        g.pop('row',None)
+        g.pop('root',None)
         if g['value']==1:continue
+        if any(m['hint']['shot']=='drag28' for m in matches):
+            g['rejected']='仅有1/28步差异，交由原专项8/28步复核，普通项不另扣'
+            continue
         if not any(p['ref']==g['ref'] and p['rule']==g['rule'] for p in (props[i-1] for i in g['ids'])):
             g['rejected']='owner mismatch';continue
         key='R'+str(len(d['objective'])+g['rule'])
         a=next(t for t in d['ledger'] if t['id']==key)
         if a.get('actual') in ('S0','S1','S2'):
+            a['why']=(a.get('why') or a['review'])+'；'+g['why']
             a['review']+='；'+g['why']
             a['value']=min(g['value'],a['value'])
         else:
             next_group+=1
             a.update(actual='S2',group=next_group,value=g['value'],review=g['why'],ref=[stage,g['ref']])
-        a['why']=a['review']
+            a['why']=a['review']
         g.update(row=key,root=a['group'])
     d.setdefault('visualDelta',{})[stage]=dict(checks=checks,groups=groups,folder=str(folder))
     return reprice(d)
