@@ -357,6 +357,12 @@ def run(page, query, dest, result, folder, *, hover_only=False):
     stops=[]
     for i,(start,end) in enumerate([(.2,.78),(.78,.2),(.2,.78)]):
         for _ in range(12):
+            from .rescue import repeated_handlers
+            count=repeated_handlers(page)
+            if count>=16:
+                coverage['pan']='aborted: excessive event handlers'
+                coverage['listenerCount']=count
+                return
             state=drag(start,end)
             if not columns(state) and not state['bodyCount'] and not snap(450)['bodyCount']:
                 photo('empty')
