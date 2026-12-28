@@ -41,6 +41,7 @@ def paired(xs,field='hit'):
 
 def report():
     pages=read(D/'pages.json')
+    inputs=read(D/'audit_inputs.json')
     gold=read(D/'gold.json')
     refs=read(D/'refs.json')
     manual={}
@@ -54,7 +55,7 @@ def report():
     checks=[];issues=[];products=[];cards=[]
     for k,p in pages.items():
         name=k+'.json'
-        details={};levels={};row=dict(key=k,group=gold[k]['kind'],title=p['query'])
+        details={};levels={};row=dict(key=k,scope=inputs[k]['scope'],group=gold[k]['kind'],title=p['query'])
         for arm in CONFIG:
             raw=read(D/arm/'reviewed/results'/name)
             assert digest(raw)==read(D/arm/'seal'/name)
@@ -94,6 +95,13 @@ def report():
                serious=paired(strong),graded=paired(strong,'grade'),
                humanSevere=paired([x for x in strong if x['group']=='明确']),
                extraSevere=paired([x for x in strong if x['group']=='补查']))
+    stats['scope']={}
+    for scope in ('workspace','html'):
+        subset=[p for p in products if p['scope']==scope]
+        keys={p['key'] for p in subset}
+        stats['scope'][scope]=dict(n=len(keys),passed=sum(p['group']=='pass' for p in subset),
+            clear=paired([x for x in clear if x['key'] in keys]),
+            serious=paired([x for x in strong if x['key'] in keys]))
     records=[]
     for arm in CONFIG:
         cs=[x for x in checks if x['arm']==arm]
