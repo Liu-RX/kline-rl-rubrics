@@ -15,8 +15,24 @@ def draw():
     save(OUT/'inputs.json',{k:p['path'] for k,p in pages.items()})
     for lib in ('echarts.min.js','echarts-5.5.1.min.js'):
         if not (OUT/lib).exists():(OUT/lib).symlink_to(HOME.parent/lib)
+def publish():
+    pages=read(OUT/'pages.json')
+    manifest={}
+    for k,p in pages.items():
+        src=OUT/'reviewed/results'/(k+'.json')
+        alt=OUT/'runtime/reviewed/results'/src.name
+        if alt.exists():src=alt
+        score=read(src)
+        assert 'reviews' in score['supplemental'] and 'beforeSupplement' in score
+        assert 0<=score['score']<=1
+        manifest[k]={'result':str(src.relative_to(OUT)),'score':score['score'],
+                     'before':score['beforeSupplement']['score']}
+    assert len(manifest)==150
+    save(OUT/'official.json',manifest)
+
 def main(mode):
     run.OUT=OUT
+    if mode=='publish':return publish()
     if mode=='draw':return draw()
     if mode in ('B','C'):
         from .supplemental import batch

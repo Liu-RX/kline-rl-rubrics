@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K 线质检 · 150 份正式评测</title><style>
+*{box-sizing:border-box}body{margin:0 auto;padding:22px 3%;font:15px/1.6 system-ui;color:#153448;background:#f2f5f6;max-width:1550px}
+main{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px}nav{position:sticky;top:8px;align-self:start;max-height:90vh;overflow:auto}section,article,nav{background:white;border-radius:14px;padding:18px;margin:10px 0}h1,h2,p{margin:6px 0}h2{font-size:18px}small{color:#486579}a,b{color:#00715f}strong{color:#bb4a19}button,input,select{font:inherit;color:inherit;border:1px solid #dae3e6;padding:6px;border-radius:6px;background:white;max-width:100%}button{display:block;text-align:left;width:100%;margin:5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}button.on,button:hover{background:#def4ec}summary{cursor:pointer;font-weight:600;padding:8px 0}img{width:100%;display:block}article{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:7px;border-bottom:1px solid #e2e8ed}section{overflow:auto}.row{padding:10px 12px;background:#edf6f4;border-radius:6px;margin:8px 0}.bad{background:#fff1e8}details{margin-top:6px}#group{font-weight:600}
+@media(max-width:780px){main{display:block}nav{position:static;max-height:245px}section table{min-width:700px}body{padding:8px}}
+</style>
+<small>金融 RL　/　K 线交付　/　Gemini 3.8 Flash</small>
+<h1>补充取证对正式扣分的影响</h1>
+<section><div id="stats"></div>
+<p>同一轮生成及基础判分，比较独立复核前后的正式实扣。人工问题按具体对象、状态、故障对齐，表内剔除含“疑点”的记录及复验不成立项。旧集包括额外独立复验，新集按人工备注分级并复验严重项，含特定操作或暗色模式才能复现的问题，二者来源不同。无匹配不等于误报。</p>
+<p id="audit"></p><select id="group"><option>全部</option><option>旧 50 份</option><option>新 100 份</option></select>
+<select id="filter"><option>全部状态</option><option>补查后降分</option><option>新增命中</option><option>仍漏严重问题</option><option>补查候选被撤销</option><option>满分</option><option>无结构化对账</option><option>复查误报或判重</option></select>
+<select id="sort"><option>最低分优先</option><option>最大降幅优先</option><option>最高分优先</option></select>
+<input id="search" placeholder="搜索题面、问题或 ID"><span id="num"></span></section>
+<main><nav id="list"></nav><article id="detail"></article></main>
+<script>
+const data=/*DATA*/;
+const $=x=>document.getElementById(x), e=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'), f=x=>(100*x).toFixed(2),ok=r=>r.verification?.confirmed!==false&&!r.why.includes('疑点')&&['S0','S1','S2'].includes(r.level), severe=r=>ok(r)&&r.level!=='S2', n=(xs,k)=>xs.filter(x=>x[k]).length;
+function line(title,xs){
+ let labels=xs.flatMap(x=>x.labels).filter(ok),s=labels.filter(severe),mean=k=>f(xs.reduce((a,x)=>a+x[k],0)/xs.length),hits=y=>n(y,'b')+' → '+n(y,'h')+' / '+y.length;
+ return '<tr>'+[title,mean('before'),'<b>'+mean('score')+'</b>',xs.filter(x=>x.before>x.score+1e-8).length,hits(labels),hits(s),xs.filter(x=>x.checks.length).length].map(v=>'<td>'+v+'</td>').join('')+'</tr>'}
+$('stats').innerHTML='<table><tr><th>样本</th><th>补查前均分</th><th>最终均分</th><th>降分页</th><th>问题实扣命中</th><th>严重问题命中</th><th>取得数值对账</th></tr>'+line('旧集',data.filter(x=>x.old))+line('新集',data.filter(x=>!x.old))+line('合计',data)+'</table>';
+const checks=data.flatMap(x=>x.audit),count=s=>checks.filter(r=>String(r.verdict)===s).length;
+$('audit').textContent='独立复查了 '+data.filter(x=>x.audit.length).length+' 份降分产物的 '+checks.length+' 条补查判罚。成立 '+count('confirmed')+' 条，判罚过重 '+count('overstated')+' 条，误报 '+count('false')+' 条，证据不足 '+count('uncertain')+' 条。复查意见不改变原分。';
+let key=location.hash.slice(1);
+function render(){
+ let g=$('group').selectedIndex,m=$('filter').selectedIndex,s=$('search').value.toLowerCase(),i=$('sort').selectedIndex;
+ let xs=data.filter(x=>(!g||x.old===(g===1))&&[true,x.before>x.score+1e-8,x.labels.some(r=>!r.b&&r.h),x.labels.some(r=>severe(r)&&!r.h),x.reviews.some(z=>z.level==='DROP'),x.score===1,!x.checks.length,x.audit.some(a=>['overstated','false'].includes(String(a.verdict)))][m]&&(x.k+x.q+JSON.stringify(x.labels)+x.rows.filter(r=>r.points).map(r=>r.review).join()).toLowerCase().includes(s));
+ xs.sort((x,y)=>[x.score-y.score,(y.before-y.score)-(x.before-x.score),y.score-x.score][i]);
+ $('num').textContent='　'+xs.length+' 份';
+ if(!xs.some(x=>x.k===key))key=xs[0]?.k;
+ $('list').innerHTML=xs.map(x=>'<button class="'+(key===x.k?'on':'')+'" onclick="key=\''+x.k+'\';location.hash=key;render()"><b>'+f(x.score)+'</b> '+(x.old?'旧':'新')+' '+e(x.q.replace(/^Sender .*?\]\s*/s,''))+'</button>').join('');
+ let x=xs.find(x=>x.k===key);if(!x){$('detail').textContent='无匹配';return}
+ const row=(bad,s)=>'<div class="row '+(bad?'bad':'')+'">'+s+'</div>', more=(title,html)=>'<details><summary>'+title+'</summary>'+html+'</details>';
+ $('detail').innerHTML='<a target="_blank" rel="noopener" href="'+x.page+'">打开原始产物 ↗</a>　<a href="'+x.record+'">评分记录</a>　<a href="'+x.script+'">计算脚本及输出</a>　'+x.k+
+ '<h2>'+e(x.q)+'</h2><h2>'+f(x.before)+' → <b>'+f(x.score)+'</b>　'+x.severity+'</h2><small>基础分 '+f(x.raw)+'　封顶 '+f(x.cap)+(x.old?'　上次独立运行 '+f(x.original):'')+'　下列分值为封顶前扣分</small>'+
+ (x.notice?row(true,e(x.notice)):'')+
+ (x.audit.length?'<h2>降分后的独立抽查</h2><small>仅用于检查判罚质量，未反向修改正式分数</small>'+x.audit.map(a=>row(a.verdict!=='confirmed','<b>'+e(a.id)+'　'+e(({confirmed:'成立',false:'误报',overstated:'判罚过重',uncertain:'暂不能确认'})[a.verdict])+'</b> '+e(a.why))).join(''):'')+
+ '<h2>实际扣分</h2>'+(x.rows.filter(a=>a.points>0).map(a=>row(true,'<strong>'+a.id+' · '+a.actual+'　−'+a.points.toFixed(2)+'</strong> '+e(a.item)+'<br>'+e(a.review))).join('')||'无')+
+ '<h2>人工问题与独立复验</h2>'+x.labels.map(a=>row(!a.h,'<b>'+e(a.level)+'　'+(a.extra?'独立复验':'人工')+'　'+e(a.b||'未扣')+' → '+e(a.h||'未扣')+'</b> '+e(a.why)+(a.verification?'<br><small>独立验证　'+e(a.verification.reason)+'</small>':''))).join('')+
+ more('原始质检备注',x.notes.map(t=>'<p>'+e(t)+'</p>').join(''))+
+ more('全部原子规则与通用检查 · '+x.rows.length,x.rows.map(a=>row(a.points>0,'<b>'+a.id+' '+e(a.level||'通用')+' → '+e(a.actual||'通过')+'</b> '+e(a.item)+'<br><small>'+e(a.review||a.why)+'</small>')).join(''))+
+ more('独立复核 · '+x.reviews.length,x.reviews.map(a=>row(a.level!=='DROP','<b>'+e(a.id)+'　'+e(a.target)+'　'+e(a.level)+'</b> '+e(x.candidates[a.id].why)+'<br>复核　'+e(a.why)+' <small>'+e(a.guard||'')+' '+e(a.refs)+'</small>')).join(''))+
+ more('数值对账 · '+x.checks.length,x.checks.map(a=>row(a.mismatch,e(a.metric)+'　'+e(a.date)+'　展示 '+e(a.shown)+'　复算 '+e(a.computed)+' '+e(a.unit)+'<br><small>'+e(a.basis)+'　'+e(a.inputs)+'</small>')).join('')||'没有可对账数值，不代表计算正确')+
+ (x.scriptExit!==0||x.errors.length?'<p>取证异常　'+e([x.scriptExit!==0?'脚本未完成':'',...x.errors].join(' '))+'</p>':'')+
+ '<h2>取证截图</h2><select id="frame">'+Object.keys(x.shots).map(t=>'<option>'+e(t)+'</option>').join('')+'</select><a target="_blank" id="pic"><img id="img"></a>';
+ $('frame').onchange=()=>{$('pic').href=$('img').src=x.shots[$('frame').value]};$('frame').onchange()
+}
+for(let id of ['group','filter','sort','search'])$(id).oninput=render;render();
+</script></html>
