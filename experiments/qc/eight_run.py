@@ -78,13 +78,15 @@ def agents():
         m.HOME=OUT
         m.ask=api.ask
     note=' 仅核验归档交付。缺行情缓存、最终回复、时点不能证明未作答或造假，不凭知识截止日期推断。未发现具体反证不扣，同一根因只扣一次。不同计算口径先核实说明和日期范围，不得直接判矛盾。'
+    if all(p.get('delivery') for p in read(OUT/'pages.json').values()):
+        note=' 以verify的最终回复与完整交付目录核对文件要求，不能仅凭HTML缺失判定整个任务漏交。无可信时点不得猜造假。'
     ar.GUIDE=ar.GUIDE[:ar.GUIDE.index('verify()取')]+'verify()列出交付文件。'+ar.GUIDE[ar.GUIDE.index('以下工具真实操作'):]+note
     sc.DECIDE+=note
     def one(k):
         p=pages[k]
         api.worker.key,api.worker.seq=k,0
         q=read(OUT/'rules'/(p['q']+'.json'))
-        job=q,dict(run_id=k,pages=[Path(p['path']).name])
+        job=q,dict(run_id=k,pages=[Path(p['path']).name],delivery=p.get('delivery'))
         folder=OUT/'runs'/k
         for i in range(2):
             try:
@@ -129,19 +131,21 @@ def stage(mode, keys=None):
         p=pages[k]
         api.worker.key,api.worker.seq=k,0
         q=read(OUT/'rules'/(p['q']+'.json'))
+        from .delivery import contextual
+        ask=contextual(api.ask,p)
         obj=q['agentSpec']['objective']
         visual=q['agentSpec']['subjective'] or ['主图绘制及可读性']
         for i in range(2):
             try:
                 if mode=='visual':
                     rows=read(OUT/'initial'/(k+'.json'))['rows'][:len(obj)]
-                    r=live(api.ask,api.home,k,q['query'],visual,rows,OUT/'runs'/k,p['path'],complete_views=True)
+                    r=live(ask,api.home,k,q['query'],visual,rows,OUT/'runs'/k,p['path'],complete_views=True)
                 else:
                     from .mandatory import finish
-                    r=finish(api.ask,OUT/'visual',k,q['query'],q['reward']['human_review'],obj,
+                    r=finish(ask,OUT/'visual',k,q['query'],q['reward']['human_review'],obj,
                              read(OUT/'visual/results'/(k+'.json')))
                     from formal_reward import finalize
-                    r=finalize(r,p['path'],q['query'],api.home/'impact'/k,api.ask,
+                    r=finalize(r,p['path'],q['query'],api.home/'impact'/k,ask,
                                atoms=q['reward']['atoms'],archive=True,supplemental=not os.getenv('QC_DEFER_REVIEW'),
                                visual_rows=read(OUT/'initial'/(k+'.json'))['rows'][len(obj):],
                                shot_folder=OUT/'visual/supplement'/k,agent_folder=OUT/'runs'/k)

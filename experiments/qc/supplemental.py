@@ -70,7 +70,8 @@ def review_all(out):
             try:
                 baseline=read(src)
                 if 'supplemental' in baseline:raise ValueError('already reviewed')
-                r=supplement(baseline,p['path'],p['query'],root,k,run.api.ask)
+                from .delivery import contextual
+                r=supplement(baseline,p['path'],p['query'],root,k,contextual(run.api.ask,p))
                 save(dest,r)
                 print('reviewed',k,r['score'],flush=True)
                 return

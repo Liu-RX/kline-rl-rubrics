@@ -18,6 +18,9 @@ class Archive(Harness):
         self.w.paths={k:v for k,v in self.w.paths.items() if v.suffix.lower() in ('.html','.htm','.js','.css','.csv','.json','.md') and v.name.lower() not in {'manifest.json','trajectory.json','source_provenance.json','screening.json','index.json','agents.md','tools.md','identity.md','soul.md','heartbeat.md','user.md'} and not any(part.startswith('.') or part in ('evidence','memory') for part in v.relative_to(root).parts)}
         self.w.paths[self.path.name]=self.path
         self.w.index={k:v.stat().st_size for k,v in self.w.paths.items()}
+        if r.get('delivery'):
+            from experiments.qc.delivery import load
+            self.w=load(dict(delivery=r['delivery'],path=str(self.path),query=q['query']))
         self.folder=folder
         folder.mkdir(parents=True,exist_ok=True)
         self.images,self.log=[],[]
@@ -26,6 +29,7 @@ class Archive(Harness):
         self.held=True
     def use(self,c):
         if c['tool']=='verify':
+            if hasattr(self.w,'context'):return dict(files=self.w.index,**self.w.context())
             return dict(files=self.w.index,note='历史包只核验已交付文件，缺行情缓存和最终答复不可直接扣分。')
         if c['tool'] in ('market','replay','qc','overlap'):return {'error':'没有冻结工作区缓存'}
         self.held=False

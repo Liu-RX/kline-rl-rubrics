@@ -30,3 +30,15 @@ class Range(unittest.TestCase):
                     self.assertEqual(frames[0]['call']['label'],'全部')
                     self.assertEqual(frames[0]['result']['review_only'],[h])
                 else:self.assertFalse(frames)
+
+class DeliveryTest(unittest.TestCase):
+    def test_scope(self):
+        from .delivery import Delivery
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            for name in ['report.md','notes.xlsx','USER.md','trajectory.jsonl','instructions.html']:
+                (d/name).write_text('ok')
+            w=Delivery(d,'done')
+            self.assertEqual(set(w.index),{'report.md','notes.xlsx','instructions.html'})
+            self.assertNotEqual(w.digest,Delivery(d,'other').digest)
+            self.assertEqual(w.context()['actor_final'],'done')
