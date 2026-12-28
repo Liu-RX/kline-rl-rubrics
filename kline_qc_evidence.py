@@ -542,11 +542,13 @@ CHART_TEXT = r"""() => {
 }"""
 
 
+DATE_LABEL = re.compile(r'(?:\d{4}年?|\d{1,2}月|20\d{2}[-/]\d{1,2}|(?:\d{2}(?:\d{2})?[-/])?\d{1,2}[-/]\d{1,2}(?:[（(](?:周|星期)?[一二三四五六日天][）)])?)')
+
 def axis_collisions(charts):
     """Suggest visible axis conflicts for screenshot review, never auto-deduct."""
     from itertools import combinations
     number = re.compile(r'[+−-]?\d+(?:\.\d+)?(?:万|亿|%|[MK])?')
-    date_label = re.compile(r'20\d{2}年?|\d{1,2}月|(?:\d{2,4}[-/])?\d{1,2}[-/]\d{1,2}')
+    date_label = DATE_LABEL
     for chart in charts:
         left, _, right, _ = chart['box']
         width = right-left
@@ -631,7 +633,7 @@ def clipped_dates(charts):
     for chart in charts:
         l,_,r,_=chart['box']
         for text,x,y,end,bottom in chart['texts']:
-            if (re.fullmatch(r'(?:20\d\d[-/])?\d{1,2}[-/]\d{1,2}|20\d\d[-/]\d{1,2}',text)
+            if (DATE_LABEL.fullmatch(text)
                     and max(l-x,end-r)>=4 and end>l and x<r):
                 yield dict(kind='date_clip',text=text,box=[x,y,end,bottom],
                            chart=chart['box'],pixels=max(l-x,end-r))

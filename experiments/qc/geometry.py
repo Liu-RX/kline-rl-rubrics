@@ -4,8 +4,7 @@ from itertools import combinations
 from pathlib import Path
 import re,json
 
-DATE=re.compile(r'(?:\d{4}年|\d{1,2}月|(?:\d{4}[-/])?\d{1,2}[-/]\d{1,2})$')
-
+from kline_qc_evidence import DATE_LABEL as DATE
 def box(points):
     x,y=zip(*points)
     return min(x),min(y),max(x),max(y)

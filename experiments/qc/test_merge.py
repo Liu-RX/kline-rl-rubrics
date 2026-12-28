@@ -1,0 +1,32 @@
+from .range_evidence import sequence,span,range_frames
+from kline_qc_evidence import DATE_LABEL,clipped_dates
+import tempfile,unittest
+from pathlib import Path
+from atomic import save
+
+class Range(unittest.TestCase):
+    def test_dates(self):
+        for label in ['08/01(四)','08/01（四）','25/07/01','2025-07-01','2025/07','9月']:
+            self.assertTrue(DATE_LABEL.fullmatch(label))
+            self.assertEqual(len(list(clipped_dates([dict(box=[10,0,120,100],texts=[[label,4,80,55,93]])]))),1)
+        self.assertFalse(DATE_LABEL.fullmatch('4.29'))
+        self.assertFalse(list(clipped_dates([dict(box=[0,0,120,100],texts=[['08/01',0,80,45,93]])])))
+    def test_controls(self):
+        def seq(s):return list(sequence([dict(card=1,label=t) for t in s]))[0][1]
+        self.assertFalse(seq(['全部','全部','近20日']))
+        self.assertFalse(seq(['全部']))
+        self.assertEqual([s for s,c in seq(['全部','近半年'])],['short','all'])
+        self.assertEqual(span('近20个交易日'),20)
+    def test_ref(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f=Path(tmp)
+            for status in ['changed','unverified']:
+                s=dict(shot='range_0_all',label='全部',status=status)
+                h=dict(shot=s['shot'],edge='left',card=1,text='08/01',pixels=5)
+                save(f/'ranges.json',dict(states=[s],hints=[h,h]))
+                frames=[]
+                range_frames(f,frames)
+                if status=='changed':
+                    self.assertEqual(frames[0]['call']['label'],'全部')
+                    self.assertEqual(frames[0]['result']['review_only'],[h])
+                else:self.assertFalse(frames)
