@@ -141,3 +141,63 @@ class ArchiveScope(unittest.TestCase):
                 self.assertEqual(list(w.index),[scope+'/view.html'])
                 self.assertEqual(w.incomplete,scope=='html')
                 self.assertIn('error',w.tool(dict(path='trajectory.json')))
+
+class BrowserControls(unittest.TestCase):
+    def test_short_history_and_scroll(self):
+        from .range_evidence import capture_ranges
+        with tempfile.TemporaryDirectory() as tmp:
+            f=Path(tmp)
+            page=f/'range.html'
+            page.write_text("""<meta charset=utf-8><div style="height:1060px"></div>
+                <main><button onclick="draw(3)">近30日</button><button class="active" onclick="draw(10)">全部</button>
+                <canvas width=540 height=250></canvas></main>
+                <script>let c=document.querySelector('canvas').getContext('2d');
+                function draw(n){c.clearRect(0,0,540,250); c.fillText('2025-07-01',30,240);
+                  c.fillText('2025-07-10',400,240);
+                  for(let i=0;i<n;i++)c.fillRect(20+i*42,60,10,44)}
+                draw(10)</script>""")
+            out=capture_ranges(page,f/'switch')
+            self.assertEqual([s['status'] for s in out['states']],['changed','changed'])
+            self.assertFalse(out['hints'])
+            page.write_text(page.read_text().replace('draw(3)','draw(10)'))
+            out=capture_ranges(page,f/'equivalent')
+            self.assertEqual([s['status'] for s in out['states']],['unverified','unverified'])
+            self.assertFalse(out['hints'])
+
+    def test_canvas_transform(self):
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            b=pw.chromium.launch()
+            p=b.new_page(device_scale_factor=2)
+            p.set_content('<body style="margin:0"><canvas width=600 height=400 style="width:300px;height:200px"></canvas><canvas width=300 height=200></canvas></body>')
+            p.evaluate('window.__qcDetails=true')
+            p.add_script_tag(path=Path(__file__).with_name('paint.js'))
+            ops=p.evaluate("""()=>{let c=document.querySelector('canvas').getContext('2d');
+              c.scale(2,2);c.strokeRect(10,15,20,45);c.clearRect(0,0,300,200);
+              c.translate(4,6);c.strokeRect(10,15,20,45);return window.__qcGeometry()}""")
+            b.close()
+            self.assertEqual(len(ops[0]),1)
+            self.assertEqual(ops[0][0][:2],['outline',[[14,21],[34,66]]])
+            self.assertEqual(ops[1],[])
+
+class BatchIdentity(unittest.TestCase):
+    def test_skip_only_identical_rules_model_and_input(self):
+        from .merge_batch import identity
+        from . import eight_run
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            f=Path(tmp)
+            path=f/'index.html'
+            path.write_text('page')
+            jobs={'a':dict(q='a',query='q',fingerprint='one',path=str(path))}
+            rules=f/'rules/a.json'
+            save(rules,dict(query='q',reward={}))
+            key=identity(f,jobs)
+            self.assertEqual(key,identity(f,jobs))
+            with patch.object(eight_run,'MODEL','other'):
+                self.assertNotEqual(key,identity(f,jobs))
+            save(rules,dict(query='q',reward=dict(atoms=[dict(id='a',parent=1)])))
+            self.assertNotEqual(key,identity(f,jobs))
+            save(rules,dict(query='q',reward={}))
+            jobs['a']['fingerprint']='two'
+            self.assertNotEqual(key,identity(f,jobs))
