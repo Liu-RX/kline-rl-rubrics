@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26 份产物 · 补充取证回测</title><style>
+body{margin:20px auto;padding:0 3%;max-width:1420px;font:15px/1.65 system-ui;color:#153345;background:#f2f6f7}
+main{display:grid;grid-template-columns:290px 1fr;gap:16px}section,aside,article{padding:18px;background:white;border-radius:14px;min-width:0}
+aside{position:sticky;top:10px;align-self:start;max-height:86vh;overflow:auto}
+section{margin:12px 0}h1,h2,p{margin:6px 0} h2{font-size:18px}
+button,select,input{font:inherit;border:1px solid #d5e2e4;border-radius:6px;padding:6px;background:white;color:inherit}button{width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:3px 0;cursor:pointer}button.active,button:hover{background:#dcf3ea}
+small{color:#507182}a,b{color:#067566}strong{color:#bb4822}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef4f4;padding:10px}article{overflow-wrap:anywhere}img{max-width:100%;display:block;margin:8px auto}.row{padding:10px;background:#eef7f5;margin:6px 0}.miss{background:#fff2e8}
+@media(max-width:760px){main{display:block}aside{position:static;max-height:200px}}
+</style><small>金融 RL　/　交互与计算复核　/　26 份归档</small>
+<h1>补充取证能找回哪些问题？</h1><section><div id="metrics"></div>
+<p>A 为历史管线实扣，B 为浏览器对照与差分图，B2 补充完整视口和判读提示，C 为模型自主写 Python 并指定浏览器操作。三组补查均使用 Gemini 3.8 Flash，只评估补查候选。合并命中是独立对照后的可覆盖上限，不是正式扣分。无目标页不代表无缺陷。</p>
+<select id="filter"><option>全部页面</option><option>原漏检已找回</option><option>仍未发现</option><option>没有预设严重目标</option></select> <input id="search" placeholder="按题面或 ID 查找"></section>
+<main><aside id="list"></aside><article id="detail"></article></main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),e=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const targets=data.flatMap(x=>x.targets),hit=r=>r.A||r.B||r.B2||r.C;
+$('metrics').innerHTML=['A','B','B2','C','AB','AB2','AC','ABC'].map(a=>'<b>'+a+'　'+targets.filter(r=>a.match(/B2|A|B|C/g).some(k=>r[k])).length+' / '+targets.length+'</b>').join('　　 ');
+let key=location.hash.slice(1);
+function draw(){
+ const s=$('search').value.toLowerCase(),f=$('filter').selectedIndex;
+ const xs=data.filter(x=>(x.k+x.q).toLowerCase().includes(s)&&[true,x.targets.some(r=>!r.A&&hit(r)),x.targets.some(r=>!hit(r)),!x.targets.length][f]);
+ if(!xs.some(x=>x.k===key))key=xs[0]?.k;
+ $('list').innerHTML=xs.map(x=>'<button class="'+(key===x.k?'active':'')+'" onclick="key=\''+x.k+'\';location.hash=key;draw()"><b>'+x.targets.filter(hit).length+'/'+x.targets.length+'</b> '+e(x.q)+'</button>').join('');
+ let x=xs.find(x=>x.k===key);
+ if(!x){$('detail').textContent='没有匹配页面';return}
+ $('detail').innerHTML='<a href="'+x.page+'" target="_blank" rel="noopener">打开产物 ↗</a>　'+x.k+'<p>'+e(x.q)+'</p>'+
+ (x.targets.map(r=>'<div class="row '+(hit(r)?'':'miss')+'">'+e(r.level+' '+r.why)+'<br>'+['A','B','B2','C'].map(a=>a+(r[a]?' ✓'+(a==='A'?'':' 候选 '+r[a]):' ×')).join('　')+'</div>').join('')||'无预设严重目标')+
+ ['B','B2','C'].map(a=>'<section><h2>'+a+(a==='B'?' · 浏览器对照和差分图':a==='B2'?' · 完整视口对照':' · 自主编程和交互')+'</h2>'+
+ (x[a].issues.map((r,i)=>'<p><strong>'+(i+1)+' · '+e(r.level)+'</strong> '+e(r.why)+' <small>'+e(r.refs)+'</small></p>').join('')||'未提出严重问题')+
+ '<details><summary>核查说明</summary>'+e(typeof x[a].checks==="string"?x[a].checks:JSON.stringify(x[a].checks))+'</details>'+
+ (a==='C'?'<details><summary>查看脚本、操作与执行输出</summary><pre>'+e(x.C.plan.python)+'\n'+e(JSON.stringify(x.C.plan.actions))+'\n'+e(x.C.result.stdout)+'</pre></details>':'')+
+ '<select id="s'+a+'">'+x[a].pictures.map(n=>'<option value="'+n+'">'+n.split('/').pop()+'</option>').join('')+'</select><a target="_blank" id="l'+a+'"><img id="i'+a+'"></a></section>').join('');
+ for(let a of ['B','B2','C']){let t=$('s'+a);if(!t.value)continue;t.onchange=()=>{$('l'+a).href=$('i'+a).src=t.value};t.onchange()}
+}
+$('filter').onchange=$('search').oninput=draw;draw();
+</script></html>
