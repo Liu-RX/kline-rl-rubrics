@@ -7,7 +7,7 @@ from .crossover import HOME,ROOT,read,save,setup
 from .human_pairs import STORE
 OUT=HOME/'real50'
 def sha(b):return hashlib.sha256(b).hexdigest()
-def draw(cohorts=(("fail",50),),seed=20261227,inventory_pool=False):
+def draw(cohorts=(("fail",50),),seed=20261227,inventory_pool=False,queries=None):
     if (OUT/'pages.json').exists():return
     files=dict(map(json.loads,(STORE/'index.jsonl').open()))
     inv=list(csv.DictReader((ROOT.parent/'inventory.csv').open(encoding='utf-8-sig')))
@@ -37,7 +37,7 @@ def draw(cohorts=(("fail",50),),seed=20261227,inventory_pool=False):
     for kind,n in cohorts:
         for a in rows:
             if a['result']!=kind or kind=='fail' and a['notes']!='1':continue
-            q=a['preview'];i=a['id'];h=a['query_hash']
+            i=a['id'];q=(queries or {}).get(i,a['preview']);h=a['query_hash']
             if i in ids or h in seen or sha(q.encode())!=h or len(files.get(i,[]))!=1:continue
             name,parts,_,deps,digest=files[i][0]
             if deps or digest in rawset:continue
