@@ -26,7 +26,7 @@ def identity(source,jobs):
     from reward_schemes import selected_policy
     extra=os.getenv('KLINE_EXTRA_QC','all')
     row=os.getenv('KLINE_ROW_QC','all' if extra=='all' else 'off')
-    return digest([code,version(),mode(),selected_policy(),extra,row,os.getenv('QC_STRICT_EXTRA','0'),run.MODEL,run.api.reasoning_effort,os.getenv('QC_OUTPUT_LIMIT','32768'),spec])
+    return digest([code,os.getenv("QC_COMBINE_ROOTS","0"),version(),mode(),selected_policy(),extra,row,os.getenv('QC_STRICT_EXTRA','0'),run.MODEL,run.api.reasoning_effort,os.getenv('QC_OUTPUT_LIMIT','32768'),spec])
 
 def launch(source,keys):
     pages=read(source/'pages.json')

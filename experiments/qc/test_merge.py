@@ -209,6 +209,6 @@ class BatchIdentity(unittest.TestCase):
         from .merge_batch import identity
         with patch.dict(os.environ, KLINE_REWARD_POLICY='B', KLINE_EXTRA_QC='all', KLINE_ROW_QC='all'):
             base=identity(Path('.'),{})
-            for key,value in [('KLINE_ROW_QC','off'),('KLINE_EXTRA_QC','visual'),('KLINE_REWARD_POLICY','D'),('QC_STRICT_EXTRA','1')]:
+            for key,value in [('KLINE_ROW_QC','off'),('KLINE_EXTRA_QC','visual'),('KLINE_REWARD_POLICY','D'),('QC_STRICT_EXTRA','1'),('QC_COMBINE_ROOTS','1')]:
                 with patch.dict(os.environ,{key:value}):
                     self.assertNotEqual(base,identity(Path('.'),{}))
