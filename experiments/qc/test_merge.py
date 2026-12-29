@@ -201,3 +201,14 @@ class BatchIdentity(unittest.TestCase):
             save(rules,dict(query='q',reward={}))
             jobs['a']['fingerprint']='two'
             self.assertNotEqual(key,identity(f,jobs))
+
+class BatchIdentity(unittest.TestCase):
+    def test_policy_and_evidence_do_not_share_cache(self):
+        from unittest.mock import patch
+        import os
+        from .merge_batch import identity
+        with patch.dict(os.environ, KLINE_REWARD_POLICY='B', KLINE_EXTRA_QC='all', KLINE_ROW_QC='all'):
+            base=identity(Path('.'),{})
+            for key,value in [('KLINE_ROW_QC','off'),('KLINE_EXTRA_QC','visual'),('KLINE_REWARD_POLICY','D'),('QC_STRICT_EXTRA','1')]:
+                with patch.dict(os.environ,{key:value}):
+                    self.assertNotEqual(base,identity(Path('.'),{}))

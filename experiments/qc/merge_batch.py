@@ -11,8 +11,9 @@ from atomic import read,save
 def identity(source,jobs):
     here=Path(__file__).resolve().parent
     files=[here/name for name in ('delivery.py','eight_run.py','supplemental.py','evidence_review.py','restored.py',
-           'mandatory.py','capture.py','impact.py','rescue.py','rescue_code.py','full_agent.py','merge_batch.py')]
-    files.extend(here.parents[1]/n for n in ('formal_reward.py','agent_run.py','agent_selfcheck.py','rubric_atoms.py'))
+           'mandatory.py','capture.py','impact.py','rescue.py','rescue_code.py','full_agent.py','merge_batch.py',
+           'quality.py','state_review.py','goal_probe.py','risk_frames.py','row_probe.py','row_marker.py','row_review.py')]
+    files.extend(here.parents[1]/n for n in ('formal_reward.py','agent_run.py','agent_selfcheck.py','rubric_atoms.py','finance_tool.py','reward_schemes.py','root_symptoms.py'))
     code=[hashlib.sha256(f.read_bytes()).hexdigest() for f in files]
     spec={}
     for k,p in jobs.items():
@@ -21,7 +22,10 @@ def identity(source,jobs):
         if q['query']!=p['query']:raise ValueError('query mismatch')
         resolve_plan(q['reward'])
         spec[k]=[q,p['fingerprint'],hashlib.sha256(Path(p['path']).read_bytes()).hexdigest()]
-    return digest([code,version(),mode(),run.MODEL,os.getenv('QC_OUTPUT_LIMIT','32768'),spec])
+    from reward_schemes import selected_policy
+    extra=os.getenv('KLINE_EXTRA_QC','all')
+    row=os.getenv('KLINE_ROW_QC','all' if extra=='all' else 'off')
+    return digest([code,version(),mode(),selected_policy(),extra,row,os.getenv('QC_STRICT_EXTRA','0'),run.MODEL,os.getenv('QC_OUTPUT_LIMIT','32768'),spec])
 
 def launch(source,keys):
     pages=read(source/'pages.json')

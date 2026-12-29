@@ -61,4 +61,3 @@ def split_check():
 if __name__=='__main__':
     main()
     split_check()
-
