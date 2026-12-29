@@ -189,7 +189,9 @@ def finish_review(reviewed,ask,query,root,k,page):
     from experiments.qc.state_review import run_stage
     d=finalize(protect_pan(extend_visual(reviewed,ask,query,root,k),ask,root,k),ask,root,k,page)
     d=run_stage(d,ask,query,root,k,page,'goals')
-    return run_stage(d,ask,query,root,k,page,'visual')
+    d=run_stage(d,ask,query,root,k,page,'visual')
+    from experiments.qc.row_review import review as review_rows
+    return review_rows(d,ask,root,k,page)
 
 def review_supplement(baseline,page,query,root,k,ask):
     from experiments.qc.evidence_review import review,apply
