@@ -186,7 +186,9 @@ def supplement(baseline,page,query,root,k,ask):
 def finish_review(reviewed,ask,query,root,k,page):
     from experiments.qc.general import protect_pan
     from experiments.qc.quality import finalize
-    return finalize(protect_pan(extend_visual(reviewed,ask,query,root,k),ask,root,k),ask,root,k,page)
+    from experiments.qc.state_review import run_stage
+    d=finalize(protect_pan(extend_visual(reviewed,ask,query,root,k),ask,root,k),ask,root,k,page)
+    return run_stage(d,ask,query,root,k,page,'goals')
 
 def review_supplement(baseline,page,query,root,k,ask):
     from experiments.qc.evidence_review import review,apply
