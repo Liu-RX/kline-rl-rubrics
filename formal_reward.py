@@ -146,10 +146,10 @@ def adjudicate(base, impact, *, independent=False):
                   levels=levels,severity=min(levels.values(),default='OK'))
     return result
 
-def finalize(base,page,query,folder,ask,*,atoms=None,visual_rows=None,shot_folder=None,agent_folder=None,archive=False,supplemental=True):
+def finalize(base,page,query,folder,ask,*,atoms=None,visual_rows=None,shot_folder=None,agent_folder=None,archive=False,supplemental=True,prepared_impact=None):
     from experiments.qc.impact import inspect
     from experiments.qc.general import verify_impact
-    impact=verify_impact(ask,folder,inspect(page,query,folder,ask=ask))
+    impact=prepared_impact if prepared_impact is not None else verify_impact(ask,folder,inspect(page,query,folder,ask=ask))
     return score_impact(base,impact,page,query,folder,ask,atoms,visual_rows,shot_folder,agent_folder,archive,supplemental)
 
 def score_impact(base,impact,page,query,folder,ask,atoms,visual_rows,shot_folder,agent_folder,archive,supplemental):

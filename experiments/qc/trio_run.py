@@ -13,4 +13,9 @@ run.D=HOME/'trio200'/name
 from .trio_lock import exclusive
 # Resume under the lock so two launchers cannot both claim the same files.
 with exclusive(run.D/arm,stage):
-    run.main(arm,stage)
+    if stage=='impact':
+        from .trio_prefetch import batch
+        run.configure(arm)
+        batch(run.D/arm)
+    else:
+        run.main(arm,stage)

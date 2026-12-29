@@ -148,7 +148,11 @@ def stage(mode, keys=None):
                     r=finish(ask,OUT/'visual',k,q['query'],q['reward']['human_review'],obj,
                              read(OUT/'visual/results'/(k+'.json')))
                     from formal_reward import finalize
-                    r=finalize(r,p['path'],q['query'],api.home/'impact'/k,ask,
+                    kw={}
+                    if os.getenv('QC_TRIO_LAUNCH'):
+                        from .trio_prefetch import once
+                        kw['prepared_impact']=once(p['path'],q['query'],api.home/'impact'/k,ask,p['fingerprint'])
+                    r=finalize(r,p['path'],q['query'],api.home/'impact'/k,ask,**kw,
                                atoms=q['reward']['atoms'],archive=True,supplemental=not os.getenv('QC_DEFER_REVIEW'),
                                visual_rows=read(OUT/'initial'/(k+'.json'))['rows'][len(obj):],
                                shot_folder=OUT/'visual/supplement'/k,agent_folder=OUT/'runs'/k)

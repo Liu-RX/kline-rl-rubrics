@@ -23,18 +23,22 @@ stage() {
     return 1
 }
 run_arm() {
-    local arm=$1 final_pid extra_pid review_pid
+    local arm=$1 final_pid extra_pid review_pid code_pid
+    stage "$arm" impact &
     (stage "$arm" agent || echo "agent retry needed"; rm -f "$D/$arm/judging") &
     (stage "$arm" visual || echo "visual retry needed"; rm -f "$D/$arm/inspecting") &
     stage "$arm" pack &
     stage "$arm" final &
     final_pid=$!
-    (stage "$arm" B || echo "B retry needed"; stage "$arm" C) &
+    stage "$arm" B &
     extra_pid=$!
+    stage "$arm" C &
+    code_pid=$!
     stage "$arm" review &
     review_pid=$!
     # Review consumes both producers as they finish each page.
     wait "$final_pid" || echo "final retry needed"
+    wait "$code_pid" || echo "C retry needed"
     wait "$extra_pid" || echo "supplemental retry needed"
     rm -f "$D/$arm/reviewing"
     wait "$review_pid" || echo "review retry needed"
@@ -43,6 +47,7 @@ run_arm() {
     stage "$arm" check
 }
 test "$1" = base || test "$1" = blind
+export QC_TRIO_LAUNCH="$(date +%s)-$$"
 touch "$D/B"/{generating,judging,inspecting,reviewing,auditing}
 (stage shared generate || echo "generation retry needed";rm -f "$D/B/generating") &
 run_arm B

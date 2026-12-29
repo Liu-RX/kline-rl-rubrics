@@ -21,9 +21,12 @@ def collect(k,p,root,ask,arm):
         if d['inputHash']!=digest:raise ValueError('cache mismatch')
         return d
     stamp=root/'B'/k/'input.sha256'
-    if stamp.exists() and stamp.read_text()!=digest:raise ValueError('capture input changed')
-    capture(k,p,root)
-    stamp.write_text(digest)
+    from .trio_lock import exclusive
+    with exclusive(stamp.parent,'shared_capture'):
+        if stamp.exists() and stamp.read_text()!=digest:raise ValueError('capture input changed')
+        if not stamp.exists() or not (stamp.parent/'observations.json').exists():
+            capture(k,p,root)
+            stamp.write_text(digest)
     if arm=='B':d=rescue.judge_b(k,p,ask,root)
     elif arm=='C':
         from .rescue_code import judge_c
