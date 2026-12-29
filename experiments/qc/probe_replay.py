@@ -11,7 +11,7 @@ def cohort(stage):
                   {x['key'] for x in load_rows('scores.csv') if x['group']=='pass'})
 
 def main(stage,mode):
-    out=D/'p0'/stage
+    out=D/'p0'/(stage+'-v2' if stage=='visual' else stage)
     pages=read(D/'pages.json')
     if mode=='judge':
         from .state_review import review,apply
@@ -21,7 +21,10 @@ def main(stage,mode):
     def work(k):
         folder=out/k
         if mode=='capture':
-            if not (folder/'probe.json').exists():capture(pages[k]['path'],folder)
+            if stage=='visual':
+                from .risk_frames import select
+                select(read(D/'B/reviewed/results'/(k+'.json')),D/'B/supplemental',k,folder)
+            elif not (folder/'probe.json').exists():capture(pages[k]['path'],folder)
         elif mode=='judge':
             dest=folder/'verdict.json'
             if dest.is_file():return
@@ -29,6 +32,8 @@ def main(stage,mode):
             d=read(D/'B/reviewed/results'/(k+'.json'))
             run.api.worker.key,run.api.worker.seq=k,0
             p=pages[k]
+            from root_symptoms import collect
+            d['rootSymptoms']=collect(d['ledger'])
             report=review(d,contextual(run.api.ask,p),p['query'],p['path'],folder,stage)
             save(dest,report)
             save(folder/'result.json',apply(d,report,stage,folder))

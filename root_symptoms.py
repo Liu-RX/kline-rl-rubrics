@@ -25,7 +25,7 @@ def descriptions(d):
     result={}
     for a in d['ledger']:
         if not a['points']:continue
-        parts=[a['why'],a.get('review','')]
+        parts=[a.get('why',''),a.get('review','')]
         for s in by_owner.get(a['id'],[]):
             if s['source']==a['id'] and not s.get('stage'):continue
             parts.extend([s['why'],s.get('review','')])

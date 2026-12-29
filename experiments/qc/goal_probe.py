@@ -79,6 +79,10 @@ def probe(page,folder):
     x=int(a['x']+a['w']*.5)
     y=int(min(820,a['y']+a['h']*.46))
     if y<5:return data
+    def axes():
+        return page.evaluate("""()=>{const t=document.querySelector('.js-plotly-plot')?._fullLayout;
+            return t?[t.xaxis?.range,t.yaxis?.range]:null}""")
+    initial_axes=axes()
     snap('full',action='初始')
     # Test paired dates directly, including independent volume canvases.
     if b or a['h']>350:
@@ -112,6 +116,10 @@ def probe(page,folder):
     page.mouse.move(3,4)
     wait(350)
     snap('deep',action='滚轮结束移出',wheel=n)
+    final_axes=axes()
+    if initial_axes and final_axes:
+        data['axisRanges']=[initial_axes,final_axes]
+        data['twoAxisZoom']=all(i and j and i!=j for i,j in zip(initial_axes,final_axes))
     # Slider position alone cannot demonstrate that the oldest date is reachable.
     sliders=page.locator('input[type=range]:visible')
     if sliders.count():
