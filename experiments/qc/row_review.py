@@ -35,7 +35,7 @@ def collect(path,folder,mode):
         finally:browser.close()
 
 def review(d,ask,root,k,page):
-    mode=os.getenv('KLINE_ROW_QC','split' if os.getenv('KLINE_EXTRA_QC','all')=='all' else 'off')
+    mode=os.getenv('KLINE_ROW_QC','all' if os.getenv('KLINE_EXTRA_QC','all')=='all' else 'off')
     if mode=='off' or 'independent' not in d or 'row' in d.get('stateReview',{}):return d
     if mode not in ('split','all'):raise ValueError(mode)
     path=Path(page).resolve()
