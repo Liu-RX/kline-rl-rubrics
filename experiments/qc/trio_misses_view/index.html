@@ -15,6 +15,30 @@ aside{display:flex;flex-direction:column}.sidehead{display:flex;align-items:cent
 dialog{border:0;border-radius:14px;width:min(740px,94vw);height:min(760px,90vh);padding:0;color:inherit;box-shadow:0 12px 60px #102b3e35}dialog::backdrop{background:#0c273d70}dialog .row{padding:14px 18px}#list{height:calc(100% - 125px);overflow:auto}#list button{display:flex;text-align:left;width:100%;border:none;border-radius:0;padding:11px 17px;border-top:1px solid var(--line);justify-content:flex-start;gap:12px}#list span{min-width:0;white-space:normal}#list .here{background:#e9f6f2}#list em{font:12px monospace;color:var(--muted)}#list small{display:block;white-space:normal}#list input{width:100%}#empty{text-align:center;padding:100px 10px}#empty button{margin-top:20px}.expanded .board{grid-template-columns:1fr}.expanded aside{display:none}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:10;background:#153441;color:white;border-radius:8px;padding:10px 20px}
 [hidden]{display:none!important}@media(max-width:1050px){header small,.progress{display:none}.filters{padding:8px 12px}header{padding:10px 14px}main{padding:0 10px}.toolbar{gap:4px}.nav button{padding:6px}.board{height:calc(100dvh - 225px)}}
 @media(max-width:800px){.board{display:flex;height:auto;flex-direction:column}.product{height:64vh;min-height:420px}.scroll{overflow:visible}header,.top{flex-wrap:wrap;gap:6px}.name{flex:1 1 65%}.nav{width:100%;justify-content:center}.filters input{max-width:none}.filters>*{font-size:12px}header h1{font-size:16px}header svg,header #importBtn,#expand{display:none}header button{font-size:12px}.expanded aside{display:flex}#progressText{font-size:12px}}
+aside.card{min-height:0}
+.sidehead{display:block;padding:10px 14px}
+#scoreline{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+#scoreline strong{font-size:23px;color:#122f40;line-height:1.25;font-variant-numeric:tabular-nums}
+#scoreline span{margin-left:auto}
+.grade{font-size:12px;border-radius:5px;padding:2px 6px;white-space:nowrap;font-weight:600}
+.S0,.gate{background:#ffebea;color:#ac3036}.S1{background:#fff1d9;color:#974809}.S2{background:#ecf1f8;color:#43617d}
+.sidehead .tabs button{flex:1;padding:6px 4px}
+#pipeline{overflow-wrap:anywhere}
+.calc{font-size:13px;margin-bottom:12px;color:var(--muted)}
+.calc strong{display:block;color:#17394b;font-size:14px}
+.gate{padding:9px 10px;border-radius:7px;margin:6px 0}
+.charge{border:1px solid var(--line);border-radius:9px;margin-bottom:12px;padding:12px}
+.charge .row{font-size:13px;gap:6px}
+.charge .loss{color:#a04121;font-size:16px;font-variant-numeric:tabular-nums}
+.charge p,.rest p{white-space:pre-wrap;line-height:1.75;margin:7px 0;font-size:14px}
+.charge details,.rest{font-size:13px;color:#465d70}
+.charge details{margin-bottom:0}
+.charge .paired{font-size:12px;background:#eff8f5;color:#185c4f;padding:7px 9px;border-radius:6px;margin-top:9px}
+.rest details{border-top:1px solid var(--line);padding-top:9px}
+.rest summary{color:#234157}.rest p{font-size:13px}
+#pipeline a{display:inline-block;margin:8px 0;color:var(--green);font-size:13px}
+#list .points{font-size:13px;white-space:nowrap;color:#24485e}
+#list .badge{margin-left:0}
 </style>
 <header>
 <svg width="29" height="30" viewBox="0 0 29 30" stroke="#76d7ba" stroke-width="2"><path d="M5 9v18M14 2v20M23 5v20"/><path d="M2 13h6v8H2zM20 9h6v11h-6z" fill="#76d7ba"/><path d="M11 6h6v11h-6z" fill="#112d3a"/></svg>
@@ -43,7 +67,12 @@ dialog{border:0;border-radius:14px;width:min(740px,94vw);height:min(760px,90vh);
 <div id="hint"></div>
 </section>
 <aside class="card">
-<div class="sidehead"><h2 id="heading">人工意见</h2><span class="badge" id="issueCount"></span><small class="spacer">逐条判断</small></div>
+<div class="sidehead">
+<div id="scoreline"></div>
+<div class="tabs"><button id="humanBtn" class="active" aria-pressed="true"><span id="heading"></span><span id="issueCount"></span></button>
+<button id="judgeBtn" aria-pressed="false">管线评测<span id="paidCount"></span></button></div>
+</div>
+<div class="scroll" id="pipeline" hidden></div>
 <div class="scroll" id="review"></div>
 <div class="foot"><span id="saveStatus"></span>　可导出 CSV 或 JSON 备份。判断只保存在本机，不会改写评测结果。</div>
 </aside>
@@ -71,6 +100,43 @@ function url(){
  if(!current)return;
  try{history.replaceState(null,'','#'+$('scope').value+'/'+current.key+'/'+$('batch').value)}catch{}
 }
+function panel(judge){
+ $('review').hidden=judge;
+ $('pipeline').hidden=!judge;
+ for(const b of [$('humanBtn'),$('judgeBtn')]){
+  const active=(b===$('judgeBtn'))===judge;
+  b.classList.toggle('active',active);
+  b.setAttribute('aria-pressed',String(active))
+ }
+}
+$('humanBtn').onclick=()=>panel(false);
+$('judgeBtn').onclick=()=>panel(true);
+
+function showScore({score,gate,items,other}){
+ const total=items.reduce((n,r)=>n+r.points,0);
+ const grades=['S0','S1','S2'].map(level=>{
+  const n=items.filter(r=>r.level===level).length;
+  return n?'<b class="grade '+level+'">'+level+' × '+n+'</b>':''
+ }).join('');
+ $('scoreline').innerHTML='<strong>'+score+' 分</strong>'+grades+
+  '<span>'+(gate?'门槛归零':total?'共扣 '+total+' 分':'无扣分')+'</span>';
+ $('paidCount').textContent=items.length+' 项扣分';
+ let formula=gate?'未通过必要条件，最终得分为 0 分':items.length?
+  '100 − '+items.map(r=>r.points).join(' − ')+' = '+score+' 分':'100 分 · 无正式扣分';
+ let html='<div class="calc"><strong>'+formula+'</strong>B 方案按独立根因计分，同一根因只扣一次。</div>';
+ if(gate)html+='<div class="gate">该产物触发归零规则。下列各项为名义扣分，合计 '+total+' 分。</div>';
+ for(const r of items){
+  const links=r.matched.length?'<div class="paired">匹配人工意见'+r.matched.map(x=>'<div>· '+esc(x)+'</div>').join('')+'</div>':
+    '<small>未匹配到人工拆项</small>';
+  html+='<section class="charge"><div class="row"><b class="grade '+r.level+'">'+r.level+'</b><b>'+esc(r.id)+'</b>'+
+   (r.gate?'<b class="grade S0">触发归零</b>':'')+'<b class="spacer loss">−'+r.points+' 分</b></div>'+
+   '<p>'+esc(r.why)+'</p>'+links+'<details><summary>查看检查要求</summary>'+esc(r.item)+'</details></section>';
+ }
+ html+='<details class="rest"><summary>其余评测意见 · '+other.length+' 项未单独扣分</summary>'+
+  other.map(r=>'<details><summary>'+esc(r.id)+'　'+(r.linked?'并入 '+esc(r.linked)+' · ':'')+esc(r.item)+'</summary><p>'+esc(r.why)+'</p></details>').join('')+'</details>';
+ $('pipeline').innerHTML=html+'<a href="pipeline.csv" download>下载所有产物的扣分明细 CSV ↓</a>';
+ $('pipeline').scrollTop=0;
+}
 function choose(n){
  if(!rows.length)return;
  pos=Math.max(0,Math.min(n,rows.length-1));current=rows[pos];let c=current;
@@ -79,17 +145,18 @@ function choose(n){
  $('pos').textContent=(pos+1)+' / '+rows.length;$('prev').disabled=!pos;$('next').disabled=pos===rows.length-1;
  $('open').href=c.src;$('frame').src=c.preview;$('issueCount').textContent=c.selected.length+' 条';
  $('heading').textContent=c.extra?'补充备注':'未命中意见';
+ showScore(c.evaluation);
  $('review').innerHTML=c.selected.map((i,n)=>{
  const m=marks[i.id]||{};
  return '<section class="issue" data-id="'+i.id+'"><small>'+(c.extra?'补充意见':'拆项')+' '+String(n+1).padStart(2,'0')+'</small><h3>'+esc(i.text)+'</h3><div class="choices">'+choices.map(v=>'<button data-v="'+v+'" class="'+(v===m.v?'active':'')+'">'+v+'</button>').join('')+'</div><textarea rows="1" placeholder="备注或复现条件（可选）">'+esc(m.note)+'</textarea><details><summary>查看两次模型复核</summary><p><b>'+esc(i.status)+'</b></p><p>Flash　'+esc(i.flash)+'</p><p>Neon　'+esc(i.neon)+'</p></details></section>'
  }).join('')+'<div class="original"><b>人工原话</b><br><small>该产物全部原备注，可能含已命中的问题</small>'+c.notes.map(([t,x])=>'<p><small>'+esc(t)+'</small>'+esc(x)+'</p>').join('')+'</div>'+
- (c.also.length?'<details><summary>另有 '+c.also.length+' 条已命中</summary>'+c.also.map(t=>'<p>· '+esc(t)+'</p>').join('')+'</details>':'');
+ (c.also.length?'<details><summary>另有 '+c.also.length+' 条已命中</summary>'+c.also.map(t=>'<p>'+esc(t.hit)+' · '+esc(t.issue)+'</p>').join('')+'</details>':'');
  $('review').scrollTop=0;
  $('shots').innerHTML=c.shots.map(([label],j)=>'<button data-pic="'+j+'">'+esc(label)+'</button>').join('');
  $('doc').innerHTML='<h3>用户原始问题</h3><p>'+esc(c.query)+'</p><h3>Actor 最终回复</h3><p>'+esc(typeof c.answer==='string'?c.answer:JSON.stringify(c.answer,null,2))+'</p>';
  shotId=0;setTab(tab);url();progress()
 }
-function match(c,q){return [c.title,c.key,c.query,...c.notes.flat(),...c.issues.map(i=>i.text)].join(' ').toLowerCase().includes(q)}
+function match(c,q){return [c.title,c.key,c.query,...c.notes.flat(),...c.issues.map(i=>i.text),...c.evaluation.items.map(r=>r.why)].join(' ').toLowerCase().includes(q)}
 function filter(keep){
  let s=$('scope').value,a=$('batch').value,v=$('state').value,q=$('search').value.trim().toLowerCase();
  rows=[];
@@ -141,7 +208,7 @@ $('search').oninput=()=>filter();
 $('clear').onclick=()=>{$('search').value=$('batch').value=$('state').value='';$('scope').value='all';filter()};
 function directory(){
  let q=$('lookup').value.trim().toLowerCase();
- $('list').innerHTML=rows.map((c,j)=>match(c,q)?'<button data-n="'+j+'" class="'+(pos===j?'here':'')+'"><em>'+String(j+1).padStart(2,'0')+'</em><span>'+esc(c.title)+'<small>'+esc(c.selected.map(i=>i.text).join(' / '))+'</small></span><b class="badge spacer">'+c.selected.filter(i=>marks[i.id]?.v).length+'/'+c.selected.length+'</b></button>':'').join('')||'没有匹配的产物'
+ $('list').innerHTML=rows.map((c,j)=>match(c,q)?'<button data-n="'+j+'" class="'+(pos===j?'here':'')+'"><em>'+String(j+1).padStart(2,'0')+'</em><span>'+esc(c.title)+'<small>'+esc(c.selected.map(i=>i.text).join(' / '))+'</small></span><b class="points spacer">'+c.evaluation.score+' 分</b><b class="badge">'+c.selected.filter(i=>marks[i.id]?.v).length+'/'+c.selected.length+'</b></button>':'').join('')||'没有匹配的产物'
 }
 $('browse').onclick=()=>{$('lookup').value='';directory();$('directory').showModal();$('lookup').focus();$('list').querySelector('.here')?.scrollIntoView({block:'center'})};
 $('lookup').oninput=directory;

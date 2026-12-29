@@ -14,6 +14,45 @@ FRAMES = {'base-full':'初始', 'hover0-full':'悬停 1', 'hover1-full':'悬停 
 def read(p):
     return json.loads(p.read_text(encoding='utf-8-sig'))
 
+def reports(arm):
+    """Index the published scores and actual charges, excluding post-hoc audit opinions."""
+    def rows(kind):
+        with (ROOT/f'{arm}_{kind}.csv').open(encoding='utf-8-sig', newline='') as f:
+            yield from csv.DictReader(f)
+    index = {r['key']: (int(r['score']), {}) for r in rows('scores')}
+    for r in rows('charges'):
+        index[r['key']][1][r['id']] = r
+    return index
+
+def assessment(arm, key, matches, report):
+    score, charges = report
+    # The human-match report was sealed against reviewed/results, after additional probes.
+    result = read(ROOT/arm/'B/reviewed/results'/f'{key}.json')
+    paid = result['fixedPenalties']
+    assert result['rewardPolicy'] == 'B' and abs(result['score']*100-score) < 1e-6
+    assert paid.keys() == charges.keys()
+    assert all(m['hit'] in paid for m in matches if m['hit'])
+    gate = result['gateFailed']
+    assert score == (0 if gate else max(0, 100-sum(paid.values())))
+    ledger = result['ledger']
+    roots = {r['group']: r['id'] for r in ledger if r['id'] in paid}
+    items, other = [], []
+    for row in ledger:
+        uid = row['id']
+        entry = dict(id=uid, item=row['item'], why=row['why'])
+        if uid in paid:
+            charge = charges[uid]
+            level = charge['level']
+            assert charge['why'] == row['why'] and paid[uid] == {'S0':20,'S1':10,'S2':1}[level]
+            items.append(dict(entry, level=level, points=paid[uid],
+                              gate=bool(gate and row.get('gate')),
+                              matched=[m['issue'] for m in matches if m['hit']==uid]))
+        else:
+            other.append(dict(entry, linked=roots.get(row.get('group'))))
+    assert len(items) == len(paid)
+    items.sort(key=lambda r: -r['points'])
+    return dict(score=score, gate=gate, items=items, other=other)
+
 # Keep the sandbox opaque. Some products read theme preferences at startup.
 PREVIEW_STORAGE = """<script>
 try { void window.localStorage } catch {
@@ -56,6 +95,7 @@ def assets(arm,key,path,page):
 def build():
     cases=[]
     flat=[]
+    published = {a: reports(a) for a in ['base','blind']}
     for source in ['truth','extra_notes']:
         extra=source=='extra_notes'
         with (ROOT/(source+'.csv')).open(encoding='utf-8-sig') as f:
@@ -86,7 +126,9 @@ def build():
                 src,preview,shots=assets(arm,key,path,page)
                 notes=[[CATEGORIES.get(k,k),v] for k,v in gold[key]['notes'].items()]
                 c=dict(key=key,arm=arm,title=title,query=p['query'],answer=doc['answer'],src=src,preview=preview,shots=shots,
-                       notes=notes,issues=selected,extra=extra,also=[m['issue'] for m in matches if m['hit']])
+                       notes=notes,issues=selected,extra=extra,
+                       evaluation=assessment(arm,key,matches,published[arm][key]),
+                       also=[m for m in matches if m['hit']])
                 cases.append(c)
                 if not extra:
                     for i in selected:
@@ -100,6 +142,17 @@ def build():
         w=csv.writer(f)
         w.writerow(['批次','产物编号','标题','问题编号','未命中拆项','该页人工原话（含其他意见）','交付网页','用户问题'])
         w.writerows(flat)
+    with (OUT/'pipeline.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        w=csv.writer(f)
+        w.writerow(['批次','产物编号','标题','正式得分','门槛归零','编号','等级','B 方案名义扣分',
+                    '评测意见','匹配的人工意见','检查要求'])
+        for c in cases:
+            ev=c['evaluation']
+            prefix=[c['arm'],c['key'],c['title'],ev['score'],'是' if ev['gate'] else '否']
+            for r in ev['items']:
+                w.writerow(prefix+[r['id'],r['level'],r['points'],r['why'],' | '.join(r['matched']),r['item']])
+            if not ev['items']:
+                w.writerow(prefix+['','',0,'无正式扣分','',''])
     data=json.dumps(cases,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     template=(Path(__file__).with_name('trio_misses_view')/'index.html').read_text()
     (OUT/'index.html').write_text(template.replace('/*ARCHIVE*/',data))
