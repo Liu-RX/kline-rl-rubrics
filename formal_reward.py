@@ -302,4 +302,6 @@ def reprice(result, *, policy=None):
     result.update(uncapped=raw,cap=cap,
                   ledger=items,severity=min((a['actual'] for a in failed if a['actual']!='DROP'),default='OK'),
                   policy='atomic-confirmed-v2')
+    from root_symptoms import collect
+    result['rootSymptoms']=collect(items)
     return apply_policy(result,policy)

@@ -5,7 +5,8 @@ from .visual_delta import digest
 import time
 
 def paid(d):
-    return {a['id']:' '.join(dict.fromkeys([a['why'],a['review']])) for a in d['ledger'] if a['points']>0}
+    from root_symptoms import descriptions
+    return descriptions(d)
 
 def match():
     dest=ROOT/'independent'
