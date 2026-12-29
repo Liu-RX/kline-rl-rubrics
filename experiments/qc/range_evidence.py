@@ -41,7 +41,7 @@ CONTROLS="""els=>els.map((e,i)=>{
  let a=e.parentElement;
  while(a&&!a.querySelector('canvas,svg'))a=a.parentElement;
  let cards=a?[...a.querySelectorAll('canvas,svg')].filter(c=>c.clientWidth>210):[];
- return {index:i,label:e.innerText.trim(),card:a?[...document.querySelectorAll('*')].indexOf(a):-1,
+ return {index:i,label:(e.innerText ?? '').trim(),card:a?[...document.querySelectorAll('*')].indexOf(a):-1,
  visible:!!e.getClientRects().length&&getComputedStyle(e).visibility==='visible',charts:cards.length}
 }).filter(x=>x.visible)"""
 ACTIVE="""e=>e.matches('[aria-selected=true],[aria-pressed=true],[aria-checked=true],:disabled,.active,.selected,.on,.is-active')"""
