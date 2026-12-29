@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K 线评测 · 四种计分与漏检复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#193047;font:15px/1.65 system-ui}main,header>div{max-width:1160px;padding:22px;margin:auto}header{background:#102f44;color:white}h1{font-size:25px;margin:0}h2{font-size:19px}a{color:#046e69}header a{color:#9be6db}section,details,article{margin:10px 0;background:white;padding:15px;border:1px solid #d9e4e9;border-radius:10px}summary{cursor:pointer}small{color:#546d7d}select,input,button{padding:8px;font:inherit;color:inherit;border-radius:6px;background:white;border:1px solid #c5d6dd;max-width:100%}button{cursor:pointer}button.active,.sel{background:#096861;color:white}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}td,th{padding:7px;border-bottom:1px solid #d9e4e9}td:first-child,th:first-child{text-align:left}section{overflow:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.pill{display:inline-block;padding:1px 9px;border-radius:6px;background:#dff3ee;color:#05655b}.warn{color:#a83917}nav{position:sticky;top:0;background:#f3f6f8;padding:8px 0}.title{display:inline-block;width:66%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}.bars{display:flex;align-items:end;gap:3px;height:108px}.bar{flex:1;background:#14847d;min-height:1px}figure{margin:14px 0}p{margin:8px 0}summary b{float:right}article{overflow-wrap:anywhere}@media(max-width:740px){.grid{grid-template-columns:1fr}main,header>div{padding:12px}.title{width:100%}summary b{float:none;display:block}}
+</style>
+<header><div><h1>K 线评测　/　四种计分与漏检复核</h1>
+<p>99 份配对交付 · 人工通过 20 份，未通过 79 份 · 默认 B 固定扣分</p>
+<a href="policies.csv">逐页分数</a>　<a href="misses.csv">漏检复核表</a>　<a href="issues.csv">全部问题</a>　<a href="index.html">原封顶看板</a></div></header>
+<main><p>同一份终判账本重算，未修改问题判定。福达股份一页疑似归档与题面错配，门槛归零，保留在统计中。另 1 份 Neon 门槛复核空返回，已排除。每题仅一份交付，排序 AUC 反映人工通过页比未通过页得分高的比例，同分计半。</p>
+<section><select id=model><option>Neon</option><option>Flash</option></select>　<span id=note></span><table><thead><tr><th>方案</th><th>均分</th><th>中位数</th><th>通过均分</th><th>未通过均分</th><th>不同分数</th><th>同分率</th><th>排序 AUC</th></tr></thead><tbody id=stats></tbody></table>
+<small>A 按专项严重度封顶　 B 每个 S0 / S1 / S2 根因扣 20 / 10 / 1 分　 C 原始加权分　 D 原始分再扣 20 × S0 和 5 × S1。门槛失败均归零。</small>
+<div class=grid id=hist></div><p id=impact></p></section>
+<nav><button id=products>逐页评分</button> <button id=miss>Neon 漏检 65 条</button> <input id=search placeholder="编号、题面或人工问题"> <select id=filter></select> <select id=stage></select> <b id=count></b></nav>
+<div id=list></div></main>
+<script>
+const {rows,stats,missed}=__PAYLOAD__, $=id=>document.getElementById(id), esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),fmt=v=>v.toFixed(2),names=['A 封顶','B 固定','C 原始','D 混合'];
+let mode='products';
+const model=()=>$('model').value;
+function summary(){
+ const m=model(),s=stats[m];
+ $('stats').innerHTML=names.map(n=>{const r=s[n[0]];return '<tr class="'+(n[0]=='B'?'sel':'')+'">'+[n,fmt(r.mean),r.median.toFixed(2),fmt(r.good),fmt(r.bad),r.unique,fmt(100*r.ties/4851)+'%',r.auc.toFixed(3)].map(v=>'<td>'+v+'</td>').join('')+'</tr>'}).join('');
+ $('note').textContent='B 方案最低 '+s.B.min+'，最高 '+s.B.max+'，最常见分数 '+s.B.freq[0][0]+'（'+s.B.freq[0][1]+' 份）';
+ $('hist').innerHTML=names.slice(0,2).map(n=>{let bins=Array(21).fill(0);for(const r of rows)bins[Math.floor(r[m+n[0]]/5)]++;return '<figure><b>'+n+' · 每 5 分一组</b><div class=bars>'+bins.map((v,i)=>'<div class=bar style="height:'+100*v/Math.max(...bins)+'%" title="'+i*5+' 分起 · '+v+' 份"></div>').join('')+'</div><small>0<span style="float:right">100</span> <span style="margin-left:47%">50</span>　各图独立纵轴</small></figure>'}).join('');
+ $('impact').textContent='判重影响估算 · 若只将复核确认属轻微的问题调为 S2，'+rows.filter(r=>r[m+'over']>0).length+' 页会涨分，全组均分将上升 '+fmt(rows.reduce((a,r)=>a+r[m+'over'],0)/rows.length)+' 分。该模拟不改正式分数。B 相对 A 的 AUC 差异，按通过与未通过分层重采样 3000 次，95% 区间为 '+s.B.diff95.map(v=>v.toFixed(3)).join(' 至 ')+'。';
+}
+const link=(url,n)=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+n+'</a>';
+function card(r){
+ const m=model(),arm=m=='Flash'?'A':'B';
+ return '<details><summary><span class=title>'+esc(r.title)+'</span><b>'+names.map(n=>n[0]+' '+Number(r[m+n[0]].toFixed(2))).join('　')+'</b></summary><p>'+esc(r.title)+'</p>'+r.key+' · '+(r.group=='pass'?'人工通过':'人工未通过')+(r[m+'B']==0?' · 得分已归零，请核对门槛及扣分':'')+'　'+link(r.product,'查看交付')+'　'+link('rules/'+r.key+'.json','Rubric')+'　'+link('repriced/'+arm+'/'+r.key+'.json','新版账本')+'<p>'+['S0','S1','S2'].map(t=>t+' × '+r[m+t]).join('　')+'</p>'+r.checks.filter(c=>c.arm==arm).map(c=>'<article><b>'+c.id+' · '+c.level+'　−'+({S0:20,S1:10,S2:1})[c.level]+'</b> '+esc(c.claim)+'<p><small>'+esc((c.reviewer=='flash'?'模型审核':'独立复核')+' · '+({yes:'成立',no:'不成立或重复',unknown:'证据不足'})[c.status]+' '+c.grade+'　'+c.why)+'</small></p></article>').join('')+'</details>';
+}
+function diagnosis(d){
+ const r=rows.find(r=>r.key==d.key);
+ return '<article><small>'+d.key+' · '+d.num+'　'+esc(d.topic)+'</small><h2>'+(d.serious?'<span class=warn>S1 / S0　</span>':'')+esc(d.issue)+'</h2><span class=pill>'+esc(d.stage)+'</span><p>'+esc(d.reason)+'</p>'+link(encodeURI(d.evidence),'复核证据')+'　'+link(r.product,'查看交付')+'　'+link('repriced/B/'+r.key+'.json','Neon 账本')+'　'+link('rules/'+r.key+'.json','Rubric')+'<details><summary>查看题面</summary>'+esc(r.title)+'</details></article>';
+}
+function render(){
+ const q=$('search').value.trim(),f=$('filter').value,t=$('stage').value;
+ const a=mode=='miss'?missed.filter(d=>(!f||d.topic==f)&&(!t||d.stage==t)&&(d.key+d.issue+d.reason+rows.find(r=>r.key==d.key).title).includes(q)):rows.filter(r=>(!f||r.group==f)&&(r.key+r.title+r.issues.map(i=>i.issue).join(' ')).includes(q)).sort((a,b)=>a[model()+'B']-b[model()+'B']);
+ $('count').textContent=a.length+(mode=='miss'?' 条':' 份');
+ $('list').innerHTML=a.map(mode=='miss'?diagnosis:card).join('');
+}
+function choices(k,n){return '<option value="">'+n+'</option>'+[...new Set(missed.map(x=>x[k]))].map(v=>'<option value="'+esc(v)+'">'+esc(v)+' ('+missed.filter(x=>x[k]==v).length+')</option>').join('')}
+function switchView(v){
+ mode=v;if(v=='miss'){$('model').value='Neon';summary()}$('model').disabled=v=='miss';for(const k of ['products','miss'])$(k).classList.toggle('active',k==v);
+ $('filter').innerHTML=v=='miss'?choices('topic','全部类型'):'<option value="">全部交付</option><option value=pass>通过</option><option value=fail>未通过</option>';
+ $('stage').hidden=v!='miss';$('stage').innerHTML=choices('stage','全部原因');$('search').value='';render();
+}
+$('products').onclick=()=>switchView('products');$('miss').onclick=()=>switchView('miss');$('model').onchange=()=>{summary();render()};$('search').oninput=$('filter').onchange=$('stage').onchange=render;summary();switchView(location.hash=='#miss'?'miss':'products');
+</script></html>
