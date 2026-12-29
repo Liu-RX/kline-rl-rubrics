@@ -53,7 +53,21 @@ def report():
     for p in sorted(D.glob('align_review*.json')):
         for r in read(p):overrides[r['key'],int(r['num'])]=r
     checks=[];issues=[];products=[];cards=[]
+    failed=read(D/'failures.json') if (D/'failures.json').exists() else {}
+    excluded=[]
+    assert len(pages)==100 and set(failed)<=set(pages)
     for k,p in pages.items():
+        if k in failed:
+            f=failed[k]
+            assert not (D/f['arm']/'reviewed/results'/(k+'.json')).exists()
+            row=dict(key=k,reason=f['reason'],arm=f['arm'],title=p['query'],product=quote(str(Path(p['path']).relative_to(D))),scores={})
+            for a in CONFIG:
+                other=D/a/'reviewed/results'/(k+'.json')
+                if other.exists():
+                    assert digest(read(other))==read(D/a/'seal'/other.name)
+                    row['scores'][a]=scores(read(other))['cap']
+            excluded.append(row)
+            continue
         name=k+'.json'
         details={};levels={};row=dict(key=k,scope=inputs[k]['scope'],group=gold[k]['kind'],title=p['query'])
         for arm in CONFIG:
@@ -88,10 +102,10 @@ def report():
                 item.update({arm:m,arm+'level':levels[arm].get(m,''),arm+'auto':h[arm]})
             entries.append(item);issues.append(item)
         cards.append(dict(**row,product=quote(str(Path(p['path']).relative_to(D))),claims=details,issues=entries))
-    assert len(cards)==100
+    assert len(cards)+len(excluded)==100
     clear=[x for x in issues if x['group']=='明确']
     strong=[x for x in issues if x['serious']]
-    stats=dict(clear=paired(clear),raw=paired([x for x in issues if x['group']!='补查']),
+    stats=dict(excluded=excluded,paired=len(cards),clear=paired(clear),raw=paired([x for x in issues if x['group']!='补查']),
                serious=paired(strong),graded=paired(strong,'grade'),
                humanSevere=paired([x for x in strong if x['group']=='明确']),
                extraSevere=paired([x for x in strong if x['group']=='补查']))
@@ -110,7 +124,7 @@ def report():
         good=[p[arm+'cap'] for p in products if p['group']=='pass']
         bad=[p[arm+'cap'] for p in products if p['group']=='fail']
         freq=Counter(good+bad)
-        cost=calls(arm);records+=cost
+        cost=[c for c in calls(arm) if c["key"] not in failed];records+=cost
         stats[arm]=dict(mean=mean(good+bad),meanPass=mean(good),meanFail=mean(bad),
             unique=len(freq),tied=sum(v*(v-1)//2 for v in freq.values()),
             rank=sum((a>b)+.5*(a==b) for a in good for b in bad)/(len(good)*len(bad)),
@@ -126,5 +140,5 @@ def report():
     save(D/'stats.json',stats)
     print(stats)
     tpl=Path(__file__).with_name('next100.html').read_text()
-    (D/'index.html').write_text(tpl.replace('__STATS__',json.dumps(stats)).replace('__CARDS__',json.dumps(cards,ensure_ascii=False).replace('<',r'\u003c')))
+    (D/'index.html').write_text(tpl.replace('__STATS__',json.dumps(stats).replace('<',r'\u003c')).replace('__CARDS__',json.dumps(cards,ensure_ascii=False).replace('<',r'\u003c')))
 if __name__=='__main__':report()
