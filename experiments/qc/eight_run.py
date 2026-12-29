@@ -166,12 +166,13 @@ def stage(mode, keys=None):
     with ThreadPoolExecutor(int(os.getenv("QC_STAGE_WORKERS",5))) as pool:
         fs=[]
         while pending:
+            producing=(OUT/waiting).exists()
             for k in pending.copy():
                 if (OUT/source/(k+'.json')).exists():
                     fs.append(pool.submit(one,k))
                     pending.remove(k)
-            if not (OUT/waiting).exists():break
-            time.sleep(3)
+            if not producing or not pending:break
+            time.sleep(.2)
         for f in fs:f.result()
         if pending:raise ValueError(pending)
 

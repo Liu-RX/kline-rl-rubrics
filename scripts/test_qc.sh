@@ -11,4 +11,4 @@ exec "${PYTHON:-python3}" -m unittest \
   experiments.qc.test_merge experiments.qc.test_general \
   test_reward_schemes test_root_symptoms experiments.qc.test_quality \
   experiments.qc.test_state_review experiments.qc.test_row_review \
-  experiments.qc.test_trio_schedule experiments.qc.test_trio_speed
+  experiments.qc.test_batch_schedule experiments.qc.test_trio_schedule experiments.qc.test_trio_speed
