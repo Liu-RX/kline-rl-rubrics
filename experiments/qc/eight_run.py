@@ -69,6 +69,9 @@ def configure():
     api.client=setup()
 
 def agents():
+    pages=read(OUT/'pages.json')
+    pending=[k for k in pages if not (OUT/'initial'/(k+'.json')).exists()]
+    if not pending:return
     from .full_agent import ar,sc,archive
     configure()
     archive.D=OUT
@@ -103,8 +106,6 @@ def agents():
             except Exception:
                 if i:raise
                 traceback.print_exc()
-    pages=read(OUT/'pages.json')
-    pending=[k for k in pages if not (OUT/'initial'/(k+'.json')).exists()]
     api.ui.submit(api.start).result()
     try:
         with ThreadPoolExecutor(int(os.getenv("QC_AGENT_WORKERS",8))) as pool:

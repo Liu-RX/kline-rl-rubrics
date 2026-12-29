@@ -37,3 +37,12 @@ class Schedule(TestCase):
             schedule(out, 'ok', 'high', runner)
             self.assertEqual(read(out/'reviewed/results/k.json')['score'], 1)
             self.assertFalse(any((out/p).exists() for p in PRODUCERS))
+
+    def test_complete_agents_do_not_start_chromium(self):
+        from . import eight_run
+        with TemporaryDirectory() as tmp, patch.object(eight_run, 'OUT', Path(tmp)), \
+                patch.object(eight_run.api, 'ui') as ui:
+            save(Path(tmp)/'pages.json', {'k': {}})
+            save(Path(tmp)/'initial/k.json', {})
+            eight_run.agents()
+            ui.submit.assert_not_called()
