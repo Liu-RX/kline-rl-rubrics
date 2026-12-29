@@ -107,9 +107,14 @@ def main():
     visual_mode.add_argument('--legacy-visual',action='store_true',help='replay the original standalone judge without mandatory checks')
     visual_mode.add_argument('--restored-visual',action='store_true',help='standalone reward with split checks, per-frame probes and additive review')
     parser.add_argument('--archive',nargs=2,metavar=('ROOT','KEY'),help='reuse a completed archive agent run and independently judge it inline')
+    from reward_schemes import POLICIES,selected_policy
+    parser.add_argument('--reward-policy',choices=POLICIES,help='formal standalone reward: A capped, B fixed (default), C raw, D hybrid')
     args=parser.parse_args()
     eight=args.standalone and not (args.legacy_visual or args.restored_visual)
+    if args.reward_policy and not eight:
+        parser.error('--reward-policy requires formal --standalone')
     if eight:
+        os.environ['KLINE_REWARD_POLICY']=selected_policy(args.reward_policy)
         os.environ['KLINE_ATOMIC_RUN']='1'
     if args.archive:
         if not eight or args.factor_check or args.held:parser.error('use --standalone --archive ROOT KEY')

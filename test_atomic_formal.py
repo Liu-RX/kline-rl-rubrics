@@ -16,23 +16,23 @@ class AtomicFormal(unittest.TestCase):
     def test_unconfirmed(self):
         self.b['objective'][0][0]=0
         r=self.judge([['A01','S2',1,'次要损失']])
-        self.assertEqual((r['cap'],r['score'],r['severity']),(1,.75,'S2'))
+        self.assertEqual((r['cap'],r['rewardScores']['A'],r['severity']),(1,.75,'S2'))
         self.assertEqual(self.judge([['A01','DROP',1,'未证实']])['score'],1)
     def test_repeat(self):
         for item in self.b['objective']:item[0]=0
         rows=[['A01','S0',1,'共同'],['A02','S1',1,'共同']]
-        self.assertEqual(self.judge(rows)['score'],.75)
+        self.assertEqual(self.judge(rows)['rewardScores']['A'],.75)
         rows[1][2]=2
-        self.assertEqual(self.judge(rows)['score'],.5)
+        self.assertEqual(self.judge(rows)['rewardScores']['A'],.5)
     def test_cap_and_binding(self):
         for code,level,cap in [('overlay','S1',.8),('empty','S0',.5)]:
             i=4 if code=='overlay' else 5
             r=self.judge([[f'R{i}','DROP',1,'撤销']],audit(code))
-            self.assertEqual((r['uncapped'],r['score'],r['severity']),(.875,cap,level))
+            self.assertEqual((r['uncapped'],r['rewardScores']['A'],r['severity']),(.875,cap,level))
     def test_visual_budget(self):
         self.b['rows'][0][0]=0
         r=self.judge([['A03','S2',1,'甲'],['R3','S1',2,'乙']],visual=0)
-        self.assertAlmostEqual(r['score'],.5)
+        self.assertAlmostEqual(r['rewardScores']['A'],.5)
     def test_gate(self):
         self.a[0]['gate']=True
         self.b['objective'][0][0]=0

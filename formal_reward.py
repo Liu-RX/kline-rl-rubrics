@@ -1,6 +1,7 @@
 """Final scoring boundary shared by standalone and archive evaluation."""
 from copy import deepcopy
 import re,json
+from reward_schemes import apply_policy, LEVELS
 
 # Existing eight-rule owners. An absent entry is diagnostic only.
 OWNERS = dict(overlay='C', axis='A', event='O', stale='I', brush='I',
@@ -9,7 +10,6 @@ OWNERS = dict(overlay='C', axis='A', event='O', stale='I', brush='I',
 OBJECTIVES = dict(brush='拖选|拖动选|拉选|框选', stale='悬停|浮窗|悬浮|十字',
                   adjustment_label='复权',period_switch='日周|周线|周K',
                   range_switch='区间切换|切换区间')
-LEVELS=('S0','S1','S2')
 
 def primary(term):
     return re.split('。|验证要求|查证动作',term)[0]
@@ -275,7 +275,7 @@ def review_losses(result, atoms, visual_rows, query, ask, shot_folder=None, agen
     result.update(preAtomicScore=result['score'],ledger=items,policy='atomic-confirmed-v2')
     return reprice(result)
 
-def reprice(result):
+def reprice(result, *, policy=None):
     items=result['ledger']
     n=len(result['objective'])
     vweight=sum(a['weight'] for a in items[n:] if a['id'].startswith('A')) or 1
@@ -297,7 +297,7 @@ def reprice(result):
         a['points']=100*loss/capacity
     raw=max(0,1-sum(a['points'] for a in items)/100)
     cap=min([0 if gate else 1]+[{'S0':.5,'S1':.8,'S2':1}[e['level']] for e in result['confirmed']])
-    result.update(uncapped=raw,cap=cap,score=min(raw,cap),
+    result.update(uncapped=raw,cap=cap,
                   ledger=items,severity=min((a['actual'] for a in failed if a['actual']!='DROP'),default='OK'),
                   policy='atomic-confirmed-v2')
-    return result
+    return apply_policy(result,policy)
