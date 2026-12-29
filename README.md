@@ -1,14 +1,20 @@
 ﻿# K 线 Rubrics 生产与评测
 
-## 当前版本
+## Kline Reward v1.0.0-rc.1
 
-[最新回归结果及已知问题](experiments/qc/GENERAL_RESULTS.md) · [V28 归档评测指南](experiments/qc/V28_RUNBOOK.md) · [V28 对照实验](experiments/qc/V28_RESULTS.md)
+用于 K 线交付评测和 RL 接入测试。正式原子评测默认按独立根因计分，同一根因保留多个症状。真实同题多 Rollout 的训练效果仍待验证。
+
+[发布说明](CHANGELOG.md) · [使用与复现](docs/RELEASE_GUIDE.md) · [计分协议](REWARD.md) · [提速方案](docs/PERFORMANCE.md) · [双批实验](experiments/qc/TRIO_RESULTS.md) · [人标与耗时复核](experiments/qc/TRIO_DIAGNOSIS.md)
+
+### 正式入口
+
+[早期专项回归](experiments/qc/GENERAL_RESULTS.md) · [V28 归档评测指南](experiments/qc/V28_RUNBOOK.md) · [V28 对照实验](experiments/qc/V28_RESULTS.md)
 
 | 环节 | 入口 | 说明 |
 | --- | --- | --- |
 | 生成 | [generate_kline_rubrics_llm.py](generate_kline_rubrics_llm.py) | 带 `--reward-map` 时默认生成 S0/S1/S2 原子项，见 [rubric_atoms.py](rubric_atoms.py) |
 | 取证 | [run_agent.py](run_agent.py) | 使用 `--standalone` 独立评测。设置 `KLINE_V28=ABC` 启用区间、绘制和定向检查 |
-| 终判 | [formal_reward.py](formal_reward.py) | 复核原子项、行情复算、交互和视觉证据。按根因去重并计算原始分和封顶分 |
+| 终判 | [formal_reward.py](formal_reward.py) | 复核原子项、行情复算、交互和视觉证据。按根因去重，同时输出 A/B/C/D，默认 B |
 | 自主发现 | [general.py](experiments/qc/general.py) | 已验证的新缺陷可单独记为 G 项。同因补证可归入已有行 |
 | 实验 | [experiments/qc](experiments/qc) | 调试集与留出集的逐项匹配、独立复核和本地看板 |
 
@@ -34,11 +40,15 @@ KLINE_V28=ABC QC_OUTPUT_LIMIT=20000 python -m experiments.qc.merge_batch /path/t
 
 模型调用会消耗配额。仅在受信任环境中处理交付。原始交付、模型配置和本轮实验缓存保存在本地。最近的 50 份调试和 12 份留出回归复用了冻结的初评与取证。已知严重问题命中有所改善，留出集的评分区分度仍需验证。
 
-## 早期固定调试集与基线
+## 历史流程与固定调试集
+
+以下内容用于回看早期实验，当前接口和计分以文首链接为准。
+
+### 早期固定调试集与基线
 
 固定调试集包含 13 道题，每题 5 份交付。用 [debug_set.json](debug_set.json) 查原题、run_id、交付文件和页面。按 run_id 关联取证记录与判分结果。
 
-## 生产规则
+### 生产规则
 
 [生成流程](kline_rl_workflow.md) · [提示词](kline_rubric_prompts.json) · [领域知识](kline_rubric_knowledge.json) · [校准记录](kline_rl_calibration.md)
 
@@ -52,7 +62,7 @@ python generate_kline_rubrics_llm.py kline_extra_K02.txt --output sample.json --
 
 检查生成条目是否覆盖题面，并按[质检回放](evaluation/qc_audit/report.md)核对可验证性。固定集评测读取下表的基准规则，p0_agent.py 的 spec 函数再补充行情一致性等检查。上述示例输出不会自动替换基准。
 
-## 评测与复核
+### 评测与复核
 
 准备 Python、Playwright 和 Chromium。模型配置 1214_model_api_config 放在仓库上级目录。按 [screen_local.py](screen_local.py) 的 DATA 路径挂载同级 1209-SFTcheckpoint-rollout 数据，保留 tasks/<run_id>/workspace 目录结构。原始交付、密钥、截图和完整运行缓存由本地保管，克隆后无法直接重放全部结果。
 
@@ -65,7 +75,7 @@ python generate_kline_rubrics_llm.py kline_extra_K02.txt --output sample.json --
 
 早期基线的客观项取 0 或 1，视觉项结合截图取 0、0.5 或 1，总分为逐项平均。排查时先看[工作目录取证](evaluation/p0/report.md)，再看[评测报告](evaluation/agent/report.md)和[三模型盲评对照](evaluation/trio/report.md)。看板的动态数据需要本地生成。
 
-## 固定调试集
+### 固定调试集
 
 点击题号查看对应基准规则。各题运行编号从 __r01 到 __r05。
 
@@ -85,7 +95,7 @@ python generate_kline_rubrics_llm.py kline_extra_K02.txt --output sample.json --
 | [kline_extra_K09](evaluation/qc_audit/spec/kline_extra_K09.json) | 烽火通信 | 600498.SH | 5 |
 | [kline_extra_K10](evaluation/qc_audit/spec/kline_extra_K10.json) | 广合科技 | 001389.SZ | 5 |
 
-## 已归档的规则与判分
+### 已归档的规则与判分
 
 - **固定调试集**使用 [13 套实际规则](evaluation/agent/rules)。按 run_id 查 [独立判分](evaluation/agent/standalone) 和 [复审终判](evaluation/agent/published)，各 65 份。上表链接为加工前的基准规则，实际判分请用本段的规则。
 - **三模型盲评**见 [逐项对照 CSV](evaluation/trio/comparison.csv) 和 [汇总 JSON](evaluation/trio/summary.json)。按产物和编号定位 2,325 条记录中的每一项，对比 Gemini、Qwen、DeepSeek 的分数、理由和参照判分。
