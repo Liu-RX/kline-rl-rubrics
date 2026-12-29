@@ -1,7 +1,7 @@
 """Label-free evidence stages, usable inline or precomputed in batch."""
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
-import os,time,hashlib
+import os,time,hashlib,json
 from . import rescue
 from .real50 import save,read
 from .browser_budget import limited
@@ -57,6 +57,34 @@ def batch(out,arm):
         ok=list(pool.map(one,read(out/'pages.json').items()))
         if not all(ok):raise RuntimeError(ok.count(False))
 
+def _review_with_retries(k, review, ask):
+    """Share two retries between bad model replies and whole-page failures."""
+    remaining = 2
+
+    def request(*args, **kwargs):
+        nonlocal remaining
+        while True:
+            try:
+                return ask(*args, **kwargs)
+            except ValueError as exc:
+                malformed = isinstance(exc, json.JSONDecodeError) or str(exc) in (
+                    'truncated', 'empty model response')
+                if not malformed or not remaining:
+                    raise
+                remaining -= 1
+                print('retry request', k, type(exc).__name__, flush=True)
+
+    while True:
+        try:
+            return review(request)
+        except Exception as exc:
+            if not remaining:
+                print('failed review', k, type(exc).__name__, flush=True)
+                raise
+            remaining -= 1
+            print('retry review', k, type(exc).__name__, flush=True)
+
+
 def review_all(out):
     from . import eight_run as run
     from formal_reward import supplement
@@ -66,21 +94,19 @@ def review_all(out):
     pending=read(out/'pages.json')
     def one(k,p,src,dest):
         run.api.worker.key,run.api.worker.seq=k,0
-        for i in range(3):
-            try:
-                baseline=read(src)
-                if 'supplemental' in baseline:raise ValueError('already reviewed')
-                from .delivery import contextual
-                r=supplement(baseline,p['path'],p['query'],root,k,contextual(run.api.ask,p))
-                save(dest,r)
-                print('reviewed',k,r['score'],flush=True)
-                return
-            except Exception as e:
-                print('retry',k,type(e).__name__,flush=True)
-                if i==2:raise
-    with ThreadPoolExecutor(20) as pool:
+        from .delivery import contextual
+        def review(ask):
+            baseline=read(src)
+            if 'supplemental' in baseline:raise ValueError('already reviewed')
+            return supplement(baseline,p['path'],p['query'],root,k,contextual(ask,p))
+        r=_review_with_retries(k,review,run.api.ask)
+        save(dest,r)
+        print('reviewed',k,r['score'],flush=True)
+    with ThreadPoolExecutor(int(os.getenv('QC_REVIEW_WORKERS','20'))) as pool:
         futures=[]
         while pending:
+            # Take the producer state before scanning, so the last files cannot be missed.
+            producing=(out/'reviewing').exists()
             for k,p in list(pending.items()):
                 src=out/'final/results'/(k+'.json')
                 dest=run.OUT/'results'/(k+'.json')
@@ -88,7 +114,7 @@ def review_all(out):
                 elif src.exists() and all((root/arm/k/'verdict.json').exists() for arm in ('B','C')):
                     futures.append(pool.submit(one,k,p,src,dest))
                     del pending[k]
-            if not (out/'reviewing').exists():break
-            time.sleep(3)
+            if not producing or not pending:break
+            time.sleep(1)
         for f in futures:f.result()
         if pending:raise ValueError(list(pending))

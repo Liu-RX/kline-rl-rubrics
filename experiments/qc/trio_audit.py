@@ -2,6 +2,7 @@
 from .merge_run import HOME,read,save,run,ThreadPoolExecutor
 from .merge_match import audit,paid,digest
 from . import fresh_audit as qa
+from .trio_lock import exclusive
 import sys,time,os
 name,mode=sys.argv[1:]
 root=HOME/'trio200'/name
@@ -25,7 +26,11 @@ def work(k):
             elif mode=='blind':r=qa.blind(k)
             else:
                 d=read(qa.D/'reviewed/results'/f)
-                save(qa.D/'seal'/f,digest(d))
+                # Both audit modes seal the same file. Never replace an existing seal.
+                seal=qa.D/'seal'/f
+                with exclusive(qa.D,'seal'):
+                    if not seal.exists():save(seal,digest(d))
+                    elif read(seal)!=digest(d):raise ValueError('review changed after sealing')
                 if mode=='inspect':r=qa.inspect(k,d)
                 elif mode=='matches':
                     items=read(root/'checks/refs/result'/f)['issues']
@@ -38,14 +43,15 @@ def work(k):
             print('retry',k,type(e).__name__)
             if i==3:raise
             time.sleep(3)
-with ThreadPoolExecutor(28) as pool:
+with exclusive(run.OUT,'audit'), ThreadPoolExecutor(28) as pool:
     pending=set(qa.PAGES)
     tasks=[]
     while pending:
+        producing=any((qa.D/flag).exists() for flag in ('auditing','reviewing','judging'))
         for k in list(pending):
             if mode=='refs' or (qa.D/('supplemental/B/'+k+'/observations.json' if mode=='blind' else 'reviewed/results/'+k+'.json')).exists():
                 pending.remove(k)
                 tasks.append(pool.submit(work,k))
-        if pending and not (qa.D/'reviewing').exists() and not (qa.D/'judging').exists():break
-        if pending:time.sleep(10)
+        if not producing or not pending:break
+        time.sleep(2)
     for t in tasks:t.result()

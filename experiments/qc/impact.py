@@ -12,9 +12,16 @@ VOLUME = re.compile(r'(?:成交)?量[：:\s]*([\d,.]+)\s*([万亿]?)')
 from .browser_budget import limited
 from tool_validity import geometry,evaluate_hover,supplement
 
-@limited
 def inspect(path, query, dest, ask=None, *, hover_only=False):
     dest = Path(dest)
+    result = _capture(path, query, dest, ask, hover_only)
+    # The overlay judge uses saved frames. Release Chromium before waiting for it.
+    finish_measurements(result,dest,ask)
+    return result
+
+
+@limited
+def _capture(path, query, dest, ask, hover_only):
     dest.mkdir(parents=True, exist_ok=True)
     result = dict(findings=[], trace=[], evidence=[], coverage={})
     try:
@@ -59,7 +66,6 @@ def inspect(path, query, dest, ask=None, *, hover_only=False):
             browser.close()
     except Exception as e:
         result['error'] = str(e)[:300]
-    finish_measurements(result,dest,ask)
     return result
 
 
