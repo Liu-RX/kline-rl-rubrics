@@ -32,4 +32,4 @@
 
 根目录保留五个旧命令的兼容入口。新代码使用包路径导入。运行核心测试可执行 `PYTHON=.venv/bin/python sh scripts/test_qc.sh`。
 
-[归档格式](docs/RELEASE_GUIDE.md) · [效率实验](docs/PERFORMANCE.md) · [历史流程](docs/HISTORICAL.md) · [双批实验](experiments/qc/TRIO_RESULTS.md) · [人工意见复核](experiments/qc/TRIO_DIAGNOSIS.md) · [版本记录](CHANGELOG.md)
+[20 份验收记录](docs/RL_REGRESSION.md) · [归档格式](docs/RELEASE_GUIDE.md) · [效率实验](docs/PERFORMANCE.md) · [历史流程](docs/HISTORICAL.md) · [双批实验](experiments/qc/TRIO_RESULTS.md) · [人工意见复核](experiments/qc/TRIO_DIAGNOSIS.md) · [版本记录](CHANGELOG.md)
