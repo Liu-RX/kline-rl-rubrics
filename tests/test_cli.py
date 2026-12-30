@@ -125,3 +125,34 @@ class Cli(unittest.TestCase):
         with self.assertRaises(ValueError):
             rewards(dest,{'a':{}},'B')
         self.assertFalse((dest/'rewards.json').exists())
+
+    def test_cold_then_cached_rollouts(self):
+        """Exercise manifest to Reward without contacting the model gateway."""
+        from experiments.qc import eight_run as run, merge_batch
+        from kline.__main__ import evaluate
+        from kline.scoring.atomic import read
+        cfg = self.root/'cfg'
+        cfg.write_text('model_url=http://localhost:1\nmodel_key=unused\n')
+        self.src.write_text('\n'.join(json.dumps(dict(self.rec,id=i)) for i in ('a-2','a-1')))
+        rubric = dict(atoms=[dict(id='A01',parent=1,dimension='result',item='价格',evidence='数据')],
+                      human_review=[{} for _ in range(8)])
+        def schedule(dest,model,effort):
+            self.assertEqual((model,effort),('gemini-4-neon','high'))
+            pages=read(dest/'pages.json')
+            self.assertEqual(len(pages),2)
+            for k in pages:
+                d=reprice(fixture('S1'),policy='B')
+                d.update(supplemental={},stateReview={s:{} for s in ('row','goals','visual')},
+                         impact={},visualDelta=dict.fromkeys('ABC'))
+                save(dest/'reviewed/results'/(k+'.json'),d)
+        with patch.dict(os.environ,KLINE_MODEL_CONFIG=str(cfg),KLINE_GEMINI_MODEL_CONFIG=str(cfg)), \
+                patch.object(run,'MODEL'),patch.object(run,'OUT'),patch.object(run,'setup'), \
+                patch.object(run.api,'reasoning_effort'),patch('kline.preflight.check'), \
+                patch.object(run.current,'generate',return_value=({'items':[]},rubric,{})) as generate, \
+                patch.object(merge_batch,'schedule',side_effect=schedule) as launch:
+            first=evaluate(self.src,'neon','B')
+            self.assertEqual([r['id'] for r in first],['a-2','a-1'])
+            self.assertEqual([r['reward'] for r in first],[.9,.9])
+            self.assertEqual(evaluate(self.src,'neon','B'),first)
+            generate.assert_called_once()
+            launch.assert_called_once()
