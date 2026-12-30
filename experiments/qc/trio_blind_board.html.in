@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trio · K 线盲测复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192e40;background:#f1f4f7;font:14px/1.55 system-ui,"PingFang SC",sans-serif;--teal:#007561;--line:#dde5ec}
+header,.row,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{background:#132e40;color:white;padding:14px 22px;gap:25px}header b{font-size:18px}header span{color:#c4d4df}header strong{font-size:19px;color:#93e6cd}small,.muted{color:#647688;font-size:12px}main{display:grid;grid-template-columns:258px minmax(0,1fr);gap:14px;padding:14px}aside,section{background:white;border:1px solid var(--line);border-radius:12px;min-width:0}aside{position:sticky;top:10px;height:calc(100vh - 98px);display:flex;flex-direction:column;overflow:hidden}section,.filters{padding:14px}section{margin-bottom:12px}button,a,select,input{font:inherit;color:inherit;border:1px solid #d5dfe6;border-radius:7px;background:white;padding:6px 9px;text-decoration:none;cursor:pointer}button:hover,a:hover,button.on{border-color:var(--teal);color:var(--teal);background:#ebf8f4}button:disabled{opacity:.4;cursor:default}select,input{width:100%;margin-bottom:7px}input{cursor:text}#list{overflow:auto}.case{display:block;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left;padding:12px}.case.on{box-shadow:inset 4px 0 var(--teal)}.case strong{float:right;font-size:19px}.title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:550;margin-bottom:6px}article{min-width:0}.push{margin-left:auto}h2,h3,p{margin:5px 0 9px}h2{font-size:18px}h3{font-size:16px}p{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}details{margin:8px 0}details>p{padding:8px;background:#f6f8fa}em{font-style:normal;font-size:12px;display:inline-block;padding:2px 7px;border-radius:5px;background:#edf2f7;color:#4a647b}.good{background:#e2f6ef;color:#006b55}.bad,.S0{background:#ffe6e5;color:#ad342a}.S1{background:#fff0d6;color:#985411}.score{font-size:32px;color:var(--teal);font-weight:bold;line-height:1.2}.split{display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);gap:12px;align-items:start}.entry{border-top:1px solid var(--line);padding:11px 0;overflow-wrap:anywhere}.entry:target,.mark{background:#fffae5}.entry strong{color:#a2392b}.match{color:var(--teal);font-size:13px;padding:6px 9px;background:#edf8f4;border-radius:5px}.jump{padding:2px 6px;font-size:12px;color:var(--teal)}#frame{width:100%;overflow:hidden;background:#f5f8fa;margin-top:10px;border:1px solid var(--line);border-radius:6px}iframe{display:block;width:1440px;height:900px;border:none;transform-origin:0 0}#frame img{width:100%;display:block;max-height:78vh;object-fit:contain}nav button,nav a{font-size:12px;padding:5px 8px}#preview:fullscreen{overflow:auto;border-radius:0}#preview:fullscreen #frame{border:0}#preview:fullscreen iframe{height:100%;width:100%;transform:none!important}.sub{margin:9px 0;padding:9px;background:#f5f8fa;border-radius:6px}#list small{display:block}button.primary{background:var(--teal);color:white}b{font-weight:600}
+@media(max-width:1000px){main{grid-template-columns:211px minmax(0,1fr);gap:8px;padding:8px}.split{grid-template-columns:1fr}header{gap:10px}}@media(max-width:700px){main{display:block}aside{position:static;height:310px;margin-bottom:10px}.filters{padding:8px}header{font-size:12px}header b{width:100%}}
+</style>
+<header><b>Trio　/　K 线盲测复核</b><span>产物 <strong>100</strong></span><span>平均分 <strong>76.3</strong></span><span>人工拆项命中 <strong>99 / 156</strong></span><span>正式扣分项 <strong>501</strong></span><span class="push">Neon High　·　B 计分</span></header>
+<main><aside><div class="filters">
+<input id="search" placeholder="搜索标题、题面、意见或 ID" aria-label="搜索">
+<select id="filter" aria-label="筛选"></select>
+<select id="sort" aria-label="排序"><option value="default">优先看未命中</option><option value="low">得分从低到高</option><option value="high">得分从高到低</option><option value="miss">未命中数量从多到少</option></select>
+<small id="count"></small></div><div id="list"></div></aside><article id="detail"></article></main>
+<script>
+const data=/*DATA*/, $=s=>document.getElementById(s), esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const miss=c=>c.issues.filter(i=>!i.hit), focus=c=>miss(c).some(i=>i.status==='双审支持缺陷');
+const filters=[['全部产物',()=>true],['人工不通过',c=>c.kind==='fail'],['人工通过',c=>c.kind==='pass'],['存在未命中',c=>miss(c).length],['双审支持但未命中',focus],['人工拆项全部命中',c=>c.issues.length&&!miss(c).length],['原话未拆项',c=>c.notes.length&&!c.issues.length],['人工通过但管线扣分',c=>c.kind==='pass'&&c.items.length],['管线有 S0',c=>c.items.some(i=>i.level==='S0')],['管线有 S1',c=>c.items.some(i=>i.level==='S1')],['无正式扣分',c=>!c.items.length]];
+$('filter').innerHTML=filters.map(([t,f],i)=>'<option value="'+i+'">'+t+' · '+data.filter(f).length+'</option>').join('');
+let shown=[],current,active=-1;
+function refresh(key){
+ let q=$('search').value.toLowerCase().trim(),s=$('sort').value;
+ shown=data.filter(filters[+$('filter').value][1]).filter(c=>!q||JSON.stringify([c.title,c.query,c.uid,c.key,c.notes,c.issues,c.items]).toLowerCase().includes(q));
+ shown.sort((a,b)=>s==='low'?a.score-b.score:s==='high'?b.score-a.score:s==='miss'?miss(b).length-miss(a).length:focus(b)-focus(a)||miss(b).length-miss(a).length);
+ $('list').innerHTML=shown.map((c,i)=>`<button class="case" onclick="choose(${i})"><strong>${c.score}</strong><span class="title">${esc(c.title)}</span><small>${c.kind==='pass'?'人工通过':'人工不通过'} · ${c.issues.length?'命中 '+(c.issues.length-miss(c).length)+'/'+c.issues.length:c.notes.length?'未拆项':'无人工意见'} ${focus(c)?'<em class="bad">复核</em>':''}</small></button>`).join('');
+ $('list').scrollTop=0;choose(Math.max(0,shown.findIndex(c=>c.key===key)));
+}
+function choose(n){
+ current=shown[n];$('count').textContent=shown.length?'第 '+(n+1)+' / '+shown.length+' 份':'没有符合条件的产物';
+ if(!current){$('detail').innerHTML='<section>请修改筛选或搜索条件。</section>';return}
+ let c=current;location.hash=c.key;
+ let btn=$('list').children[n];$('list').querySelector('.on')?.classList.remove('on');btn.classList.add('on');
+ if(btn.offsetTop<$('list').scrollTop+$('list').offsetTop||btn.offsetTop+btn.offsetHeight>$('list').scrollTop+$('list').offsetTop+$('list').clientHeight)$('list').scrollTop=btn.offsetTop-$('list').offsetTop;
+ $('detail').innerHTML=`<section><div class="row"><em class="${c.kind==='pass'?'good':'bad'}">人工${c.kind==='pass'?'通过':'不通过'}</em><small>${c.key}　${esc(c.uid)}</small><button class="push" onclick="choose(${n-1})" ${n?'':'disabled'}>上一份</button><button onclick="choose(${n+1})" ${n+1===shown.length?'disabled':''}>下一份</button><span class="score">${c.score}</span><small>/ 100</small></div>
+ <h2>${esc(c.title)}</h2><p>${esc(c.query)}</p><details><summary>Actor 最终回复</summary><p>${esc(c.answer)}</p></details></section>
+ <section id="preview"><nav><button class="primary" onclick="view(-1)">交互产物</button><button onclick="full()">全屏查看</button><a href="${c.src}" target="_blank" rel="noopener">打开原网页 ↗</a><small id="state"></small></nav>
+ <div id="frame"></div><nav style="margin-top:9px"><small>取证截图</small>${c.shots.map(([name,path],i)=>`<button onclick="view(${i})">${name}</button>`).join('')}</nav></section>
+ <div class="split"><section><h3>人工质检 · 原话</h3>${c.notes.map(([tag,t,extra])=>`<div class="sub"><em>${esc(tag)}</em> ${esc(t)} ${extra?'<p>未拆项 · '+esc(extra)+'</p>':''}</div>`).join('')||'<p>人工通过，无问题记录。</p>'}
+ <h3>逐条匹配　${c.issues.length?c.issues.length-miss(c).length+' / '+c.issues.length:'—'}</h3>
+ ${c.issues.map((i,j)=>`<div class="entry"><div class="row"><b>#${j+1}</b><em>${esc(i.level)}</em>${i.hit?`<button class="jump" onclick="jump('${i.hit}')">命中 ${i.hit} ↗</button>`:'<em class="bad">未命中</em>'}</div><p>${esc(i.text)}</p><details><summary class="muted">模型复核 · ${esc(i.status)}</summary><p>Flash　${esc(i.flash)}</p><p>Neon　${esc(i.neon)}</p></details></div>`).join('')||'<small>无可匹配拆项，不计入召回分母。</small>'}
+ </section><section><h3>正式扣分 · ${c.items.length} 项　${c.gate?'门槛归零':'合计 −'+(100-c.score)+' 分'}</h3>
+ ${c.items.map(i=>`<div class="entry" id="pen-${i.id}"><div class="row"><b>${i.id}</b><em class="${i.level}">${i.level}</em><strong class="push">−${i.points} 分</strong></div><p>${esc(i.why)}</p>${i.matched.length?'<p class="match">对应人工意见　'+esc(i.matched.join(' / '))+'</p>':'<small>无对应人工拆项</small>'}<details><summary class="muted">检查要求与事后模型复核</summary><p>${esc(i.item)}</p><p>${({yes:'支持',no:'不支持',unknown:'证据不足'})[i.status]} · ${esc(i.note)}</p></details></div>`).join('')||'<p>未扣分。</p>'}
+ <details><summary>未单独扣分的检查项（${c.other.length}）</summary>${c.other.map(i=>`<div class="entry"><b>${i.id}</b> ${esc(i.item)}<p>${esc(i.why)}</p>${i.linked?'归入 '+esc(i.linked):''}</div>`).join('')}</details>
+ </section></div><section class="muted">Trio Blind 归档 · 80 份人工不通过，20 份通过。人工原话经模型拆项、定级和匹配，另有 4 份意见未拆项。未命中不一定是漏检，无对应人工意见也不等于误扣。双审为 Flash 与 Neon 的事后判断，不改变正式成绩。B 方案按根因扣分，S0 / S1 / S2 分别扣 20 / 10 / 1 分，门槛失败归零。</section>`;
+ view(-1);window.scrollTo(0,0)
+}
+function jump(id){document.querySelector('.mark')?.classList.remove('mark');let e=$('pen-'+id);e.classList.add('mark');e.scrollIntoView({block:'center'})}
+function fit(){let f=$('frame'),i=f?.querySelector('iframe');if(!i)return;let s=f.clientWidth/1440;f.style.height=(document.fullscreenElement?innerHeight-145:900*s+2)+'px';i.style.transform='scale('+s+')'}
+function view(i){active=i;let f=$('frame');f.style.height='auto';f.innerHTML=i<0?`<iframe sandbox="allow-scripts allow-downloads" title="交互产物" src="${current.preview}"></iframe>`:`<a style="border:0;padding:0;display:block" href="${current.shots[i][1]}" target="_blank" rel="noopener"><img src="${current.shots[i][1]}"></a>`;
+ $('state').textContent=i<0?'可直接悬停、拖动和缩放':'归档截图 · '+current.shots[i][0];document.querySelectorAll('#preview nav:last-child button').forEach((b,j)=>b.classList.toggle('on',i===j));fit()}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else $('preview').requestFullscreen()}
+window.onresize=fit;document.onfullscreenchange=fit;
+$('search').oninput=()=>refresh();$('sort').onchange=$('filter').onchange=()=>refresh();
+refresh(location.hash.slice(1))
+</script></html>
