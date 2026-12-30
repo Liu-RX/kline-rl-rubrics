@@ -68,7 +68,7 @@ class Cli(unittest.TestCase):
             save(archive/'rules'/(p['q']+'.json'),dict(query=p['query'],reward=dict(atoms=[dict(id='a',parent=1)])))
             dest=archive/'batches'/identity(archive,pages)
             d=reprice(fixture('S1','S2'),policy='B')
-            d.update(supplemental={},stateReview={},impact={})
+            d.update(supplemental={},stateReview={k:{} for k in ['row','goals','visual']},impact={},visualDelta=dict.fromkeys('ABC'))
             save(dest/'reviewed/results'/(k+'.json'),d)
             env=dict(os.environ,PYTHON=__import__('sys').executable)
             res=subprocess.run([str(Path(__file__).resolve().parents[1]/'evaluate'),str(self.src),
@@ -80,3 +80,48 @@ class Cli(unittest.TestCase):
             save(dest/'reviewed/results'/(k+'.json'),d)
             with self.assertRaises(ValueError):
                 rewards(dest,pages,'B',ids)
+
+    def test_freeze_across_rollout_batches(self):
+        from kline.__main__ import compile_rules
+        from types import SimpleNamespace
+        from kline.scoring.atomic import read
+        run = SimpleNamespace(api=SimpleNamespace())
+        generated = []
+        def generate(job):
+            q,query = job
+            path = run.OUT/'rules'/(q+'.json')
+            if not path.exists():
+                generated.append(q)
+                save(path,dict(query=query,example=len(generated)))
+        run.generate = generate
+        snapshots = []
+        for i in (1,2):
+            source,_ = self.snapshot(dict(self.rec,id=str(i)))
+            _,queries = validate(source)
+            compile_rules(run,source,queries,self.root/'frozen')
+            snapshots.append(read(next((source/'rules').glob('*.json'))))
+        self.assertEqual(len(generated),1)
+        self.assertEqual(snapshots[0],snapshots[1])
+
+    def test_offline_assets(self):
+        from kline.preflight import Scripts
+        from experiments.qc.chart_runtime import URLS
+        with patch.dict(URLS,{'https://example.org/a.js':self.root/'absent'}):
+            with self.assertRaises(FileNotFoundError):
+                Scripts().feed('<script src="https://example.org/a.js"></script>')
+        with self.assertRaises(ValueError):
+            Scripts().feed('<script src="https://example.org/unpinned.js"></script>')
+
+    def test_incomplete_result_never_yields_a_reward(self):
+        dest = self.root
+        path = dest/'reviewed/results/a.json'
+        d=reprice(fixture('S0'),policy='B')
+        d.update(supplemental={},stateReview={},impact={},visualDelta=dict.fromkeys('ABC'))
+        save(path,d)
+        with self.assertRaises(ValueError):
+            rewards(dest,{'a':{}},'B')
+        d.update(stateReview={k:{} for k in ('goals','row','visual')},rewardCounts={})
+        save(path,d)
+        with self.assertRaises(ValueError):
+            rewards(dest,{'a':{}},'B')
+        self.assertFalse((dest/'rewards.json').exists())

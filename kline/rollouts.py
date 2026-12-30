@@ -12,6 +12,15 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def generation_version():
+    from .models import PROFILES
+    root = Path(__file__).resolve().parents[1]
+    files = sorted((root/'kline/generation').glob('*.py'))
+    files += sorted((root/'resources').glob('*.json'))
+    files += [root/'experiments/qc/eight_run.py']
+    return sha(json.dumps([PROFILES['flash'],[sha(f.read_bytes()) for f in files]]).encode())
+
+
 def prepare(manifest, cache):
     manifest, cache = manifest.resolve(), cache.resolve()
     records = [json.loads(line) for line in manifest.read_text(encoding='utf-8-sig').splitlines() if line.strip()]
@@ -42,7 +51,7 @@ def prepare(manifest, cache):
         if entry.as_posix() not in files:
             raise ValueError('missing or excluded HTML entry')
         spec.append((key,src,entry,query,answer,files))
-    token = sha(json.dumps(spec,default=str,ensure_ascii=False).encode())
+    token = sha(json.dumps([generation_version(),spec],default=str,ensure_ascii=False).encode())
     dest = cache/token
     with exclusive(cache,token):
         if not dest.exists():

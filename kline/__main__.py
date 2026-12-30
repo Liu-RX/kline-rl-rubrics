@@ -36,38 +36,78 @@ def rewards(dest, pages, policy, ids=None):
         path = dest/'reviewed/results'/(key+'.json')
         d = read(path)
         score = d['score']
+        values, counts, penalties, gate = calculate(d)
         if (d['rewardPolicy'] != policy or not 0 <= score <= 1
-                or calculate(d)[0][policy] != score):
+                or values[policy] != score or d['rewardScores'] != values
+                or counts != d['rewardCounts'] or penalties != d['fixedPenalties']
+                or gate != d['gateFailed']):
             raise ValueError(f'inconsistent reward for {key}')
-        if 'supplemental' not in d or d.get('impact',{}).get('error'):
+        if ('supplemental' not in d or 'impact' not in d or d['impact'].get('error')
+                or not {'row','goals','visual'} <= d.get('stateReview',{}).keys()
+                or not set('ABC') <= d.get('visualDelta',{}).keys()):
             raise ValueError(f'incomplete assessment for {key}')
         unavailable = [k for k,r in d['stateReview'].items() if r.get('status')=='unavailable']
         rows.append(dict(id=ids[key] if ids else key,reward=score,policy=policy,counts=d['rewardCounts'],
                          gate_failed=d['gateFailed'],unavailable=unavailable,report=str(path)))
-    save(dest/'rewards.json',rows)
+    from experiments.qc.trio_lock import exclusive
+    with exclusive(dest,'export'):
+        save(dest/'rewards.json',rows)
     return rows
+
+
+def compile_rules(run,source,queries,shared=None):
+    from experiments.qc.trio_lock import exclusive
+    run.OUT = source
+    run.MODEL,run.api.reasoning_effort = PROFILES['flash'][:2]
+    run.setup = lambda: service('flash')
+
+    def generate(job):
+        q,query = job
+        if shared is None:
+            return run.generate(job)
+        target = source/'rules'/(q+'.json')
+        frozen = shared/(q+'.json')
+        with exclusive(shared,q):
+            if frozen.exists():
+                cached = read(frozen)
+                if cached['query'] != query or (target.exists() and read(target)!=cached):
+                    raise ValueError('inconsistent frozen rubric')
+                if not target.exists():
+                    save(target,cached)
+            run.generate(job)
+            if not frozen.exists():
+                save(frozen,read(target))
+
+    with exclusive(source/'rules','generate'):
+        with ThreadPoolExecutor(int(os.getenv('QC_GENERATE_WORKERS','20'))) as pool:
+            list(pool.map(generate,queries.items()))
 
 
 def evaluate(source,profile,policy,cache=None):
     from experiments.qc import eight_run as run, merge_batch
-    from experiments.qc.trio_lock import exclusive
+    from .preflight import check
     source = source.resolve()
+    shared = None
     ids = None
     if source.is_file():
-        from .rollouts import prepare
+        from .rollouts import prepare, generation_version
         source,ids = prepare(source,cache or source.parent/'.kline-cache')
+        shared = source.parent/'frozen'/generation_version()
     pages,queries = validate(source)
     os.environ.update(KLINE_JUDGE_PROFILE=profile,KLINE_REWARD_POLICY=policy,
                       KLINE_V28='ABC',KLINE_EXTRA_QC='all',KLINE_ROW_QC='all',
                       QC_OUTPUT_LIMIT='65536',QC_DEFER_REVIEW='1')
     os.environ.setdefault('QC_REQUEST_TIMEOUT','1200' if profile=='neon' else '200')
+    run.MODEL,run.api.reasoning_effort = PROFILES[profile][:2]
+    if all((source/'rules'/(q+'.json')).exists() for q in queries):
+        from experiments.qc.delivery import load
+        jobs = {k:dict(p,fingerprint=load(p).digest) for k,p in pages.items()}
+        dest = source/'batches'/merge_batch.identity(source,jobs)
+        if all((dest/'reviewed/results'/(k+'.json')).exists() for k in pages):
+            return rewards(dest,pages,policy,ids)
+    check(pages)
     service(profile)
-    run.OUT = source
-    run.MODEL,run.api.reasoning_effort = PROFILES['flash'][:2]
-    run.setup = lambda: service('flash')
-    with exclusive(source/'rules','generate'):
-        with ThreadPoolExecutor(int(os.getenv('QC_GENERATE_WORKERS','20'))) as pool:
-            list(pool.map(run.generate,queries.items()))
+    compile_rules(run,source,queries,shared)
     run.MODEL,run.api.reasoning_effort = PROFILES[profile][:2]
     dest = merge_batch.launch(source,[])
     return rewards(dest,pages,policy,ids)
