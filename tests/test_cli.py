@@ -167,3 +167,17 @@ class Cli(unittest.TestCase):
         self.assertEqual({f.stem for f in root.glob('*.json')},{'ok','nosites'})
         self.assertEqual(len(list(self.root.glob('reviewed/retries/*/failed.json'))),1)
         self.assertFalse((self.root/'rewards.json').exists())
+
+    def test_archive_lock_covers_the_export(self):
+        import fcntl
+        from kline.__main__ import evaluate
+        save(self.root/'pages.json',{})
+        def export(*args):
+            with (self.root/'.evaluate.lock').open('a') as contender:
+                with self.assertRaises(BlockingIOError):
+                    fcntl.flock(contender,fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return ['done']
+        with patch('kline.__main__.run_archive',side_effect=export):
+            self.assertEqual(evaluate(self.root,'neon','B'),['done'])
+        with (self.root/'.evaluate.lock').open('a') as contender:
+            fcntl.flock(contender,fcntl.LOCK_EX | fcntl.LOCK_NB)
