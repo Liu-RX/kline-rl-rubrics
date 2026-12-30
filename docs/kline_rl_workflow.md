@@ -9,7 +9,7 @@ uv run --with playwright python review_visual.py
 uv run --with playwright python export_atomic.py
 ```
 
-题目与交付清单在 [debug_set.json](debug_set.json)。默认复用已复核的规则。新题按同一结构添加，生成器只读取题面。指定 `--regenerate` 会重新生成并覆盖规则，生成后需检查原子性、漏项和限定条件。每道题的全部产物共用一份规则。
+题目与交付清单在 [debug_set.json](../examples/debug_set.json)。默认复用已复核的规则。新题按同一结构添加，生成器只读取题面。指定 `--regenerate` 会重新生成并覆盖规则，生成后需检查原子性、漏项和限定条件。每道题的全部产物共用一份规则。
 
 浏览器 agent 在离线页面操作，按需查看截图和附件。客观项为 0 或 1，证据不足时记 0 并说明。视觉复核独立查看默认页、主图细节及居中的窄屏主图，按 0.1 步长给分。总分取所有条目的算术平均值。修改评判提示后使用 `--force`，可用 `--only` 正则限定重测产物。重新运行视觉复核与导出。最终看板位于 `evaluation/atomic/dashboard/index.html`。
 
@@ -17,7 +17,7 @@ uv run --with playwright python export_atomic.py
 
 ## 历史版加权评测
 
-生成入口为 [generate_kline_rubrics_llm.py](generate_kline_rubrics_llm.py)。固定参考资料在 [质检知识库](kline_rubric_knowledge.json)，LLM 指令在 [分阶段提示词](kline_rubric_prompts.json)。当前调试聚焦股票 K 线，见 [四题试跑 rubrics](kline_rl_llm_pilot.json) 和 [分阶段运行记录](kline_rl_llm_pilot_trace.json)。运行输入只有原始 UTF-8 query，文件名只用于标识任务。管线在 rollout 前执行，使用冻结版判据评估同一题的全部副本。
+生成入口为 [generate_kline_rubrics_llm.py](../generate_kline_rubrics_llm.py)。固定参考资料在 [质检知识库](../resources/kline_rubric_knowledge.json)，LLM 指令在 [分阶段提示词](../resources/kline_rubric_prompts.json)。当前调试聚焦股票 K 线，见 [四题试跑 rubrics](../examples/kline_rl_llm_pilot.json) 和 [分阶段运行记录](../kline_rl_llm_pilot_trace.json)。运行输入只有原始 UTF-8 query，文件名只用于标识任务。管线在 rollout 前执行，使用冻结版判据评估同一题的全部副本。
 
 ## 三个步骤
 
@@ -45,7 +45,7 @@ uv run --no-project --python 3.12 python generate_kline_rubrics_llm.py path/to/q
 uv run --no-project --python 3.12 python generate_kline_rubrics_llm.py path/to/queries --output rubrics.json --trace rubric_trace.json --reward-map reward_map.json
 ```
 
-标准库 Python CLI，默认读取金融项目下的 `LLM_serper_config`，也支持 12 月 14 日的两行模型网关配置。模型和备用模型可由 `--model` 和 `--fallback-model` 指定。模型配置未包含 Serper 时，可用 `--serper-config` 从既有配置单独读取搜索服务。调试生成可用 DeepSeek v4 Flash 或 v4.1 Flash 1017。实际产物评分用网关确认的 `deepseek-v4.1-flash-1017`。单题写一个任务对象，批量写任务对象数组。每个对象使用 `task_id / query / rubrics_optimized`，每条判据严格为办公类 `type / item / anchors`。阶段输入和模型用量在 trace 记录，配置凭据不写入产物。可选 reward map 绑定 query、rubric 哈希和列表位置，可以用 [评分脚本](score_kline.py) 聚合已有判分。
+标准库 Python CLI，默认读取金融项目下的 `LLM_serper_config`，也支持 12 月 14 日的两行模型网关配置。模型和备用模型可由 `--model` 和 `--fallback-model` 指定。模型配置未包含 Serper 时，可用 `--serper-config` 从既有配置单独读取搜索服务。调试生成可用 DeepSeek v4 Flash 或 v4.1 Flash 1017。实际产物评分用网关确认的 `deepseek-v4.1-flash-1017`。单题写一个任务对象，批量写任务对象数组。每个对象使用 `task_id / query / rubrics_optimized`，每条判据严格为办公类 `type / item / anchors`。阶段输入和模型用量在 trace 记录，配置凭据不写入产物。可选 reward map 绑定 query、rubric 哈希和列表位置，可以用 [评分脚本](../score_kline.py) 聚合已有判分。
 
 主交付无法使用属于 gated。重大行情错误、核心计算错误和必须的核心交互失效继续按 35、55、75 分封顶，普通展示问题在对应项扣分。原始问题同时造成图、指标及表失败时应保留一个根因。证据不足应待复核。
 
@@ -87,16 +87,16 @@ uv run --no-project --python 3.12 python judge_kline_rollouts.py rubrics.json re
 
 截图判分会结合默认、760px 和题设有要求的实测状态。可复现的文字裁切、覆盖、极值文字与背景同色、涨跌幅标签反色，以及正式说明与冻结行情的复权日期冲突，都绑定到对应条目。评分回执的 `qc_audit.confirmed_defects` 保留已结构化复现的证据、修正前判分及最终判分。 `qc_audit.coverage` 记录该规则对应条目的判分，一个条目内的多条检查仍共用这个判分。
 
-冻结时保存生成的 rubric 和版本，后续 rollout 的评分与生成分别进行。调试数据与迭代结果见 [调试记录](kline_rl_calibration.md)。旧 [18 题规则匹配结果](kline_rl_rubrics.json) 可用于比较先前做法。
+冻结时保存生成的 rubric 和版本，后续 rollout 的评分与生成分别进行。调试数据与迭代结果见 [调试记录](kline_rl_calibration.md)。旧 [18 题规则匹配结果](../examples/kline_rl_rubrics.json) 可用于比较先前做法。
 
-扩充调试集的题目划分见 [本轮数据划分](evaluation/expanded/split.json)。迁入样例只用于评估生成管线、取证和评分。生成入口仍只接收 query 及固定知识库。剩余九题此前已经参与审阅，用于同一批历史产物上的二次对照。
+扩充调试集的题目划分见 [本轮数据划分](../evaluation/expanded/split.json)。迁入样例只用于评估生成管线、取证和评分。生成入口仍只接收 query 及固定知识库。剩余九题此前已经参与审阅，用于同一批历史产物上的二次对照。
 
-12 月 14 日回归包含双标的独立截图、未滚动首屏、报价两态实际下载，以及默认打开时画布未完成初始化的门槛检查。 [12 月 14 日复测](evaluation/1214_rl_iteration/report.md)
+12 月 14 日回归包含双标的独立截图、未滚动首屏、报价两态实际下载，以及默认打开时画布未完成初始化的门槛检查。 [12 月 14 日复测](../evaluation/1214_rl_iteration/report.md)
 
-12 月 15 日对六道调试题的十四份产物回归，记录每条质检规则如何进入判据、如何取得正反观察证据，以及确定性核查如何纠正误判。 [质检覆盖回归](evaluation/qc_coverage_iteration/report.md)
+12 月 15 日对六道调试题的十四份产物回归，记录每条质检规则如何进入判据、如何取得正反观察证据，以及确定性核查如何纠正误判。 [质检覆盖回归](../evaluation/qc_coverage_iteration/report.md)
 
-留出复测先独立读题面、交付、冻结行情和浏览器证据，再对照本题 rubric 和最终判分。原生规则的候选命中需核验它指向的截图或操作。发现可复现的问题后以整题为单位迁入调试，成功后再评仍留在对照集的题目。报价切换、滑块及研究附图按实际交互状态和研究载体核对；重试缺失视觉回执可以复用原文本回执。 [留出复测与逐产物台账](evaluation/holdout_qc_iteration/report.md)
+留出复测先独立读题面、交付、冻结行情和浏览器证据，再对照本题 rubric 和最终判分。原生规则的候选命中需核验它指向的截图或操作。发现可复现的问题后以整题为单位迁入调试，成功后再评仍留在对照集的题目。报价切换、滑块及研究附图按实际交互状态和研究载体核对；重试缺失视觉回执可以复用原文本回执。 [留出复测与逐产物台账](../evaluation/holdout_qc_iteration/report.md)
 
 ### 39 上的两级评测
 
-生产 rubrics 与 reward map 按原 query 固定。39 的同一 harness 环境先用 Chromium 采集证据并运行原评分器，随后仅对仍影响 reward 的视觉、交互待核项调用受限浏览器 agent。同一条目的两次模型判定、实际动作、截图指纹及原评分回执都可复核。强几何冲突可以阻止视觉通过，历史来源证据缺失保留待核。 [运行方案](kline_harness/README.md)
+生产 rubrics 与 reward map 按原 query 固定。39 的同一 harness 环境先用 Chromium 采集证据并运行原评分器，随后仅对仍影响 reward 的视觉、交互待核项调用受限浏览器 agent。同一条目的两次模型判定、实际动作、截图指纹及原评分回执都可复核。强几何冲突可以阻止视觉通过，历史来源证据缺失保留待核。 [运行方案](../kline_harness/README.md)

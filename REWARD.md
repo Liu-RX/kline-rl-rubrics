@@ -17,5 +17,5 @@
 
 切换方案无需重跑模型。已有结果不会自动覆盖，可用以下命令将原子账本文件或目录另存到新目录。
 ```sh
-.venv/bin/python reward_schemes.py path/to/reviewed/results path/to/new_results --reward-policy B
+.venv/bin/python -m kline.scoring.reward_schemes path/to/reviewed/results path/to/new_results --reward-policy B
 ```

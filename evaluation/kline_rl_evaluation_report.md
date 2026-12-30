@@ -83,4 +83,4 @@
 
 沃尔玛的大批回执及前两种补评出现条目 ID 和封顶维度冲突。最终用同份冻结 rubrics 与同一模型分成 3、2 份评分，冲突档位保留待核。留出结果用于评估泛化与判分误差，未据此回调生成参数。
 
-[运行方式](../kline_rl_workflow.md) · [留出生成和用量](holdout_generation.json) · [冻结清单](frozen_pipeline.json)
+[运行方式](../docs/kline_rl_workflow.md) · [留出生成和用量](holdout_generation.json) · [冻结清单](frozen_pipeline.json)

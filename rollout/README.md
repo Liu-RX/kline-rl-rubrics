@@ -2,7 +2,7 @@
 
 ## 代码取舍
 
-V1 的生成入口 [generate_kline_rubrics_llm.py](../generate_kline_rubrics_llm.py) 已经做需求分解、参考卡选择、适用项补齐、范围检查和精度要求校验。V1 的 [agent_run.py](../agent_run.py) 和 [agent_harness.py](../agent_harness.py) 支持自主多轮取证、浏览器操作、逐项证据与三档视觉评分。旧调试实现还依赖冻结结果与历史质检记录。面向单份交付时只用题面、冻结判据、最终交付和答复，不使用其他候选、历史分数和 actor 轨迹。上一轮试验结论见 [三题对照](../v2/trial3.md)。
+V1 的生成入口 [generate_kline_rubrics_llm.py](../generate_kline_rubrics_llm.py) 已经做需求分解、参考卡选择、适用项补齐、范围检查和精度要求校验。V1 的 [agent_run.py](../kline/agent/agent_run.py) 和 [agent_harness.py](../kline/agent/agent_harness.py) 支持自主多轮取证、浏览器操作、逐项证据与三档视觉评分。旧调试实现还依赖冻结结果与历史质检记录。面向单份交付时只用题面、冻结判据、最终交付和答复，不使用其他候选、历史分数和 actor 轨迹。上一轮试验结论见 [三题对照](../v2/trial3.md)。
 
 | 能力 | 保留内容 | 边界 |
 |---|---|---|

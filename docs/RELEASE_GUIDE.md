@@ -1,4 +1,6 @@
-# RC1 使用与复现
+# 使用与复现
+
+新接入请先读 [RL 批量接入](RL.md)。运行 `./evaluate /data/archive` 即可补齐规则并用 Neon High 评测。下文保留 RC1 底层命令，直接调用 merge_batch 时默认使用 Flash。
 
 ## 入口选择
 
@@ -8,7 +10,7 @@
 |生成规则|[generate_kline_rubrics_llm.py](../generate_kline_rubrics_llm.py)|题面文件、模型网关|
 |已有归档批评测|[merge_batch.py](../experiments/qc/merge_batch.py)|交付、题面、编译后的规则、模型网关|
 |复审已有初判|[run_agent.py](../run_agent.py) 的 --standalone --archive|已有初判和自查的可信归档|
-|只比较分数|[reward_schemes.py](../reward_schemes.py)|带 ledger 的正式原子账本|
+|只比较分数|[reward_schemes.py](../kline/scoring/reward_schemes.py)|带 ledger 的正式原子账本|
 |重放专门实验|[trio.sh](../experiments/qc/trio.sh)|固定目录、双批实验清单、私有数据及对应模型配置|
 
 在仓库根目录按 [README](../README.md) 安装环境。命令行帮助和核心回归无需凭据。生成及在线评测会发送交付材料给配置的模型服务，只在获准环境使用。模型配置和包含证据的输出放在版本库外。部分自主代码复算依赖 macOS 沙箱，其他系统须验证支持范围。

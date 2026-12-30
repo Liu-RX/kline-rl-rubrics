@@ -2,13 +2,13 @@
 
 ## 2026-12-11 扩充调试集
 
-在原四题基础上加入 WMT、儒意电影、中国通号、NKE 和 TSLA，每题使用现有五个 rollout。其余九题保留用于二次对照。分组、迁入依据及模型配置见 [数据划分](evaluation/expanded/split.json)。
+在原四题基础上加入 WMT、儒意电影、中国通号、NKE 和 TSLA，每题使用现有五个 rollout。其余九题保留用于二次对照。分组、迁入依据及模型配置见 [数据划分](../evaluation/expanded/split.json)。
 
 生成阶段只输入 query 和预先维护的质检参考。历史产物仅用于回放取证、盲化评分和独立复核。首轮复核发现了题面以外的交互、金融收益端点误罚、跨副本引用和探针漏采。修订时将单副本评分、正式文档摘录、折叠明细和周聚合复算纳入正式流程。
 
 ## 2026-12-10 三步 LLM 调试集
 
-用 AMZN 月份切换、南山铝业 MA20、NEE 公司行动、广合科技异常清洗四题调试。正式样例包含 47 条办公格式判据。 [四题输出](kline_rl_llm_pilot.json) · [运行记录](kline_rl_llm_pilot_trace.json) · [评分映射](kline_rl_llm_pilot_reward_map.json)
+用 AMZN 月份切换、南山铝业 MA20、NEE 公司行动、广合科技异常清洗四题调试。正式样例包含 47 条办公格式判据。 [四题输出](../examples/kline_rl_llm_pilot.json) · [运行记录](../kline_rl_llm_pilot_trace.json) · [评分映射](../examples/kline_rl_llm_pilot_reward_map.json)
 
 | 题目 | 首轮检查与迭代结果 |
 | --- | --- |

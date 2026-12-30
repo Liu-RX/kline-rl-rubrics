@@ -1,6 +1,6 @@
 # K 线 RL rubrics 与评测管线迭代复测
 
-日期为 2026-12-14。调试集和留出对照各 9 题、45 份已有产物。生成端只接收原始 query 和固定质检资料，沿用办公类的 type、item、anchors 格式。评分主模型为 deepseek-v4.1-flash-1017，文本和视觉回执失败可用 Gemini 3.8 Flash 或 Qwen4 Max 重试。九道留出题此前已参与历史审阅，部分样本在本轮独立复核后用于定向补跑。本轮用这批题验证回归和剩余错判。 [数据划分](../expanded/split.json) · [工作流](../../kline_rl_workflow.md)
+日期为 2026-12-14。调试集和留出对照各 9 题、45 份已有产物。生成端只接收原始 query 和固定质检资料，沿用办公类的 type、item、anchors 格式。评分主模型为 deepseek-v4.1-flash-1017，文本和视觉回执失败可用 Gemini 3.8 Flash 或 Qwen4 Max 重试。九道留出题此前已参与历史审阅，部分样本在本轮独立复核后用于定向补跑。本轮用这批题验证回归和剩余错判。 [数据划分](../expanded/split.json) · [工作流](../../docs/kline_rl_workflow.md)
 
 ## 结果
 
