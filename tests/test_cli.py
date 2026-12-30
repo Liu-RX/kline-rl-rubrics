@@ -156,3 +156,14 @@ class Cli(unittest.TestCase):
             self.assertEqual(evaluate(self.src,'neon','B'),first)
             generate.assert_called_once()
             launch.assert_called_once()
+
+    def test_retry_preserves_unsampled_and_valid_reports(self):
+        from kline.__main__ import retry_failed_reviews
+        root = self.root/'reviewed/results'
+        for k,v in [('ok',{}),('nosites',dict(status='unavailable')),('failed',dict(error='ValueError'))]:
+            save(root/(k+'.json'),dict(stateReview={'row':v}))
+        save(self.root/'rewards.json',[])
+        self.assertEqual(retry_failed_reviews(self.root,['ok','nosites','failed']),1)
+        self.assertEqual({f.stem for f in root.glob('*.json')},{'ok','nosites'})
+        self.assertEqual(len(list(self.root.glob('reviewed/retries/*/failed.json'))),1)
+        self.assertFalse((self.root/'rewards.json').exists())

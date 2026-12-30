@@ -48,7 +48,9 @@ def rewards(dest, pages, policy, ids=None):
             raise ValueError(f'incomplete assessment for {key}')
         unavailable = [k for k,r in d['stateReview'].items() if r.get('status')=='unavailable']
         rows.append(dict(id=ids[key] if ids else key,reward=score,policy=policy,counts=d['rewardCounts'],
-                         gate_failed=d['gateFailed'],unavailable=unavailable,report=str(path)))
+                         gate_failed=d['gateFailed'],unavailable=unavailable,
+                         errors={k:v['error'] for k,v in d['stateReview'].items() if v.get('error')},
+                         report=str(path)))
     from experiments.qc.trio_lock import exclusive
     with exclusive(dest,'export'):
         save(dest/'rewards.json',rows)
@@ -83,7 +85,27 @@ def compile_rules(run,source,queries,shared=None):
             list(pool.map(generate,queries.items()))
 
 
-def evaluate(source,profile,policy,cache=None):
+def retry_failed_reviews(dest, pages):
+    """Keep a copy of failed opinions. Never invalidate unsampled chart probes."""
+    from experiments.qc.trio_lock import exclusive
+    from uuid import uuid4
+    with exclusive(dest,'launch'):
+        failed = []
+        for key in pages:
+            path = dest/'reviewed/results'/(key+'.json')
+            if path.exists() and any(v.get('error') for v in read(path)['stateReview'].values()):
+                failed.append(path)
+        if failed:
+            backup = dest/'reviewed/retries'/uuid4().hex
+            backup.mkdir(parents=True)
+            with exclusive(dest,'export'):
+                for path in [*failed,dest/'rewards.json']:
+                    if path.exists():
+                        path.rename(backup/path.name)
+        return len(failed)
+
+
+def evaluate(source,profile,policy,cache=None,retry_errors=False):
     from experiments.qc import eight_run as run, merge_batch
     from .preflight import check
     source = source.resolve()
@@ -104,11 +126,18 @@ def evaluate(source,profile,policy,cache=None):
         jobs = {k:dict(p,fingerprint=load(p).digest) for k,p in pages.items()}
         dest = source/'batches'/merge_batch.identity(source,jobs)
         if all((dest/'reviewed/results'/(k+'.json')).exists() for k in pages):
-            return rewards(dest,pages,policy,ids)
+            if not retry_errors or not any(
+                    v.get('error') for k in pages
+                    for v in read(dest/'reviewed/results'/(k+'.json'))['stateReview'].values()):
+                return rewards(dest,pages,policy,ids)
     check(pages)
     service(profile)
     compile_rules(run,source,queries,shared)
     run.MODEL,run.api.reasoning_effort = PROFILES[profile][:2]
+    if retry_errors:
+        from experiments.qc.delivery import load
+        jobs = {k:dict(p,fingerprint=load(p).digest) for k,p in pages.items()}
+        retry_failed_reviews(source/'batches'/merge_batch.identity(source,jobs),pages)
     dest = merge_batch.launch(source,[])
     return rewards(dest,pages,policy,ids)
 
@@ -117,6 +146,7 @@ def main():
     parser = argparse.ArgumentParser(prog='evaluate',description='Generate missing K-line rubrics and emit JSON rewards.')
     parser.add_argument('archive',type=Path,help='rollout JSONL or directory containing pages.json')
     parser.add_argument('--cache',type=Path,help='JSONL snapshot and batch cache directory')
+    parser.add_argument('--retry-errors',action='store_true',help='redo final reviews with tool or model exceptions')
     parser.add_argument('--judge',choices=PROFILES,default='neon')
     parser.add_argument('--policy',choices=list('ABCD'),default='B')
     args = parser.parse_args()
@@ -124,7 +154,7 @@ def main():
     # Redirect at the descriptor level so spawned processes cannot mix logs into JSON.
     with os.fdopen(os.dup(1),'w',encoding='utf-8') as output:
         os.dup2(2,1)
-        result = evaluate(args.archive,args.judge,args.policy,args.cache)
+        result = evaluate(args.archive,args.judge,args.policy,args.cache,args.retry_errors)
         print(json.dumps(result,ensure_ascii=False,allow_nan=False),file=output)
 
 
