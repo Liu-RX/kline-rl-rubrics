@@ -19,7 +19,7 @@ case "$mode" in
     output="$run/evidence"
     network=none
     mkdir -p "$output"
-    args=(python /eval/collect_kline_evidence.py /dataset /output "$@")
+    args=(python -m kline.scoring.collect_kline_evidence /dataset /output "$@")
     ;;
   score)
     data="$run/dataset"
@@ -31,7 +31,7 @@ case "$mode" in
     trap 'rm -f -- "$scoped_config"' EXIT
     install -m 400 -o "${run_as%%:*}" -g "${run_as##*:}" "$config" "$scoped_config"
     mounts=(-v "$run/rubrics:/rubrics:ro" -v "$run/evidence:/evidence:ro" -v "$scoped_config:/model.conf:ro")
-    args=(python /eval/judge_kline_rollouts.py /rubrics/rubrics.json /rubrics/reward_map.json /dataset /evidence /output --config /model.conf "$@")
+    args=(python -m kline.legacy.judge_kline_rollouts /rubrics/rubrics.json /rubrics/reward_map.json /dataset /evidence /output --config /model.conf "$@")
     ;;
   browser)
     data=$(realpath "$1")
@@ -49,7 +49,7 @@ docker run --rm -i --user "$run_as" --cap-drop ALL \
   --tmpfs /tmp:rw,exec,nosuid,nodev,size=768m -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 \
   -e PYTHONPATH=/packages:/eval -e KLINE_CHROMIUM_EXECUTABLE=/deployment/bin/chromium \
   -e KLINE_MODEL_STREAM=1 -e FC_LANG=zh-cn \
-  -v "$here:/eval:ro" -v "$deployment/bin:/deployment/bin:ro" \
+  -v "$deployment/kline:/eval/kline:ro" -v "$here:/eval:ro" -v "$deployment/bin:/deployment/bin:ro" \
   -v "$packages:/packages:ro" -v "$data:/dataset:ro" -v "$output:/output:rw" \
   -v "$ledger/sysroot/usr/share/fonts:/usr/local/share/fonts/harness:ro" -v "$ledger/browsers:/browsers:ro" -v "$ledger/sysroot/usr/lib/aarch64-linux-gnu:/render-libs:ro" \
   "${mounts[@]}" finance-harness:032c6c3 "${args[@]}"

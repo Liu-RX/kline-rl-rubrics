@@ -6,6 +6,7 @@ export KLINE_EVAL_RUN
 KLINE_EVAL_RUN=$(realpath -- "${1:?Usage: run_evaluation.sh RUN_DIR MODEL_CONFIG [all|collect|score|follow-up]}")
 export KLINE_EVAL_MODEL_CONFIG
 KLINE_EVAL_MODEL_CONFIG=$(realpath -- "${2:?model config is required}")
+export PYTHONPATH="$(dirname "$here")${PYTHONPATH:+:$PYTHONPATH}"
 phase=${3:-all}
 if [[ "$phase" == all || "$phase" == collect ]]; then
     bash "$here/container.sh" collect --jobs "${KLINE_EVAL_BROWSER_JOBS:-2}"
