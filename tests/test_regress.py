@@ -16,6 +16,8 @@ class Regression(TestCase):
         self.assertEqual(volume([dict(boxes=[[1,math.nan,1,'#123456',2]])],{'d':dict(v=3)}),[])
 
     def test_coverage(self):
+        if not any((OUT/'published').glob('*.json')):
+            self.skipTest("requires local archive OUT/'published'")
         records=list((OUT/'published').glob('*.json'))
         self.assertEqual(len(records),25)
         for f in records:
@@ -27,6 +29,8 @@ class Regression(TestCase):
                 self.assertEqual(s['status'],'吻合')
 
     def test_known_cases(self):
+        if not any((OUT/'published').glob('*.json')):
+            self.skipTest("requires local archive OUT/'published'")
         for tid,indices in [('10__r01',[10]),('10__r02',[24]),('10__r03',[24]),('10__r05',[25]),
                             ('extra_K05__r03',[19]),('extra_K06__r02',[16]),('extra_K07__r04',[13])]:
             d=read(OUT/'published'/('kline_'+tid+'.json'))

@@ -16,6 +16,8 @@ class Contract(unittest.TestCase):
 
     @unittest.skipUnless((HOME/'published').exists(),'requires local calibration run')
     def test_records(self):
+        if not (HOME.parent/'p0/dashboard/data.js').is_file():
+            self.skipTest("requires local archive HOME.parent/'p0/dashboard/data.js'")
         qs=groups()
         self.assertEqual(sum(len(q['runs']) for q in qs),65)
         for q in qs:

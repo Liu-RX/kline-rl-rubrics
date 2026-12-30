@@ -28,6 +28,8 @@ class Trio(unittest.TestCase):
 
     @unittest.skipUnless((BASE/'summary.json').exists(),'local experiment required')
     def test_replay(self):
+        if not (BASE.parent/'p0/dashboard/data.js').is_file():
+            self.skipTest("requires local archive BASE.parent/'p0/dashboard/data.js'")
         qs=collect()
         rows=[x for q in qs for r in q['runs'] for x in r['rows']]
         self.assertEqual(len(rows),2325)

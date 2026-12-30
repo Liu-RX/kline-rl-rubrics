@@ -5,6 +5,8 @@ from kline.legacy.render_check import BASE,OUT,candles,read,fit
 
 class Geometry(TestCase):
     def test_corruption(self):
+        if not any((BASE/'draw').glob('*.json')):
+            self.skipTest("requires local archive BASE/'draw'")
         f='kline_02__r01.json'
         bars=candles(read(BASE/'draw'/f)['plots'][0])
         view=read(OUT/'market'/f)['view']
@@ -18,6 +20,8 @@ class Geometry(TestCase):
         self.assertEqual(fit(altered,view)['bad'],[sorted(view)[20]])
 
     def test_dev(self):
+        if not any((BASE/'dev').glob('*.json')):
+            self.skipTest("requires local archive BASE/'dev'")
         runs=list((BASE/'dev').glob('*.json'))
         self.assertEqual(len(runs),65)
         self.assertEqual(sum(read(p)['checked'] for p in runs),5779)

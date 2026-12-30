@@ -14,6 +14,8 @@ class ReviewTests(unittest.TestCase):
 
     @unittest.skipUnless((LOOP/'published').exists(),'requires local captures')
     def test_replay(self):
+        if not any((LOOP/'published').glob('*.json')):
+            self.skipTest("requires local archive LOOP/'published'")
         runs=list((LOOP/'published').glob('*.json'))
         self.assertEqual(len(runs),25)
         for f in runs:
@@ -24,9 +26,15 @@ class ReviewTests(unittest.TestCase):
             self.assertAlmostEqual(r['score'],sum(x[0] for x in r['rows'])/len(r['rows']))
             for key in r['facts']:
                 self.assertEqual(r['rows'][int(key)-1][0],0)
-            for p in r['shots'].values():
-                self.assertTrue((LOOP/'dashboard'/p).is_file())
         apple=read(LOOP/'published/kline_01__r01.json')
         self.assertEqual(apple['rows'][-4][0],0)
         self.assertIn('期末收盘',apple['rows'][-4][1])
         self.assertTrue(any('333.02' in t for t in apple['crops']))
+
+    def test_replay_screenshots(self):
+        runs=list((LOOP/'published').glob('*.json'))
+        if not runs or not any((LOOP/'shots').rglob('*.png')):
+            self.skipTest('requires local loop screenshot archive')
+        for f in runs:
+            for p in read(f)['shots'].values():
+                self.assertTrue((LOOP/'dashboard'/p).is_file())

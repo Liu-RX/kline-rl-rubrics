@@ -31,6 +31,8 @@ class Regression(TestCase):
             self.assertEqual(len(observe('周线',s,values,values)['hover'][0]['diff']),errors)
 
     def test_workspace_fallback(self):
+        if not any((OUT/'market').glob('*.json')):
+            self.skipTest("requires local archive OUT/'market'")
         for tid,n in [('kline_05__r04',61),('kline_07__r05',126)]:
             m=read(OUT/'market'/(tid+'.json'))
             self.assertTrue(m['dividends'])
@@ -38,6 +40,8 @@ class Regression(TestCase):
             self.assertEqual(len(m['view']),n)
 
     def test_fixed_set(self):
+        if not any((OUT/'published').glob('*.json')):
+            self.skipTest("requires local archive OUT/'published'")
         for q in queries():
             for run in q['runs']:
                 tid=run['run_id']
