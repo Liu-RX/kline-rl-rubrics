@@ -21,6 +21,12 @@ def worker(out, stage, browser, models, token, model, effort):
     rescue_code.slots = browser
     run.MODEL, run.api.reasoning_effort = model, effort
     run.OUT = out
+    profile = os.getenv('KLINE_JUDGE_PROFILE')
+    if profile:
+        from kline.models import PROFILES, service
+        if PROFILES[profile][:2] != (model,effort):
+            raise ValueError('inconsistent judge profile')
+        run.setup = lambda: service(profile)
     original = run.api.ask
 
     def bounded(*args, **kwargs):
@@ -28,7 +34,12 @@ def worker(out, stage, browser, models, token, model, effort):
         with models:
             acquired = monotonic()
             try:
-                return original(*args, **kwargs)
+                for attempt in range(3 if profile else 1):
+                    try:
+                        return original(*args, **kwargs)
+                    except OSError as exc:
+                        if not profile or attempt == 2 or getattr(exc,'code',500) in (400,401,403):
+                            raise
             finally:
                 print('model_time', stage, run.api.worker.key,
                       round(acquired-start, 3), round(monotonic()-acquired, 3), flush=True)

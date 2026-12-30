@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+repo=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+py=${PYTHON:-"$repo/.venv/bin/python"}
+if [ ! -x "$py" ] && [ -z "${PYTHON:-}" ]; then py=python3; fi
+export PYTHONPATH="$repo${PYTHONPATH:+:$PYTHONPATH}"
+exec "$py" -m kline "$@"

@@ -29,3 +29,5 @@ evaluation/combined/published/*__r*.json
 /evaluation/v2/
 
 !requirements-qc.txt
+!evaluate
+.kline-cache/

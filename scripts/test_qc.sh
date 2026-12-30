@@ -3,7 +3,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 exec "${PYTHON:-python3}" -m unittest \
-  tests.test_atomic_formal tests.test_rubric_atoms tests.test_formal_reward \
+  tests.test_cli tests.test_atomic_formal tests.test_rubric_atoms tests.test_formal_reward \
   experiments.qc.test_geometry experiments.qc.test_visual_pass \
   experiments.qc.test_mandatory experiments.qc.test_impact \
   experiments.qc.test_impact_controls experiments.qc.test_impact_consistency \

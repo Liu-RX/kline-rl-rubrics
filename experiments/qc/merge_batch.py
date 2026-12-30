@@ -15,6 +15,7 @@ def identity(source,jobs):
            'mandatory.py','capture.py','impact.py','rescue.py','rescue_code.py','full_agent.py','merge_batch.py','batch_schedule.py','trio_prefetch.py','browser_budget.py',
            'quality.py','state_review.py','goal_probe.py','risk_frames.py','row_probe.py','row_marker.py','row_review.py')]
     files.extend(here.parents[1]/n for n in (
+            'kline/models.py',
             'kline/scoring/formal_reward.py',
             'kline/agent/agent_run.py',
             'kline/agent/agent_selfcheck.py',
