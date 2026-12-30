@@ -106,15 +106,26 @@ def retry_failed_reviews(dest, pages):
 
 
 def evaluate(source,profile,policy,cache=None,retry_errors=False):
-    from experiments.qc import eight_run as run, merge_batch
-    from .preflight import check
-    source = source.resolve()
+    from experiments.qc.trio_lock import exclusive
+    source = source.resolve(strict=True)
     shared = None
     ids = None
     if source.is_file():
         from .rollouts import prepare, generation_version
         source,ids = prepare(source,cache or source.parent/'.kline-cache')
         shared = source.parent/'frozen'/generation_version()
+    if not (source/'pages.json').is_file():
+        raise ValueError('missing pages.json')
+    # Hold this through export. A concurrent repair must not move reports while
+    # the first caller is still reading the completed batch.
+    with exclusive(source,'evaluate'):
+        return run_archive(source,profile,policy,ids,shared,retry_errors)
+
+
+def run_archive(source,profile,policy,ids,shared,retry_errors):
+    from experiments.qc import eight_run as run, merge_batch
+    from .preflight import check
+    from experiments.qc.delivery import load
     pages,queries = validate(source)
     os.environ.update(KLINE_JUDGE_PROFILE=profile,KLINE_REWARD_POLICY=policy,
                       KLINE_V28='ABC',KLINE_EXTRA_QC='all',KLINE_ROW_QC='all',
@@ -122,7 +133,6 @@ def evaluate(source,profile,policy,cache=None,retry_errors=False):
     os.environ.setdefault('QC_REQUEST_TIMEOUT','1200' if profile=='neon' else '200')
     run.MODEL,run.api.reasoning_effort = PROFILES[profile][:2]
     if all((source/'rules'/(q+'.json')).exists() for q in queries):
-        from experiments.qc.delivery import load
         jobs = {k:dict(p,fingerprint=load(p).digest) for k,p in pages.items()}
         dest = source/'batches'/merge_batch.identity(source,jobs)
         if all((dest/'reviewed/results'/(k+'.json')).exists() for k in pages):
@@ -135,7 +145,6 @@ def evaluate(source,profile,policy,cache=None,retry_errors=False):
     compile_rules(run,source,queries,shared)
     run.MODEL,run.api.reasoning_effort = PROFILES[profile][:2]
     if retry_errors:
-        from experiments.qc.delivery import load
         jobs = {k:dict(p,fingerprint=load(p).digest) for k,p in pages.items()}
         retry_failed_reviews(source/'batches'/merge_batch.identity(source,jobs),pages)
     dest = merge_batch.launch(source,[])
