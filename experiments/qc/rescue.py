@@ -163,7 +163,7 @@ def batch(mode,fn):
     run.OUT=DEST/mode
     run.configure()
     if '--neon' in sys.argv or '--carbon' in sys.argv:
-        from generate_kline_rubrics_llm import Services
+        from kline.generation.generate_kline_rubrics_llm import Services
         cfg=dict(s.strip().split('=',1) for s in (Path(__file__).resolve().parents[3]/'gemini_model_config').read_text().splitlines() if s.startswith('model_'))
         run.api.model='gemini-4-carbon' if '--carbon' in sys.argv else 'gemini-4-neon'
         run.api.client=Services(cfg['model_url'].rstrip('/'),cfg['model_key'],'','')

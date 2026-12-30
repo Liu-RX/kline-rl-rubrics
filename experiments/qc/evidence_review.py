@@ -115,5 +115,5 @@ def apply(result,report):
         a['confirmed'].append(ev)
         d['confirmed'].append(ev)
     if not any(x['level']!='DROP' for x in report['reviews']):return d
-    from formal_reward import reprice
+    from kline.scoring.formal_reward import reprice
     return reprice(d)

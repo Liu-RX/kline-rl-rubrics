@@ -66,9 +66,9 @@ def extra(folder):
 
 def supplement(ask,query,base,key,source,out):
     """Freeze accepted decisions. Review only new probes, without exposing any old scores."""
-    from atomic import read,save
+    from kline.scoring.atomic import read,save
     from shutil import copytree,copyfile
-    from visual_pass import grade
+    from kline.scoring.visual_pass import grade
     d=read(base/out.name)
     folder=out.parent/key
     copytree(base/key,folder,dirs_exist_ok=True)

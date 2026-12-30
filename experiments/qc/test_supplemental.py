@@ -24,7 +24,7 @@ class Review(unittest.TestCase):
         self.assertEqual(level('render',['missing']),'DROP')
 
     def test_reprice(self):
-        from test_atomic_formal import AtomicFormal
+        from tests.test_atomic_formal import AtomicFormal
         from .evidence_review import apply
         t=AtomicFormal()
         t.setUp()

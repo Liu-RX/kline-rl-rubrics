@@ -4,7 +4,7 @@ from . import fresh_audit as fa
 from .merge_run import save
 from .delivery import contextual
 from .general import retry
-from formal_reward import supplement
+from kline.scoring.formal_reward import supplement
 import os
 os.environ.update(QC_DEFER_REVIEW='1',KLINE_V28='ABC')
 for f in (D/'reviewed/results').glob('*.json'):

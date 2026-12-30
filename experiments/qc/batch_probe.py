@@ -5,7 +5,7 @@ from unittest.mock import patch
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from time import sleep, monotonic
-from atomic import read, save
+from kline.scoring.atomic import read, save
 from . import supplemental, rescue_code, browser_budget, batch_schedule
 
 def replay(out, stage, browser, models, token, model, effort):

@@ -1,6 +1,6 @@
 """Score replay and offline dashboard. Only this analysis stage loads references."""
 from .atomic50 import OUT, OLD, read, save
-from rubric_atoms import scores
+from kline.generation.rubric_atoms import scores
 from collections import Counter
 from statistics import mean
 import json,os, pathlib

@@ -12,7 +12,7 @@ RELEASE = BATCH / "verified"
 EVIDENCE = BATCH / "evidence_release"
 SCORES = RELEASE / "scores_accepted"
 sys.path.insert(0, str(BATCH.parents[1]))
-from kline_qc_coverage import CHECKS
+from kline.generation.kline_qc_coverage import CHECKS
 
 LABELS = {
     "kline_05": ("沃尔玛", "WMT"),

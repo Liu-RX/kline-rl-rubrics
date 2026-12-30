@@ -1,9 +1,9 @@
 from .sample import D,ROOT,re
-from atomic import read,save
-import generate_kline_rubrics_llm as g
+from kline.scoring.atomic import read,save
+import kline.generation.generate_kline_rubrics_llm as g
 
 def verify():
-    cards={r['id']:r for r in read(ROOT/'kline_rubric_knowledge.json')['cards']}
+    cards={r['id']:r for r in read(ROOT/'resources/kline_rubric_knowledge.json')['cards']}
     for f in sorted((D/'fixed').glob('*.json')):
         x=read(f)
         q=(D/'queries'/f.with_suffix('.txt').name).read_text()

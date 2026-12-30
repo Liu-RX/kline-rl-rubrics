@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from score_kline import score
+from kline.scoring.score_kline import score
 
 
 def load(path):

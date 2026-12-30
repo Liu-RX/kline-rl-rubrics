@@ -7,7 +7,7 @@ from pathlib import Path
 from .eight_run import OUT,read,save
 from .issue_report import rows
 from .crossover_report import cohort
-from human_qc import ORIGINAL_RULES as RULES
+from kline.legacy.human_qc import ORIGINAL_RULES as RULES
 
 # Human issue number -> group number (including rejected groups), both one-based.
 fixed={'h03':{1:3,4:1},'n11':{2:3,3:5,4:4},'n04':{2:2},'h09':{1:5,2:1,3:2,4:7}}

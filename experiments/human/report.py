@@ -2,7 +2,7 @@
 from html import escape as e
 from urllib.parse import quote
 from .sample import D,dims,json,collections
-from atomic import read,save
+from kline.scoring.atomic import read,save
 labels=read(D/'labels.json')
 checks=read(D/'final_first.json')+read(D/'final_last.json')
 names=dict(zip(dims,'蜡烛与文字 坐标文字 元素遮挡 边缘裁切 交互 蜡烛绘制 内容与坐标 易用性'.split()))

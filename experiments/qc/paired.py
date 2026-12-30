@@ -6,8 +6,8 @@ from .geometry import candidates
 from .extended import extra
 from .evidence import axis_review,clipped_dates
 from concurrent.futures import ThreadPoolExecutor,as_completed
-from generate_kline_rubrics_llm import Services
-from visual_pass import grade
+from kline.generation.generate_kline_rubrics_llm import Services
+from kline.scoring.visual_pass import grade
 import sys,time,traceback
 
 SOURCE=HOME

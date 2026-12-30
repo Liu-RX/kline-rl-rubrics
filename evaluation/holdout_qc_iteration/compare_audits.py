@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
-from generate_kline_rubrics_llm import Services, model_json, read_json, write_file
+from kline.generation.generate_kline_rubrics_llm import Services, model_json, read_json, write_file
 
 PROMPT = """你复核同一题的各份产物。独立观察提供质检 K 与用户要求 Q 的逐项观察、候选问题和可核证理由。另给实际 rubric 与最终 judge 判分。
 逐条对照 independent_issues。输出每条原候选问题的对应 rubric ID、最能解释差异的一个 verdict 和依据。

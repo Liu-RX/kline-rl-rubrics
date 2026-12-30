@@ -1,6 +1,6 @@
 """Attach reproducible browser facts to visual candidates without reading labels."""
 from .sample import D, read, save
-from kline_qc_evidence import axis_collisions, dynamic_dates, repeated_date, clipped_dates
+from kline.scoring.kline_qc_evidence import axis_collisions, dynamic_dates, repeated_date, clipped_dates
 
 
 def axis_review(frames, sweep):

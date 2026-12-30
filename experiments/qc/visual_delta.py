@@ -3,11 +3,11 @@ from pathlib import Path
 import hashlib,json,os,io
 from copy import deepcopy
 from PIL import Image
-from atomic import save,read
-from visual_pass import grade
+from kline.scoring.atomic import save,read
+from kline.scoring.visual_pass import grade
 from .root_review import review
 from .range_evidence import range_frames
-from formal_reward import reprice
+from kline.scoring.formal_reward import reprice
 
 def digest(obj):
     return hashlib.sha256(json.dumps(obj,sort_keys=True,ensure_ascii=False).encode()).hexdigest()

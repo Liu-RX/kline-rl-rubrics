@@ -1,5 +1,5 @@
 import unittest
-from generate_kline_rubrics_llm import has_interaction_request
+from kline.generation.generate_kline_rubrics_llm import has_interaction_request
 
 class Scope(unittest.TestCase):
     def test_operations(self):

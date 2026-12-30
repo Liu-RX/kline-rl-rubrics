@@ -1,8 +1,8 @@
 """Visual adjudication shared by archived and standalone evaluations."""
 from pathlib import Path
 import shutil,json
-from atomic import read,save
-from visual_pass import compile_visual,focus,VISUAL
+from kline.scoring.atomic import read,save
+from kline.scoring.visual_pass import compile_visual,focus,VISUAL
 from .geometry import attach,adjudicate,TARGET
 from .extended import supplement,extra,KINDS
 
@@ -57,7 +57,7 @@ def live(ask,home,key,query,visual,objective,agent_folder,page,*,complete_views=
     from .capture import capture
     from .sample import D
     from .evidence import axis_review,clipped_dates
-    from visual_pass import coverage
+    from kline.scoring.visual_pass import coverage
     import hashlib
     page=Path(page).resolve()
     root=home/'browser'/key

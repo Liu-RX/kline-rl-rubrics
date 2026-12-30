@@ -1,6 +1,6 @@
 from .sample import D,PREV,dims,read,save
 from .judge import MODELS
-from human_qc import RULES
+from kline.legacy.human_qc import RULES
 from html import escape as esc
 from urllib.parse import quote
 from pathlib import Path

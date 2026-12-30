@@ -5,8 +5,8 @@ from pathlib import Path
 from statistics import mean,median
 from urllib.parse import quote
 from .next100_report import D,read,digest,csvout,save
-from formal_reward import reprice
-from reward_schemes import FIXED,causes
+from kline.scoring.formal_reward import reprice
+from kline.scoring.reward_schemes import FIXED,causes
 
 
 def load_rows(name):

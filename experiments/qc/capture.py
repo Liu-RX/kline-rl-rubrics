@@ -4,8 +4,8 @@ from playwright.sync_api import sync_playwright
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import unquote,urlsplit
 from pathlib import Path
-from collect_kline_evidence import CANVAS_AUDIT
-from kline_qc_evidence import CHART_TEXT, DOM_DATES
+from kline.scoring.collect_kline_evidence import CANVAS_AUDIT
+from kline.scoring.kline_qc_evidence import CHART_TEXT, DOM_DATES
 
 from .browser_budget import limited
 
@@ -45,7 +45,7 @@ def capture(key, evidence=False, sliders=False, *, geometry=False, base=None, sw
                 frames[name]=p.evaluate(CHART_TEXT)
                 dates[name]=p.evaluate(DOM_DATES)
         if sliders:
-            from kline_qc_evidence import SLIDER_HANDLES
+            from kline.scoring.kline_qc_evidence import SLIDER_HANDLES
             handles=p.evaluate(SLIDER_HANDLES)
             if handles:
                 p.evaluate("y=>scrollBy({top:y-560,behavior:'instant'})",handles[0]['y'])

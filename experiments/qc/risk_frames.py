@@ -1,7 +1,7 @@
 """Rank existing frames by visible changes and edge activity. Scores are selection-only."""
 from pathlib import Path
 from PIL import Image,ImageChops,ImageStat,ImageFilter
-from atomic import save
+from kline.scoring.atomic import save
 
 
 

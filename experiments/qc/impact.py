@@ -10,7 +10,7 @@ VOLUME = re.compile(r'(?:成交)?量[：:\s]*([\d,.]+)\s*([万亿]?)')
 
 
 from .browser_budget import limited
-from tool_validity import geometry,evaluate_hover,supplement
+from kline.scoring.tool_validity import geometry,evaluate_hover,supplement
 
 def inspect(path, query, dest, ask=None, *, hover_only=False):
     dest = Path(dest)
@@ -32,7 +32,7 @@ def _capture(path, query, dest, ask, hover_only):
             page.route('**/*', lambda r: r.continue_() if r.request.url.startswith('file:') else offline(r))
             page.add_init_script(path=str(Path(__file__).with_suffix('.js')))
             page.goto(Path(path).resolve().as_uri())
-            from finance_tool import audit,load
+            from kline.scoring.finance_tool import audit,load
             try:
                 report=audit(load(path),query,page.locator('body').inner_text())
                 result['finance']=report

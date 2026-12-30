@@ -3,7 +3,7 @@ import sys,time
 from concurrent.futures import ThreadPoolExecutor
 from . import eight_run as run
 from .crossover import HOME,read,save
-from human_qc import RULES,ORIGINAL_RULES
+from kline.legacy.human_qc import RULES,ORIGINAL_RULES
 run.OUT=OUT=HOME/'five'
 
 def compare():

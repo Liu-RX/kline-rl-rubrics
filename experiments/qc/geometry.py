@@ -4,7 +4,7 @@ from itertools import combinations
 from pathlib import Path
 import re,json
 
-from kline_qc_evidence import DATE_LABEL as DATE
+from kline.scoring.kline_qc_evidence import DATE_LABEL as DATE
 def box(points):
     x,y=zip(*points)
     return min(x),min(y),max(x),max(y)
@@ -98,8 +98,8 @@ TARGET={'axis_collision':'axis','date_clip':'edge','date_overlap':'axis',
 
 def adjudicate(ask,query,rules,frames,folder,objective,weight,out):
     """Grade named probes separately, then cap their total effect within each visual item."""
-    from visual_pass import grade
-    from atomic import save,read
+    from kline.scoring.visual_pass import grade
+    from kline.scoring.atomic import save,read
     from .extended import KINDS
     probes=[]
     for e in frames:

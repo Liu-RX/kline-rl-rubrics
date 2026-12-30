@@ -9,8 +9,8 @@ from pathlib import Path
 import select
 import subprocess
 
-from generate_kline_rubrics_llm import Services, object_text, read_json, write_file
-from score_kline import score
+from kline.generation.generate_kline_rubrics_llm import Services, object_text, read_json, write_file
+from kline.scoring.score_kline import score
 
 
 PLANNER = """你是K线交付的补充取证评测员。只能判断这一个待核条目。按原始锚点核验。

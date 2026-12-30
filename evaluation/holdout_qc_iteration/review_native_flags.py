@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
-from generate_kline_rubrics_llm import Services, model_json, read_json, write_file
+from kline.generation.generate_kline_rubrics_llm import Services, model_json, read_json, write_file
 
 PROMPT = """复核原生 K 线检查触发点。原生结果是候选线索，只有画面或原生证据能定位到可见字/图形及状态才确认。
 对于每个 N 编号，返回 [状态, 严重度, 理由]。状态 c=截图确认实际缺陷；a=同状态截图可反证这是几何误报，例如多行行框和嵌套 HTML 文本重复或自然出窗；u=必要动作、图层或状态截图缺证。

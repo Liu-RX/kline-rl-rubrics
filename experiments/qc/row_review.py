@@ -6,8 +6,8 @@ from .browser_budget import limited
 from .row_probe import open_page,bodies,sweep,confirm_split
 from .row_marker import verify,confirm
 from .state_review import apply
-from atomic import save
-from root_symptoms import descriptions
+from kline.scoring.atomic import save
+from kline.scoring.root_symptoms import descriptions
 
 @limited
 def collect(path,folder,mode):

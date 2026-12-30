@@ -4,9 +4,9 @@ from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from threading import local
 import sys, os, time, random
-from atomic import read, save
+from kline.scoring.atomic import read, save
 from . import general, quality, state_review, delivery, next100
-from formal_reward import reprice
+from kline.scoring.formal_reward import reprice
 
 
 def judge(source, dest, pages, key, arm):

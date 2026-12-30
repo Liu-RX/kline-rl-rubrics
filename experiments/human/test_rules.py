@@ -1,10 +1,10 @@
 import unittest
-from atomic import read,ROOT
-from generate_kline_rubrics_llm import financial_checks,bind_financial_checks,has_interaction_request,missing_research_criteria
+from kline.scoring.atomic import read,ROOT
+from kline.generation.generate_kline_rubrics_llm import financial_checks,bind_financial_checks,has_interaction_request,missing_research_criteria
 
 class Knowledge(unittest.TestCase):
     def setUp(self):
-        self.cards={c['id']:c for c in read(ROOT/'kline_rubric_knowledge.json')['cards']}
+        self.cards={c['id']:c for c in read(ROOT/'resources/kline_rubric_knowledge.json')['cards']}
 
     def test_no_visual_leak(self):
         self.assertFalse(financial_checks('分别判断蜡烛配色与均线颜色',self.cards))

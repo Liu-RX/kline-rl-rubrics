@@ -90,7 +90,7 @@ def _review_with_retries(k, review, ask):
 
 def review_all(out):
     from . import eight_run as run
-    from formal_reward import supplement
+    from kline.scoring.formal_reward import supplement
     root=out/'supplemental'
     run.OUT=out/'reviewed'
     run.configure()

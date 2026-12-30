@@ -1,6 +1,6 @@
 """Fixed-query paired evaluation. Labels are accessible only in the report builder."""
 from .blind50 import OUT as OLD,HOME,save,read,ThreadPoolExecutor,run
-from rubric_atoms import PROMPT,request,compile_atoms
+from kline.generation.rubric_atoms import PROMPT,request,compile_atoms
 OUT=HOME/'atomic50'
 def batch(mode,fn):
     run.configure()
@@ -25,7 +25,7 @@ def split(ask,k,d):
 
 
 def paired(ask,k,d,mode):
-    from rubric_atoms import grade
+    from kline.generation.rubric_atoms import grade
     import time
     f=OUT/'split'/f'{k}.json'
     for _ in range(600):

@@ -2,7 +2,7 @@ import unittest
 from tempfile import TemporaryDirectory
 from pathlib import Path
 import json
-from visual_pass import coverage,compile_visual,grade,focus
+from kline.scoring.visual_pass import coverage,compile_visual,grade,focus
 
 
 class VisualTest(unittest.TestCase):

@@ -45,6 +45,6 @@ def project(q,folder,out):
 
 if __name__=='__main__':
     folder,out=map(Path,sys.argv[1:])
-    qs=json.loads((ROOT/'debug_set.json').read_text())
+    qs=json.loads((ROOT/'examples/debug_set.json').read_text())
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda q:project(q,folder,out),qs))

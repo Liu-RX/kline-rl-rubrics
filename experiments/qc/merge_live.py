@@ -1,7 +1,7 @@
 """Optional V28 evidence extension shared by standalone and archive judges."""
 import os,hashlib,time
 from pathlib import Path
-from atomic import save,read
+from kline.scoring.atomic import save,read
 from .visual_delta import ranges,adjudicate,apply,digest
 
 def mode():
@@ -13,7 +13,10 @@ def version():
     root=Path(__file__).resolve().parent
     return digest([hashlib.sha256(f.read_bytes()).hexdigest() for f in [
         *(root/n for n in ('merge_live.py','general.py','paint.js','range_evidence.py','drawing_evidence.py','directed.py','visual_delta.py','root_review.py','impact_controls.py')),
-        *(root.parents[1]/n for n in ('visual_pass.py','kline_qc_evidence.py','kline_qc_coverage.py'))]])
+        *(root.parents[1]/n for n in (
+            'kline/scoring/visual_pass.py',
+            'kline/scoring/kline_qc_evidence.py',
+            'kline/generation/kline_qc_coverage.py'))]])
 
 def prepare(folder,page,query,plan,stage,context=''):
     from .range_evidence import capture_ranges
@@ -48,7 +51,7 @@ def augment(d,ask,query,p0,model):
             cached=read(dest)
             d['ledger']=cached['ledger']
             d.setdefault('visualDelta',{})[s]=cached['delta']
-            from formal_reward import reprice
+            from kline.scoring.formal_reward import reprice
             d=reprice(d)
             continue
         for trial in range(3):

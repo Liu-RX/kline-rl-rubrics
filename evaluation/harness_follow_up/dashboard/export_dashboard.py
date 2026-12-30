@@ -16,8 +16,8 @@ DELIVERY = "pangu_stage2_kline_delivery_20261208"
 DATASET = ROOT.parent / "1209-SFTcheckpoint-rollout" / DELIVERY / DELIVERY
 sys.path.insert(0, str(ROOT))
 
-from kline_qc_coverage import CHECKS
-from score_kline import score
+from kline.generation.kline_qc_coverage import CHECKS
+from kline.scoring.score_kline import score
 
 CHECK_BY_ID = {check.id: check for check in CHECKS}
 TITLES = {

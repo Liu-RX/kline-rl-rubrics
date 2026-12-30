@@ -75,7 +75,7 @@ def generate(query,model,path):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--models',nargs='+',required=True)
-    p.add_argument('--input',type=Path,default=ROOT/'debug_set.json')
+    p.add_argument('--input',type=Path,default=ROOT/'examples/debug_set.json')
     p.add_argument('--out',type=Path,default=ROOT/'evaluation/v2/drafts')
     p.add_argument('--limit',type=int)
     p.add_argument('--workers',type=int,default=4)

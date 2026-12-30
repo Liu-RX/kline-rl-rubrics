@@ -2,12 +2,12 @@
 import hashlib,re,json
 from pathlib import Path
 from playwright.sync_api import sync_playwright,Error
-from collect_kline_evidence import CANVAS_AUDIT
-from kline_qc_evidence import CHART_TEXT,DATE_LABEL,clipped_dates
+from kline.scoring.collect_kline_evidence import CANVAS_AUDIT
+from kline.scoring.kline_qc_evidence import CHART_TEXT,DATE_LABEL,clipped_dates
 from .impact_controls import SELECTOR,DAYS
 from .chart_runtime import offline
 from .browser_budget import limited
-from atomic import save,read
+from kline.scoring.atomic import save,read
 
 PERIOD={'全部':100000,'全量':100000,'全部数据':100000,'近半年':180,'半年':180,'近一年':365,'一年':365,'近一月':30,'近三月':90,'近1月':30,'近3月':90,'近6月':180}
 def span(label):

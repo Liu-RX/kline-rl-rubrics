@@ -32,7 +32,7 @@ def main(stage,mode):
             d=read(D/'B/reviewed/results'/(k+'.json'))
             run.api.worker.key,run.api.worker.seq=k,0
             p=pages[k]
-            from root_symptoms import collect
+            from kline.scoring.root_symptoms import collect
             d['rootSymptoms']=collect(d['ledger'])
             report=review(d,contextual(run.api.ask,p),p['query'],p['path'],folder,stage)
             save(dest,report)

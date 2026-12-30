@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from .next100_rewards import D,read,save,load_rows
 from .merge_match import audit
 from . import eight_run as run
-from root_symptoms import collect,descriptions
+from kline.scoring.root_symptoms import collect,descriptions
 
 
 def main():

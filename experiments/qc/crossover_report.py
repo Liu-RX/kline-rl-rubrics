@@ -1,6 +1,6 @@
 """Only this offline step joins human judgements. C and D reuse B objective rows."""
 from .crossover import HOME,SOURCE,ROOT,pairs,save,read
-from generate_kline_rubrics import DIMENSIONS,CAPS
+from kline.generation.generate_kline_rubrics import DIMENSIONS,CAPS
 from statistics import mean
 from pathlib import Path
 from html import escape

@@ -28,9 +28,9 @@ def one(k,mode):
 def judge(d,ask,k,p,src,folder,mode):
     from .general import retry,verify_impact,visual_finding
     from .impact import measured_overlay
-    from formal_reward import score_impact,review_supplement,extend_visual
+    from kline.scoring.formal_reward import score_impact,review_supplement,extend_visual
     from copy import deepcopy
-    from kline_qc_coverage import resolve_plan
+    from kline.generation.kline_qc_coverage import resolve_plan
     from .merge_live import prepare
     import shutil
     work=DEST/mode

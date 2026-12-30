@@ -2,7 +2,7 @@
 from .five_sample import records
 from .crossover import HOME,read,save
 from .overcalls import style
-from human_qc import RULES,ORIGINAL_RULES
+from kline.legacy.human_qc import RULES,ORIGINAL_RULES
 from pathlib import Path
 from html import escape as esc
 from urllib.parse import quote

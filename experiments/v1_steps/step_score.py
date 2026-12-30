@@ -3,9 +3,9 @@ import sys
 from playwright.sync_api import BrowserType
 from .step_trial import D,F,QS,ROOT,read,save,ThreadPoolExecutor,ask,atomic
 from rollout.experiment import DATA
-import p0_market,p0_browser,p0_check,p0_indicators,agent_harness,agent_run,agent_selfcheck
+import kline.legacy.p0_market as p0_market,kline.legacy.p0_browser as p0_browser,kline.legacy.p0_check as p0_check,kline.legacy.p0_indicators as p0_indicators,kline.agent.agent_harness as agent_harness,kline.agent.agent_run as agent_run,kline.agent.agent_selfcheck as agent_selfcheck
 P=D/'evidence'
-jobs=[q for q in read(ROOT/'debug_set.json') if q['id'] in QS]
+jobs=[q for q in read(ROOT/'examples/debug_set.json') if q['id'] in QS]
 for m in (agent_harness,p0_market,p0_check,p0_browser):
     m.DATA=DATA
     m.OUT=P

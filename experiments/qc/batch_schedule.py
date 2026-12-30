@@ -5,7 +5,7 @@ import os
 from time import monotonic
 from uuid import uuid4
 
-from atomic import read
+from kline.scoring.atomic import read
 
 PRODUCERS = {'judging': {'agent'}, 'inspecting': {'visual'},
              'reviewing': {'final', 'B', 'C'}}

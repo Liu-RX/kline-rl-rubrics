@@ -3,7 +3,7 @@ import sys,time,traceback,os
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 from pathlib import Path
-from kline_qc_coverage import resolve_plan
+from kline.generation.kline_qc_coverage import resolve_plan
 from .crossover import HOME,ROOT,current,setup,read,save
 from . import full_agent as api
 
@@ -34,7 +34,7 @@ def generate(item):
             resolve_plan(existing['reward'])
             return
         # Old cached entries must be recompiled before the agent sees them.
-        from rubric_atoms import PROMPT,request,compile_atoms,agent_spec
+        from kline.generation.rubric_atoms import PROMPT,request,compile_atoms,agent_spec
         api.worker.key,api.worker.seq=q,0
         configure()
         office=existing['office']
@@ -43,9 +43,9 @@ def generate(item):
         existing['agentSpec']=agent_spec(atoms)
         save(out,existing)
         return
-    cards={x['id']:x for x in read(ROOT/'kline_rubric_knowledge.json')['cards']}
+    cards={x['id']:x for x in read(ROOT/'resources/kline_rubric_knowledge.json')['cards']}
     args=SimpleNamespace(models=[MODEL],atomic=True,model_max=10,serper_max=0,max_tokens=16384,timeout=150)
-    prompts=read(ROOT/'kline_rubric_prompts.json')
+    prompts=read(ROOT/'resources/kline_rubric_prompts.json')
     for stage in ('decompose','draft','draft_revision'):
         prompts[stage]+=' 严格局限题面，未要求比较收益类型时完全省略含息收益与价格收益的比较，连否定举例或说明也不要。'
     for attempt in range(2):
@@ -54,7 +54,7 @@ def generate(item):
         if office:break
         print('retry',q,flush=True)
     if not office:raise ValueError(q)
-    from rubric_atoms import agent_spec
+    from kline.generation.rubric_atoms import agent_spec
     spec=agent_spec(reward['atoms'])
     assert len(reward['human_review'])==8
     save(out,dict(id=q,query=query,agentSpec=spec,reward=reward,office=office))
@@ -148,7 +148,7 @@ def stage(mode, keys=None):
                     from .mandatory import finish
                     r=finish(ask,OUT/'visual',k,q['query'],q['reward']['human_review'],obj,
                              read(OUT/'visual/results'/(k+'.json')))
-                    from formal_reward import finalize
+                    from kline.scoring.formal_reward import finalize
                     kw={}
                     if os.getenv('QC_TRIO_LAUNCH'):
                         from .trio_prefetch import once

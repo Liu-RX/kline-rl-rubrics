@@ -2,7 +2,7 @@
 import sys
 from .merge_run import HOME,read,ThreadPoolExecutor
 from .merge_live import prepare
-from kline_qc_coverage import resolve_plan
+from kline.generation.kline_qc_coverage import resolve_plan
 root=HOME/'trio200'/sys.argv[1]/'B'
 def one(job):
     k,p=job

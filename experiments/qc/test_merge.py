@@ -1,8 +1,8 @@
 from .range_evidence import sequence,span,range_frames
-from kline_qc_evidence import DATE_LABEL,clipped_dates
+from kline.scoring.kline_qc_evidence import DATE_LABEL,clipped_dates
 import tempfile,unittest
 from pathlib import Path
-from atomic import save
+from kline.scoring.atomic import save
 
 class Range(unittest.TestCase):
     def test_dates(self):
@@ -45,7 +45,7 @@ class DeliveryTest(unittest.TestCase):
 
 class Plans(unittest.TestCase):
     def test_legacy_and_explicit(self):
-        from kline_qc_coverage import compile_plan,resolve_plan
+        from kline.generation.kline_qc_coverage import compile_plan,resolve_plan
         r=dict(items=[dict(id='X',office_index=1,dimension='visual')],atoms=[dict(parent=2,id='A03')])
         default=resolve_plan(r)
         r['evidence_plan']=compile_plan(r['items'])
@@ -91,9 +91,9 @@ class Recheck(unittest.TestCase):
 class Integration(unittest.TestCase):
     def test_inline_and_batch(self):
         from unittest.mock import patch
-        from formal_reward import finalize,supplement
+        from kline.scoring.formal_reward import finalize,supplement
         d={'v28Spec':{'stage':'A'}}
-        with patch('experiments.qc.impact.inspect',return_value={}),patch('formal_reward.adjudicate',return_value=d),patch('formal_reward.review_losses',return_value=d),patch('formal_reward.review_supplement',return_value=d),patch('experiments.qc.merge_live.augment',return_value=d) as ext:
+        with patch('experiments.qc.impact.inspect',return_value={}),patch('kline.scoring.formal_reward.adjudicate',return_value=d),patch('kline.scoring.formal_reward.review_losses',return_value=d),patch('kline.scoring.formal_reward.review_supplement',return_value=d),patch('experiments.qc.merge_live.augment',return_value=d) as ext:
             finalize(d,'page','q',Path('root/impact/k'),None,atoms=[])
             before=finalize(d,'page','q',Path('root/impact/k'),None,atoms=[],supplemental=False)
             supplement(before,'page','q',Path('root/supplemental'),'k',None)

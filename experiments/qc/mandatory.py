@@ -1,7 +1,7 @@
 """Mandatory human-QC verdicts, independent review and one weighted reward."""
-from atomic import read,save
-from human_qc import RULES
-from visual_pass import grade
+from kline.scoring.atomic import read,save
+from kline.legacy.human_qc import RULES
+from kline.scoring.visual_pass import grade
 from .root_review import review
 
 # Existing visual assessments and location-specific findings share the same owners.

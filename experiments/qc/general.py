@@ -106,7 +106,7 @@ def guard_gates(d,ask,folder):
 CLUSTER="""只按根因归组，不改分，不要求找到题面对应条目。findings为已通过证据复核的通用问题。给每项一个根因编号，和 paid 已扣原因相同则沿用其 group，否则用大于 maxGroup 的整数。同一浮窗遮挡不同对象或位置只扣一次，但证据都要保留；位置遮挡与日期未刷新、外框裁切、计算错误是不同缺陷。不能因同属一个控件合并。输出JSON {"groups":[[1,组号],[2,组号]]}，第一列是findings编号，每项一次。"""
 
 def charge(d,ask,findings,*,combine=False):
-    from formal_reward import reprice
+    from kline.scoring.formal_reward import reprice
     if not findings:return reprice(d)
     ledger=d['ledger']
     prior=[dict(group=a['group'],why=a['why']) for a in ledger if a.get('points')]

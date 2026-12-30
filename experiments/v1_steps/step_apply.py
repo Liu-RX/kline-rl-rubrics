@@ -27,7 +27,7 @@ def apply(stage,prev):
                 controls=read(D/stage/key/'controls.json')
                 print(key,len(actions),len(controls),sum('error' in a for a in actions+controls))
             if stage=='guard':
-                from v1_finance import verify
+                from kline.scoring.v1_finance import verify
                 from rollout.experiment import DATA
                 symbol=read(D/'evidence/market'/f'{key}.json')['symbol']
                 evidence=verify(DATA/'tasks'/key/'workspace',symbol,terms)

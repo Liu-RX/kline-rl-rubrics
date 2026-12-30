@@ -7,7 +7,7 @@ from .probe_replay import D,cohort,load_rows,save,read
 from .state_review import validate,apply
 from .merge_match import paid,digest
 from .merge_report import csvout
-from formal_reward import reprice
+from kline.scoring.formal_reward import reprice
 
 ROOT=D/'p0'
 

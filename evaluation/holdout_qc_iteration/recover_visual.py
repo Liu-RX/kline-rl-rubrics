@@ -8,10 +8,10 @@ from types import SimpleNamespace
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parents[1]))
-from generate_kline_rubrics_llm import Services,read_json,write_file
-from judge_kline_rollouts import JUDGE_VERSION,compact,score_evidence,shared_gap_reference,verified_findings
-from kline_qc_evidence import document_adjustment_mismatches
-from kline_visual_review import judge_visual_items,load_images,required_states
+from kline.generation.generate_kline_rubrics_llm import Services,read_json,write_file
+from kline.legacy.judge_kline_rollouts import JUDGE_VERSION,compact,score_evidence,shared_gap_reference,verified_findings
+from kline.scoring.kline_qc_evidence import document_adjustment_mismatches
+from kline.legacy.kline_visual_review import judge_visual_items,load_images,required_states
 
 
 def main():

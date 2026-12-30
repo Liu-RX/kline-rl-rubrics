@@ -2,7 +2,7 @@
 from .sample import D,PREV,read,save,ROOT
 from experiments.human import generate as gen
 from concurrent.futures import ThreadPoolExecutor
-import generate_kline_rubrics_llm as g
+import kline.generation.generate_kline_rubrics_llm as g
 
 OUT=D/'full'
 def samples():
@@ -28,7 +28,7 @@ def prepare(job):
         path=PREV/'fixed'/f'{key}.json'
         data=read(path if path.exists() else PREV/'new'/path.name)
     if not data['draft']:raise ValueError('empty draft')
-    cards={x['id']:x for x in read(ROOT/'kline_rubric_knowledge.json')['cards']}
+    cards={x['id']:x for x in read(ROOT/'resources/kline_rubric_knowledge.json')['cards']}
     office,reward=g.build_outputs(key,query,data['draft'],g.financial_checks(query,cards))
     dims={i['office_index']:i['dimension'] for i in reward['items']}
     rules={'objective':[],'subjective':[]}

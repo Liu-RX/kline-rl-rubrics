@@ -16,7 +16,7 @@ def replay(stage,keys):
 if __name__=='__main__':replay(sys.argv[1],sys.argv[2:])
 
 def score(stage, browser):
-    from formal_reward import adjudicate
+    from kline.scoring.formal_reward import adjudicate
     result={}
     for k,p in read(OUT/'pages.json').items():
         before=read(OUT/'final/results'/f'{k}.json')

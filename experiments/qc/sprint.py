@@ -1,9 +1,9 @@
 """Re-score only the visual block against frozen tool logs; preserve final objective decisions."""
 from . import full_agent as runner
 from .full_specs import OUT, ROOT, read
-from visual_pass import compile_visual, grade, complete, focus
+from kline.scoring.visual_pass import compile_visual, grade, complete, focus
 from concurrent.futures import ThreadPoolExecutor
-from generate_kline_rubrics_llm import Services
+from kline.generation.generate_kline_rubrics_llm import Services
 import argparse
 from functools import partial
 BASE=OUT/'neon'

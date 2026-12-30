@@ -6,15 +6,22 @@ from .merge_live import mode,version,digest
 from .delivery import load
 from .trio_lock import exclusive
 from .batch_schedule import schedule
-from kline_qc_coverage import resolve_plan
-from atomic import read,save
+from kline.generation.kline_qc_coverage import resolve_plan
+from kline.scoring.atomic import read,save
 
 def identity(source,jobs):
     here=Path(__file__).resolve().parent
     files=[here/name for name in ('delivery.py','eight_run.py','supplemental.py','evidence_review.py','restored.py',
            'mandatory.py','capture.py','impact.py','rescue.py','rescue_code.py','full_agent.py','merge_batch.py','batch_schedule.py','trio_prefetch.py','browser_budget.py',
            'quality.py','state_review.py','goal_probe.py','risk_frames.py','row_probe.py','row_marker.py','row_review.py')]
-    files.extend(here.parents[1]/n for n in ('formal_reward.py','agent_run.py','agent_selfcheck.py','rubric_atoms.py','finance_tool.py','reward_schemes.py','root_symptoms.py'))
+    files.extend(here.parents[1]/n for n in (
+            'kline/scoring/formal_reward.py',
+            'kline/agent/agent_run.py',
+            'kline/agent/agent_selfcheck.py',
+            'kline/generation/rubric_atoms.py',
+            'kline/scoring/finance_tool.py',
+            'kline/scoring/reward_schemes.py',
+            'kline/scoring/root_symptoms.py'))
     code=[hashlib.sha256(f.read_bytes()).hexdigest() for f in files]
     spec={}
     for k,p in jobs.items():
@@ -23,7 +30,7 @@ def identity(source,jobs):
         if q['query']!=p['query']:raise ValueError('query mismatch')
         resolve_plan(q['reward'])
         spec[k]=[q,p['fingerprint'],hashlib.sha256(Path(p['path']).read_bytes()).hexdigest()]
-    from reward_schemes import selected_policy
+    from kline.scoring.reward_schemes import selected_policy
     extra=os.getenv('KLINE_EXTRA_QC','all')
     row=os.getenv('KLINE_ROW_QC','all' if extra=='all' else 'off')
     return digest([code,os.getenv("QC_COMBINE_ROOTS","0"),version(),mode(),selected_policy(),extra,row,os.getenv('QC_STRICT_EXTRA','0'),run.MODEL,run.api.reasoning_effort,os.getenv('QC_OUTPUT_LIMIT','32768'),spec])

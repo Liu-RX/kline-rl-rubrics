@@ -1,6 +1,6 @@
 """Disjoint offline audit, two pilots and source-stratified controls."""
 from experiments.human.sample import ROOT,D as PREV,dims
-from atomic import read,save
+from kline.scoring.atomic import read,save
 import csv,random,collections,json,hashlib,subprocess
 D=PREV.parent/'qc'
 if __name__=='__main__':

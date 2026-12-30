@@ -47,7 +47,7 @@ def complete():
     """Run the identical extension over the fresh P0 ledger, retaining the control."""
     from .merge_live import prepare,augment
     from .delivery import contextual
-    from kline_qc_coverage import resolve_plan
+    from kline.generation.kline_qc_coverage import resolve_plan
     import time
     run.OUT=ROOT/'regenerated'
     run.configure()

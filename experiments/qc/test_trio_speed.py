@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 from . import trio_prefetch as early,supplemental
-from atomic import save
+from kline.scoring.atomic import save
 
 class Speed(unittest.TestCase):
     def test_capture_once_and_overlap(self):
@@ -35,8 +35,8 @@ class Speed(unittest.TestCase):
             os.environ['QC_TRIO_LAUNCH']='second';work('y')
             self.assertEqual(fn.call_count,4)
     def test_same_score_path(self):
-        import formal_reward
-        with patch('formal_reward.score_impact',return_value='graded') as grade,patch('experiments.qc.impact.inspect') as browser:
+        import kline.scoring.formal_reward as formal_reward
+        with patch('kline.scoring.formal_reward.score_impact',return_value='graded') as grade,patch('experiments.qc.impact.inspect') as browser:
             self.assertEqual(formal_reward.finalize({},'p','q','root',None,prepared_impact={'x':2}),'graded')
             self.assertEqual(grade.call_args[0][1],{'x':2})
             browser.assert_not_called()

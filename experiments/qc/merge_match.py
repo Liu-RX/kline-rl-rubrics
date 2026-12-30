@@ -5,7 +5,7 @@ from .visual_delta import digest
 import time
 
 def paid(d):
-    from root_symptoms import descriptions
+    from kline.scoring.root_symptoms import descriptions
     return descriptions(d)
 
 def match():

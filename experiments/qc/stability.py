@@ -3,7 +3,7 @@ from .paired_capture import HOME,KEYS,ROOT,read,save
 from .root_review import aggregate
 from . import full_agent as api
 from concurrent.futures import ThreadPoolExecutor
-from generate_kline_rubrics_llm import Services
+from kline.generation.generate_kline_rubrics_llm import Services
 from itertools import combinations,permutations
 from statistics import mean,pstdev
 import random,sys

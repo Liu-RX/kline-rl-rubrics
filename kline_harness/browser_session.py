@@ -6,8 +6,8 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from collect_kline_evidence import CANVAS_AUDIT
-from kline_qc_evidence import DOM_TEXT_QUALITY, VISUAL_QC_FINDINGS
+from kline.scoring.collect_kline_evidence import CANVAS_AUDIT
+from kline.scoring.kline_qc_evidence import DOM_TEXT_QUALITY, VISUAL_QC_FINDINGS
 
 WIDTH, HEIGHT = 1440, 900
 HOOK = """() => {

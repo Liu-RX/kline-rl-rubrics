@@ -2,12 +2,12 @@
 import sys,time
 from concurrent.futures import ThreadPoolExecutor
 from .sample import D,ROOT
-from atomic import read,save
-import agent_run as ar,agent_selfcheck as sc
-from agent_harness import Harness,Workspace
+from kline.scoring.atomic import read,save
+import kline.agent.agent_run as ar,kline.agent.agent_selfcheck as sc
+from kline.agent.agent_harness import Harness,Workspace
 from playwright.sync_api import BrowserType
-from generate_kline_rubrics_llm import Services
-import generate_kline_rubrics_llm as g
+from kline.generation.generate_kline_rubrics_llm import Services
+import kline.generation.generate_kline_rubrics_llm as g
 
 class Archive(Harness):
     def __init__(self,r,folder,q=None):
@@ -47,7 +47,7 @@ def score(key):
     criteria=data['draft']['criteria']
     if final:
         query=(D/'queries'/f'{key}.txt').read_text()
-        cards={r['id']:r for r in read(ROOT/'kline_rubric_knowledge.json')['cards']}
+        cards={r['id']:r for r in read(ROOT/'resources/kline_rubric_knowledge.json')['cards']}
         office,reward=g.build_outputs(key,query,data['draft'],g.financial_checks(query,cards))
         save(D/'office'/path.name,office)
         dims={i['office_index']:i['dimension'] for i in reward['items']}

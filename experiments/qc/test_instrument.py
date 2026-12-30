@@ -3,8 +3,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright
-from agent_harness import Harness, CANVAS_AUDIT
-from kline_qc_evidence import axis_collisions, repeated_date, clipped_dates
+from kline.agent.agent_harness import Harness, CANVAS_AUDIT
+from kline.scoring.kline_qc_evidence import axis_collisions, repeated_date, clipped_dates
 
 
 class EvidenceTests(unittest.TestCase):

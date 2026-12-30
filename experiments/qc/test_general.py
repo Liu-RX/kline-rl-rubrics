@@ -25,8 +25,8 @@ class Overlay(unittest.TestCase):
 
 class Independent(unittest.TestCase):
     def test_wrong_action(self):
-        from formal_reward import adjudicate
-        from test_formal_reward import base,audit
+        from kline.scoring.formal_reward import adjudicate
+        from tests.test_formal_reward import base,audit
         b=base()
         b['objectiveTerms']=['点击边缘交易日浮窗不截断']
         d=audit('stale')
@@ -38,7 +38,7 @@ class Independent(unittest.TestCase):
 
     def test_gate(self):
         from .general import guard_gates,charge
-        from test_atomic_formal import AtomicFormal
+        from tests.test_atomic_formal import AtomicFormal
         t=AtomicFormal()
         t.setUp()
         t.a[0]['gate']=True
@@ -47,7 +47,7 @@ class Independent(unittest.TestCase):
             r=t.judge([['A01','S0',1,'误报']])
             r['independent']=[]
             guard_gates(r,lambda *_:dict(gateFailed=failed,why='证据',level='S0' if failed else 'S2'),'.')
-            from formal_reward import reprice
+            from kline.scoring.formal_reward import reprice
             charge(reprice(r),None,r['independent'])
             self.assertEqual(r['cap'],0 if failed else 1)
             if not failed:
@@ -56,7 +56,7 @@ class Independent(unittest.TestCase):
                 self.assertGreater(r['ledger'][-1]['points'],0)
 
     def test_separate_evidence_same_charge(self):
-        from test_atomic_formal import AtomicFormal
+        from tests.test_atomic_formal import AtomicFormal
         from .general import charge
         t=AtomicFormal();t.setUp()
         def overlay(s):return dict(why=s,code='overlay',level='S1')
@@ -74,7 +74,7 @@ class Independent(unittest.TestCase):
         self.assertEqual(lost_pixels(red,Image.new('RGB',red.size,'black'))[1],35)
 
     def test_recovery_not_upgraded_by_duplicate(self):
-        from test_atomic_formal import AtomicFormal
+        from tests.test_atomic_formal import AtomicFormal
         from .general import charge
         t=AtomicFormal();t.setUp()
         d=charge(t.judge([]),None,[dict(code='stale',why='停留错误移动恢复',level='S2')])

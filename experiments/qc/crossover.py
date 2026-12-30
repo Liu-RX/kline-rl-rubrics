@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from types import SimpleNamespace
 import subprocess,sys,importlib.util,hashlib,random
-import generate_kline_rubrics_llm as current
+import kline.generation.generate_kline_rubrics_llm as current
 
 HOME=SOURCE.parent/'crossover'
 BASE='4ea17c7'
@@ -34,7 +34,10 @@ def generate():
         (HOME/f).write_bytes(subprocess.check_output(['git','show',BASE+':'+f]))
     mod=importlib.util.spec_from_file_location('baseline',HOME/'generate_kline_rubrics_llm.py')
     old=sys.modules['baseline']=importlib.util.module_from_spec(mod)
-    mod.loader.exec_module(old)
+    from kline.generation import generate_kline_rubrics
+    from unittest.mock import patch
+    with patch.dict(sys.modules,generate_kline_rubrics=generate_kline_rubrics):
+        mod.loader.exec_module(old)
     def one(job):
         arm,path=job
         out=HOME/arm/'rules'/(path.stem+'.json')
@@ -42,7 +45,7 @@ def generate():
         retry=sys.argv[1]=='retry'
         tracepath=out.with_suffix('.trace.json')
         if retry and not tracepath.exists():return
-        gen,root=(old,HOME) if arm=='A' else (current,ROOT)
+        gen,root=(old,HOME) if arm=='A' else (current,ROOT/'resources')
         args=SimpleNamespace(models=['gemini-3.8-flash'],model_max=7,serper_max=0,max_tokens=16384,timeout=180)
         cards={x['id']:x for x in read(root/'kline_rubric_knowledge.json')['cards']}
         prompts=read(root/'kline_rubric_prompts.json')
@@ -73,7 +76,7 @@ CALIBRATION=""" 按以下通用口径复核全部截图。优先常规桌面及�
 def evaluate():
     from . import full_agent as api
     from .full_agent import ar,sc,archive
-    from visual_pass import grade
+    from kline.scoring.visual_pass import grade
     import time,traceback
     api.model=ar.atomic.MODEL='gemini-3.8-flash'
     api.client=setup()

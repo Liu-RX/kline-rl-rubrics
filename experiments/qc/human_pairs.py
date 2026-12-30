@@ -3,7 +3,7 @@ from .paired_capture import ROOT,read,save
 from .capture import capture
 from .paired import evidence,api,Services
 from .root_review import review,cluster,aggregate
-from visual_pass import grade,VISUAL
+from kline.scoring.visual_pass import grade,VISUAL
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import tempfile,base64,csv,hashlib,json,gzip,sys,shutil,time,os,traceback

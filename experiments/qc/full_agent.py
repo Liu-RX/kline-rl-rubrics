@@ -2,8 +2,8 @@
 from .chart_runtime import offline
 from .full_specs import OUT, D, ROOT, read, save, samples
 from experiments.human import judge as archive
-import agent_run as ar, agent_selfcheck as sc
-from generate_kline_rubrics_llm import Services, object_text
+import kline.agent.agent_run as ar, kline.agent.agent_selfcheck as sc
+from kline.generation.generate_kline_rubrics_llm import Services, object_text
 from playwright.sync_api import sync_playwright
 from concurrent.futures import ThreadPoolExecutor
 from threading import local
@@ -57,7 +57,7 @@ class Live(archive.Archive):
                     if r.request.url==f'https://cdn.jsdelivr.net/npm/echarts@{v}/dist/echarts.min.js':
                         return r.fulfill(path=D/name,content_type='application/javascript')
                 return offline(r)
-            from collect_kline_evidence import CANVAS_AUDIT
+            from kline.scoring.collect_kline_evidence import CANVAS_AUDIT
             p.context.route('**/*',route)
             p.add_init_script('('+CANVAS_AUDIT+')()')
             p.set_default_timeout(3200)

@@ -1,7 +1,7 @@
 from .trio_test import root,read,save,D,ThreadPoolExecutor
 from .next100 import configure,run
 from .row_review import review
-from formal_reward import reprice
+from kline.scoring.formal_reward import reprice
 import os
 configure('B')
 os.environ['QC_STRICT_EXTRA']='1'

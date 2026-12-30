@@ -44,7 +44,7 @@ def summarize(group):
 
 
 def main():
-    old={q['id']:q for q in read(ROOT/'debug_set.json')}
+    old={q['id']:q for q in read(ROOT/'examples/debug_set.json')}
     stages=Counter()
     groups={k:defaultdict(dict) for k in ['standalone','published','paired','all']}
     numeric={k:defaultdict(dict) for k in groups}

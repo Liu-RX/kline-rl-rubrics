@@ -1,8 +1,8 @@
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from atomic import save
-from human_qc import ORIGINAL_RULES,probes
+from kline.scoring.atomic import save
+from kline.legacy.human_qc import ORIGINAL_RULES,probes
 from .mandatory import checklist,finish
 
 class MandatoryTest(unittest.TestCase):

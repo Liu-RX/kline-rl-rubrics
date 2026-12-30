@@ -4,7 +4,7 @@ from .general import charge
 
 class Quality(unittest.TestCase):
     def test_cross_group(self):
-        from test_atomic_formal import AtomicFormal as Fixture
+        from tests.test_atomic_formal import AtomicFormal as Fixture
         t=Fixture();t.setUp()
         d=charge(t.judge([]),lambda *_:dict(groups=[[1,1],[2,2]]),
                  [dict(code='render',level=s,why='覆盖') for s in ('S2','S1')])
@@ -25,7 +25,7 @@ class Quality(unittest.TestCase):
     def test_combined_distinct_only_when_unchanged(self):
         import os
         from unittest.mock import Mock,patch
-        from test_atomic_formal import AtomicFormal
+        from tests.test_atomic_formal import AtomicFormal
         fixture=AtomicFormal()
         fixture.setUp()
         for extra,change,count in [({'pairs':[]},False,1),({},False,2),
@@ -44,7 +44,7 @@ class Quality(unittest.TestCase):
     def test_combination_keeps_severity_guards_independent(self):
         import os
         from unittest.mock import Mock,patch
-        from test_atomic_formal import AtomicFormal
+        from tests.test_atomic_formal import AtomicFormal
         from .general import CLUSTER
         fixture=AtomicFormal()
         fixture.setUp()

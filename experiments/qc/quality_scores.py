@@ -1,5 +1,5 @@
 """Legacy report columns in points, independent of the selected formal Reward."""
-from reward_schemes import causes, calculate
+from kline.scoring.reward_schemes import causes, calculate
 
 
 def scores(d):

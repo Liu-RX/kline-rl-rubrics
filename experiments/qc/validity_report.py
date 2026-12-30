@@ -4,7 +4,7 @@ from html import escape
 from pathlib import Path
 from .validity_replay import OUT,DEST,read
 from .impact import finish_measurements
-from tool_validity import annotate
+from kline.scoring.tool_validity import annotate
 
 def report():
     results=[]

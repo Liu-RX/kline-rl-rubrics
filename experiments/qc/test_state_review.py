@@ -1,8 +1,8 @@
 import unittest
 from .goal_probe import paired_boxes
 from .state_review import validate,apply
-from test_reward_schemes import fixture
-from formal_reward import reprice
+from tests.test_reward_schemes import fixture
+from kline.scoring.formal_reward import reprice
 
 
 class Goals(unittest.TestCase):
@@ -42,7 +42,7 @@ class Goals(unittest.TestCase):
         from pathlib import Path
         from unittest.mock import patch
         from .state_review import run_stage
-        from atomic import save
+        from kline.scoring.atomic import save
         from experiments.qc.merge_match import paid
         with TemporaryDirectory() as tmp:
             page=Path(tmp)/'chart.html'
@@ -97,7 +97,7 @@ class Goals(unittest.TestCase):
 
     def test_final_boundary(self):
         from unittest.mock import patch
-        from formal_reward import finish_review
+        from kline.scoring.formal_reward import finish_review
         with patch('experiments.qc.state_review.run_stage',side_effect=lambda d,*args:d) as stage, \
              patch('experiments.qc.general.protect_pan',side_effect=lambda d,*args:d), \
              patch('experiments.qc.quality.finalize',side_effect=lambda d,*args:d):

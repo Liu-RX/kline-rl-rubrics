@@ -5,7 +5,7 @@ from unittest.mock import patch
 import os
 import time
 
-from atomic import save, read
+from kline.scoring.atomic import save, read
 from .batch_schedule import schedule, PRODUCERS
 
 

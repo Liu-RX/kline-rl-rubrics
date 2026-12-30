@@ -8,9 +8,9 @@ from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
-from generate_kline_rubrics_llm import Services, model_json, read_json, write_file
-from judge_kline_rollouts import compact
-from kline_visual_review import load_images
+from kline.generation.generate_kline_rubrics_llm import Services, model_json, read_json, write_file
+from kline.legacy.judge_kline_rollouts import compact
+from kline.legacy.kline_visual_review import load_images
 
 RULES = {
     "V01": "默认打开时主图实绘、蜡烛实体和影线可分辨；允许空心。只因探针不支持不可判失败。",

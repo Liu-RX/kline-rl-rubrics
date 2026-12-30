@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, call, patch
 
-from atomic import read, save
+from kline.scoring.atomic import read, save
 from . import eight_run, impact, supplemental
 from .trio_lock import exclusive
 
@@ -48,7 +48,7 @@ class Scheduling(unittest.TestCase):
                 return dict(score=.75)
             with patch.dict(os.environ, QC_REVIEW_WORKERS='2'), \
                  patch.object(eight_run, 'OUT'), patch.object(eight_run, 'configure'), \
-                 patch('formal_reward.supplement', side_effect=judge) as mock:
+                 patch('kline.scoring.formal_reward.supplement', side_effect=judge) as mock:
                 with self.assertRaisesRegex(ValueError, 'bad input'):
                     supplemental.review_all(out)
                 self.assertEqual(mock.call_count, 4)

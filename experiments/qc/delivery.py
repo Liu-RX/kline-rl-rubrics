@@ -2,7 +2,7 @@
 import hashlib,json,re,zipfile,io
 from pathlib import Path
 from xml.etree import ElementTree as ET
-from p0_agent import Workspace
+from kline.agent.p0_agent import Workspace
 PRIVATE={'trajectory.json','screening.json','run.log','agents.md','user.md','heartbeat.md','soul.md','tools.md','identity.md','bootstrap.md','memory.md','manifest.json','source_provenance.json','trajectory.jsonl','annotations.json','user_profile.json'}
 def allowed(path):
     return (not any(s.startswith('.') or s.lower() in {'memory','evidence','node_modules','__pycache__'} for s in path.parts)

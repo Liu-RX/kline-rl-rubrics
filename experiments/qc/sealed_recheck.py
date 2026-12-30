@@ -4,8 +4,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from .sealed50 import OUT,run,read
 from .real50 import save
-from formal_reward import adjudicate,review_losses
-from finance_tool import audit,load
+from kline.scoring.formal_reward import adjudicate,review_losses
+from kline.scoring.finance_tool import audit,load
 from .browser_budget import limited
 
 @limited

@@ -17,7 +17,7 @@ def source_lines(page,pattern):
     return '\n'.join(text[max(0,m.start()-100):m.end()+180] for m in re.finditer(pattern,text,re.I))[:12000]
 
 def refresh(d):
-    from formal_reward import reprice
+    from kline.scoring.formal_reward import reprice
     d['confirmed']=[e for a in d['ledger'] if a.get('actual') in ('S0','S1','S2') for e in a.get('confirmed',[])]
     return reprice(d)
 
@@ -70,7 +70,7 @@ def signature(d):
 
 
 def dedup(d,ask,root,k,page):
-    from formal_reward import reprice
+    from kline.scoring.formal_reward import reprice
     paid={a['id']:a for a in d['ledger'] if a['points'] and not a.get('gate')}
     checked=d.pop('_distinctRoots',None)
     if len(paid)<2 or checked==signature(d):return d
@@ -85,7 +85,7 @@ def dedup(d,ask,root,k,page):
     return merge(d,paid,retry(check))
 
 def merge(d,paid,pairs):
-    from formal_reward import reprice
+    from kline.scoring.formal_reward import reprice
     for i,j,why in pairs:
         # Keep the higher loss; reprice breaks ties by ledger order.
         a,b=sorted((paid[i],paid[j]),key=lambda x:(-x['points'],list(paid).index(x['id'])))

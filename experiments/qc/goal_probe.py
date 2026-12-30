@@ -6,7 +6,7 @@ from PIL import Image,ImageChops,ImageStat
 from playwright.sync_api import sync_playwright, Error
 from .browser_budget import limited
 from .chart_runtime import offline
-from atomic import save
+from kline.scoring.atomic import save
 
 # Plotly may put the two plots inside a single SVG. Prefer actual hit regions.
 BOXES="""() => {

@@ -1,8 +1,8 @@
 """Paired V1 experiments. No scores or artifacts in generation inputs."""
 from concurrent.futures import ThreadPoolExecutor
 import sys,time
-import atomic
-from atomic import ROOT,read,save
+import kline.scoring.atomic as atomic
+from kline.scoring.atomic import ROOT,read,save
 from v2.gateway import ask
 D=ROOT/'evaluation/v2/steps'
 F=D.parent/'five'
@@ -27,4 +27,4 @@ def generate(job):
     print(dest,len(rules['objective']),flush=True)
 if __name__=='__main__':
     with ThreadPoolExecutor(6) as pool:
-        list(pool.map(generate,[(q,a) for q in read(ROOT/'debug_set.json') if q['id'] in QS for a in ('base','expert','bounded')]))
+        list(pool.map(generate,[(q,a) for q in read(ROOT/'examples/debug_set.json') if q['id'] in QS for a in ('base','expert','bounded')]))
